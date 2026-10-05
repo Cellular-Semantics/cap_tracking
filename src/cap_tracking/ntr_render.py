@@ -49,7 +49,7 @@ RAW proposed_cl_term (needs cleanup): {row.get('proposed_cl_term') or NEEDS_INPU
 {NEEDS_INPUT}
 
 **Definition** (free text, with reference(s), please. PubMed ID format is PMID:XXXXXX)
-{NEEDS_INPUT}
+{NEEDS_INPUT} — search ASTA (Semantic Scholar) for real supporting literature before writing this; never invent a citation
 Evidence from CAP review: {row.get('evidence') or '(none recorded)'}
 
 **Parent cell type term** (check the hierarchy here https://www.ebi.ac.uk/ols4/ontologies/cl)
@@ -63,6 +63,9 @@ Evidence from CAP review: {row.get('evidence') or '(none recorded)'}
 
 **Additional notes or concerns**
 {notes_block}
+
+**Key references**
+{NEEDS_INPUT} — one entry per citation used above: `{{citation}} — {{PMID or DOI}} — supports: {{the specific claim it backs}}`. Never leave this empty — if no marker-specific paper was found, cite the atlas's own source publication here instead.
 
 ---
 *Drafted by cap_tracking from `data/hca_ontology_findings.csv#{row['row_id']}`. Review and fill in every {NEEDS_INPUT} before posting.*

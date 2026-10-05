@@ -108,9 +108,9 @@ just sync-tickets [ROW_ID] # check filed issues' real GitHub state + closing PR
 - **`process-findings`** — run first each session: assigns ids, validates the
   CSV, shows current status.
 - **`draft-github-issue`** — turns a `gen-ntr` stub into a posting-ready NTR
-  (resolves the parent term, cleans the label, writes an 80–120 word
-  definition grounded only in the row's own evidence). Never posts — that
-  stays a separate, explicit human step.
+  (resolves the parent term, cleans the label, searches ASTA/Semantic
+  Scholar for real supporting literature, writes an 80–120 word definition
+  citing it). Never posts — that stays a separate, explicit human step.
 - **`draft-cap-comment`** — polishes a `gen-cap-note` checklist. Never marks
   it done itself — only the curator can confirm the CAP edit actually
   happened.
@@ -118,6 +118,31 @@ just sync-tickets [ROW_ID] # check filed issues' real GitHub state + closing PR
 
 **Always `preview-ntr` before `post-ntr`.** Posting is a one-way action
 against a public, third-party repo.
+
+## Literature search (ASTA)
+
+The `draft-github-issue` skill searches Ai2's Asta (Semantic Scholar) API for
+real supporting literature before writing a definition — mirroring the
+sibling `evidencell` repo's integration exactly. Setup:
+
+1. Request an `ASTA_API_KEY` from the Allen Institute.
+2. Add it to `.claude/settings.local.json` (gitignored) alongside the GitHub
+   token:
+   ```json
+   {
+     "enabledMcpjsonServers": ["Asta_semanticscholar"],
+     "env": { "ASTA_API_KEY": "..." }
+   }
+   ```
+3. `.mcp.json` (already in this repo) declares the server; the
+   `enabledMcpjsonServers` entry above is what actually turns it on for the
+   session — without it the `mcp__Asta_semanticscholar__*` tools won't exist.
+
+This exists because early NTR drafts shipped with zero supporting citations
+— CL's own review agent (`@ai4c-agent`) consistently found real papers that
+were never searched for. Every definition should now either cite a real,
+resolved PMID/DOI or explicitly document that a search was run and found
+nothing more specific than the atlas's own source publication.
 
 ## Where this pattern comes from
 
