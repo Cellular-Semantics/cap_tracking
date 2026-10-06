@@ -5,7 +5,7 @@ description: Draft a Cell Ontology (CL) New Term Request from a cap_tracking row
 
 # draft-github-issue
 
-Turns one row of `data/hca_ontology_findings.csv` into a posting-ready Cell
+Turns one row of `data/findings_tracker.xlsx` into a posting-ready Cell
 Ontology New Term Request. Mirrors the judgment-call steps of
 `~/Documents/GitHub/evidencell/workflows/cl-term-request.md`, sourced from the
 CSV instead of a KB YAML graph.

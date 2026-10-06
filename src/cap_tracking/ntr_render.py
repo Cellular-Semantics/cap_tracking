@@ -39,7 +39,7 @@ def render_ntr_stub(row: dict) -> str:
 
     return f"""# CL new term request: {row['label']}
 
-*Drafted from `data/hca_ontology_findings.csv` row `{row['row_id']}` — atlas: {row['atlas']}, project_id: {row['project_id']}.*
+*Drafted from `data/findings_tracker.xlsx` row `{row['row_id']}` — atlas: {row['atlas']}, project_id: {row['project_id']}.*
 
 **Preferred term label**
 {NEEDS_INPUT}
@@ -68,7 +68,7 @@ Evidence from CAP review: {row.get('evidence') or '(none recorded)'}
 {NEEDS_INPUT} — one entry per citation used above: `{{citation}} — {{PMID or DOI}} — supports: {{the specific claim it backs}}`. Never leave this empty — if no marker-specific paper was found, cite the atlas's own source publication here instead.
 
 ---
-*Drafted by cap_tracking from `data/hca_ontology_findings.csv#{row['row_id']}`. Review and fill in every {NEEDS_INPUT} before posting.*
+*Drafted by cap_tracking from `data/findings_tracker.xlsx#{row["row_id"]}`. Review and fill in every {NEEDS_INPUT} before posting.*
 """
 
 

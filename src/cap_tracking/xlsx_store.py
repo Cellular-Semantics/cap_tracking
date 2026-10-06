@@ -1,31 +1,38 @@
-"""Load/save the tracker CSV. The CSV is the single source of truth."""
+"""Load/save the tracker spreadsheet. The xlsx is the single source of truth."""
 
 from __future__ import annotations
 
-import csv
 import os
 import re
 from pathlib import Path
 
-from cap_tracking.schema import FIELDNAMES
-from cap_tracking.slugify import slug
+from openpyxl import load_workbook
 
-DEFAULT_CSV_PATH = Path("data/hca_ontology_findings.csv")
+from cap_tracking.slugify import slug
+from cap_tracking.xlsx_export import export_xlsx
+
+DEFAULT_XLSX_PATH = Path("data/findings_tracker.xlsx")
+SHEET_NAME = "findings"
 
 _ROW_ID_SEQ_RE = re.compile(r"^(\d+)_")
 
 
-def load_rows(path: Path = DEFAULT_CSV_PATH) -> list[dict]:
-    with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def load_rows(path: Path = DEFAULT_XLSX_PATH) -> list[dict]:
+    wb = load_workbook(path, data_only=True)
+    ws = wb[SHEET_NAME] if SHEET_NAME in wb.sheetnames else wb.active
+    rows_iter = ws.iter_rows(values_only=True)
+    header = [str(h) for h in next(rows_iter)]
+    rows = []
+    for values in rows_iter:
+        if all(v is None for v in values):
+            continue
+        rows.append({header[i]: ("" if values[i] is None else str(values[i])) for i in range(len(header))})
+    return rows
 
 
-def save_rows(rows: list[dict], path: Path = DEFAULT_CSV_PATH) -> None:
+def save_rows(rows: list[dict], path: Path = DEFAULT_XLSX_PATH) -> None:
     tmp_path = path.with_suffix(path.suffix + ".tmp")
-    with open(tmp_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDNAMES)
-        writer.writeheader()
-        writer.writerows(rows)
+    export_xlsx(rows, tmp_path)
     os.replace(tmp_path, path)
 
 

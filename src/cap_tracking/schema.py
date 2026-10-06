@@ -1,4 +1,4 @@
-"""Column list and controlled vocabulary for the tracker CSV."""
+"""Column list and controlled vocabulary for the tracker spreadsheet."""
 
 from __future__ import annotations
 

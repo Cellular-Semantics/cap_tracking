@@ -33,7 +33,7 @@ sync-tickets ROW_ID="":
 # Generate a formatted .xlsx review copy: Excel Table, bold frozen header,
 # columns sized to content, rows font-colored by completion status
 # (green=done, amber=in progress, red=untouched, grey=skip/blocked).
-export-xlsx OUT="data/hca_ontology_findings_review.xlsx":
+export-xlsx OUT="data/findings_tracker.xlsx":
     uv run python -m cap_tracking export-xlsx {{OUT}}
 
 # Audit

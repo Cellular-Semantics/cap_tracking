@@ -5,7 +5,7 @@ description: Draft a manual CAP-website edit note from a cap_tracking row whose 
 
 # draft-cap-comment
 
-Turns one row of `data/hca_ontology_findings.csv` into a checklist for a
+Turns one row of `data/findings_tracker.xlsx` into a checklist for a
 manual edit on the CAP website. Confirmed: the `cap-client` package in the
 sibling `cap_skills` repo is read-only (datasets/expression/DEGs/labelsets
 queries only) — there is no API path for posting an ontology-mapping edit, so

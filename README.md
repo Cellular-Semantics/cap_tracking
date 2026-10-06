@@ -11,15 +11,23 @@ Each finding needs exactly one of:
 - **both**, or
 - **no action** (already correct, or blocked pending a decision).
 
-`data/hca_ontology_findings.csv` is the single source of truth. Everything
+`data/findings_tracker.xlsx` is the single source of truth — the CLI reads
+and writes it directly (via `src/cap_tracking/xlsx_store.py`), rebuilding its
+formatting (table, frozen header, color-coded rows) on every save. Everything
 else in this repo is tooling around it: a CLI for the mechanical parts
 (drafting, posting, status), and Claude Code skills for the judgment-call
 parts (writing a CL-style definition, cleaning up a proposed label).
 
-**Note:** `data/hca_ontology_findings.csv`, `data/hca_ontology_findings.md`,
-and `data/2026_01_09_ols_report.csv` are gitignored — they live locally and
-are not pushed to this repo's remote. The CLI/skills all still work against
-them unchanged; only their presence in the hosted repo is removed.
+`data/findings.tsv` is the raw upstream export each finding originates from.
+There's no automated ingestion from it into the tracker yet — new tsv rows
+need to be added to `findings_tracker.xlsx` by hand (or ask Claude to do it)
+before the rest of the pipeline can act on them.
+
+**Note:** `data/findings.tsv` and `data/findings_tracker.xlsx` are tracked in
+git — they're the two files this repo actually needs. `data/archive/` holds
+older local artifacts (`hca_ontology_findings.md`, `2026_01_09_ols_report.csv`,
+and a retired CSV version of the tracker) that are gitignored and no longer
+read by any CLI command or skill.
 
 ## Quickstart
 
@@ -36,7 +44,7 @@ wrapper. Every `just X` recipe below is one line of
 `uv run python -m cap_tracking X`; if you don't have `just` installed, call
 the `uv run` form directly.
 
-## The CSV
+## The spreadsheet
 
 21 original columns, plus one added by this repo:
 
@@ -156,8 +164,11 @@ repo's `post-ntr` captures the created issue's URL and writes it back into
 ## Layout
 
 ```
-data/hca_ontology_findings.csv   # source of truth (gitignored, local-only)
+data/findings.tsv                # raw upstream export (no tooling reads this yet)
+data/findings_tracker.xlsx       # source of truth (gitignored, local-only)
 src/cap_tracking/                # CLI + renderers (see cli.py for commands)
+  xlsx_store.py                    # load/save the tracker workbook in place
+  xlsx_export.py                   # the formatted-workbook renderer xlsx_store writes through
   gh_post.py                       # drafts -> gh issue create, URL capture, paragraph reflow
   gh_sync.py                       # read-only: real issue state + closing PR, via gh api graphql
 reports/{atlas}/

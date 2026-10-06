@@ -1,9 +1,10 @@
-"""Generate a formatted .xlsx review copy of the tracker CSV.
+"""Render the tracker rows into a formatted .xlsx workbook.
 
-The CSV stays the source of truth — this is a read-only, regeneratable
-export for reviewing/downloading in Excel: a real Excel Table (filter/sort
-dropdowns, banded rows), bold frozen header, columns sized to fit their
-content in full, and each row's font colored by completion status.
+Used by `xlsx_store.save_rows` to write the live tracker (data/findings_tracker.xlsx)
+on every command that mutates a row, and by `export-xlsx` to rebuild/reformat
+it on demand: a real Excel Table (filter/sort dropdowns, banded rows), bold
+frozen header, columns sized to fit their content in full, and each row's
+font colored by completion status.
 """
 
 from __future__ import annotations

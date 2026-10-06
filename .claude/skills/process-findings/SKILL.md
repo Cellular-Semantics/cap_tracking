@@ -1,11 +1,11 @@
 ---
 name: process-findings
-description: Data-quality gate and status check for the cap_tracking CSV. Assigns row_id to any new rows, validates action_route and status columns against the controlled vocabulary, and prints the current status report. Run this first at the start of any curation session, and whenever rows are added to data/hca_ontology_findings.csv.
+description: Data-quality gate and status check for the cap_tracking spreadsheet. Assigns row_id to any new rows, validates action_route and status columns against the controlled vocabulary, and prints the current status report. Run this first at the start of any curation session, and whenever rows are added to data/findings_tracker.xlsx.
 ---
 
 # process-findings
 
-Run this before touching individual rows. It makes sure the tracker CSV is in
+Run this before touching individual rows. It makes sure the tracker is in
 a state the other two skills (`draft-github-issue`, `draft-cap-comment`) can
 trust, and gives the curator a current picture.
 
@@ -17,7 +17,7 @@ trust, and gives the curator a current picture.
 2. Run `just sync-tickets`. Read-only — refreshes `github_issue_state` and
    `closing_pr` for every already-filed issue, so `status` reflects whether
    CL maintainers have actually resolved it, not just that we filed it.
-3. Load `data/hca_ontology_findings.csv` and validate:
+3. Load `data/findings_tracker.xlsx` and validate:
    - Every `action_route` is one of `cap_comment`, `skip`, `github_issue`,
      `blocked`, `both` (see `src/cap_tracking/schema.py:ACTION_ROUTES`).
    - Every `github_issue_status` is one of `""`, `not_started`, `drafted`,
@@ -37,8 +37,8 @@ trust, and gives the curator a current picture.
 ## Do not
 
 - Do not invent a `row_id` scheme of your own — always go through
-  `just assign-ids` (`src/cap_tracking/csv_store.py:assign_missing_ids`).
+  `just assign-ids` (`src/cap_tracking/xlsx_store.py:assign_missing_ids`).
 - Do not reassign or renumber an existing `row_id` — it's load-bearing for
   already-generated files under `reports/`.
-- Do not "fix" a data integrity warning by editing the CSV directly unless
-  the curator confirms that's the right fix — report it and ask first.
+- Do not "fix" a data integrity warning by editing the spreadsheet directly
+  unless the curator confirms that's the right fix — report it and ask first.
