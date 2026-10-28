@@ -1,0 +1,8 @@
+{
+  "name": "cap-tracking-set",
+  "version": "1.0.1",
+  "description": "Every plugin cap-tracking uses, as pinned in plugins.toml.",
+  "dependencies": [
+    "cap-tools"
+  ]
+}
