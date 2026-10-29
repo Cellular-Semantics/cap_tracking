@@ -127,6 +127,40 @@ just sync-tickets [ROW_ID] # check filed issues' real GitHub state + closing PR
 **Always `preview-ntr` before `post-ntr`.** Posting is a one-way action
 against a public, third-party repo.
 
+## Plugins (`cs-plugin`)
+
+The CAP investigation skills (`cap-datasets`, `cap-degs`, `cap-feedback`,
+`cap-gene-expression`) aren't in this repo — they come from the `cap-tools`
+plugin in [Cellular-Semantics/cap_skills](https://github.com/Cellular-Semantics/cap_skills).
+`cs-plugin` pins that plugin to a release so everyone working in this repo
+gets the same version:
+
+- **`plugins.toml`** — the list of plugins and their pinned versions (e.g.
+  `cap-tools = "0.4.0"`). The only file you edit.
+- **`.claude/cs-plugin/`** — a local plugin marketplace (`cap-tracking-plugins`)
+  generated from `plugins.toml`. Don't edit it by hand. It points `cap-tools`
+  at the matching git tag (`cap-tools--v0.4.0`) and adds `cap-tracking-set`,
+  a bundle with no skills of its own that installs every pinned plugin.
+- **`.claude/settings.json`** — registers that marketplace with Claude Code
+  and enables the plugins for this project.
+
+```sh
+cs-plugin add / remove / upgrade   # change a pin; regenerates .claude/cs-plugin/
+cs-plugin generate                 # regenerate after editing plugins.toml by hand
+cs-plugin sync                     # after cloning: install what plugins.toml pins
+```
+
+`.claude/settings.json` also registers the
+[atlas-skills](https://github.com/Cellular-Semantics/atlas-skills)
+marketplace, with `remote-h5ad-obs` (read the per-cell `obs` table from a
+remote `.h5ad`) installed at project scope. That one is **not** pinned through
+`plugins.toml` — it tracks atlas-skills' default branch until it's added with
+`cs-plugin`.
+
+Raw outputs from the CAP skills (DE tables, expression cross-tabs, feedback
+dumps) go under `reports/{atlas}/raw/{row_id}/`, which is gitignored — kept
+locally as the record behind a finding, not committed.
+
 ## Literature search (ASTA)
 
 The `draft-github-issue` skill searches Ai2's Asta (Semantic Scholar) API for
@@ -152,6 +186,40 @@ were never searched for. Every definition should now either cite a real,
 resolved PMID/DOI or explicitly document that a search was run and found
 nothing more specific than the atlas's own source publication.
 
+## Running Claude Code in a sandbox (`sbx`)
+
+`sbx` is the Docker Sandboxes CLI. It runs Claude Code inside an isolated
+sandbox VM instead of directly on your machine, so an agent working in this
+repo can't reach your files, credentials or network beyond what you allow.
+All `sbx` commands are run **on the host**, not inside the sandbox. Things
+that behave differently from a normal terminal:
+
+- **Your repo is mounted, not copied** (the default "direct" mode). Edits,
+  commits and branches made in the sandbox appear in your host checkout
+  immediately — you can push from the host if the sandbox can't.
+- **Outbound network is firewalled.** A blocked request returns HTTP 403 with
+  the reason. Domains this repo needs: `celltype.info` (CAP skills),
+  `github.com` (plugins, `gh`), `asta-tools.allen.ai` (ASTA) and
+  `www.ebi.ac.uk` (OLS, for CL term lookups).
+  ```sh
+  sbx policy approval ls                                     # pending approvals
+  sbx policy approval respond <approval-id> --option <id>    # approve one
+  sbx policy allow network <domain>                          # allow a domain outright
+  sbx policy log                                             # recent blocks and why
+  ```
+- **GitHub credentials are injected by the sandbox's proxy**, not stored in
+  the sandbox. `gh auth status` says "not logged in" — that's expected. Until
+  a token is set, `git push` fails with
+  `could not read Username for 'https://github.com'`:
+  ```sh
+  sbx secret set github --sandbox <sandbox-name> -t "$(gh auth token)"
+  ```
+  `<sandbox-name>` is `$SANDBOX_NAME` inside the sandbox (type
+  `! echo $SANDBOX_NAME` in Claude Code). `post-ntr` still needs its own
+  `CAP_TRACKING_GH_TOKEN` on top of this.
+- **Tools installed in the sandbox** persist via `/etc/sandbox-persistent.sh`;
+  `uvx` isn't installed by default there, but `uv tool run` is equivalent.
+
 ## Where this pattern comes from
 
 The GitHub-issue-filing mechanism (`src/cap_tracking/gh_post.py`) is adapted
@@ -165,7 +233,7 @@ repo's `post-ntr` captures the created issue's URL and writes it back into
 
 ```
 data/findings.tsv                # raw upstream export (no tooling reads this yet)
-data/findings_tracker.xlsx       # source of truth (gitignored, local-only)
+data/findings_tracker.xlsx       # source of truth (tracked in git)
 src/cap_tracking/                # CLI + renderers (see cli.py for commands)
   xlsx_store.py                    # load/save the tracker workbook in place
   xlsx_export.py                   # the formatted-workbook renderer xlsx_store writes through
@@ -174,6 +242,10 @@ src/cap_tracking/                # CLI + renderers (see cli.py for commands)
 reports/{atlas}/
   cl_term_requests/{row_id}_ntr.md       # generated NTR drafts
   cap_edit_notes/{row_id}_cap_note.md    # generated CAP edit checklists
+  raw/{row_id}/                          # raw CAP skill outputs (gitignored)
 .claude/skills/                  # the three skills above
+.claude/settings.json            # project plugin marketplaces + enabled plugins
+.claude/cs-plugin/               # generated by cs-plugin from plugins.toml (don't edit)
+plugins.toml                     # pinned plugin versions
 justfile                         # thin wrapper over `uv run python -m cap_tracking ...`
 ```

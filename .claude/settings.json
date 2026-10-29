@@ -1,0 +1,22 @@
+{
+  "enabledPlugins": {
+    "cap-tools@cap_skills": true,
+    "remote-h5ad-obs@atlas-skills": true,
+    "cap-tools@cap-tracking-plugins": true,
+    "cap-tracking-set@cap-tracking-plugins": true
+  },
+  "extraKnownMarketplaces": {
+    "cap-tracking-plugins": {
+      "source": {
+        "source": "directory",
+        "path": "./.claude/cs-plugin"
+      }
+    },
+    "atlas-skills": {
+      "source": {
+        "source": "github",
+        "repo": "Cellular-Semantics/atlas-skills"
+      }
+    }
+  }
+}
