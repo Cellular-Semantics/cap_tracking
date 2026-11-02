@@ -6,7 +6,6 @@ GitHub — only `gh api graphql` reads.
 from __future__ import annotations
 
 import json
-import os
 import re
 import subprocess
 import sys
@@ -40,11 +39,6 @@ def fetch_issue_state(github_ticket: str) -> dict:
     """Returns {"github_issue_state": "open"|"closed", "closing_pr": url-or-""}."""
     owner, repo, number = parse_issue_url(github_ticket)
 
-    token = os.environ.get("CAP_TRACKING_GH_TOKEN")
-    env = os.environ.copy()
-    if token:
-        env["GH_TOKEN"] = token
-
     cmd = [
         "gh", "api", "graphql",
         "-f", f"query={_QUERY}",
@@ -52,7 +46,7 @@ def fetch_issue_state(github_ticket: str) -> dict:
         "-f", f"name={repo}",
         "-F", f"number={number}",
     ]
-    result = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True)
     if result.returncode != 0:
         print(f"ERROR checking {github_ticket}: {result.stderr.strip()}", file=sys.stderr)
         return {}

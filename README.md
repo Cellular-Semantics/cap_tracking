@@ -15,7 +15,7 @@ Each finding needs exactly one of:
 and writes it directly (via `src/cap_tracking/xlsx_store.py`), rebuilding its
 formatting (table, frozen header, color-coded rows) on every save. Everything
 else in this repo is tooling around it: a CLI for the mechanical parts
-(drafting, posting, status), and Claude Code skills for the judgment-call
+(drafting, previewing, status), and Claude Code skills for the judgment-call
 parts (writing a CL-style definition, cleaning up a proposed label).
 
 `data/findings.tsv` is the raw upstream export each finding originates from.
@@ -59,11 +59,13 @@ the `uv run` form directly.
   (only meaningful for `github_issue`/`both` rows).
 - **`comment_status`** — `""` → `not_started` → `drafted` → `done` (only
   meaningful for `cap_comment`/`both` rows).
-- **`github_ticket`** — filled automatically with the created issue's URL
-  once `post-ntr` succeeds.
+- **`github_ticket`** — the CL issue URL, recorded with `just mark-ntr-filed`
+  after the curator posts the NTR by hand.
 - **`github_issue_state`** / **`closing_pr`** — GitHub's own issue state
-  (`open`/`closed`) and, once resolved, the PR that closed it. Kept up to
-  date by `just sync-tickets` (read-only — never posts anything).
+  (`open`/`closed`) and the CL PR for the issue. `closing_pr` can be recorded
+  with `mark-ntr-filed`; `just sync-tickets` (read-only — never posts
+  anything) refreshes the state and fills `closing_pr` from PRs GitHub links
+  to the issue, keeping a hand-recorded PR when GitHub reports none.
 
 `dataset_ids`, `n_cells`, and `label` are always treated as opaque display
 strings — several rows have irregular delimiters or describe a group of
@@ -81,19 +83,25 @@ but never drive the `comment_status`/`github_issue_status` lifecycle.
 ```sh
 just gen-ntr ROW_ID        # draft a stub under reports/{atlas}/cl_term_requests/
 # → fill in the draft (see the draft-github-issue skill below) →
-just preview-ntr PATH      # renders title/body, no network call
-just post-ntr PATH         # posts via `gh issue create`, requires CAP_TRACKING_GH_TOKEN
-                            # → writes the issue URL back into github_ticket automatically
+just preview-ntr PATH      # prints paste-ready title/body, no network call
+# → post it by hand at https://github.com/obophenotype/cell-ontology/issues/new
+#   (label: "new term request") →
+just mark-ntr-filed ROW_ID ISSUE_URL [PR_URL]
+                           # github_ticket, github_issue_status=filed, closing_pr
 ```
 
-Both `preview-ntr` and `post-ntr` run the draft body through
-`gh_post.unwrap_paragraphs()` first — GitHub renders a bare `\n` inside an
+This repo never posts to GitHub; there is no command that creates issues or
+PRs. Re-run `mark-ntr-filed` with the PR URL once a CL PR appears (the
+ai4c-agent bot usually opens one titled "... fixes #N").
+
+`preview-ntr` runs the draft body through
+`ntr_preview.unwrap_paragraphs()` first — GitHub renders a bare `\n` inside an
 issue as a literal `<br>`, so a paragraph hard-wrapped across multiple lines
 in the source `.md` (for editor readability) would otherwise render as a
 choppy forced-line-break column instead of flowing text. This reflows prose
 back into one line per paragraph while leaving bold field labels, bullet
 lists, and the closing `---` rule on their own lines. What you see in
-`preview-ntr`'s terminal output is exactly what gets posted.
+`preview-ntr`'s terminal output is exactly what to paste into the issue.
 
 ### CAP website edits (`cap_comment` / `both` rows)
 
@@ -118,14 +126,15 @@ just sync-tickets [ROW_ID] # check filed issues' real GitHub state + closing PR
 - **`draft-github-issue`** — turns a `gen-ntr` stub into a posting-ready NTR
   (resolves the parent term, cleans the label, searches ASTA/Semantic
   Scholar for real supporting literature, writes an 80–120 word definition
-  citing it). Never posts — that stays a separate, explicit human step.
+  citing it). Never posts — the curator posts by hand, then the skill
+  records the issue and PR links with `mark-ntr-filed`.
 - **`draft-cap-comment`** — polishes a `gen-cap-note` checklist. Never marks
   it done itself — only the curator can confirm the CAP edit actually
   happened.
 
 
-**Always `preview-ntr` before `post-ntr`.** Posting is a one-way action
-against a public, third-party repo.
+**Always post from `preview-ntr`'s output, not the raw `.md`.** Posting is a
+one-way action against a public, third-party repo, and only the curator does it.
 
 ## Plugins (`cs-plugin`)
 
@@ -215,19 +224,19 @@ that behave differently from a normal terminal:
   sbx secret set github --sandbox <sandbox-name> -t "$(gh auth token)"
   ```
   `<sandbox-name>` is `$SANDBOX_NAME` inside the sandbox (type
-  `! echo $SANDBOX_NAME` in Claude Code). `post-ntr` still needs its own
-  `CAP_TRACKING_GH_TOKEN` on top of this.
+  `! echo $SANDBOX_NAME` in Claude Code). Use a fine-grained token scoped to
+  this repo only; it can't write to `obophenotype/cell-ontology`, and
+  `sync-tickets` only needs it to read public issues.
 - **Tools installed in the sandbox** persist via `/etc/sandbox-persistent.sh`;
   `uvx` isn't installed by default there, but `uv tool run` is equivalent.
 
 ## Where this pattern comes from
 
-The GitHub-issue-filing mechanism (`src/cap_tracking/gh_post.py`) is adapted
-from the sibling repo `evidencell`'s `cl_post.py` + `cl-term-request.md`
-workflow, which uses the same two-stage preview/confirm gate against the
-same `obophenotype/cell-ontology` repo. The one deliberate difference: this
-repo's `post-ntr` captures the created issue's URL and writes it back into
-`github_ticket` automatically, which evidencell's version doesn't do.
+The NTR preview (`src/cap_tracking/ntr_preview.py`) is adapted from the
+sibling repo `evidencell`'s `cl_post.py` + `cl-term-request.md` workflow,
+which targets the same `obophenotype/cell-ontology` repo. The deliberate
+difference: this repo keeps only the preview stage and never posts; the
+curator posts by hand and records the links with `mark-ntr-filed`.
 
 ## Layout
 
@@ -237,7 +246,7 @@ data/findings_tracker.xlsx       # source of truth (tracked in git)
 src/cap_tracking/                # CLI + renderers (see cli.py for commands)
   xlsx_store.py                    # load/save the tracker workbook in place
   xlsx_export.py                   # the formatted-workbook renderer xlsx_store writes through
-  gh_post.py                       # drafts -> gh issue create, URL capture, paragraph reflow
+  ntr_preview.py                   # drafts -> paste-ready issue text, paragraph reflow
   gh_sync.py                       # read-only: real issue state + closing PR, via gh api graphql
 reports/{atlas}/
   cl_term_requests/{row_id}_ntr.md       # generated NTR drafts

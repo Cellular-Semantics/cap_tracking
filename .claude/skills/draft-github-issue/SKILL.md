@@ -1,6 +1,6 @@
 ---
 name: draft-github-issue
-description: Draft a Cell Ontology (CL) New Term Request from a cap_tracking row whose action_route is github_issue or both. Reads the row's current/proposed mapping and evidence, applies CL's definition and naming conventions, and fills in the NTR stub so it's ready for human review and posting. Posting to the CL repo is a separate gated step this skill never performs.
+description: Draft a Cell Ontology (CL) New Term Request from a cap_tracking row whose action_route is github_issue or both. Reads the row's current/proposed mapping and evidence, applies CL's definition and naming conventions, and fills in the NTR stub so it's ready for human review. The curator posts it to the CL repo by hand; this repo has no way to post to GitHub. Afterwards, records the CL issue and PR links in the tracker.
 ---
 
 # draft-github-issue
@@ -93,18 +93,78 @@ MCP server (`.mcp.json`, needs `ASTA_API_KEY` set and the server enabled via
 
 **Never invent a PMID or DOI that didn't come from an actual ASTA result.**
 
+### Step 4b — Establish the basis for every location and lineage claim
+
+The definition's differentia (Step 5) rest on claims about *where* the cell
+sits (e.g. "mid-crypt", "crypt top", "villus tip", "submucosa") and *where it
+sits in its lineage* (e.g. "progenitor of", "differentiates into",
+"intermediate between X and Y"). Atlas labels often encode these claims in
+the cluster name alone. Before writing them into a definition, work out what
+each one actually rests on.
+
+1. List each location and lineage claim the label, `proposed_cl_term`,
+   `rationale`, `evidence` or `notes` implies.
+2. For each, search ASTA for **direct** evidence — combine the claim's markers
+   with the method and the compartment, e.g.:
+   ```
+   keyword="spatial transcriptomics human colon crypt axis colonocyte AQP8 CA1"
+   keyword="smFISH crypt villus zonation enterocyte APOA4 human small intestine"
+   keyword="lineage tracing human colon crypt progenitor"
+   ```
+   Kinds of evidence, strongest first:
+   | Rank | Evidence type | Examples |
+   |---|---|---|
+   | 1 | Spatial transcriptomics placing the population or its markers in the compartment | Visium, Xenium, MERFISH, CosMx, Slide-seq |
+   | 1 | In situ marker mapping | smFISH/RNAscope, ISH, IHC/IF along the crypt–villus (or crypt) axis |
+   | 1 | Lineage tracing (for lineage claims) | genetic lineage tracing (mouse), somatic/mtDNA mutation tracing (human), organoid differentiation |
+   | 2 | Zonation by physical separation | laser-capture microdissection, sequential epithelial fractionation, bulk zonation atlases |
+   | 3 | Computational inference | pseudotime, RNA velocity, trajectory analysis, label transfer, cluster adjacency |
+   | 4 | Annotation only | the cluster name or the atlas authors' label, with no method behind it |
+3. Read the abstract (and the atlas paper's methods/figures where available)
+   to decide which rank each hit actually provides. A paper that only uses a
+   marker as a *label* for a compartment is rank 4 for this purpose, not 1.
+4. Note the **species** of each piece of evidence. Mouse zonation or lineage
+   tracing is acceptable support for a human term only if stated as such.
+5. Record the outcome per claim — claim, best evidence rank, method, species,
+   reference — for the "Additional notes" block (Step 6). If the best you can
+   find is rank 3–4, say so; that is a legitimate result, not a failure.
+
 ## Step 5 — Write the definition (80-120 words, single paragraph)
 
-Same rules as evidencell's CL definition guidelines:
-1. Do not name the cell type being defined — start from the parent class and
-   describe distinguishing features.
-2. Ground every claim in the row's `evidence`/`notes` fields *and* whatever
-   Step 4 found. Cite inline using CL's own convention — `PMID:XXXXXX` or
-   `doi:...` — for any claim a resolved paper actually supports; cite marker
-   genes and `CAP project {project_id}` as provenance for claims only CAP's
-   own rationale supports.
-3. Mention markers only if defining; specify species when relevant.
-4. 80-120 words.
+Same rules as evidencell's CL definition guidelines, written in this order:
+
+1. **Genus** — open with the parent class (the resolved parent from Step 2),
+   never the term being defined: "A [parent class] that …".
+2. **Basic differentia — location, then lineage.** In the same opening
+   sentence(s), state where the cell is found (organ → compartment, e.g.
+   "located in the middle region of the colonic crypt") and its relationship
+   to neighbouring lineage stages (e.g. "that arises from … and gives rise
+   to …", or "intermediate between … and …").
+   - Use the Step 4b outcome to set the wording. Rank 1–2 evidence → state it
+     plainly with its citation. Rank 3 → qualify it ("transcriptionally
+     inferred to …", "predicted by trajectory analysis to …") with its
+     citation. Rank 4 only → leave the claim out of the definition and record
+     it in "Additional notes" as the atlas annotation's claim.
+3. **Then markers.** Only after genus and differentia, give the defining
+   marker genes ("This cell type is characterised by expression of …"),
+   specifying species. Mention markers only if they are defining.
+4. Function or morphology last, and only if a cited source supports it.
+
+Applies throughout:
+- Ground every claim in the row's `evidence`/`notes`/`markers`/`rationale`
+  fields *and* what Steps 4–4b found. Cite inline using CL's convention —
+  `PMID:XXXXXX` or `doi:...` — for any claim a resolved paper actually
+  supports; cite marker genes and `CAP project {project_id}` as provenance
+  for claims only CAP's own rationale supports.
+- 80-120 words.
+
+Skeleton:
+```
+A [genus] that is located in [compartment of organ] [and lineage relationship].
+[Optional second differentia sentence.] This cell type is characterised by
+expression of [MARKER1], [MARKER2] and [MARKER3] in [species]. [Optional
+function/morphology.] (PMID:…; doi:…)
+```
 
 ## Step 6 — Synonyms, anatomy, and key references
 
@@ -113,40 +173,69 @@ structure (UBERON) via OLS4 if the atlas/notes name one. If nothing is
 available, write `[not available]` explicitly rather than guessing.
 
 Fill in the **Key references** section (one entry per citation used in the
-Definition or notes): `{citation} — {PMID or DOI} — supports: {the specific
-claim it backs}`. If Step 4 found nothing beyond the atlas paper, that paper
-still goes here — this section should never be empty.
+Definition or notes): `{citation} — {PMID or DOI} — evidence: {method}
+({species}) — supports: {the specific claim it backs}`, where `{method}` is
+the Step 4b evidence type (e.g. `Xenium spatial transcriptomics`, `RNAscope`,
+`pseudotime`, `atlas annotation`). If Step 4 found nothing beyond the atlas
+paper, that paper still goes here — this section should never be empty.
+
+Add an **evidence basis** block to "Additional notes or concerns", one line
+per location/lineage claim from Step 4b, so CL reviewers can see what each
+differentia rests on:
+```
+Evidence basis for location/lineage claims:
+- "{claim}" — {direct (rank 1–2) | inferred (rank 3) | annotation only (rank 4)}: {method}, {species} ({PMID/DOI or "atlas label only"})
+```
 
 ## Step 7 — Overwrite and stop
 
 Overwrite the same stub file in place with your filled-in version. Then
-print the review summary and stop — do **not** post from this skill:
+print the review summary and stop. This repo never posts to GitHub — do
+**not** run `gh issue create`, `gh pr create`, `gh api` writes or any other
+command that creates or edits anything on GitHub:
 
 ```
 NTR draft ready: reports/{atlas_slug}/cl_term_requests/{ROW_ID}_ntr.md
 
-Review the draft, then:
+Review the draft, then print paste-ready text:
   just preview-ntr reports/{atlas_slug}/cl_term_requests/{ROW_ID}_ntr.md
-  just post-ntr    reports/{atlas_slug}/cl_term_requests/{ROW_ID}_ntr.md
-(posting uses CAP_TRACKING_GH_TOKEN; requires the curator's explicit go-ahead)
+Post it by hand at https://github.com/obophenotype/cell-ontology/issues/new
+(label: "new term request"), then tell me the issue URL.
 ```
 
-`post-ntr` captures the created issue's URL and writes it back into the CSV
-(`github_ticket`, `github_issue_status=filed`) automatically — no manual
-bookkeeping step needed after a successful post.
+## Step 8 — Record the CL issue and PR links
+
+When the curator gives the issue URL (and a PR URL, if one exists yet —
+the ai4c-agent bot usually opens one titled "... fixes #N"), record them:
+
+```
+just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N
+just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N https://github.com/obophenotype/cell-ontology/pull/M
+```
+
+This sets `github_ticket`, `github_issue_status=filed` and, if given,
+`closing_pr`. Re-run it with the PR URL once a PR appears. Only record URLs
+the curator gives or that a read-only lookup confirms; never guess an issue
+or PR number. `just sync-tickets` (read-only) later refreshes
+`github_issue_state` and fills `closing_pr` from PRs GitHub links to the
+issue; it keeps a hand-recorded PR when GitHub reports none.
 
 ## Quality rules
 
-1. Definition follows the guidelines exactly — parent class first, never
-   self-naming, 80-120 words.
-2. Every fact is grounded in the row's own `evidence`/`notes` and/or a real
+1. Definition follows the guidelines exactly — genus (parent class) first,
+   then location and lineage differentia, then markers; never self-naming;
+   80-120 words.
+2. Every location and lineage claim in the definition has a recorded
+   evidence basis (Step 4b). A claim backed only by the cluster name never
+   appears in the definition as fact.
+3. Every fact is grounded in the row's own `evidence`/`notes` and/or a real
    ASTA search result. If something needed is missing, say so in the draft
    rather than inventing it.
-3. **An ASTA literature search is mandatory, not optional** (Step 4) — a
+4. **An ASTA literature search is mandatory, not optional** (Step 4) — a
    definition with zero citations and no documented search attempt is an
    incomplete draft, not a finished one. This was the single biggest gap in
    earlier drafts: CL's own reviewer agent consistently found real
    supporting papers that were never searched for.
-4. A missing axiom/synonym/anatomy entry is fine; a wrong one is harmful. A
+5. A missing axiom/synonym/anatomy entry is fine; a wrong one is harmful. A
    fabricated PMID/DOI is never acceptable under any circumstance.
-5. The markdown file is the deliverable — no JSON intermediate.
+6. The markdown file is the deliverable — no JSON intermediate.

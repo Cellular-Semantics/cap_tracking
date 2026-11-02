@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from cap_tracking import cap_note, gh_post, gh_sync, ntr_render, xlsx_store
+from cap_tracking import cap_note, gh_sync, ntr_preview, ntr_render, xlsx_store
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 from cap_tracking.status import StatusReport, build_status_report, format_report
 
@@ -39,20 +39,43 @@ def cmd_gen_ntr(args: argparse.Namespace) -> int:
 
 
 def cmd_preview_ntr(args: argparse.Namespace) -> int:
-    returncode, _ = gh_post.post(args.ntr_file, confirm=False)
-    return returncode
+    return ntr_preview.preview(args.ntr_file)
 
 
-def cmd_post_ntr(args: argparse.Namespace) -> int:
-    returncode, issue_url = gh_post.post(args.ntr_file, confirm=True)
-    if returncode != 0 or not issue_url:
-        return returncode
+def cmd_mark_ntr_filed(args: argparse.Namespace) -> int:
+    issue_url = args.issue_url.strip()
+    if not ntr_preview.ISSUE_URL_RE.match(issue_url):
+        print(
+            f"ERROR: {issue_url!r} is not a CL issue URL "
+            "(https://github.com/obophenotype/cell-ontology/issues/N).",
+            file=sys.stderr,
+        )
+        return 1
+    pr_url = (args.pr_url or "").strip()
+    if pr_url and not ntr_preview.PR_URL_RE.match(pr_url):
+        print(
+            f"ERROR: {pr_url!r} is not a CL PR URL "
+            "(https://github.com/obophenotype/cell-ontology/pull/N).",
+            file=sys.stderr,
+        )
+        return 1
 
-    row_id = gh_post.row_id_from_ntr_path(args.ntr_file)
     rows = xlsx_store.load_rows()
-    xlsx_store.update_row(rows, row_id, github_ticket=issue_url, github_issue_status="filed")
+    row = xlsx_store.get_row(rows, args.row_id)
+    if row["action_route"] not in GITHUB_ROUTES:
+        print(
+            f"ERROR: row {args.row_id} has action_route={row['action_route']!r}, "
+            f"not one of {sorted(GITHUB_ROUTES)}.",
+            file=sys.stderr,
+        )
+        return 1
+    updates = {"github_ticket": issue_url, "github_issue_status": "filed"}
+    if pr_url:
+        updates["closing_pr"] = pr_url
+    xlsx_store.update_row(rows, args.row_id, **updates)
     xlsx_store.save_rows(rows)
-    print(f"Tracker updated: {row_id} -> github_ticket={issue_url}, github_issue_status=filed")
+    summary = ", ".join(f"{k}={v}" for k, v in updates.items())
+    print(f"Tracker updated: {args.row_id} -> {summary}")
     return 0
 
 
@@ -105,6 +128,9 @@ def cmd_sync_tickets(args: argparse.Namespace) -> int:
         result = gh_sync.fetch_issue_state(row["github_ticket"])
         if not result:
             continue
+        # Keep a PR link recorded by hand (mark-ntr-filed) when GitHub reports no linked PR.
+        if not result["closing_pr"] and row.get("closing_pr"):
+            result["closing_pr"] = row["closing_pr"]
         if (
             row.get("github_issue_state") != result["github_issue_state"]
             or row.get("closing_pr") != result["closing_pr"]
@@ -167,13 +193,23 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("row_id")
     p.set_defaults(func=cmd_gen_ntr)
 
-    p = sub.add_parser("preview-ntr", help="Preview an NTR file (no network call).")
+    p = sub.add_parser(
+        "preview-ntr", help="Print an NTR file as paste-ready issue text (no network call)."
+    )
     p.add_argument("ntr_file", type=Path)
     p.set_defaults(func=cmd_preview_ntr)
 
-    p = sub.add_parser("post-ntr", help="Post an NTR file to obophenotype/cell-ontology.")
-    p.add_argument("ntr_file", type=Path)
-    p.set_defaults(func=cmd_post_ntr)
+    p = sub.add_parser(
+        "mark-ntr-filed",
+        help="Record a hand-posted CL issue (and optionally its PR) against a row.",
+    )
+    p.add_argument("row_id")
+    p.add_argument("issue_url", help="https://github.com/obophenotype/cell-ontology/issues/N")
+    p.add_argument(
+        "pr_url", nargs="?", default=None,
+        help="Optional: https://github.com/obophenotype/cell-ontology/pull/N",
+    )
+    p.set_defaults(func=cmd_mark_ntr_filed)
 
     p = sub.add_parser("gen-cap-note", help="Draft a CAP edit note for a cap_comment/both row.")
     p.add_argument("row_id")
