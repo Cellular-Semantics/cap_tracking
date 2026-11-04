@@ -33,3 +33,13 @@
 - Accessions: copy exactly as cited. Never infer or complete an accession.
 - Do not mark anything "Checked vs primary papers" or beyond. That is for a human.
 - Flag species drift (rat, human or primate in a mouse run, and vice versa).
+
+## CAP data pulls
+- Before pulling any data for a specific CAP (celltype.info) dataset, run the
+  `cap-current-dataset` skill on its link or ID first. That covers `cap-degs`,
+  `cap-gene-expression`, `cap-feedback`, `remote-h5ad-obs` and any `cap_sc_client` or
+  GraphQL query. CAP republishes atlases under new project, dataset and label IDs, and
+  old links keep working without warning.
+- If the link isn't current (superseded, needs a choice, or not found), report the old
+  and new IDs and stop. The user decides which version to query; don't switch silently.
+- Match labels across versions by labelset and label name, never by label ID.
