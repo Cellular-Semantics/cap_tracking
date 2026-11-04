@@ -1,5 +1,5 @@
 # cap_tracking — ontology-edit tracker
-# Recipe style mirrors ~/Documents/GitHub/evidencell/justfile's preview/post gate.
+# Recipe style mirrors ~/Documents/GitHub/evidencell/justfile's preview gate.
 
 # Setup / data hygiene
 assign-ids:
@@ -12,11 +12,11 @@ gen-ntr ROW_ID:
 preview-ntr NTR_FILE:
     uv run python -m cap_tracking preview-ntr {{NTR_FILE}}
 
-# Post a drafted CL new term request as a GitHub issue against
-# obophenotype/cell-ontology. Requires CAP_TRACKING_GH_TOKEN in the environment.
-# Always preview with `just preview-ntr` first.
-post-ntr NTR_FILE:
-    uv run python -m cap_tracking post-ntr {{NTR_FILE}}
+# This repo never posts to GitHub. Copy the preview-ntr output into a new
+# obophenotype/cell-ontology issue by hand, then record the issue URL (and the
+# PR URL, once there is one) against the row.
+mark-ntr-filed ROW_ID ISSUE_URL PR_URL="":
+    uv run python -m cap_tracking mark-ntr-filed {{ROW_ID}} {{ISSUE_URL}} {{PR_URL}}
 
 # CAP manual-edit pipeline (cap_comment / both rows)
 gen-cap-note ROW_ID:
