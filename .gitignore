@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-sandbox/
 .DS_Store
 hca_ontology_findings.md
 hca_ontology_findings.csv
