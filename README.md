@@ -1,7 +1,71 @@
 # cap_tracking
 
-Tracks the edits needed to fix cell-type ontology mappings across HCA (Human
-Cell Atlas) datasets reviewed on CAP (Cell Annotation Platform). 
+Improves the Cell Ontology (CL) annotation of Human Cell Atlas datasets on CAP
+(the Cell Annotation Platform, [celltype.info](https://celltype.info)). It
+covers three linked activities:
+
+1. **Analyse CL annotations in CAP datasets to find improvements.**
+   The aim is to find the low-hanging fruit first, using simple, cheap checks,
+   and to spend effort on detailed investigation only where it is needed.
+   Each finding moves up a ladder of investigation, and stops as soon as the
+   evidence is enough to act on:
+
+   | Step | Question | What it uses | Typical result |
+   |---|---|---|---|
+   | **1. Triage** | Across a whole project or consortium: what looks wrong, and how much does it matter? | CAP's OLS report, CAS JSON export and community feedback; ontology hierarchy. No expression data. | A prioritised list of candidate findings, each with a class and a planned path |
+   | **2. Mapping check** | Assuming the annotation is right, is this the best CL term? | Ontology search and graph queries only | Stale or over-general mapping on a sound label → CAP edit. Stop here. |
+   | **3. Annotation check** | Is the label what it says it is? | Dataset context (tissue, stage, donor), differential expression against sibling labels, per-gene detection rates | Label confirmed, marker defects found, or misannotation |
+   | **4. Literature check** | Can every claim that will leave this repo be cited? | Literature search, the atlas paper and its references, full-text quotes | Evidence ready for a new-term request or a disputed correction |
+
+   Most mapping fixes should finish at step 2. New-term requests go through
+   all four steps, because CL needs discriminating markers and citations.
+   Suspected misannotations start at step 3, since a mapping can't be better
+   than the annotation under it.
+
+   The skills for these steps are being built. See
+   [`docs/reconciliation_plan.md`](docs/reconciliation_plan.md).
+
+2. **Post suggested improvements to CL mappings on CAP.** CAP has no API for
+   this, so the repo drafts an edit checklist and a curator makes the change by
+   hand, then records it.
+
+3. **Add new terms to CL.** The repo drafts New Term Requests for
+   [obophenotype/cell-ontology](https://github.com/obophenotype/cell-ontology),
+   grounded in the evidence gathered above. A curator posts them by hand and
+   the tracker follows the issue and its PR to completion.
+
+## Setup
+
+Needs [`uv`](https://docs.astral.sh/uv/), `git` and Claude Code.
+
+1. **Install the project's Claude Code plugins** with
+   [cs-plugin](https://github.com/ubyndr/cs-plugin). It installs the plugins
+   pinned in `plugins.toml` at project scope, so other projects on your machine
+   are not affected. cs-plugin is not on PyPI yet, so install it from git:
+
+   ```sh
+   uv tool install "git+https://github.com/ubyndr/cs-plugin#subdirectory=packages/cs-plugin"
+   cs-plugin sync
+   ```
+
+   Then restart Claude Code in the project. Run `cs-plugin sync` again after
+   pulling a change to `plugins.toml`, and after moving or renaming your
+   checkout (project-scope installs are tied to the path).
+
+2. **Turn on the MCP servers** declared in `.mcp.json` (OLS4 for ontology
+   lookups, ASTA for literature), and set the ASTA key, in
+   `.claude/settings.local.json` (gitignored):
+
+   ```json
+   {
+     "enabledMcpjsonServers": ["ols4", "Asta_semanticscholar"],
+     "env": { "ASTA_API_KEY": "..." }
+   }
+   ```
+
+   See [Literature search (ASTA)](#literature-search-asta) for getting a key.
+
+## The tracker
 
 Each finding needs exactly one of:
 - a **manual edit on the CAP website** (no API exists for this — tracked by
@@ -131,40 +195,50 @@ just sync-tickets [ROW_ID] # check filed issues' real GitHub state + closing PR
 - **`draft-cap-comment`** — polishes a `gen-cap-note` checklist. Never marks
   it done itself — only the curator can confirm the CAP edit actually
   happened.
-
+- **`cap-current-dataset`** — run before pulling any data from a CAP link:
+  checks it points at the current published version, since CAP republishes
+  atlases under new ids and old links keep working silently.
 
 **Always post from `preview-ntr`'s output, not the raw `.md`.** Posting is a
 one-way action against a public, third-party repo, and only the curator does it.
 
 ## Plugins (`cs-plugin`)
 
-The CAP investigation skills (`cap-datasets`, `cap-degs`, `cap-feedback`,
-`cap-gene-expression`) aren't in this repo — they come from the `cap-tools`
-plugin in [Cellular-Semantics/cap_skills](https://github.com/Cellular-Semantics/cap_skills).
-`cs-plugin` pins that plugin to a release so everyone working in this repo
-gets the same version:
+The CAP and atlas skills aren't in this repo. They come from plugins in
+[Cellular-Semantics/cap_skills](https://github.com/Cellular-Semantics/cap_skills)
+and [Cellular-Semantics/atlas-skills](https://github.com/Cellular-Semantics/atlas-skills),
+each pinned to a release so everyone working in this repo gets the same
+versions:
 
-- **`plugins.toml`** — the list of plugins and their pinned versions (e.g.
-  `cap-tools = "0.4.0"`). The only file you edit.
-- **`.claude/cs-plugin/`** — a local plugin marketplace (`cap-tracking-plugins`)
-  generated from `plugins.toml`. Don't edit it by hand. It points `cap-tools`
-  at the matching git tag (`cap-tools--v0.4.0`) and adds `cap-tracking-set`,
-  a bundle with no skills of its own that installs every pinned plugin.
-- **`.claude/settings.json`** — registers that marketplace with Claude Code
-  and enables the plugins for this project.
+| Plugin | Skills | Used for |
+|---|---|---|
+| `cap-tools` | `cap-datasets`, `cap-degs`, `cap-feedback`, `cap-gene-expression` | Pulling data from CAP |
+| `remote-h5ad-obs` | `remote-h5ad-obs` | Reading the per-cell `obs` table from a remote `.h5ad` |
+| `onto-mapping` | `map-to-ontology` | Finding the right ontology term for a cell type |
+| `paper-access` | paper retrieval, supplements | Getting full-text papers as evidence |
+
+All of them are managed by [cs-plugin](https://github.com/ubyndr/cs-plugin):
+
+- **`plugins.toml`**: the list of plugins and their pinned versions. The only
+  file you edit.
+- **`.claude/cs-plugin/`**: a local plugin marketplace (`cap-tracking-plugins`)
+  generated from `plugins.toml`. Don't edit it by hand. It points each plugin
+  at its release tag and adds `cap-tracking-set`, a bundle with no skills of
+  its own that installs every pinned plugin.
+- **`.claude/settings.json`**: registers that marketplace with Claude Code
+  and enables the plugins for this project. Don't add plugins here by hand,
+  or from `/plugin`: they would be unpinned and shared across projects.
 
 ```sh
+cs-plugin list -l                  # what is available, with descriptions
+cs-plugin outdated                 # pins with a newer release
 cs-plugin add / remove / upgrade   # change a pin; regenerates .claude/cs-plugin/
 cs-plugin generate                 # regenerate after editing plugins.toml by hand
-cs-plugin sync                     # after cloning: install what plugins.toml pins
+cs-plugin sync                     # install what plugins.toml pins
 ```
 
-`.claude/settings.json` also registers the
-[atlas-skills](https://github.com/Cellular-Semantics/atlas-skills)
-marketplace, with `remote-h5ad-obs` (read the per-cell `obs` table from a
-remote `.h5ad`) installed at project scope. That one is **not** pinned through
-`plugins.toml` — it tracks atlas-skills' default branch until it's added with
-`cs-plugin`.
+After any change, run `cs-plugin sync`, restart Claude Code, and commit
+`plugins.toml` and `.claude/`.
 
 Raw outputs from the CAP skills (DE tables, expression cross-tabs, feedback
 dumps) go under `reports/{atlas}/raw/{row_id}/`, which is gitignored — kept
@@ -177,16 +251,10 @@ real supporting literature before writing a definition — mirroring the
 sibling `evidencell` repo's integration exactly. Setup:
 
 1. Request an `ASTA_API_KEY` from the Allen Institute.
-2. Add it to `.claude/settings.local.json` (gitignored) alongside the GitHub
-   token:
-   ```json
-   {
-     "enabledMcpjsonServers": ["Asta_semanticscholar"],
-     "env": { "ASTA_API_KEY": "..." }
-   }
-   ```
+2. Add it to `.claude/settings.local.json` (gitignored), as in
+   [Setup](#setup) step 2.
 3. `.mcp.json` (already in this repo) declares the server; the
-   `enabledMcpjsonServers` entry above is what actually turns it on for the
+   `enabledMcpjsonServers` entry is what actually turns it on for the
    session — without it the `mcp__Asta_semanticscholar__*` tools won't exist.
 
 This exists because early NTR drafts shipped with zero supporting citations
@@ -252,9 +320,11 @@ reports/{atlas}/
   cl_term_requests/{row_id}_ntr.md       # generated NTR drafts
   cap_edit_notes/{row_id}_cap_note.md    # generated CAP edit checklists
   raw/{row_id}/                          # raw CAP skill outputs (gitignored)
-.claude/skills/                  # the three skills above
+.claude/skills/                  # the repo's own skills (above)
 .claude/settings.json            # project plugin marketplaces + enabled plugins
 .claude/cs-plugin/               # generated by cs-plugin from plugins.toml (don't edit)
 plugins.toml                     # pinned plugin versions
+.mcp.json                        # MCP servers: OLS4, ASTA
+docs/                            # plans and design notes
 justfile                         # thin wrapper over `uv run python -m cap_tracking ...`
 ```

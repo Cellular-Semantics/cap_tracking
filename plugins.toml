@@ -6,4 +6,7 @@
 name = "cap-tracking"
 
 [plugins]
-cap-tools = "0.4.0"
+cap-tools = "0.4.1"
+onto-mapping = "0.5.0"
+paper-access = "0.3.2"
+remote-h5ad-obs = "0.3.3"
