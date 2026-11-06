@@ -2,6 +2,10 @@
 # Recipe style mirrors ~/Documents/GitHub/evidencell/justfile's preview gate.
 
 # Setup / data hygiene
+# Claude Code plugins, pinned in plugins.toml (e.g. `just cs-plugin sync`).
+cs-plugin *ARGS:
+    uv run cs-plugin {{ARGS}}
+
 assign-ids:
     uv run python -m cap_tracking assign-ids
 

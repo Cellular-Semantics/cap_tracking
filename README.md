@@ -41,14 +41,14 @@ Needs [`uv`](https://docs.astral.sh/uv/), `git` and Claude Code.
 1. **Install the project's Claude Code plugins** with
    [cs-plugin](https://github.com/ubyndr/cs-plugin). It installs the plugins
    pinned in `plugins.toml` at project scope, so other projects on your machine
-   are not affected. cs-plugin is not on PyPI yet, so install it from git:
+   are not affected. cs-plugin is a dev dependency of this repo, so there is
+   nothing to install first:
 
    ```sh
-   uv tool install "git+https://github.com/ubyndr/cs-plugin#subdirectory=packages/cs-plugin"
-   cs-plugin sync
+   uv run cs-plugin sync
    ```
 
-   Then restart Claude Code in the project. Run `cs-plugin sync` again after
+   Then restart Claude Code in the project. Run `uv run cs-plugin sync` again after
    pulling a change to `plugins.toml`, and after moving or renaming your
    checkout (project-scope installs are tied to the path).
 
@@ -229,6 +229,8 @@ All of them are managed by [cs-plugin](https://github.com/ubyndr/cs-plugin):
   and enables the plugins for this project. Don't add plugins here by hand,
   or from `/plugin`: they would be unpinned and shared across projects.
 
+Run these with `uv run` (or `just cs-plugin ...`):
+
 ```sh
 cs-plugin list -l                  # what is available, with descriptions
 cs-plugin outdated                 # pins with a newer release
@@ -237,7 +239,7 @@ cs-plugin generate                 # regenerate after editing plugins.toml by ha
 cs-plugin sync                     # install what plugins.toml pins
 ```
 
-After any change, run `cs-plugin sync`, restart Claude Code, and commit
+After any change, run `uv run cs-plugin sync`, restart Claude Code, and commit
 `plugins.toml` and `.claude/`.
 
 Raw outputs from the CAP skills (DE tables, expression cross-tabs, feedback
