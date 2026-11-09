@@ -1,45 +1,64 @@
-# HMBA ASTA tracker project
+# cap_tracking
 
-## Files
-- `data/HMBA_ASTA_query_tracker.xlsx`: tracker. Sheets: Query Plan, Run Log, Templates, Lists, Dashboard.
-- `asta_runs/<region>/<species>/<tier>/`: raw ASTA outputs, named by Run ID (`<QueryID>-R<n>`).
-  Asta web reports: Asta's own Markdown export as `<QueryID>-R<n>.md` (run header prepended,
-  report body unedited) plus the PDF export as `<QueryID>-R<n>.pdf`. Do not make text copies
-  by converting the PDF; the extraction is unreadable.
-- `run_asta.py`: looks up a Query ID's text and run number in the tracker and saves the output
-  with a header. The ASTA key only reaches Semantic Scholar search tools (no report API), so
-  full reports are run on the Asta website.
+Improves the Cell Ontology (CL) annotation of Human Cell Atlas datasets on CAP
+(celltype.info): find what is wrong, fix mappings on CAP, and request new CL
+terms. See `README.md` for the goals and setup, and
+`docs/reconciliation_plan.md` for work in progress.
 
-## Tracker rules
-- Edit with openpyxl, never pandas to_excel (it destroys formatting and formulas).
-- Load without data_only=True when saving.
-- Only write to yellow input cells. Never overwrite grey formula cells
-  (Query Plan I, K, O; Run Log A, C, D, E, F; whole Dashboard).
-- Run Log: write Query ID (B), Run # (G), Date (H), Run by (I), Output path (J),
-  species drift (K), markers (L), datasets/accessions (M), Review status (O) = "Not reviewed".
-- Run # = existing Run Log rows for that Query ID + 1.
-- Append to the first empty Run Log row (first row where column B is blank).
-- Query text comes from Query Plan column O (do not retype it).
-- After saving, recalculate (LibreOffice recalc) and confirm there are no formula errors.
-  Keep the recalculated file as the tracker: openpyxl drops cached formula values, and
-  `run_asta.py` reads the cached query text in Query Plan column O.
+## Language
 
-## Extraction rules
-- Raw output is saved first, unedited, with query text, date and run number at the top
-  (for Asta web reports, prepended to the Markdown export). Run Log column J points to the
-  output file.
-- Markers: only what the output states. Label each as protein / transcript / transgene
-  and give the anatomical context. If not stated, write "context not stated".
-- Accessions: copy exactly as cited. Never infer or complete an accession.
-- Do not mark anything "Checked vs primary papers" or beyond. That is for a human.
-- Flag species drift (rat, human or primate in a mouse run, and vice versa).
+Plain English. Short sentences. No jargon where a common word will do.
+
+## How to analyse: cheapest check first
+
+The aim is to find low-hanging fruit through simple checks, and to spend effort
+on detailed investigation only where it is needed. Work up the ladder one step
+at a time and stop as soon as the evidence is enough to act on:
+
+1. **Triage**: across a project, from CAP's report, CAS JSON and feedback. No
+   expression data.
+2. **Mapping check**: is this the best CL term, taking the annotation at face
+   value? Ontology tools only. Say that the annotation was assumed.
+3. **Annotation check**: is the label what it says it is? obs context, DE
+   against siblings, per-gene detection.
+4. **Literature check**: cite every claim that will leave this repo.
+
+Do not run a later step unless the earlier one says it is needed, or the
+user asks. New-term requests need all four steps; most mapping fixes stop at
+step 2. The skills for these steps are being built; until they exist, follow
+this order by hand.
+
+Never state a CL term id from memory. Check it with OLS4 (`mcp__ols4__*`):
+that it exists, is not obsolete, and sits where you think it does.
 
 ## CAP data pulls
-- Before pulling any data for a specific CAP (celltype.info) dataset, run the
+
+- Before pulling any data for a specific CAP dataset, run the
   `cap-current-dataset` skill on its link or ID first. That covers `cap-degs`,
-  `cap-gene-expression`, `cap-feedback`, `remote-h5ad-obs` and any `cap_sc_client` or
-  GraphQL query. CAP republishes atlases under new project, dataset and label IDs, and
-  old links keep working without warning.
-- If the link isn't current (superseded, needs a choice, or not found), report the old
-  and new IDs and stop. The user decides which version to query; don't switch silently.
+  `cap-gene-expression`, `cap-feedback`, `remote-h5ad-obs` and any
+  `cap_sc_client` or GraphQL query. CAP republishes atlases under new project,
+  dataset and label IDs, and old links keep working without warning.
+- If the link isn't current (superseded, needs a choice, or not found), report
+  the old and new IDs and stop. The user decides which version to query; don't
+  switch silently.
 - Match labels across versions by labelset and label name, never by label ID.
+- If a plugin skill you need is missing, stop and tell the user to run
+  `cs-plugin sync` and restart. Don't fall back to raw GraphQL or scraping.
+- Raw outputs go under `reports/{atlas}/raw/{row_id}/` (gitignored).
+
+## The findings tracker
+
+- `data/findings_tracker.xlsx` is the source of truth. Change it only through
+  the CLI (`uv run python -m cap_tracking ...` or `just ...`), never with
+  pandas or a hand-rolled openpyxl script.
+- People also edit it in Excel. Don't overwrite or "tidy" values you didn't
+  set. How the sheet is managed is under discussion with the team (Pause 1
+  in the plan), so don't add columns or change its structure.
+- Never post to GitHub or edit CAP. Draft; a curator posts or edits by hand and
+  records it (`mark-ntr-filed`, `mark-cap-done`).
+
+## Other work in this repo
+
+The HMBA ASTA query tracker (`data/HMBA_ASTA_query_tracker.xlsx`,
+`asta_runs/`, `run_asta.py`) has its own rules. Read
+`docs/hmba_asta_tracker.md` before touching any of it.
