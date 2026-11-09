@@ -14,9 +14,14 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+  "cs-plugin",
   "ipykernel>=7.4.0",
   "pytest>=8.0",
 ]
+
+# cs-plugin is not on PyPI yet, so take it from its release tag.
+[tool.uv.sources]
+cs-plugin = { git = "https://github.com/ubyndr/cs-plugin", tag = "pkg-cs-plugin--v0.1.5", subdirectory = "packages/cs-plugin" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
