@@ -58,11 +58,15 @@ The question for this label is not "is this a goblet cell marker?" but "does it 
    > "MUC2, a robust marker of goblet cells that encodes the primary secreted mucin (MUC2) from goblet cells in the colon, was not detected by snRNA-seq in LT epithelium goblet cell populations"
 
    The same section separates goblet stages with other genes: "A high percentage of immature goblet cells express TFF3, MUC5B and the crypt base marker IGFBP2 [45], while mature goblet cells express high MUC4, and low IGFBP2 and MUC5B." Human, organoid-derived.
-3. **Kanke et al. 2022**, "Single-Cell Analysis Reveals Unexpected Cellular Changes and Transposon Expression Signatures in the Colonic Epithelium of Treatment-Naïve Adult Crohn's Disease Patients", *Cell Mol Gastroenterol Hepatol*. DOI 10.1016/j.jcmgh.2022.02.005, PMC9046244, PMID 35158099. Results:
-   > "MUC2þ immature and mature goblet cells"
+3. **Kanke et al. 2022**, "Single-Cell Analysis Reveals Unexpected Cellular Changes and Transposon Expression Signatures in the Colonic Epithelium of Treatment-Naïve Adult Crohn's Disease Patients", *Cell Mol Gastroenterol Hepatol*. DOI 10.1016/j.jcmgh.2022.02.005, PMC9046244, PMID 35158099. Section "Different Colonocyte Clusters Show Unique Changes in Gene Expression in CD":
+   > "In mature goblet cells, classic gene markers of maturity and function, including MUC2, MUC4, and TFF1, are increased significantly in CD, whereas markers of immaturity, including KLF4, DLL1, and RETNLB, are reduced significantly in CD (Figure 4B)."
 
-   So MUC2 marks both stages here. Human colon.
-4. **Owen et al. 2018** (see SPINK4 below) stained human colon and found "MUC2 staining was in cells toward the centre and top of the crypts, where terminally differentiated cells are found". This is the most direct support for MUC2 marking the later goblet stage. Human.
+   Human colon scRNA-seq. This names MUC2 as a maturity marker.
+4. **Uhlitz et al. 2020** (see TFF3 below), section "Cell type census in CRC versus normal colon":
+   > "Further separate epithelial clusters were identified as immature and mature secretory goblet cells expressing MUC2 and TFF3"
+
+   So MUC2 is on both stages in this human colon dataset.
+5. **Owen et al. 2018** (see SPINK4 below) stained human colon and found "MUC2 staining was in cells toward the centre and top of the crypts, where terminally differentiated cells are found". This is the most direct support for MUC2 marking the later goblet stage. Human.
 
 Verdict: MUC2 is a well-supported goblet cell marker (human). It rises toward the crypt surface, so it fits a mature goblet cell. But it is on both immature and mature goblet cells, so on its own it does not separate them.
 
@@ -105,8 +109,12 @@ Verdict: SPINK4 is a goblet cell marker in human gut. Owen 2018 and Serigado 202
 2. **Vornewald et al. 2023**, "Mmp17-deficient mice exhibit heightened goblet cell effector expression in the colon and increased resistance to chronic Trichuris muris infection", *Front Immunol* (ASTA lists the venue as bioRxiv). DOI 10.3389/fimmu.2023.1243528, PMC10587605, PMID 37869014. Discussion:
    > "CLCA1 is a marker for upper crypt goblet cells that are among the main mucus producers in the colon. The presence of CLCA1 towards the bottom of the crypt may indicate a more mature goblet cell state."
 
-   Mouse.
+   Mouse. Their Results section (cecum) adds: "CLCA1 signal was mainly present in the upper crypt in WT animals, suggesting that CLCA1 is produced by mature goblet cells (7)."
 3. **Serigado et al. 2022** (above) lists CLCA1 among genes "higher in immature GCs" in two human scRNA-seq studies. Review, human.
+4. **Wang et al. 2022** (review; see TFF1 below), section "Goblet cells":
+   > "mitotic goblet cells were identified by the co-expression of MKI67, UBE2C, ZG16, TFF3, and CLCA1 in the human colon (Huang et al., 2019)."
+
+   Second-hand, human. CLCA1 and TFF3 are on dividing (so not terminally mature) goblet cells.
 
 Verdict: CLCA1 is a goblet cell marker in human and mouse. In mouse it marks upper-crypt, more mature goblet cells. In human scRNA-seq, as summarised by Serigado 2022, it is higher in immature goblet cells. The evidence for CLCA1 as a mature marker is mouse-only and the human evidence points the other way.
 
@@ -159,7 +167,8 @@ TFF1 is not in `markers_to_check`, but it is the only marker the authors give fo
 2. **Ma et al. 2023**, "Dissecting the effect of ileal faecal diversion on the intestine using single‐cell sequencing", *Clin Transl Med*. DOI 10.1002/ctm2.1321, PMC10318127, PMID 37400975. Section "Ileal faecal diversion impairs the differentiation and maturation of goblet cells …":
    > "Goblet cells3 were the most differentiated goblet cells with a high expression of MXD1, a high crypt-villus axis score and enriched Fas signalling pathway (Figures 2D and 4D,E), which was similar to the inter-crypt goblet cells found by Nyström et al."
 
-   Human ileum. The same paper lists "MUC2, ZG16 and TFF1" among mucus genes in goblet cells. The Nyström paper is **Nyström et al. 2021**, "An intercrypt subpopulation of goblet cells is essential for colonic mucus barrier function", *Science*, DOI 10.1126/science.abb1590, PMC8542866, PMID 33859001 (mouse; its text was not searched).
+   Human ileum. The same section lists "MUC2, ZG16 and TFF1" among mucus genes in goblet cells.
+3. **Kanke et al. 2022** (above) names TFF1, with MUC2 and MUC4, among "classic gene markers of maturity and function" in mature goblet cells. Human colon. The Nyström paper is **Nyström et al. 2021**, "An intercrypt subpopulation of goblet cells is essential for colonic mucus barrier function", *Science*, DOI 10.1126/science.abb1590, PMC8542866, PMID 33859001 (mouse; its text was not searched).
 
 Verdict: TFF1 is the best-supported marker for mature, crypt-top goblet cells in human colon of all the genes here. It is human-specific. Other candidates from the same searches are ZG16 (rises with MUC2 along the crypt axis, Serigado 2022), MUC4 (Cuttitta 2025) and MXD1 (Ma 2023). None of these is on CAP. Their detection in this dataset has not been measured.
 
@@ -185,18 +194,18 @@ TFF1, the authors' marker, was not measured.
 
 | marker | authors' table | literature | DE | expression | verdict |
 |---|---|---|---|---|---|
-| MUC2 | parent row only | direct goblet marker; rises toward crypt top (Owen 2018; Serigado 2022; Asada 2012, mouse) | rank 3 (logFC) | 81%, 2nd; Foveolar 97% | goblet marker that fits maturity, but also on immature goblet cells |
+| MUC2 | parent row only | direct goblet marker; rises toward crypt top and called a maturity marker (Owen 2018; Serigado 2022; Kanke 2022; Asada 2012, mouse); also on immature goblet cells (Uhlitz 2020) | rank 3 (logFC) | 81%, 2nd; Foveolar 97% | goblet marker that fits maturity, but also on immature goblet cells |
 | TFF3 | parent row only | direct goblet marker; early / lower-crypt (Serigado 2022; Cuttitta 2025; Uhlitz 2020; Asada 2012, mouse) | rank 7 | 100%, 1st; ≥50% in 25 of 27 labels | contradicts as a maturity marker; broad |
 | SPINK4 | parent row only | direct goblet marker; crypt-base / early (Owen 2018; Serigado 2022) | rank 6 | 96%, 1st; Secretory Progenitors 93% | contradicts as a maturity marker |
-| CLCA1 | parent row only | direct goblet marker; upper crypt in mouse (Erickson 2015; Vornewald 2023), immature in human (Serigado 2022) | rank 2 | 97%, 1st; Goblet Cells 93% | species conflict; not a clear maturity marker in human |
+| CLCA1 | parent row only | direct goblet marker; upper crypt in mouse (Erickson 2015; Vornewald 2023), immature or mitotic in human (Serigado 2022; Wang 2022) | rank 2 | 97%, 1st; Goblet Cells 93% | species conflict; not a clear maturity marker in human |
 | REG4 | parent row only | indirect: crypt-base goblet subset, mouse (Harnack 2019; Širvinskas 2022); no human source found | rank 5 | 96%, 1st; Foveolar 92%, EC 87% | points away from maturity; not goblet-specific here |
 | ITLN1 | parent row only | direct human goblet marker (Wang 2019; Nonnecke 2021); early stage (Owen 2018; Serigado 2022) | rank 189 | 65%, 3rd; Goblet Cells 89% | contradicts as a maturity marker; higher in Goblet Cells |
 | FXYD3 | parent row only | direct goblet role, mouse (Yang 2025); nothing on maturity | not in top 200 | 96%, 7th; ≥50% in 26 of 27 labels | goblet-expressed but not specific; no maturity evidence |
-| TFF1 (not on CAP) | **listed for this row** | direct: crypt-top mature goblet cells, human (Wang 2019) | not measured | not measured | best-supported mature goblet marker; should be checked |
+| TFF1 (not on CAP) | **listed for this row** | direct: crypt-top mature goblet cells, human (Wang 2019; Kanke 2022) | not measured | not measured | best-supported mature goblet marker; should be checked |
 
 - **Duplication.** The CAP markers and rationale for this label are copied from the parent "Goblet Cells" row. They describe goblet cells in general. Nothing on CAP says what makes these cells mature.
 - **The markers point the wrong way.** Of the seven CAP markers, four (TFF3, SPINK4, ITLN1, and in human CLCA1) are reported as higher in immature or crypt-base goblet cells. REG4 marks a crypt-base goblet subset in mouse. Only MUC2 rises toward the crypt top, and it is on both stages.
-- **The authors' own marker is missing.** The authors list only TFF1 for this row. Wang et al. 2019 places TFF1+ goblet cells at the crypt top in human colon and rectum and calls them mature. TFF1 could replace the copied list on CAP, after its expression here is checked.
+- **The authors' own marker is missing.** The authors list only TFF1 for this row. Wang et al. 2019 places TFF1+ goblet cells at the crypt top in human colon and rectum and calls them mature. Kanke et al. 2022 lists TFF1 among "classic gene markers of maturity". TFF1 could replace the copied list on CAP, after its expression here is checked.
 - **This dataset agrees in part.** ITLN1 is higher in Goblet Cells than in this label, as expected if Goblet Cells are less mature. CLCA1, SPINK4 and TFF3 are slightly higher here, which does not fit the human literature.
 - **CL term.** CAP uses CL:0000160 *goblet cell*; the authors map the row to CL:0019031 *intestine goblet cell* and note that "CL term goblet cell refers to mature goblet cells". This report did not check the mapping (step 2).
 - The authors' own comment ("maybe, we don't get to this level of resolution") suggests the split from Goblet Cells may not be robust.

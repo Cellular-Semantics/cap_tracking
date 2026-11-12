@@ -16,7 +16,7 @@
 | marker genes | OLFM4, ADH1C, REG1A, LCN2 |
 | negative markers | none |
 | synonyms | absorptive progenitor, absorptive TA |
-| rationale | "These sit between the TA compartment and early enterocytes, with OLFM4, ADH1C, REG1A and LCN2 still up alongside a bit of leftover proliferation like PCNA and HELLS, and a lot of them are ribosomal-high which makes them hard to pull cleanly apart from cycling TA and early enterocytes so we annotate them as absorptive progenitors where the absorptive markers were coming up but maturation hadn't really kicked in yet." |
+| rationale | "These sit between the TA compartment and early enterocytes, with OLFM4, ADH1C, REG1A and LCN2 still up alongside a bit of leftover proliferation like PCNA and HELLS, and a lot of them are ribosomal-high which makes them hard to pull cleanly apart from cycling TA and early enterocytes …" |
 | rationale DOIs | none |
 | ontology assessment | "No specific CL term for enterocyte progenitors - we separate these from early enterocytes to provide more resolution on epithelial subtypes" |
 
@@ -27,68 +27,77 @@ Source: HGCA preprint (DOI 10.64898/2026.10.09.753994, v2), Supplemental Table 2
 | field | value |
 |---|---|
 | hierarchy | Epithelial › Absorptive Epithelial › Enterocytes › Enterocyte Progenitors |
-| `hgca_celltype_v0` | none (new in v1) |
+| `hgca_celltype_v0` | none given |
 | Markers | OLFM4, ADH1C, REG1A, LCN2 |
 | Negative markers | none given |
-| CL term | none given on this row |
+| CL term | none given (tissue: UBERON:0001277 intestinal epithelium) |
 | approvals | none recorded |
 | comment | none |
 
-On the parent "Enterocytes" row (markers REG1A, CCL25; CL:0000584 enterocyte), AA writes: "I don't think REG1A is a pan-enterocyte marker. Added CCL25 as is a good differentiator between colonocytes and enterocytes". On the "Epithelial" row, JRT notes that "the vast majority of markers here refer to the colon" and that "The SI data here is largely is derived from the ileum".
+On the parent "Enterocytes" row (markers REG1A, CCL25; CL:0000584 enterocyte), AA writes: "I don't think REG1A is a pan-enterocyte marker. Added CCL25 as is a good differentiator between colonocytes and enterocytes".
 
 The CAP markers match this table exactly. The table cites no papers for them.
 
 ## HGCA preprint text
 
-The preprint's main text never mentions "enterocyte progenitors", OLFM4, ADH1C or REG1A. The only marker sentence is about LCN2 in a different label, in ulcerative colitis remission: "mid crypt colonocytes with high levels of interferon signaling-related genes (ISG20, LCN2, PI3)".
+The preprint's main text never mentions "enterocyte progenitors", OLFM4, ADH1C or REG1A. LCN2 appears once, in another label and another context:
+
+> "mid crypt colonocytes with high levels of interferon signaling-related genes (ISG20, LCN2, PI3) …"
 
 ## Literature (ASTA)
 
-### OLFM4: indirect support (a stem cell marker; progenitor use only in pig)
+### OLFM4: direct support for early (not yet mature) enterocytes; best known as a stem cell marker
 
-1. **Schuijers et al. 2014**, "Robust Cre-Mediated Recombination in Small Intestinal Stem Cells Utilizing the Olfm4 Locus", *Stem Cell Reports*. DOI 10.1016/j.stemcr.2014.05.018, PMC4175542, PMID 25254337. Mouse, with a human statement. Results:
-   > "OLFM4 was also shown to be expressed in the stem cell compartment of the human small intestine, the colon, and a subset of colorectal cancers. In the mouse, it is restricted to the small intestine."
+1. **Zhao et al. 2025**, "Multiomic analysis reveals cellular, transcriptomic and epigenetic changes in intestinal pouches of ulcerative colitis patients", *Nat Commun*. DOI 10.1038/s41467-025-56212-2, PMC11751449, PMID 39837850. Human ileum and pouch. Methods, "Cell-type annotation based on scRNA-seq data":
+   > "Enterocytes in the EC1-1 cluster is at an earlier differentiation stage than EC1-2, with higher OLFM4 expression."
 
-   For the human claim they cite **van der Flier et al. 2009**, "OLFM4 is a robust marker for stem cells in human intestine and marks a subset of colorectal cancer cells.", *Gastroenterology*, DOI 10.1053/j.gastro.2009.05.035, PMID 19450592. ASTA returned no text snippet from it, so the claim is not checked at its source.
-2. **Xiao et al. 2024**, "Single-cell profiling of the pig cecum at various developmental stages", *Zoological Research*. DOI 10.24272/j.issn.2095-8137.2023.007, PMC10839672, PMID 38114433. Pig cecum, not human. Section "Epithelial cell heterogeneity in pig cecum":
+   They say the same of colonic-type enterocytes: "EC2-1 cluster is at an earlier differentiation stage than EC2-2, with higher OLFM4 expression."
+2. **Xiao et al. 2024**, "Single-cell profiling of the pig cecum at various developmental stages", *Zoological Research*. DOI 10.24272/j.issn.2095-8137.2023.007, PMC10839672, PMID 38114433. Pig, not human or mouse. Section "Epithelial cell heterogeneity in pig cecum":
    > "The enterocyte progenitor cells expressed both enterocyte marker genes APOBEC1 and CA1 and intestinal stem cell marker gene OLFM4."
+3. **Reynolds et al. 2013**, "Canonical Wnt signals combined with suppressed TGFβ/BMP pathways promote renewal of the native human colonic epithelium", *Gut*. DOI 10.1136/gutjnl-2012-304067, PMC3963552, PMID 23831735. Human colon. Discussion:
+   > "it is likely that immunolabelling of LGR5 Hi /OLFM4 + cells indicate the human intestinal stem cells proper and that LGR5 Lo /OLFM4 + are progenitors. Indeed, OLFM4 mRNA expression has been shown to extend beyond LGF5 Hi cells."
+4. OLFM4 is mainly cited as a stem cell marker. Schuijers et al. 2014 (*Stem Cell Reports*, mouse) conclude "Olfm4 is a bona fide intestinal stem cell marker". I did not look up its identifiers. This fits our data: OLFM4 is detected in 90% of Intestinal Stem Cells and 94% of TA cells here.
 
-   This is the only snippet found that names OLFM4 in a cell type called "enterocyte progenitor". The paper is in pig and in the large bowel (cecum).
+Two searches were run.
 
-OLFM4 is well cited as a crypt stem cell marker. No human paper in the ASTA index was found naming it as a marker of enterocyte progenitors or absorptive TA cells. Two searches were run.
-
-### ADH1C: direct support in colon only
+### ADH1C: direct support for absorptive progenitors, but in the colon only
 
 1. **Zeineldin et al. 2026**, "ADH1C Down-Regulation Is a Key Hypoxia Response in Colon Epithelium", *American Journal of Pathology*. DOI 10.1016/j.ajpath.2025.12.008, PMC13084684, PMID 41539438. Human colon. Section "ADH1C Transcripts Localize to Transit-Amplifying and Progenitor Cells in Normal Crypts":
-   > "Immunohistochemistry of ischemic colitis and normal colonic mucosa revealed nonuniform ADH1C expression in colon crypts, with highest expression in the mid-lower portions of the crypt, corresponding to TA and absorptive progenitor cells (Figure 3D). … analysis of ADH1C transcripts from single-cell RNA sequencing of normal human colon epithelial cells similarly showed that transcripts were most enriched in cells mapping to the TA, stem cell, and absorptive lineages"
+   > "Immunohistochemistry of ischemic colitis and normal colonic mucosa revealed nonuniform ADH1C expression in colon crypts, with highest expression in the mid-lower portions of the crypt, corresponding to TA and absorptive progenitor cells … analysis of ADH1C transcripts from single-cell RNA sequencing of normal human colon epithelial cells similarly showed that transcripts were most enriched in cells mapping to the TA, stem cell, and absorptive lineages."
 
-   This supports ADH1C in absorptive progenitors, but in the colon. This label is under "Enterocytes" (small intestine) in the authors' hierarchy.
-2. No paper in the ASTA index was found naming ADH1C as a marker of small-intestinal enterocyte progenitors or early enterocytes. Three searches were run; one timed out with no result.
+   And: "ADH1C transcripts were relatively lower in differentiated cell types, including Paneth cells, goblet cells, and tuft cells".
+2. I found no paper naming ADH1C as a marker of small-intestine enterocyte progenitors. This label is under "Enterocytes", and the authors' table treats enterocytes as small-intestine cells (see the CCL25 comment above). In our data ADH1C is detected more in Lower Villus Enterocytes (67%) than here (60%).
 
-### REG1A: indirect support (small-intestine enterocytes and newly made crypt cells; also Paneth)
+Two searches were run.
 
-1. **Zhou et al. 2025**, "Inducible, but not constitutive, pancreatic REG/Reg isoforms are regulated by intestinal microbiota and pancreatic diseases", *Mucosal Immunology*. DOI 10.1016/j.mucimm.2025.05.003, PMC12798711, PMID 40398680. Human, re-analysis of a public scRNA-seq dataset. Section "Gut enterocytes and pancreatic acinar cells are enriched for REG/Reg transcripts and the upstream signaling receptor IL22RA1/Il22ra1":
+### REG1A: direct support for immature (villus-base) enterocytes in mouse; small-intestine enterocytes and Paneth cells in human
+
+1. **Díez-Sánchez et al. 2024**, "LSD1 drives intestinal epithelial maturation and controls small intestinal immune cell composition independent of microbiota in a murine model", *Nature Communications*. DOI 10.1038/s41467-024-47815-2, PMC11035651, PMID 38649356. Mouse duodenum. Section "LSD1 controls enterocyte maturation, independent of BMP signaling":
+   > "This suggests that cKO villi are filled with immature enterocytes that would normally only reside at the villus-base. … In addition, we observed a change in distribution for villus-base marker Reg1, going from villus-base-restricted in WT animals to throughout the duodenal villus structure in cKO littermate animals (Fig. 1G)."
+
+   Mouse Reg1 is the counterpart of human REG1A, but the mapping is not one-to-one; I have not checked it.
+2. **Zhou et al. 2025**, "Inducible, but not constitutive, pancreatic REG/Reg isoforms are regulated by intestinal microbiota and pancreatic diseases", *Mucosal Immunology*. DOI 10.1016/j.mucimm.2025.05.003, PMC12798711, PMID 40398680. Re-analysis of a human scRNA-seq dataset. Section "Gut enterocytes and pancreatic acinar cells are enriched for REG/Reg transcripts …":
    > "REG1A was the most abundant isoform, predominantly expressed by small intestinal epithelial cells, with much lower levels in large intestine (Fig. S3I). Small intestinal enterocytes were the dominant population expressing REG1A and REG1B"
 
-   The dataset they use (their ref 35) is **Burclaff et al.**, "A Proximal-to-Distal Survey of Healthy Adult Human Small Intestine and Colon Epithelium by Single-Cell Transcriptomics", DOI 10.1016/j.jcmgh.2022.02.007, PMC9043569, PMID 35176508. The cell-type detail is in a supplementary figure, which ASTA does not index.
-2. **van Beelen Granlund et al. 2013**, "REG gene expression in inflamed and healthy colon mucosa explored by in situ hybridisation", *Cell and Tissue Research*. DOI 10.1007/s00441-013-1592-z, PMC3663985, PMID 23519454. Human colon, mostly IBD tissue. Discussion:
-   > "The REG1A expression pattern suggests that newly proliferated epithelial cells have REG1A expression capacity but that they lose this capability during differentiation."
+   This supports REG1A as a small-intestine enterocyte gene, not a progenitor-specific one. The detail is in a supplementary figure, which ASTA does not index.
+3. **Koopen et al. 2021**, "Duodenal Anaerobutyricum soehngenii infusion stimulates GLP-1 production …", *Gut*. DOI 10.1136/gutjnl-2020-323297, PMC9279853, PMID 34697034. Human duodenum. Section "Gut microbiota":
+   > "By immunostaining, we found that Reg1B and Reg1A are localised at the base of small-intestinal crypts with Reg1B being more prominently expressed by Paneth cells as compared with its expression (at a lower extent) in enterocytes; this is corroborated by a previous study describing REG1A, REG1B, and REG3 gene expression in Paneth cells."
+4. **Granlund et al. 2013**, "REG gene expression in inflamed and healthy colon mucosa explored by in situ hybridisation", *Cell and Tissue Research*. DOI 10.1007/s00441-013-1592-z, PMC3663985, PMID 23519454. Human colon. Section "ISH and IHC analyses":
+   > "Normal samples showed no ISH staining for REG1A, REG1B and REG3."
 
-   They also report no REG1A ISH signal in normal colon samples, and link epithelial REG1A to nearby Paneth cells.
+   They link REG1A to Paneth cells and to inflamed crypts. This fits our data: REG1A is detected in 99% of Paneth Cells, slightly more than here (98%). It also matches AA's comment that REG1A is not a pan-enterocyte marker.
 
-Neither paper names REG1A as a marker of enterocyte progenitors as such. Together they place it in small-intestine enterocytes and in young crypt cells near Paneth cells. In this dataset REG1A is highest in Paneth Cells, which fits the second paper. One search was run.
+Two searches were run.
 
-### LCN2: contradicts, in healthy small intestine
+### LCN2: none found for progenitors; known as an inflammation-induced epithelial gene
 
-1. **Thorsvik et al. 2018**, "Expression of neutrophil gelatinase-associated lipocalin (NGAL) in the gut in Crohn's disease", *Cell and Tissue Research*. DOI 10.1007/s00441-018-2860-8, PMC6209058, PMID 29869714. Human colon, ileum and jejunum, by IHC and ISH. Section "NGAL-expression in colon, ileum and jejunum":
-   > "In healthy terminal ileum, there was prominent NGAL/LCN2 expression in a subset of PCs and EECs, with weak to no expression in epithelial goblet cells or enterocytes (Fig. 2e, f). Inflamed terminal ileum showed expression in granulocytes (IHC only) and epithelial cells, both in crypts and villi."
+1. **Toyonaga et al. 2016**, "Lipocalin 2 prevents intestinal inflammation by enhancing phagocytic bacterial clearance in macrophages", *Scientific Reports*. DOI 10.1038/srep35014, PMC5062163, PMID 27734904. Mouse colon, citing human data. Discussion:
+   > "Lcn2 expression was mainly observed in the colonic epithelial cells and partly in the infiltrating immune cells. Also, Østvik et al. reported upregulated Lcn2 expression in the colonic epithelia of patients with active IBD compared to patients with inactive IBD by in situ hybridisation"
 
-   And: "In healthy jejunum, there was weak to no NGAL/LCN2 expression in the epithelium and the EECs."
+   And in the introduction: "it is also expressed in macrophages and epithelial cells of the respiratory and gastrointestinal tracts in response to inflammatory signals". I did not look up Østvik et al.
+2. I found no paper naming LCN2 as a marker of enterocyte progenitors or of any absorptive maturation stage. The HGCA preprint itself uses LCN2 as an interferon-related gene in mid crypt colonocytes. In our data LCN2 is detected in 48% of this label, and more in Foveolar Cells (89%), Colonocyte Progenitors (66%) and Mid Crypt Colonocytes (65%). Its level here may track inflammation in the donors rather than cell identity. I have not checked this.
 
-   So in healthy small intestine LCN2 is in Paneth and enteroendocrine cells, not enterocytes. It rises in enterocytes with inflammation.
-2. The HGCA preprint itself uses LCN2 as an interferon-signalling gene in mid crypt colonocytes in ulcerative colitis, not as an enterocyte progenitor marker.
-
-No paper was found naming LCN2 as a marker of enterocyte progenitors. Two searches were run; the second timed out with no result.
+Two searches were run.
 
 ## This dataset: DE and expression
 
@@ -98,7 +107,7 @@ No paper was found naming LCN2 as a marker of enterocyte progenitors. Two search
 
 | marker | rank by logFC | rank by score | % detected | rank by % | highest other label |
 |---|---|---|---|---|---|
-| OLFM4 | 2 | 1 | 99.1 | 1/27 | TA 94%; ISC 90%; ≥50% in 11 of 27 labels |
+| OLFM4 | 2 | 1 | 99.1 | 1/27 | TA 94%; Intestinal Stem Cells 90%; >=50% in 11 of 27 labels |
 | ADH1C | not in top 200 | not in top 200 | 59.9 | 2/27 | Lower Villus Enterocytes 67% |
 | REG1A | 1 | 2 | 98.0 | 2/27 | Paneth Cells 99% |
 | LCN2 | not in top 200 | not in top 200 | 48.3 | 7/27 | Foveolar Cells 89%; Colonocyte Progenitors 66%; Mid Crypt Colonocytes 65% (+3 more) |
@@ -107,21 +116,22 @@ No paper was found naming LCN2 as a marker of enterocyte progenitors. Two search
 
 | marker | authors' table | literature | DE | expression | verdict |
 |---|---|---|---|---|---|
-| OLFM4 | listed | indirect: stem cell marker (Schuijers 2014 citing van der Flier 2009); "enterocyte progenitor" only in pig cecum (Xiao 2024) | rank 2 (logFC), 1 (score) | 99%, 1st; TA 94%, ISC 90% | marks the crypt/stem-TA end; not specific vs TA or ISC |
-| ADH1C | listed | direct in colon: absorptive progenitors (Zeineldin 2026); none for small intestine | not in top 200 | 60%, 2nd; Lower Villus Enterocytes higher | plausible but cited only for colon; not specific |
-| REG1A | listed; reviewer says not a pan-enterocyte marker | indirect: small-intestine enterocytes (Zhou 2025, from Burclaff data); newly made crypt cells near Paneth cells, colon (van Beelen Granlund 2013) | rank 1 (logFC), 2 (score) | 98%, 2nd; Paneth 99% | strong in DE; shared with Paneth cells |
-| LCN2 | listed | contradicts in healthy ileum/jejunum: Paneth and EEC, not enterocytes (Thorsvik 2018) | not in top 200 | 48%, 7th; Foveolar 89%, colonocyte labels higher | weak; likely an inflammation signal, not a lineage marker |
+| OLFM4 | listed | direct: earlier-stage enterocytes have higher OLFM4 (Zhao 2025, human); OLFM4+ progenitors (Reynolds 2013, human colon) | rank 2 (logFC), 1 (score) | 99%, 1st; TA 94%, ISC 90% | supported for early absorptive cells; shared with stem and TA cells |
+| ADH1C | listed | direct, colon only: TA and absorptive progenitors (Zeineldin 2026) | not in top 200 | 60%, 2nd; Lower Villus Enterocytes higher | plausible; not specific; no small-intestine evidence found |
+| REG1A | listed; AA says not pan-enterocyte | direct in mouse: villus-base (immature) enterocyte marker (Díez-Sánchez 2024); human: small-intestine enterocytes (Zhou 2025) and Paneth cells (Koopen 2021, Granlund 2013) | rank 1 (logFC), 2 (score) | 98%, 2nd; Paneth Cells 99% | supported for small-intestine early enterocytes; shared with Paneth cells |
+| LCN2 | listed | none found for this cell type; inflammation-induced epithelial gene (Toyonaga 2016) | not in top 200 | 48%, 7th; Foveolar Cells 89% | weak; consider dropping |
 
-- No marker is specific to this label. OLFM4 ties it to TA and stem cells. REG1A ties it to Paneth cells.
-- The literature supports a crypt, early-absorptive identity in general. It does not name these four genes as a set for small-intestine enterocyte progenitors.
-- The CAP rationale says the cells are hard to split from cycling TA and early enterocytes, and are often ribosomal-high. The DE and expression here agree: the top markers are shared with TA and ISC.
-- LCN2 is a weak choice. It is higher in six other labels, and in healthy small intestine it is reported in Paneth and enteroendocrine cells. It could be dropped from the marker genes.
-- The CAP term is CL:4047019 *early enterocyte*. The ontology assessment says there is no specific CL term for enterocyte progenitors. The mapping was not checked against the ontology here.
+- OLFM4 and REG1A are the strongest markers here. Together they fit a small-intestine absorptive cell just above the stem and TA zone.
+- Neither is specific on its own. OLFM4 is shared with stem and TA cells, and REG1A with Paneth cells. The pair, plus the lack of Paneth and stem markers, is what defines the label.
+- ADH1C evidence is from the colon. It does not separate this label from colon progenitors or from lower villus enterocytes.
+- LCN2 has no literature support as a progenitor marker and is not in this label's top DE genes.
+- The label sits on CL:4047019 *early enterocyte*. The authors say no CL term exists for enterocyte progenitors, and the CAP synonyms are "absorptive progenitor" and "absorptive TA". The markers fit "early enterocyte" as well as they fit a progenitor. Whether a new term is needed is a mapping question, not settled here.
 
 ## Gaps
 
-- van der Flier et al. 2009 (OLFM4 in human stem cells) has no indexed text in ASTA; not checked at source.
-- Burclaff et al. 2022 supplementary figures were not checked for REG1A or ADH1C by cell type.
-- Two searches (ADH1C in small intestine; LCN2 in immature enterocytes) timed out and were not re-run.
-- PCNA and HELLS, named in the CAP rationale, were not checked.
-- The CL mapping (step 2) was not checked in this report.
+- Schuijers et al. 2014 (OLFM4) identifiers were not looked up.
+- Østvik et al. (LCN2 in IBD colon epithelium) was not looked up.
+- The mouse Reg1 to human REG1A match was not checked.
+- Zhou 2025 and Zeineldin 2026 put key results in supplementary figures, which ASTA does not index.
+- No small-intestine evidence was found for ADH1C.
+- Whether LCN2 detection here tracks donor inflammation has not been checked.

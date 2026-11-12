@@ -1,6 +1,6 @@
 # Secretory Progenitors: marker evidence
 
-**Status:** in progress
+**Status:** complete
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Secretory Progenitors", CAP label 951565, 4,875 cells
@@ -30,62 +30,102 @@ Source: HGCA preprint (DOI 10.64898/2026.10.09.753994, v2), Supplemental Table 2
 | `hgca_celltype_v0` | Secretory TA |
 | Markers | ATOH1, TFF3, CLCA1, HEPACAM2, ANXA13, PHLDA2, KLK1 |
 | Negative markers | none given |
-| CL term | CL:1100001, named in the table as "secretory progenitor cell"; the `cell_ontology_fillins` column gives CL:4047019 |
+| CL term | CL:1100001, named in the table as "secretory progenitor cell"; fill-in column gives CL:4047019 |
 | comment | "Synonym: secretory progenitor" |
 
-On the parent "Transiently Amplifying Cells (TA)" row, RZ writes: "In some papers, TAs are further grouped to secretory TA (ATOH1, TFF3, CLCA1 + cycling markers), absorptive TA (NOTCH1 + cycling markers), cycling TA." AA adds: "I think TAs can be very hard to separate as there is a lot of overlap between cycling markers and most TAs captured tend to lean towards absorptive." The parent row's markers are cycling genes: MCM5, TOP2A, CCNA2, PCLAF, HELLS, PCNA, MKI67.
+The table's name for CL:1100001 ("secretory progenitor cell") differs from CAP's ("secretory epithelial cell"). The table also gives a different fill-in id, CL:4047019. Neither id has been checked in OLS4 for this report.
 
-The CAP markers match this table exactly. The table cites no papers for them. Note that the CAP rationale mentions "clear proliferative markers", but none of the seven listed markers is a cycling gene.
+On the parent "Transiently Amplifying Cells (TA)" row (markers MCM5, TOP2A, CCNA2, PCLAF, HELLS, PCNA, MKI67), RZ writes: "In some papers, TAs are further grouped to secretory TA (ATOH1, TFF3, CLCA1 + cycling markers), absorptive TA (NOTCH1 + cycling markers), cycling TA." AA replies: "I think TAs can be very hard to separate as there is a lot of overlap between cycling markers and most TAs captured tend to lean towards absorptive. It would be great to separate absorptive and secretory lineages, but from a practical point of view, not sure how well the integrated data will support this."
+
+The CAP markers match this table exactly. The table cites no papers for them. RZ's comment is the likely source of the three canonical markers.
 
 ## HGCA preprint text
 
-The preprint's main text never mentions "secretory progenitors" or any of the seven markers (no matching sentences were found).
+The preprint's main text never mentions "secretory progenitors", "secretory TA" or any of the seven markers.
 
 ## Literature (ASTA)
 
-### ATOH1: direct support (mouse); human single-cell support not found
+### ATOH1: direct support (mouse); not specific to progenitors
 
-1. **Tomić et al. 2018**, "Phospho-regulation of ATOH1 Is Required for Plasticity of Secretory Progenitors and Tissue Regeneration". ASTA lists the venue as *bioRxiv*; the DOI is 10.1016/j.stem.2018.07.002, PMC6138952, PMID 30100168. Mouse. Abstract:
-   > "multisite phosphorylation of the transcription factor Atoh1 is required both for the contribution of secretory progenitors to the intestinal stem cell pool … In lineage tracing experiments Atoh1+ cells (Atoh1(WT)CreERT2 mice) show stem cell activity … Notably in the colonic epithelium a single generation of Atoh1+ progenitors sustains 1 in 15 stem cells."
-2. **Sato et al. 2020**, "Characterization of radioresistant epithelial stem cell heterogeneity in the damaged mouse intestine", *Scientific Reports*. DOI 10.1038/s41598-020-64987-1, PMC7244543, PMID 32444673. Mouse. Section "Minor contribution of secretory progenitors to damage-induced epithelial regeneration":
-   > "The tdTomato labeled Atoh1-expressing cells included CD24 hi Side scatter hi (SSC hi ) Paneth cells … and CD24 int SSC lo secretory progenitors … As expected, CD24 int secretory progenitors prominently expressed Mki67, a proliferation marker gene, compared with non-proliferating CD24 hi Paneth cells (Fig. S2C)."
-3. **Lo et al. 2016**, "Transcriptional Regulation by ATOH1 and its Target SPDEF in the Intestine", *Cell Mol Gastroenterol Hepatol*. DOI 10.1016/j.jcmgh.2016.10.001, PMC5247424, PMID 28174757. Mouse, ileum and colon. Section "ATOH1 Transcriptional Profile in the Adult Distal Small Intestinal and Colon Crypts":
+1. **Sato et al. 2020**, "Characterization of radioresistant epithelial stem cell heterogeneity in the damaged mouse intestine", *Scientific Reports*. DOI 10.1038/s41598-020-64987-1, PMC7244543, PMID 32444673. Section "Minor contribution of secretory progenitors to damage-induced epithelial regeneration.":
+   > "The tdTomato labeled Atoh1-expressing cells included CD24 hi Side scatter hi (SSC hi ) Paneth cells (labeled cell frequency; 1.77 ± 0.63% in crypt epithelial cells, n = 5) and CD24 int SSC lo secretory progenitors 7,19 (labeled cell frequency; 1.59 ± 0.56% in crypt epithelial cells, n = 5) at a comparable frequency (Fig. S2A,B). As expected, CD24 int secretory progenitors prominently expressed Mki67, a proliferation marker gene, compared with non-proliferating CD24 hi Paneth cells (Fig. S2C)."
+
+   This is mouse. It shows Atoh1+ crypt cells include cycling secretory progenitors, as the CAP rationale describes. It also shows Atoh1 in mature Paneth cells.
+2. **Tomić et al. 2018**, "Phospho-regulation of ATOH1 Is Required for Plasticity of Secretory Progenitors and Tissue Regeneration", *Cell Stem Cell*. DOI 10.1016/j.stem.2018.07.002, PMC6138952, PMID 30100168. Abstract:
+   > "In lineage tracing experiments Atoh1+ cells (Atoh1(WT)CreERT2 mice) show stem cell activity by giving rise to multilineage intestinal clones both in the steady state and after tissue damage. Notably in the colonic epithelium a single generation of Atoh1+ progenitors sustains 1 in 15 stem cells."
+3. **Lo et al. 2016**, "Transcriptional Regulation by ATOH1 and its Target SPDEF in the Intestine", *Cell Mol Gastroenterol Hepatol*. DOI 10.1016/j.jcmgh.2016.10.001, PMC5247424, PMID 28174757. Section "ATOH1 Transcriptional Profile in the Adult Distal Small Intestinal and Colon Crypts":
    > "Conditional deletion of Atoh1 in the adult intestine confirmed that ATOH1 is expressed in and essential for the formation of all secretory cells."
-4. **Ishibashi et al. 2017**, "Contribution of ATOH1+ Cells to the Homeostasis, Repair, and Tumorigenesis of the Colonic Epithelium", *Stem Cell Reports*. DOI 10.1016/j.stemcr.2017.11.006, PMC5768891, PMID 29233556. Mouse. Abstract: "ATOH1 is a master transcription factor for the secretory lineage differentiation of intestinal epithelial cells (IECs)."
 
-ATOH1 marks the secretory progenitor in mouse, but it is also kept on in mature goblet and Paneth cells (Lo et al. 2016). That fits this dataset, where ATOH1 is higher in goblet cells than in this label. A search for a human single-cell paper naming ATOH1 as a secretory progenitor marker found none in the indexed text.
+   And in the Discussion: "adjacent progenitors that escape Notch activation express ATOH1, which commits these cells to the secretory lineage."
+4. **Noah et al. 2011**, "Intestinal development and differentiation", *Exp Cell Res* (review). DOI 10.1016/j.yexcr.2011.09.006, PMC3210330, PMID 21978911. It describes a figure: "Atoh1 expressing secretory progenitor cells (light purple) coexpress Dll1, a Notch ligand."
 
-### TFF3: indirect support; a goblet cell marker that is also seen in progenitors
+All four are mouse. Lo et al. also show ATOH1 in mature goblet, Paneth and enteroendocrine cells. That fits this dataset, where ATOH1 is higher in Mature Goblet Cells and Goblet Cells than in this label. Two searches found no human single-cell paper naming ATOH1 as a secretory progenitor marker.
 
-1. **Janečková et al. 2025**, "Tcf4 regulates secretory cell fate decisions in the small intestine and colon tumors: insights from transcriptomic, histological, and microbiome analyses", *Stem cell research & therapeutics* (venue as ASTA lists it). DOI 10.1186/s13287-025-04280-y, PMC11993999, PMID 40221753. Mouse, intestinal tumour cells, not normal gut. Section "The gene expression program regulating antimicrobial peptide production is activated in early intestinal adenomas":
-   > "Cell cluster 3, which we labeled \"secretory progenitor cells\" based on the expression of Atoh1 [66] … In addition to Atoh1, cells in this cluster also expressed Lgr5, Sox9 and a number of goblet cell markers, such as the aforementioned Tff3, Muc2 and Agr2, as well as Spdef [108] and Spink4 [109]."
+### TFF3: indirect support; a pan-secretory and goblet marker
 
-   Their ref 66 for using Atoh1 is Lo et al. 2016 (above).
-2. **Miller et al. 2020**, "LSD1 promotes secretory cell specification to drive BRAF mutant colorectal cancer", bioRxiv preprint, DOI 10.1101/2020.09.25.313536 (no PMID in ASTA). Human colorectal cancer cell lines compared with normal colon scRNA-seq. Section "Secretory cells and their progenitors secrete tumor-associated proteins in CRC":
-   > "TFF3 is canonically considered a goblet cellsecreted factor … Uniquely, TFF3 is highly expressed in all three secretory cell types. Our trajectory analysis indicates that TFF3 gains velocity in stable EEC progenitors, where it is highly expressed"
-3. **Burman et al.** ("Myosin VB is critical for progenitor cell identity and function in the intestine", PMC12985367; mouse jejunum) uses TFF3 as a goblet marker and describes secretory progenitor clusters "primarily distinguished by goblet, Paneth, and low proliferative gene signatures". Full citation details were not looked up.
+1. **Miller et al. 2020**, "LSD1 promotes secretory cell specification to drive BRAF mutant colorectal cancer", *bioRxiv* preprint. DOI 10.1101/2020.09.25.313536. ASTA gives no PMID or PMCID. Section "Secretory cells and their progenitors secrete tumor-associated proteins in CRC":
+   > "TFF3 is canonically considered a goblet cellsecreted factor that displaces an antagonist of the EGFR, thereby enabling enhanced activation of the PI3K-AKT pathway (Belle et al., 2019). Uniquely, TFF3 is highly expressed in all three secretory cell types. Our trajectory analysis indicates that TFF3 gains velocity in stable EEC progenitors, where it is highly expressed (Figures 4E & 5A)."
 
-4. **Asada et al. 2012**, "The Endoplasmic Reticulum Stress Transducer OASIS Is involved in the Terminal Differentiation of Goblet Cells in the Large Intestine", *J Biol Chem*. DOI 10.1074/jbc.M111.332593, PMID 22262831. Mouse colon. Section "OASIS Functions in the Terminal Differentiation of Goblet Cells":
-   > "Interestingly, the expression of Trefoil factor 3 (Tff3), an early goblet cell marker, was significantly increased in Oasis −/− mice (Fig. 4A). Conversely, the mature goblet cell markers Muchin 2 (Muc2), Anterior gradient 2 (Agr2), and Resistin-like β (Retnlb) were markedly decreased"
+   The same section says: "Secretory progenitors exist in highly transient states so are rarely captured in the normal intestine". This is human, but mostly from colorectal cancer cell lines (HT29, H508), compared with normal colon.
+2. **Janečková et al. 2025**, "Tcf4 regulates secretory cell fate decisions in the small intestine and colon tumors: insights from transcriptomic, histological, and microbiome analyses", *Stem Cell Res Ther*. DOI 10.1186/s13287-025-04280-y, PMC11993999, PMID 40221753. Section "The gene expression program regulating antimicrobial peptide production is activated in early intestinal adenomas":
+   > "Cell cluster 3, which we labeled \"secretory progenitor cells\" based on the expression of Atoh1 [66] was significantly enriched in Defa6-tdTom cells … In addition to Atoh1, cells in this cluster also expressed Lgr5, Sox9 and a number of goblet cell markers, such as the aforementioned Tff3, Muc2 and Agr2, as well as Spdef [108] and Spink4 [109]."
 
-No paper found names TFF3 as a specific marker of the secretory progenitor in normal human gut. The literature treats it as a goblet cell gene that is switched on early in the secretory lineage. Two searches were run.
+   This is a mouse tumour model, not normal gut. It is still a single-cell cluster named "secretory progenitor cells" that expresses Atoh1 and Tff3 together.
 
-### CLCA1: contradicts, as a progenitor marker (mouse)
+TFF3 is a goblet and pan-secretory gene, not a progenitor-specific one. In this dataset it is detected in ≥50% of cells in 25 of 27 labels.
 
-The papers found describe CLCA1 as a marker of mature, upper-crypt goblet cells, not of progenitors.
+### CLCA1: contradicts (mouse); marks mature upper-crypt goblet cells
 
-1. **Vornewald et al. 2023**, "Mmp17-deficient mice exhibit heightened goblet cell effector expression in the colon and increased resistance to chronic Trichuris muris infection". ASTA lists the venue as *bioRxiv*; the DOI is 10.3389/fimmu.2023.1243528, PMC10587605, PMID 37869014. Mouse colon and cecum. Discussion:
+1. **Vornewald et al. 2023**, "Mmp17-deficient mice exhibit heightened goblet cell effector expression in the colon and increased resistance to chronic Trichuris muris infection", *Front Immunol*. DOI 10.3389/fimmu.2023.1243528, PMC10587605, PMID 37869014. Discussion:
    > "CLCA1 is a marker for upper crypt goblet cells that are among the main mucus producers in the colon. The presence of CLCA1 towards the bottom of the crypt may indicate a more mature goblet cell state."
+2. **Erickson et al. 2015**, "The Goblet Cell Protein Clca1 (Alias mClca3 or Gob-5) Is Not Required for Intestinal Mucus Synthesis, Structure and Barrier Function in Naive or DSS-Challenged Mice", *PLoS ONE*. DOI 10.1371/journal.pone.0131991, PMC4498832, PMID 26162072. Results:
+   > "Previous studies have identified the highest levels of murine Clca1 expression as being located in the intestinal tract where it is restricted to mucin producing goblet cells in the upper half of the colonic crypts and to villus goblet cells of the small intestine [10,13]."
+3. **Lennicke et al. 2017**, "Loss of epithelium-specific GPx2 results in aberrant cell fate decisions during intestinal differentiation", *Oncotarget*. DOI 10.18632/oncotarget.22640, PMC5787487, PMID 29416634. Discussion: "CLCA1 expression was rather restricted to goblet cells located in the upper part of the crypts".
 
-   Results section "Mmp17 KO mice show increased goblet cell maturation in cecum crypts": "CLCA1 signal was mainly present in the upper crypt in WT animals, suggesting that CLCA1 is produced by mature goblet cells (7)". Their ref 7 is **"Calcium-activated chloride channel regulator 1 (CLCA1) forms non-covalent oligomers in colonic mucus and has mucin 2–processing properties"**, *J Biol Chem* 2019, DOI 10.1074/jbc.RA119.009940, PMC6851300, PMID 31570526. Not checked at source.
-2. **Lennicke et al. 2017**, "Loss of epithelium-specific GPx2 results in aberrant cell fate decisions during intestinal differentiation", *Oncotarget*. DOI 10.18632/oncotarget.22640, PMC5787487, PMID 29416634. Mouse colon. Discussion:
-   > "CLCA1 expression was rather restricted to goblet cells located in the upper part of the crypts, whereas the high number of goblet cells located at the crypt base observed in the GPx2 KO group maintained on -Se conditions fully lack CLCA1 expression."
+4. **Xie et al. 2022**, "Robust Colonic Epithelial Regeneration and Amelioration of Colitis via FZD-Specific Activation of Wnt Signaling", *Cell Mol Gastroenterol Hepatol*. DOI 10.1016/j.jcmgh.2022.05.003, PMC9305022, PMID 35569814. Methods (mouse colon single-cell RNA-seq). A "BasalGoblet" cluster with "low-level cell cycle gene expression" may hold progenitors; by contrast:
+   > "There were 2 other clusters of goblet cells that had relatively higher expression of Dll4, Fcgbp, Clca1, Tff3, and Gal3st2c … the Goblet1 cluster had relatively lower levels of Spdef and higher Fcgbp and Clca1 relative to the Goblet2 cells."
 
-No paper found names CLCA1 as a secretory progenitor marker. The RZ comment in the authors' table says "some papers" group secretory TA by ATOH1, TFF3 and CLCA1, but names no paper. This dataset agrees with the literature: CLCA1 is higher in Mature Goblet Cells (97%) than in this label (80%).
+   The same text calls these the "2 more differentiated goblet clusters".
+
+All four are mouse. They place CLCA1 in mature goblet cells high in the crypt, not in crypt-base progenitors. This fits this dataset, where CLCA1 is higher in Mature Goblet Cells (97%) and Goblet Cells (93%) than here (80%).
+
+One further search, restricted to Smillie et al. 2019 ("Cellular and inter-cellular rewiring of the human colon during ulcerative colitis", *Cell*, DOI 10.1016/j.cell.2019.06.029, PMC6662628, PMID 31348891), returned only its title and abstract. Smillie et al. define a "Secretory TA" cluster in human colon, as noted by **Devall and Casey 2021** (*Oncotarget*, DOI 10.18632/oncotarget.27935, PMC8057268, PMID 33889300): "Secretory TA cells were removed given their similar transcriptional profile to mature secretory cell populations and cycling TA cells." Smillie's markers for that cluster are likely in a figure or supplementary table, which ASTA does not index. This is the likely source of RZ's "secretory TA (ATOH1, TFF3, CLCA1 + cycling markers)", but that is not confirmed.
 
 ### HEPACAM2: none found
 
-One search ("HEPACAM2 intestinal goblet cell or secretory progenitor single-cell") returned no snippet that mentions HEPACAM2. A second, broader search ("HEPACAM2 colon epithelium expression") timed out twice on the ASTA server. A marker like this is most likely shown only in single-cell figures or supplementary tables, which ASTA does not index.
+Two searches found no paper naming HEPACAM2 as a marker of secretory progenitors or any gut epithelial cell type. Hits were about cancer prognosis. One is worth noting for context only:
+
+- **Shen et al. 2026**, "HEPACAM2 expression for prognostic stratification in rectal adenocarcinoma treated with neoadjuvant chemoradiotherapy", *BMC Cancer*. DOI 10.1186/s12885-026-16338-y, PMC13480033, PMID 42271277. Discussion:
+  > "From a mechanistic standpoint, HEPACAM2 functions as a centrosomal protein that facilitates microtubule nucleation during mitosis through poly(ADP-ribosyl) ation by tankyrase-1 [8]."
+
+  This ties HEPACAM2 to cell division, not to a gut cell type. In this dataset HEPACAM2 is detected in ≥50% of cells in 13 of 27 labels, and is higher in Goblet Cells and Tuft Cells.
+
+### ANXA13: none found for this cell type
+
+Two searches found no paper naming ANXA13 as a marker of secretory progenitors, goblet cells or tuft cells. What was found points to absorptive cells:
+
+1. **McCulloch et al. 2019**, "An alternative N-terminal fold of the intestine-specific annexin A13a induces dimerization and regulates membrane-binding", *J Biol Chem*. DOI 10.1074/jbc.RA118.004571, PMID 30610115 (no PMCID in ASTA). Introduction:
+   > "Cellular localization studies of ANX A13 homologs from rabbit (11) and fluke (12) confirmed the narrow intestine-specific expression pattern. … The enrichment of ANX A13 in vesicles shedding from the lumenal tips of intestinal microvilli (14) suggests a possible biological role in the creation of these exosomelike vesicles."
+2. **Jiang et al. 2017**, "Annexin A13 promotes tumor cell invasion in vitro and is associated with metastasis in human colorectal cancer", *Oncotarget*. DOI 10.18632/oncotarget.15523, PMC5400614, PMID 28423508. Results (human tissue, immunohistochemistry):
+   > "We observed that annexin A13 was not expressed in normal epithelial cells, but expressed at moderate or  high level in tumor cells in 58.4% (73/125) of CRC cases (Figure 8 and Table 1)."
+
+So ANXA13 is intestine-specific, but the literature links it to microvilli, not to secretory progenitors. Jiang et al. saw no protein in normal human colon epithelium, which does not fit 78% detection here; antibody sensitivity may explain this. In this dataset Tuft Cells are higher (90%).
+
+### PHLDA2: none found
+
+Two searches found no paper linking PHLDA2 to secretory progenitors, goblet cells or any gut epithelial cell type. The nearest hit was about a different gene, PHLDA1, in the crypt base stem cell compartment (Sakthianandeswaren et al., *Cancer Res*); it does not bear on PHLDA2. In this dataset PHLDA2 ranks 12th of 27 labels and is higher in Brunners Gland Cells (91%), Foveolar Cells (87%) and Colonocyte Progenitors (76%).
+
+### KLK1: indirect support; a goblet cell product, not a progenitor marker
+
+1. **Stadnicki 2011**, "Kallikrein – Kinin System and Coagulation System in Inflammatory Bowel Diseases", book chapter (InTech). DOI 10.5772/26815. ASTA gives no PMID or PMCID. Section "Intestinal tissue kallikrein":
+   > "In human studies we have demonstrated that ITK was in goblet cells in normal and inflamed human colon which was in agreement with previous findings in rats ."
+
+   ITK is intestinal tissue kallikrein. The chapter does not name the gene, so the link to KLK1 is assumed. The primary human study is not named in the snippet.
+2. **Pastorelli et al. 2013**, "Central Role of the Gut Epithelial Barrier in the Pathogenesis of Chronic Intestinal Inflammation: Lessons Learned from Animal Models and Human Genetics", *Front Immunol* (review). DOI 10.3389/fimmu.2013.00280, PMC3775315, PMID 24062746. Section "Genetic regulation of epithelial mucus production":
+   > "Tissue expression of kallikrein and kallistatin significantly varies in active IBD; in fact, localization in normal intestinal tissues, in non-involved area of IBD patients, and in specimens from diverticulitis patients, is confined to the cytoplasm of intestinal goblet cells."
+3. **Forsthoefel et al. 2020**, "Cell-type diversity and regionalized gene expression in the planarian intestine", *eLife*. DOI 10.7554/eLife.52613, PMC7117911, PMID 32240093. A planarian paper, cited only for its summary of mammals: "Kallikreins are expressed by goblet cells in rat, cat, and mouse intestines (Schachter et al., 1986;Gru ¨n et al., 2016)". Those sources were not looked up.
+
+All of this places tissue kallikrein in goblet cells (human and rodent), mostly by protein staining. None of it is about progenitors. In this dataset KLK1 is higher in Goblet Cells (83%) than here (75%).
 
 ## This dataset: DE and expression
 
@@ -96,7 +136,7 @@ One search ("HEPACAM2 intestinal goblet cell or secretory progenitor single-cell
 | marker | rank by logFC | rank by score | % detected | rank by % | highest other label |
 |---|---|---|---|---|---|
 | ATOH1 | not ranked | not ranked | 39.7 | 3/27 | Mature Goblet Cells 58%; Goblet Cells 56% |
-| TFF3 | 3 | 4 | 99.4 | 2/27 | Mature Goblet Cells 100%; broad: ≥50% in 25 of 27 labels |
+| TFF3 | 3 | 4 | 99.4 | 2/27 | Mature Goblet Cells 100%; ≥50% in 25 of 27 labels |
 | CLCA1 | 48 | 28 | 79.7 | 3/27 | Mature Goblet Cells 97%; Goblet Cells 93% |
 | HEPACAM2 | not ranked | 62 | 72.7 | 8/27 | Goblet Cells 89%; Tuft Cells 86%; Mature Goblet Cells 84% (+4 more); ≥50% in 13 of 27 labels |
 | ANXA13 | not ranked | 56 | 77.7 | 2/27 | Tuft Cells 90% |
@@ -105,8 +145,25 @@ One search ("HEPACAM2 intestinal goblet cell or secretory progenitor single-cell
 
 ## Summary
 
-_To be written after the literature search._
+| marker | authors' table | literature | DE | expression | verdict |
+|---|---|---|---|---|---|
+| ATOH1 | listed; RZ cites it for "secretory TA" | direct, mouse: Sato 2020, Tomić 2018, Lo 2016 | not ranked | 40%, 3rd; goblet labels higher | right lineage gene; also in mature secretory cells, so not progenitor-specific |
+| TFF3 | listed; RZ | indirect: Miller 2020 (human CRC lines), Janečková 2025 (mouse tumour cluster) | rank 3 (logFC) | 99%, 2nd; ≥50% in 25 of 27 labels | pan-secretory / goblet; not specific |
+| CLCA1 | listed; RZ | contradicts, mouse: marks mature upper-crypt goblet cells (Vornewald 2023, Erickson 2015, Lennicke 2017, Xie 2022) | rank 48 (logFC) | 80%, 3rd; goblet labels higher | goblet maturation marker; weak for a progenitor |
+| HEPACAM2 | listed | none found | rank 62 (score) | 73%, 8th; broad | unsupported |
+| ANXA13 | listed | none found for this type; literature links it to microvilli | rank 56 (score) | 78%, 2nd; Tuft higher | unsupported |
+| PHLDA2 | listed | none found | not ranked | 42%, 12th | unsupported; higher in many labels |
+| KLK1 | listed | indirect: tissue kallikrein in goblet cells, human and rodent (Stadnicki 2011; Pastorelli 2013) | rank 76 (score) | 75%, 2nd; Goblet higher | goblet product; not progenitor-specific |
+
+- Every marker is higher in a goblet or tuft label than in this one. None separates Secretory Progenitors from Goblet Cells or Mature Goblet Cells.
+- The list describes a goblet-leaning secretory cell. It has no proliferation gene, although the CAP rationale says the cells show "clear proliferative markers". The parent TA row lists MCM5, TOP2A, CCNA2, PCLAF, HELLS, PCNA and MKI67. Adding one or two of these would match RZ's definition ("ATOH1, TFF3, CLCA1 + cycling markers"). Their levels in this label have not been checked.
+- CLCA1 is the weakest of the three canonical markers. Mouse papers tie it to mature, upper-crypt goblet cells.
+- The CL term is unclear. CAP gives CL:1100001 as "secretory epithelial cell"; the authors' table names the same id "secretory progenitor cell" and gives CL:4047019 as a fill-in. This needs an OLS4 check (step 2) before any mapping change.
 
 ## Gaps
 
-_To be written._
+- Smillie et al. 2019 "Secretory TA" markers were not found in ASTA's text; they are likely in a figure or supplementary table.
+- No human single-cell paper was found that names ATOH1 as a secretory progenitor marker. All direct ATOH1 evidence is from mouse.
+- The primary human study placing tissue kallikrein in goblet cells (cited by Stadnicki 2011) was not identified.
+- Cycling markers (MKI67, TOP2A, PCLAF) have not been measured in this label.
+- CL:1100001 and CL:4047019 have not been checked in OLS4 for this report.

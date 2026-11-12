@@ -77,7 +77,7 @@ OTOP2 is a sound BEST4+ cell marker. The literature and this dataset both say it
 
 ### KLK15: none found
 
-Two searches ("KLK15 BEST4 cells intestine"; "KLK15 BEST4 OTOP2 marker gene") found no paper linking KLK15 to BEST4+ cells or to any gut epithelial cell. A third search timed out. The BEST4+ cell reviews found (Malonga 2024; Qu and Wang, "BEST4⁺ cells: a potential hub of intestinal ion transport and diarrhea manipulation", PMC13469264) do not list it in their indexed text. It may appear in a figure or supplementary table of a single-cell atlas, which ASTA does not index.
+Two searches ("KLK15 BEST4 cells intestine"; "KLK15 BEST4 OTOP2 marker gene") found no paper linking KLK15 to BEST4+ cells or to any gut epithelial cell. The search that timed out was re-run as two more snippet searches ("KLK15 expression BEST4+ CA7+ cells single-cell human intestine"; "kallikrein KLK15 colon epithelium expression"). Neither found a link to BEST4+ cells: none found after 4 searches. The only gut mention is bulk-tissue RT-PCR in the paper that cloned the gene (Yousef et al., "Molecular Cloning of the Human Kallikrein 15 Gene (KLK15)", *J Biol Chem*, DOI 10.1074/jbc.M005432200), abstract: "KLK15 … is primarily expressed in the thyroid gland and to a lower extent in the prostate, salivary, and adrenal glands and in the colon testis and kidney." That says nothing about which colon cell type expresses it. The BEST4+ cell reviews found (Malonga 2024; Qu and Wang, "BEST4⁺ cells: a potential hub of intestinal ion transport and diarrhea manipulation", PMC13469264) do not list it in their indexed text. It may appear in a figure or supplementary table of a single-cell atlas, which ASTA does not index.
 
 ### SPIB: direct support (human), shared with M cells
 
@@ -130,7 +130,7 @@ CFTR is the one marker in this list that the literature uses to split small-inte
 |---|---|---|---|---|---|
 | BEST4 | listed | direct, human: Ito 2013; Burclaff 2022 | rank 8 (logFC), 3 (score) | 89%, 1st; BEST4 Colonocytes 80% | supported; marks BEST4+ cells, not the SI subtype |
 | OTOP2 | listed | direct, human, but "colon-specific" within BEST4+ cells (Burclaff 2022) | rank 23 / 22 | 61%, 2nd; BEST4 Colonocytes 69% | supported for BEST4+ cells; points the wrong way for the SI subtype |
-| KLK15 | listed | none found | not ranked | 0.2%, 22nd | not supported; drop |
+| KLK15 | listed | none found after 4 searches; only low bulk colon expression (Yousef 2000) | not ranked | 0.2%, 22nd | not supported; drop |
 | SPIB | listed | direct, human: Wang 2025; Malonga 2024; also M cell factor | rank 15 / 1 | 98%, 2nd; M cells 99% | supported; not specific vs M cells |
 | CA7 | listed | direct, human: Wang 2025; Burclaff 2022 | rank 10 / 2 | 90%, 1st; BEST4 Colonocytes 87% | supported; marks BEST4+ cells, not the SI subtype |
 | CFTR | listed | direct, human: Burclaff 2022; Malonga 2024 | rank 63 / 10 | 86%, 1st; ≥50% in 10 of 27 labels | supported as the SI-vs-colon split within BEST4+ cells; not a standalone marker |
@@ -145,6 +145,6 @@ CFTR is the one marker in this list that the literature uses to split small-inte
 
 - ASTA gave no DOIs or PMIDs for Ito 2013, Burclaff 2022, Malonga 2024, Parikh 2019 or Elmentaite 2021 in this session. PMC ids come from snippet notices.
 - Parikh 2019 and Elmentaite 2021 were not searched directly. Their BEST4+ cell marker lists are likely in figures.
-- KLK15: one search timed out. A source for it may sit in a figure or supplementary table.
+- KLK15: none found after 4 searches (the timed-out search was re-run). A source for it may sit in a figure or supplementary table of a single-cell atlas, which ASTA does not index.
 - VSIG2, C10orf99, CA2 and HMGCS2 detection in this label has not been measured.
 - The CL mapping (CL:4030026 vs CL:4047051) has not been checked with OLS4.

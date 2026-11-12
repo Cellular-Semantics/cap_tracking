@@ -1,6 +1,6 @@
 # Tuft Progenitors: marker evidence
 
-**Status:** in progress
+**Status:** complete
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Tuft Progenitors", CAP label 951569, 686 cells
@@ -31,41 +31,51 @@ Source: HGCA preprint (DOI 10.64898/2026.10.09.753994, v2), Supplemental Table 2
 | Markers | POU2F3, TRPM5, STMN, MKI67 |
 | Negative markers | none given |
 | CL term | none given on this row |
-| approvals | none recorded |
+| approvals | none on this row |
 | comment | none |
 
-The parent "Tuft Cells" row lists POU2F3, SH2D6, LRMP (IRAG2), TRPM5, SOX4, CD24 and SPIB. It has three 👍 and maps to CL:0019032 *intestinal tuft cell*. In v0, both Tuft Progenitors and Tuft Cells were one label, "Secretory Tuft Cells".
+The parent "Tuft Cells" row lists POU2F3, SH2D6, LRMP (IRAG2), TRPM5, SOX4, CD24 and SPIB, with three 👍. It maps to CL:0019032 *intestinal tuft cell*. CAP maps this label to the broader CL:0002204 *tuft cell* instead.
 
-The CAP markers are a subset of this table. "STMN" in the table is read as STMN1. CAP drops TRPM5 and MKI67. The table cites no papers for these markers.
-
-Note: CAP maps this label to CL:0002204 *tuft cell*, while the authors map the parent Tuft Cells row to the more specific CL:0019032 *intestinal tuft cell*.
+The CAP markers are a subset of this table. "STMN" in the table is read as STMN1. TRPM5 and MKI67 are in the table but not on CAP. The table cites no papers for them.
 
 ## HGCA preprint text
 
-The preprint's main text has no sentence that mentions "tuft progenitors", POU2F3 or STMN1 (none were found in the extracted sentences).
+The preprint's main text never mentions "tuft progenitors", POU2F3 or STMN1.
 
 ## Literature (ASTA)
 
-### POU2F3: direct support for tuft cells; not specific to a progenitor state
+### POU2F3: direct support for tuft cells; not specific to progenitors
 
-1. **Gerbe et al. 2016**, "Intestinal epithelial tuft cells regulate type 2 mucosal responses required for expulsion of helminth parasites", *Nature*. DOI 10.1038/nature16527, PMC7614903, PMID 26762460. Mouse. Main text:
+1. **Gerbe et al. 2016**, "Intestinal epithelial tuft cells regulate type 2 mucosal responses required for expulsion of helminth parasites", *Nature*. DOI 10.1038/nature16527, PMC7614903, PMID 26762460. Mouse. Section "Letter reSeArCH" (main text):
    > "Pou2f3 represents the first identified transcription factor that is specifically required to specify the tuft cell lineage in the intestinal epithelium, analogously to Sox9 for Paneth 20,21 and Ngn3 for enteroendocrine 22 cell lineages."
 
-   The same section says: "Pou2f3 −/− mice completely lacked tuft cells".
-2. **Huang et al. 2024**, "Tuft cells act as regenerative stem cells in the human intestine", *Nature*. DOI 10.1038/s41586-024-07952-6, PMC11499303, PMID 39358509. Human. Abstract:
-   > "we identify four distinct human tuft cell states, two of which overlap with their murine counterparts. … tuft cell numbers rapidly increase on interleukin-4 (IL-4) and IL-13 exposure … This occurs through proliferation of pre-existing tuft cells, rather than through increased de novo generation from stem cells. Indeed, proliferative tuft cells occur in vivo both in fetal and in adult human intestine."
+   And: "Expectedly, Pou2f3 −/− mice completely lacked tuft cells".
+2. **Huang et al. 2024**, "Tuft cells act as regenerative stem cells in the human intestine", *Nature*. DOI 10.1038/s41586-024-07952-6, PMC11499303, PMID 39358509. Human organoids and primary tissue. Section "IL-4 shifts tuft cell substate balance":
+   > "we observed that POU2F3 and the Wnt-signal transducer TCF7 are essential for tuft cell development (Fig. 2f and Extended Data Fig. 5e). Accordingly, POU2F3 colocalized with AVIL in sections of organoids generated from small and large intestines, as well as at the transcript and protein levels in primary intestinal tissue"
 
-   This is the closest human evidence for a dividing tuft population like this label. The abstract does not name the markers of each state; they are likely in the figures, which ASTA does not index.
-3. **Bomidi et al. 2026**, "Inducible POU Class 2 Homeobox 3 Expression in Human Intestinal Organoids as a Model of Human Tuft Cells", *Cell Mol Gastroenterol Hepatol*. DOI 10.1016/j.jcmgh.2026.101784, PMC13196542, PMID 41956399. Human organoids. Main text:
-   > "They express genes canonically associated with taste signaling such as CHAT, TRPM5, and POU Class 2 Homeobox 3 (POU2F3). 1 OU2F3 plays a role in cell fate specification of tuft cells and is essential for tuft cell differentiation."
+   The bioRxiv version of the same paper (section "IL-4 signaling shifts the balance in tuft cell subtypes/states") lists POU2F3 in the "tuft cell core gene expression program" shared by all four human tuft clusters. The abstract also says "proliferative tuft cells occur in vivo both in fetal and in adult human intestine".
+3. **Bomidi et al. 2026**, "Inducible POU Class 2 Homeobox 3 Expression in Human Intestinal Organoids as a Model of Human Tuft Cells", *Cell Mol Gastroenterol Hepatol*. DOI 10.1016/j.jcmgh.2026.101784, PMC13196542, PMID 41956399. Human organoids. Main text (no section name in ASTA):
+   > "OU2F3 plays a role in cell fate specification of tuft cells and is essential for tuft cell differentiation."
 
-   Forcing POU2F3 on in organoids gave cells with "classic tuft morphology and ultrastructure".
-4. Related tissue, for context only: **Shah et al. 2025**, "Single cell profiling of human airway identifies tuft-ionocyte progenitor cells displaying cytokine-dependent differentiation bias in vitro", *Nat Commun*. DOI 10.1038/s41467-025-60441-w, PMC12137820, PMID 40467553. Human airway, not gut. Section "The type 2 cytokines IL-13 and IL-4 induce mature tuft cell differentiation":
-   > "These included cycling POU2F3 + progenitor cells enriched for markers of active proliferation (Fig. 4E-L) and non-cycling POU2F3 + progenitor cells that express ASCL2, POU2F3, and FOXI1"
+   (The quote is verbatim from ASTA, including the dropped "P".)
 
-   This shows a cycling POU2F3+ progenitor exists in another human epithelium.
+None of these papers names POU2F3 as a marker of tuft progenitors as opposed to mature tuft cells. It marks the whole lineage. Two searches were run.
 
-POU2F3 marks the whole tuft lineage. It does not, on its own, separate progenitors from mature tuft cells. In this dataset it is detected in more Tuft Cells (88%) than Tuft Progenitors (59%).
+### STMN1: none found for tuft cells
+
+1. No paper in the ASTA index was found naming STMN1 as a marker of tuft cells or tuft progenitors, in human or mouse. Three searches were run, one restricted to the three main tuft-cell single-cell papers (Haber et al. 2017, *Nature*, DOI 10.1038/nature24489, PMC6022292, PMID 29144463; Buissant des Amorie et al. 2025; Huang et al. 2024).
+2. Related support for a proliferating tuft precursor, without STMN1: **Buissant des Amorie et al. 2025**, "Intestinal tuft cell subtypes represent successive stages of maturation driven by crypt-villus signaling gradients", *Nat Commun*. DOI 10.1038/s41467-025-61878-9, PMC12284190, PMID 40695798. Mouse small intestine. Section "Gradual Chat expression marks a continuum of zonated tuft cell states on the crypt-villus axis":
+   > "The third and smallest cluster robustly expressed general tuft cell markers such as Dclk1, Trpm5 and Avil, but did not show strong expression of genes related to tuft cell chemosensory or immunological function such as Sucnr1, Chat, and Il25 (Fig. 1c). … we observed high expression of proliferation markers Mcm2, Mki67, Top2a and Pcna (Fig. 1c) … Collectively, these data suggest that the third cluster represents immature earlystate tuft precursors (tuft-p)."
+
+   Their Discussion adds: "single marker genes specific to the tuft-p cells were not identified."
+3. Second-hand: **Li et al. 2022**, "The critical roles and therapeutic implications of tuft cells in cancer", *Front Pharmacol*. DOI 10.3389/fphar.2022.1047188, PMC9780677, PMID 36569325. Review. Section "Heterogeneity of tuft cells":
+   > "tuft cells were clustered into four subsets including two representing progenitors (early and late) and two representing mature cells (tuft-1 and tuft-2) (Haber et al., 2017)."
+
+   The genes behind Haber's early and late tuft progenitor clusters are likely in a figure, which ASTA does not index.
+4. Outside the intestine: **Huebner et al. 2023**, "Dissection of gastric homeostasis in vivo facilitates permanent capture of isthmus stem cells in vitro", *Nat Cell Biol*. DOI 10.1038/s41556-022-01079-4, PMC13528691, PMID 36717627. Mouse stomach. Section "Co-existence of two distinct stem cell populations":
+   > "Stmn1 expression largely overlapped with Mki67 expression in the corpus"
+
+   This fits STMN1 being a general proliferation gene, not a tuft gene.
 
 ## This dataset: DE and expression
 
@@ -80,8 +90,19 @@ POU2F3 marks the whole tuft lineage. It does not, on its own, separate progenito
 
 ## Summary
 
-_To be written after the literature search._
+| marker | authors' table | literature | DE | expression | verdict |
+|---|---|---|---|---|---|
+| POU2F3 | listed (and on parent Tuft Cells row) | direct: tuft lineage, mouse (Gerbe 2016) and human (Huang 2024; Bomidi 2026) | rank 27 (logFC) | 59%, 2nd; Tuft Cells higher (88%) | good lineage marker; does not separate progenitors from mature tuft cells |
+| STMN1 | listed as "STMN" | none found for tuft cells; proliferating tuft precursors exist (Buissant des Amorie 2025, mouse; Huang 2024, human) but STMN1 is not named | rank 148 (logFC) | 55%, 8th; TA 90%, EEC Progenitors 89%, Secretory Progenitors 85% | proliferation marker only; not tuft-specific |
+
+- The label is best read as POU2F3+ cells that are also cycling. Neither marker alone defines it.
+- POU2F3 marks the whole tuft lineage. It is lower here than in Tuft Cells, as expected for an earlier state.
+- STMN1 is higher in seven other progenitor labels. It only helps in combination with POU2F3.
+- The authors' table also lists TRPM5 and MKI67. Adding them to CAP would make the "tuft + cycling" logic explicit. Their DE and detection in this dataset have not been checked.
+- The literature supports a proliferating tuft state in both mouse and human. Buissant des Amorie 2025 found no single gene specific to it.
 
 ## Gaps
 
-_To be written._
+- Haber et al. 2017 tuft progenitor marker genes have not been checked; they are likely in a figure, which ASTA does not index.
+- TRPM5 and MKI67 (from the authors' table) have not been checked in this dataset.
+- Huang et al. 2024 human tuft states (tuft-1 to tuft-4) have not been compared to this label.
