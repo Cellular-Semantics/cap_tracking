@@ -60,7 +60,12 @@ No sentence in the preprint's main text mentions "lower villus enterocytes", "ea
 3. **Kim et al. 2025**, "Functional maturation of preterm intestinal epithelium through CFTR activation", *Communications Biology*. DOI 10.1038/s42003-025-07944-w, PMC11961738, PMID 40169914. Human fetal and pediatric/adult single-cell data; this is a caution on specificity:
    > "well-known enterocyte marker genes such as FABP2, APOA4, RBP2, and ANPEP showed expression across various intestinal cell types, with the exception for APOA4"
 
-   The search that would have targeted lower-villus position timed out and returned nothing. No paper found places ANPEP in the lower villus specifically. Several sources call it a mature-enterocyte marker.
+   The search for ANPEP at lower-villus position was re-run (2 searches, 2026-11-17): none found after 2 searches. The hits only placed ANPEP in villus enterocytes in general (Lou 2024 again) or in the brush border, with no position on the villus. No paper found places ANPEP in the lower villus specifically. Several sources call it a mature-enterocyte marker.
+
+   A human paper on villus zonation turned up in the re-run. It does not mention ANPEP, but it names other lower-villus genes. **Barkai et al. 2026**, "Spatial Rewiring of Enterocyte Identity in Celiac Disease" (preprint; DOI 10.64898/2026.02.14.705877, CorpusId 285799892). Section "Enterocytes in CeD undergo zonal reprogramming":
+   > "These gradients included crypt-restricted expression of OLFM4, expression of REG1A in the crypt and lower villus zones, mid-villus enrichment of the luminal glucose transporter SLC5A1, and villus tip-specific expression of the water channel AQP10. In the VisiumHD data, zonal enterocyte markers such as the bottom-to-mid villus gene SLC2A2 and the villus tip gene AQP10 showed clear spatial segregation (Fig. 2c)."
+
+   Their full list of villus-bottom, mid and tip genes is in their Supplementary Table 2, which ASTA does not index.
 
 ### PRAP1: direct support for small intestinal enterocytes (human and mouse), not for the lower villus
 
@@ -104,7 +109,7 @@ Several papers that score enterocyte position use the villus-zonation landmark g
 | marker | authors' table | literature | DE | expression | verdict |
 |---|---|---|---|---|---|
 | ALDOB | listed | indirect: mouse organoid villus/enterocyte marker (Caracci 2026 citing Serra 2019) | rank 25 (logFC), 19 (score) | 98%, 3rd; Mid and Tip Villus 100% | good enterocyte marker; not specific to lower villus |
-| ANPEP | listed | direct for villus enterocytes, human and mouse (Lou 2024); called "mature" in mouse (Zhao 2026) | rank 31 (logFC), 20 (score) | 98%, 3rd; Mid and Tip Villus 100% | good enterocyte marker; not specific to lower villus |
+| ANPEP | listed | direct for villus enterocytes, human and mouse (Lou 2024); called "mature" in mouse (Zhao 2026); no lower-villus support after 2 more searches | rank 31 (logFC), 20 (score) | 98%, 3rd; Mid and Tip Villus 100% | good enterocyte marker; not specific to lower villus |
 | PRAP1 | listed | direct for small intestinal enterocytes, human and mouse (Wolfarth 2020); mouse protein in "nearly all epithelial cell lineages" (Peng 2020) | rank 183 (logFC), 86 (score) | 92%, 3rd; Tip Villus 99% | small intestine vs colon marker; not specific to lower villus |
 | FABP1 | listed (not canonical) | direct for enterocytes; human ISH puts it mid-villus (Gomez-Martinez 2022) | rank 107 (logFC), 120 (score) | 99%, 3rd; detected in ≥50% of cells in 22 of 27 labels | broad; literature places it above the lower villus |
 
@@ -115,7 +120,8 @@ Several papers that score enterocyte position use the villus-zonation landmark g
 
 ## Gaps
 
-- The search for ANPEP at lower-villus position timed out; only one ANPEP search returned results.
+- The search for ANPEP at lower-villus position was re-run: none found after 2 searches.
+- Barkai et al. 2026 (human, preprint) has a villus-bottom gene list in its Supplementary Table 2, not checked. REG1A (crypt and lower villus in that paper) and SLC2A2 (bottom-to-mid villus) are candidate positive markers; neither has been measured in this label.
 - Serra et al. 2019 and Moor et al. 2018 supplementary gene lists were not checked; figures and supplements are not indexed by ASTA.
 - APOA4, DMBT1, PTGR1 and TA markers have not been measured in this label.
 - No HGCA preprint sentence mentions this label or its markers.

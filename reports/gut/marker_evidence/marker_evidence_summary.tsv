@@ -33,7 +33,7 @@ Transiently Amplifying Cells (TA)	CCNA2	False	direct	Authors' TA marker; one hum
 Transiently Amplifying Cells (TA)	PCLAF	False	indirect	Authors' TA marker; mouse stem/progenitor expression only (Kim 2018)	transiently-amplifying-cells-ta.md
 Transiently Amplifying Cells (TA)	HELLS	False	none_found	Authors' TA marker; uncited, only a colorectal cancer cell-line study	transiently-amplifying-cells-ta.md
 Lower Villus Enterocytes	ALDOB	True	indirect	Mouse organoid villus enterocyte marker (Caracci 2026 citing Serra 2019); higher in Mid/Tip villus here; not lower-villus specific	lower-villus-enterocytes.md
-Lower Villus Enterocytes	ANPEP	True	direct	Villus enterocyte marker in human and mouse (Lou 2024); called mature in mouse; not lower-villus specific	lower-villus-enterocytes.md
+Lower Villus Enterocytes	ANPEP	True	direct	Villus enterocyte marker in human and mouse (Lou 2024); no paper places it in the lower villus (2 re-run searches); not lower-villus specific	lower-villus-enterocytes.md
 Lower Villus Enterocytes	PRAP1	True	direct	Small intestinal enterocyte marker in human and mouse (Wolfarth 2020); small intestine vs colon, not villus position	lower-villus-enterocytes.md
 Lower Villus Enterocytes	FABP1	False	direct	Enterocyte marker; human ISH puts it mid-villus (Gomez-Martinez 2022); broad in this dataset (22/27 labels)	lower-villus-enterocytes.md
 Crypt Top Colonocytes	AQP8	True	direct	Strong and specific: human surface-only mRNA (Fischer 2001); DE rank 1; 86% detected vs 16% next	crypt-top-colonocytes.md
@@ -68,8 +68,8 @@ BEST4 Colonocytes	OTOP2	True	direct	Best of the four for colon (Parikh's 'BEST4/
 BEST4 Colonocytes	SPIB	True	direct	Supported for BEST4+ cells (Malonga 2024, Wang 2025); also the M-cell factor; not specific here	best4-colonocytes.md
 BEST4 Colonocytes	CA7	False	direct	Supported for BEST4+ cells (Wang 2025, Spoelstra); not colon-specific; BEST4 Enterocytes are higher	best4-colonocytes.md
 Mid Crypt Colonocytes	CEACAM5	True	direct	Human CEA protein rises as colonocytes move up the crypt (Ilantzis 2002); a general maturation marker, not specific (83% here, 50% or more in 12 labels)	mid-crypt-colonocytes.md
-Mid Crypt Colonocytes	LEFTY1	True	indirect	Only links found are to M cells (Dong 2019 preprint) and the crypt base; higher in progenitors and lower crypt; weak for a mid-crypt label	mid-crypt-colonocytes.md
-Mid Crypt Colonocytes	ADH1C	True	direct	Human\: highest in mid-lower crypt TA and progenitor cells (Zeineldin 2026); supported but not specific to this label	mid-crypt-colonocytes.md
+Mid Crypt Colonocytes	LEFTY1	True	indirect	mRNA in basal crypt cells (Skok 2021 citing Yashiro 2000); M cells (Dong 2019 preprint); points to the crypt base, weak for this label	mid-crypt-colonocytes.md
+Mid Crypt Colonocytes	ADH1C	True	direct	Human: mid-lower crypt, TA and absorptive cells (Zeineldin 2026); early-colonocyte marker (Li 2024); partial at best here, not specific	mid-crypt-colonocytes.md
 Mid Crypt Colonocytes	SPINK5	False	none_found	Best DE marker here (logFC rank 3) but no paper links it to colonocytes; also high in M cells	mid-crypt-colonocytes.md
 Mid Crypt Colonocytes	AQP8	False	contradicts	Surface-only in human ISH (Fischer 2001), 86% in Crypt Top vs 13% here; better read as low than as a positive marker	mid-crypt-colonocytes.md
 Secretory Progenitors	ATOH1	True	direct	Mouse papers show it in Atoh1+ cycling secretory progenitors (Sato 2020, Tomic 2018, Lo 2016), but it is also in mature secretory cells; goblet labels are higher here	secretory-progenitors.md
