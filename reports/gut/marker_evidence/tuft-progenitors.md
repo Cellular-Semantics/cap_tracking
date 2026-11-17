@@ -61,6 +61,16 @@ The preprint's main text never mentions "tuft progenitors", POU2F3 or STMN1.
 
 None of these papers names POU2F3 as a marker of tuft progenitors as opposed to mature tuft cells. It marks the whole lineage. Two searches were run.
 
+**Added 2026-11-17.** A search restricted to Gerbe et al. 2016 (PMID 26762460) found a passage on early tuft cells in the crypt (mouse). ASTA's snippet starts mid-sentence, so the subject of the first clause is cut off:
+> "were found at the base of crypts, probably representing early differentiating tuft cells since villus Pou2f3 + cells always co-express Gfi1b and Dclk1. Following infection, the percentage of proliferating tuft cells in crypts increased from 13 ± 5.6% to 24 ± 14.9% (P = 0.035)"
+
+This is the closest primary support found for this label, in mouse:
+- POU2F3+ tuft cells exist at the crypt base and are described as early differentiating.
+- About 13% of crypt tuft cells are proliferating at steady state.
+- Villus POU2F3+ cells "always co-express Gfi1b and Dclk1", which implies the crypt-base cells may not.
+
+The paper does not mention TRPM5 or LRMP in this context, and it does not mention STMN1.
+
 ### STMN1: none found for tuft cells
 
 1. No paper in the ASTA index was found naming STMN1 as a marker of tuft cells or tuft progenitors, in human or mouse. Three searches were run, one restricted to the three main tuft-cell single-cell papers (Haber et al. 2017, *Nature*, DOI 10.1038/nature24489, PMC6022292, PMID 29144463; Buissant des Amorie et al. 2025; Huang et al. 2024).

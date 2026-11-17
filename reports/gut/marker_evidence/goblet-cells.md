@@ -182,4 +182,4 @@ In this dataset, Mature Goblet Cells detect MUC2, TFF3, SPINK4, CLCA1 and REG4 m
 - Sasaki et al. 2016 (REG4 deep crypt secretory cells) has no text in ASTA and has not been read.
 - Pandey & Zafar 2022 and Owen et al. 2018 put key evidence in figures and supplementary figures, which ASTA does not index.
 - Yang et al. 2025 (FXYD3) was seen only as title and abstract.
-- The CL mapping (CL:0000160 vs CL:0019031) has not been checked with OLS4.
+- CL mapping checked in OLS4 (2026-11-17): CL:0019031 *intestine goblet cell* is a subclass of CL:0000160 *goblet cell*, so the authors' term is the more specific correct one. See `cl_term_check.md`.

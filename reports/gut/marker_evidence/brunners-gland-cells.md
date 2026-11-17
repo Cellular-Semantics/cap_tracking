@@ -131,6 +131,24 @@ Two searches found no paper linking HDAC9 to Brunner's glands, pyloric metaplasi
 - The CAP synonym "duodenal enterocyte" does not describe a gland secretory cell. It could be removed.
 - Oliver et al. 2024 also name BPIFB1 as an INFLARE marker. It is not on CAP and has not been checked here.
 
+## Update 2026-11-17: where these cells come from
+
+From the h5ad obs, the 247 cells are mostly not from ileum, despite the CAP rationale:
+
+| tissue | disease | donor / study | cells |
+|---|---|---|---|
+| colon | colorectal cancer | SC024 (tumour-adjacent, 30-39) / Lee2020 | 132 |
+| duodenum | normal | A34_417C / Elmentaite2020 (52); HT-188 / Yu2021 (9); Burclaff2022_donor1 (2) | 63 |
+| caecum | normal | A38_432C / Elmentaite2020 | 47 |
+| ileum | Crohn disease, other or normal | 5 donors, 1 cell each | 5 |
+
+- **Only the 63 duodenal cells match the CL term.** CL:1001589 is *duodenum secretory cell*, unchanged in CL v2026-11-13.
+- **One donor dominates.** 132 cells (53%) come from one tumour-adjacent colon sample, where they make up 132 of that donor's 155 epithelial cells, in a single leiden subcluster (24_4).
+- **The caecum donor is shared.** 47 cells come from the same healthy caecum donor (A38) that supplies 115 of the 119 Foveolar Cells.
+- **Pyloric-gland (MUC6+) metaplasia** is documented in Crohn's ileum (Ramai et al. 2017, DOI 10.7759/cureus.1817; Goldenring 2018, DOI 10.1002/path.5066). That supports only the 5 ileal cells.
+
+The label needs an annotation check (step 3) before its mapping is reviewed.
+
 ## Gaps
 
 - The tissue and disease make-up of the 247 cells (ileum vs duodenum; IBD vs healthy) has not been checked in obs.

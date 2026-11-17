@@ -33,7 +33,7 @@ Source: HGCA preprint (DOI 10.64898/2026.10.09.753994, v2), Supplemental Table 2
 | CL term | CL:1100001, named in the table as "secretory progenitor cell"; fill-in column gives CL:4047019 |
 | comment | "Synonym: secretory progenitor" |
 
-The table's name for CL:1100001 ("secretory progenitor cell") differs from CAP's ("secretory epithelial cell"). The table also gives a different fill-in id, CL:4047019. Neither id has been checked in OLS4 for this report.
+The table's name for CL:1100001 ("secretory progenitor cell") differs from CAP's ("secretory epithelial cell"). The table also gives a different fill-in id, CL:4047019. OLS4 (2026-11-17): CL:1100001 is *secretory epithelial cell* and CL:4047019 is *early enterocyte*, so neither the table's name nor its fill-in fits.
 
 On the parent "Transiently Amplifying Cells (TA)" row (markers MCM5, TOP2A, CCNA2, PCLAF, HELLS, PCNA, MKI67), RZ writes: "In some papers, TAs are further grouped to secretory TA (ATOH1, TFF3, CLCA1 + cycling markers), absorptive TA (NOTCH1 + cycling markers), cycling TA." AA replies: "I think TAs can be very hard to separate as there is a lot of overlap between cycling markers and most TAs captured tend to lean towards absorptive. It would be great to separate absorptive and secretory lineages, but from a practical point of view, not sure how well the integrated data will support this."
 
@@ -158,7 +158,7 @@ All of this places tissue kallikrein in goblet cells (human and rodent), mostly 
 - Every marker is higher in a goblet or tuft label than in this one. None separates Secretory Progenitors from Goblet Cells or Mature Goblet Cells.
 - The list describes a goblet-leaning secretory cell. It has no proliferation gene, although the CAP rationale says the cells show "clear proliferative markers". The parent TA row lists MCM5, TOP2A, CCNA2, PCLAF, HELLS, PCNA and MKI67. Adding one or two of these would match RZ's definition ("ATOH1, TFF3, CLCA1 + cycling markers"). Their levels in this label have not been checked.
 - CLCA1 is the weakest of the three canonical markers. Mouse papers tie it to mature, upper-crypt goblet cells.
-- The CL term is unclear. CAP gives CL:1100001 as "secretory epithelial cell"; the authors' table names the same id "secretory progenitor cell" and gives CL:4047019 as a fill-in. This needs an OLS4 check (step 2) before any mapping change.
+- The CL term is unclear. CAP gives CL:1100001 as "secretory epithelial cell"; the authors' table names the same id "secretory progenitor cell" and gives CL:4047019 as a fill-in. OLS4 shows CL:4047019 is *early enterocyte*, so it should not be used; no intestinal secretory progenitor term exists (NTR 071).
 
 ## Gaps
 
@@ -166,4 +166,4 @@ All of this places tissue kallikrein in goblet cells (human and rodent), mostly 
 - No human single-cell paper was found that names ATOH1 as a secretory progenitor marker. All direct ATOH1 evidence is from mouse.
 - The primary human study placing tissue kallikrein in goblet cells (cited by Stadnicki 2011) was not identified.
 - Cycling markers (MKI67, TOP2A, PCLAF) have not been measured in this label.
-- CL:1100001 and CL:4047019 have not been checked in OLS4 for this report.
+- Checked in OLS4 (2026-11-17): CL:1100001 is *secretory epithelial cell* (not "secretory progenitor cell"), and CL:4047019 is *early enterocyte*, an absorptive cell, so the authors' fill-in does not fit. No intestinal secretory progenitor term was found (2 searches); this is covered by NTR 071. See `cl_term_check.md`.

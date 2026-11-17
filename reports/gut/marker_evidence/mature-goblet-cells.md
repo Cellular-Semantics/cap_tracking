@@ -217,4 +217,4 @@ TFF1, the authors' marker, was not measured.
 - No human source was found for REG4 in goblet cells.
 - Yang et al. 2025 (FXYD3) was seen as abstract only.
 - Nyström et al. 2021 (intercrypt goblet cells) was not searched; it may name mature goblet markers.
-- The CL mapping (CL:0000160 vs CL:0019031) was not checked with OLS4.
+- CL mapping checked in OLS4 (2026-11-17): CL:0019031 *intestine goblet cell* is a subclass of CL:0000160 *goblet cell*, so the authors' term is the more specific correct one. See `cl_term_check.md`.

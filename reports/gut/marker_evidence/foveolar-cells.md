@@ -126,7 +126,48 @@ AGR2 is a general mucus-cell gene across the gut. No paper found names it as a f
 - TFF2 marks the gland-base, MUC6+ cells (mucous neck, Brunner's gland, INFLARE-like) more than foveolar cells. Its detection here (48%) may reflect mixing with those cells, or the metaplastic state.
 - AGR2 is detected in almost every epithelial label. It could be dropped from the marker list, or kept as a non-specific mucus-cell gene.
 - Oliver et al. 2024 name CEACAM7, CEACAM1, DUOX2 and LCN2 for the disease foveolar-like cells. These could be checked in this dataset.
-- Mapping note (step 2 not run): the CAP term is CL:0002179 *foveolar cell of stomach*, but these cells are metaplastic cells in ileum. The authors' own note asks to set UBERON to "epithelium of stomach", which conflicts with the ileal origin given in the CAP rationale. A mapping check is needed.
+- Mapping note: the CAP term is CL:0002179 *foveolar cell of stomach* (OLS4-checked; unchanged in CL v2026-11-13, which adds no intestinal foveolar term). See the section below: most cells in this label are not from ileum.
+
+## Update 2026-11-17: foveolar cells outside the stomach, and where these cells come from
+
+### Literature: foveolar-type cells in the ileum
+
+In normal tissue, foveolar cells are gastric. Outside the stomach, foveolar-type (MUC5AC+) epithelium is reported in two settings: metaplasia after chronic injury, mainly Crohn's disease of the ileum and peptic injury of the duodenum, and congenital heterotopia, for example in Meckel's diverticulum.
+
+1. **Kővári and Pai 2021**, "Upper Gastrointestinal Tract Involvement in Inflammatory Bowel Diseases: Histologic Clues and Pitfalls", *Adv Anat Pathol*. DOI 10.1097/PAP.0000000000000311, PMC8663524, PMID 34310370. Section "Histologic Features":
+   > "Foveolar metaplasia has long been documented in various forms of duodenitis, including peptic injury, while pseudopyloric metaplasia is used as a sign of chronic ileitis. However, recently it was recognized that foveolar metaplasia is not specific to the UGI tract, and both forms of gastric metaplasia may develop in ileal Crohn's disease."
+
+   Their primary source for the ileal claim (ref 81) was not matched in ASTA.
+2. **Oliver et al. 2024**, "Single-cell integration reveals metaplasia in inflammatory gut diseases", *Nature*. DOI 10.1038/s41586-024-07571-1, PMC11578898, PMID 39567783. Section "Epithelial metaplasia in gut disease":
+   > "In the healthy duodenum, we observed MUC6 + mucous gland neck (MGN) cells and MUC5AC + surface foveolar cells phenotypically resembling cells of the Brunner's glands … Disease cells annotated as MGN or surface foveolar populations were enriched in the ileum of patients with IBD … Owing to the low MUC5AC expression in scRNA-seq … we refer to this distinct population in disease as 'surface foveolar-like'."
+3. **Goldenring 2018**, "Pyloric metaplasia, pseudopyloric metaplasia, ulcer-associated cell lineage and spasmolytic polypeptide-expressing metaplasia: reparative lineages in the gastrointestinal mucosa", *J Pathol*. DOI 10.1002/path.5066, PMC6026529, PMID 29508389:
+   > "metaplastic glands which recapitulate the structure of mucous-secreting glands of the distal stomach with TFF2/Muc6-expressing mucous cells at the bases and TFF1/Muc5AC-expressing cells towards the lumen … Liber [2] noted the association of pyloric gland metaplasia in the ileum of over half of patients with regional enteritis."
+4. **Stancu et al. 2024**, "Adenocarcinoma of the ileum: literature insights on pyloric gland metaplasia", *Rom J Morphol Embryol*. DOI 10.47162/RJME.65.4.05, PMC11924899, PMID 39957020. Section "Discussions":
+   > "HGM is thought to be congenital in origin and histologically consists of gastric foveolar epithelium covering deeply situated gastric glands … in contrast, GM (sometimes referred to as acquired HGM) is a rather postnatal attainment and can be further subdivided in a foveolar type and a pyloric gland type."
+5. **Ramai et al. 2017**, "Pyloric Gland Metaplasia of the Ileocecal Valve: Clinicopathologic Correlates of Inflammatory Bowel Disease", *Cureus*. DOI 10.7759/cureus.1817, PMC5752219, PMID 29312838:
+   > "Pyloric metaplasia is typically observed at the site of the terminal ileum. This feature is seen in 2-27% of ileal biopsies in patients with chronically active Crohn's disease or patients with ileal pouch-anal anastomoses"
+
+   This is pyloric-gland type, the MUC6+ gland base, not the foveolar surface. It is relevant to the Brunners Gland Cells label.
+
+So yes, there is support for foveolar-type cells in the ileum, but only as metaplasia in disease (mainly Crohn's) or as heterotopia. Native foveolar cells are gastric.
+
+For the large bowel, the only reports found were case reports of gastric heterotopia, for example **Ko et al. 2013**, "Colonic Adenocarcinoma Arising from Gastric Heterotopia: A Case Study", *Korean J Pathol*. DOI 10.4132/KoreanJPathol.2013.47.3.289, PMC3701827, PMID 23837024:
+> "the cystically dilated glands and adenocarcinoma were CK7+/CK20-/ CDX2-/MUC5AC+/MUC2-whereas the adjacent colonic mucosa was CK7-/CK20+/CDX2+/MUC5AC-/MUC2+"
+
+No paper was found describing foveolar cells in normal caecum.
+
+### This dataset: where the 119 cells come from
+
+From the h5ad obs (`tissue`, `disease`, `donor_id`, `dataset_id`):
+
+| tissue | disease | donor | study | cells |
+|---|---|---|---|---|
+| caecum | normal | A38_432C (60-69, healthy, postmortem) | Elmentaite2020 | 115 |
+| ileum | Crohn disease | 148519 | Kong2023_v3 | 3 |
+| ascending colon | adenocarcinoma | D3_54M_Wang2020 | Wang2020 | 1 |
+
+- **97% of this label comes from one healthy adult caecum.** That contradicts the CAP rationale ("found in disease-adjacent tissue of the ileum"). Only 3 cells come from Crohn's ileum, the setting the literature supports.
+- **The literature found does not explain foveolar cells in a healthy caecum.** Possible explanations include a gastric-heterotopia focus, a sample-labelling problem, or cells that are not truly foveolar. This needs an annotation check (step 3) before any mapping or literature claim leaves this repo. That check could cover the donor's other labels and samples, and MUC5AC, TFF1 and gastric genes (e.g. GKN1, GKN2) in these 115 cells.
 
 ## Gaps
 

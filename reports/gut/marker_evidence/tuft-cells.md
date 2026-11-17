@@ -174,5 +174,5 @@ IRAG2 is the current HGNC symbol for LRMP. The evidence is under LRMP above. In 
 - No human text source found for LRMP/IRAG2 or SH2D6 in tuft cells. Human tuft single-cell papers (for example Huang et al. 2024, Tsukamoto et al. 2026) probably show them in figures, which ASTA does not index.
 - Xiong et al. 2022 (SH2D6, tuft-2) and the two CD24 sources cited by Buissant des Amorie 2025 were not checked at source.
 - Banerjee et al. 2019 is a preprint; I did not look for a published version.
-- The CL term mismatch (CL:0019032 vs CL:0002204) has not been checked with OLS4.
+- CL mapping checked in OLS4 (2026-11-17): CL:0019032 *intestinal tuft cell* is a subclass of CL:0002204 *tuft cell*, so the authors' term is the more specific correct one. See `cl_term_check.md`.
 - Markers that might separate Tuft Cells from Tuft Progenitors (for example, mature tuft-2 genes such as CHAT, or proliferation genes in progenitors) have not been checked in this dataset.

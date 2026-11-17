@@ -139,7 +139,7 @@ CFTR is the one marker in this list that the literature uses to split small-inte
 - OTOP2 is a canonical marker on CAP, but both the literature and this dataset say it is higher in colon BEST4+ cells. CFTR would be a better second canonical marker for the small-intestine subtype, paired with BEST4.
 - KLK15 has no literature support and is barely detected here (0.2%). It should be removed from the marker list.
 - The preprint names VSIG2, C10orf99, CA2 and HMGCS2 as colon BEST4+ markers. These could be added as negative markers on CAP. Their levels in this label have not been checked.
-- The authors' table maps this label to CL:4047051 *small intestine BEST4+ enterocyte*; CAP uses CL:4030026 *BEST4+ enterocyte*. The marker evidence (CFTR, small-intestine enrichment) fits the more specific term. The mapping was not checked with OLS4 here.
+- The authors' table maps this label to CL:4047051 *small intestine BEST4+ enterocyte*; CAP uses CL:4030026 *BEST4+ enterocyte*. The marker evidence (CFTR, small-intestine enrichment) fits the more specific term. OLS4 (2026-11-17) confirms CL:4047051 is a subclass of CL:4030026.
 
 ## Gaps
 
@@ -147,4 +147,4 @@ CFTR is the one marker in this list that the literature uses to split small-inte
 - Parikh 2019 and Elmentaite 2021 were not searched directly. Their BEST4+ cell marker lists are likely in figures.
 - KLK15: none found after 4 searches (the timed-out search was re-run). A source for it may sit in a figure or supplementary table of a single-cell atlas, which ASTA does not index.
 - VSIG2, C10orf99, CA2 and HMGCS2 detection in this label has not been measured.
-- The CL mapping (CL:4030026 vs CL:4047051) has not been checked with OLS4.
+- CL mapping checked in OLS4 (2026-11-17): CL:4047051 *small intestine BEST4+ enterocyte* is a subclass of CL:4030026 *BEST4+ enterocyte*, so the authors' term is the more specific correct one. See `cl_term_check.md`.
