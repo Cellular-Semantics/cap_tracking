@@ -4,7 +4,8 @@
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Mid Crypt Colonocytes", CAP label 951560, 5,431 cells
-- **CAP term:** CL:1000347 *colonocyte*
+- **CAP term:** CL:1000347 *colonocyte*. In CL v2026-11-13 this id is renamed *crypt top colonocyte*.
+- **Best term in CL v2026-11-13:** CL:0019042 *mid crypt colonocyte*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -145,6 +146,23 @@ Both papers place AQP8 at the surface. That matches the HGCA reviewers (JRT: "AQ
 - The CAP rationale names CA2, PIGR, MUC1 and MUC4, which are not in the marker list. These were not searched.
 - On CAP, AQP8 might be better described as "low" than as a positive marker. LEFTY1 and ADH1C are shared with Lower Crypt Colonocytes.
 - Li 2024 defines an "intermediate colonocytes" state by ATP5G1 and PCNP. That is the closest published state found for this label. Those genes are not on CAP and were not checked in this dataset.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0019042 *mid crypt colonocyte*
+- **Parents:** CL:0019036 *colonocyte*; CL:0019040 *intermediate enterocyte*
+- **Against CAP:** **Change needed.** The CAP id was renamed in this release and now means a different cell type. CAP's CL:1000347 was *colonocyte* and is now *crypt top colonocyte*. CL:0019042 is new in this release.
+- **Definition:** "A colonocyte located partway up the colonic crypt of Lieberkuhn, in which the apical microvilli and absorptive transporter expression characteristic of the mature state are partially but not fully developed."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** CEACAM5, ADH1C
+- **indirect:** LEFTY1
+- **none found:** SPINK5
+- **contradicts:** AQP8
 
 ## Gaps
 

@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "EEC Enterochromaffin (EC)", CAP label 951573, 956 cells
 - **CAP term:** CL:0000577 *type EC enteroendocrine cell*
+- **Best term in CL v2026-11-13:** CL:0000577 *type EC enteroendocrine cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -121,6 +122,21 @@ Two searches ("IGFBP3 enterochromaffin cells"; "IGFBP3 expressed in enteroendocr
 - TAC1 is a known EC gene, but it is detected in only 19% of this label and more in EEC N. It is a weak marker for this label in this dataset. It is canonical on CAP but not in the authors' table.
 - GULP1 and IGFBP3 come from the data. Both are most detected in this label. No paper found names either one for EC cells.
 - The CL term (CL:0000577 type EC enteroendocrine cell) fits the TPH1 evidence. The mapping was not checked further here.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0000577 *type EC enteroendocrine cell*
+- **Parents:** CL:0000164 *enteroendocrine cell*; CL:0000166 *chromaffin cell*; CL:0000458 *serotonin secreting cell*; CL:0000506 *enkephalin secreting cell*
+- **Against CAP:** No change. The CAP term is still the best match.
+- **Definition:** "A subtype of enteroendocrine cells found in the gastrointestinal mucosa, particularly in the glands of pyloric antrum; duodenum; and ileum. These cell type secretes serotonin and some neurotransmitters including enkephalins and substance P. Their secretory granules stain readily with silver (argentaffin stain)."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** TPH1, CHGA, TAC1
+- **none found:** GULP1, IGFBP3
 
 ## Gaps
 

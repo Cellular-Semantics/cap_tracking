@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Microfold Cells (M Cells)", CAP label 951571, 230 cells
 - **CAP term:** CL:0000682 *M cell of gut*
+- **Best term in CL v2026-11-13:** CL:0000682 *M cell of gut*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -203,6 +204,22 @@ Two searches (one combined with CCL23, one for MIA alone) found no paper linking
 - RANK should be written as TNFRSF11A on CAP. It is the RANKL receptor that M cells need, not an M cell marker.
 - ICAM2 is in the authors' table but not on CAP. Wang 2025 proposes it as a broader M-lineage marker. Its detection in this label has not been checked.
 - The CL term CL:0000682 *M cell of gut* fits the literature for these markers. This assumes the label is what it says it is.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0000682 *M cell of gut*
+- **Parents:** CL:0002563 *intestinal epithelial cell*
+- **Against CAP:** No change. The CAP term is still the best match.
+- **Definition:** "An absorptive cell of the gut epithelium that endocytoses microorganisms and intact macromolecules from the gut lumen and transports them to the subepithelial space where they are presented to antigen-presenting cells and lymphocytes."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** SPIB, GP2, TGM2, SOX8, TNFAIP2, CCL23
+- **indirect:** CCL20, RANK, CLU
+- **none found:** NOS2, REG3G, MIA
 
 ## Gaps
 

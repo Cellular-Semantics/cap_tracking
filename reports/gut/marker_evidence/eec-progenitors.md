@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "EEC Progenitors", CAP label 951568, 546 cells
 - **CAP term:** CL:4052006 *intestinal enteroendocrine progenitor*
+- **Best term in CL v2026-11-13:** CL:4052006 *intestinal enteroendocrine progenitor*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -93,6 +94,21 @@ No paper found in the ASTA index names a NEUROG3+ EEC progenitor cluster in adul
 - NEUROG3 is the textbook marker of EEC progenitors. It is the top logFC gene for this label and is rarely detected elsewhere. It is a good anchor for CL:4052006.
 - DLL1 is not in the authors' table and not in the CAP marker gene list, yet it is a canonical marker on CAP. In this dataset it is higher in Goblet Cells, Paneth Cells and Mature Goblet Cells. Consider dropping it from the canonical markers, or keeping it only with a note that it marks the wider secretory progenitor pool.
 - Mouse lineage tracing shows some NEUROG3+ cells become goblet or Paneth cells (Li 2020). So a NEUROG3+ cluster may hold some cells that are not yet committed to EEC fate.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:4052006 *intestinal enteroendocrine progenitor*
+- **Parents:** CL:0002563 *intestinal epithelial cell*; CL:0019043 *gut epithelial progenitor cell*
+- **Against CAP:** No change. The CAP term is still the best match.
+- **Definition:** "An epithelial cell that is part of the crypt of Lieberkuhn, originating from intestinal stem cells and giving rise to enteroendocrine cells (EECs). In mouse and human, this cell can be characterized by the expression of Neurog3, and has the ability to proliferate and differentiate into multiple EEC subtypes. Its proliferative potential contributes to crypt growth, distinguishing it from fully differentiated EECs."
+- **Genes named in the definition:** NEUROG3. Direct support (mouse, human organoids); 43% detected here against 6% in the next label.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** NEUROG3
+- **indirect:** DLL1
 
 ## Gaps
 

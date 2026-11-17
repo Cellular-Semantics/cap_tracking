@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Neutrophils", CAP label 951582, 251 cells
 - **CAP term:** CL:0000775 *neutrophil*
+- **Best term in CL v2026-11-13:** CL:0000775 *neutrophil*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -164,6 +165,21 @@ So S100A8 and S100A9 do not separate neutrophils from monocytes. The CAP rationa
 - The two CAP marker fields disagree. The canonical markers come from the authors' table. The marker genes (and the rationale) use a different, more generic set. Only G0S2 is in both the table and the CAP marker genes. S100A8 and S100A9 are in neither the table's markers nor its comment.
 - Two of the three canonical markers are weak. IFIT2 marks an interferon response. CCL3L1 is a chemokine shared with monocytes. Better-backed neutrophil genes in the authors' own table are HCAR3 and CXCR4 (markers) and CXCR2, FCGR3B and CMTM2 (comment, Garrido-Trigo quote). CXCR4 marks only one tissue state (Garrido-Trigo N2; Eshghi CXCR4hi).
 - We cannot say from this dataset whether the 251 cells are real neutrophils. They are excluded from DE and expression ranks. In an epithelial dataset they may be contaminants, doublets with epithelium, or monocytes, as the CAP rationale hints. S100A8 and S100A9 cannot rule out monocytes or inflamed epithelium.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0000775 *neutrophil*
+- **Parents:** CL:0000094 *granulocyte*
+- **Against CAP:** No change. The CAP term is still the best match.
+- **Definition:** "Any of the immature or mature forms of a granular leukocyte that in its mature form has a nucleus with three to five lobes connected by slender threads of chromatin, and cytoplasm containing fine inconspicuous granules and stainable by neutral dyes."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** PROK2, IFIT2, CXCR2, S100A8, S100A9
+- **indirect:** CCL3L1, G0S2
 
 ## Gaps
 

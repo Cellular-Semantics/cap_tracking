@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Foveolar Cells", CAP label 951581, 119 cells
 - **CAP term:** CL:0002179 *foveolar cell of stomach*
+- **Best term in CL v2026-11-13:** CL:0002179 *foveolar cell of stomach*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -168,6 +169,22 @@ From the h5ad obs (`tissue`, `disease`, `donor_id`, `dataset_id`):
 
 - **97% of this label comes from one healthy adult caecum.** That contradicts the CAP rationale ("found in disease-adjacent tissue of the ileum"). Only 3 cells come from Crohn's ileum, the setting the literature supports.
 - **The literature found does not explain foveolar cells in a healthy caecum.** Possible explanations include a gastric-heterotopia focus, a sample-labelling problem, or cells that are not truly foveolar. This needs an annotation check (step 3) before any mapping or literature claim leaves this repo. That check could cover the donor's other labels and samples, and MUC5AC, TFF1 and gastric genes (e.g. GKN1, GKN2) in these 115 cells.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0002179 *foveolar cell of stomach*
+- **Parents:** CL:0000075 *columnar/cuboidal epithelial cell*; CL:0002180 *mucous cell of stomach*
+- **Against CAP:** No new term in this release. The CAP term is kept for now, but it is in doubt (see the update section above). The term is stomach-specific, while 115 of the 119 cells come from caecum.
+- **Definition:** "A simple columnar cell that populates the entire luminal surface including the gastric pits. This cell types secrete mucus to form a thick protective, lubricant layer over the gastric wall."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** TFF1, MUC5AC
+- **indirect:** AGR2
+- **contradicts:** TFF2
 
 ## Gaps
 

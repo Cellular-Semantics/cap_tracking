@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Transiently Amplifying Cells (TA)", CAP label 951555, 18,299 cells
 - **CAP term:** CL:0000510 *paneth cell* (wrong: copied from Paneth Cells, see below)
+- **Best term in CL v2026-11-13:** CL:4047017 *transit amplifying cell of gut*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -120,7 +121,7 @@ Two searches found nothing tying HELLS to normal TA or crypt cells. The only gut
 - DE is vs-rest, from CAP's precomputed DE for this label (top 200 genes, ranked by logFC and by score).
 - Detection is the % of the label's cells with any expression.
 - Ranks are out of 27 labels; Neutrophils are excluded.
-- Only the CAP (Paneth) markers were measured. The authors' TA markers have not been checked in this dataset.
+- Only the CAP (Paneth) markers were measured here. The authors' TA markers were measured on 2026-11-17; see the update section below.
 
 | marker | rank by logFC | rank by score | % detected | rank by % | highest other label |
 |---|---|---|---|---|---|
@@ -148,7 +149,7 @@ CAP markers (copied from Paneth Cells):
 | ITLN2 | not listed | none for TA; Paneth marker (Zhao 2025) | not given | 2%; Paneth 90% | copy error; remove |
 | REG3A | not listed | none for TA; Paneth marker (Zhao 2025) | not given | 26%; Paneth 98% | copy error; remove |
 
-Authors' TA markers (not yet measured in this dataset):
+Authors' TA markers (measured on 2026-11-17; see the update section below):
 
 | marker | authors' table | literature | verdict |
 |---|---|---|---|
@@ -163,6 +164,87 @@ Authors' TA markers (not yet measured in this dataset):
 - The CAP term, markers and rationale for this label are a copy of Paneth Cells. They should be replaced. The authors' table points to CL:4047017 *transit amplifying cell of gut*.
 - Five of the authors' seven markers (MKI67, TOP2A, MCM5, PCNA, CCNA2) match the TA list in Wang et al. 2019, a human ileum, colon and rectum single-cell study.
 - All seven are general cell-cycle genes. They mark any cycling cell, including cycling stem cells (de Vries 2025). They do not mark TA identity on their own. Reviewer VG suggests OLFM4, LEFTY1 and PARD6B as TA markers apart from the cycling genes; these were not searched here.
+
+## Update 2026-11-17: what the markers and rationale should be
+
+The obs columns `hgca_celltype_v1--rationale`, `--marker_gene_evidence`, `--canonical_marker_genes` and the CL columns hold the same copied Paneth values as CAP for all 18,299 cells. So the data itself has no correct TA annotation to recover. The proposal below is built from the authors' Supplemental Table 2 (markers and reviewer comments), this dataset's DE against the rest, and per-label detection measured on 2026-11-17 (`cap expression`, 18 genes, all 270k cells; raw output `reports/gut/raw/markers_3546/expression/ta_candidates.json`). It is a draft for the authors, not a correction.
+
+### Detection of candidate markers
+
+Percent of cells with any detection. Rank is TA's place among 27 labels (Neutrophils excluded).
+
+| gene | TA | ISC | Enterocyte Prog. | Colonocyte Prog. | Secretory Prog. | rank | highest other label | DE rank (logFC / score) |
+|---|---|---|---|---|---|---|---|---|
+| MKI67 | 75.2 | 5.5 | 24.2 | 33.1 | 59.7 | 1 | Secretory Prog. 60 | 25 / 9 |
+| TOP2A | 72.0 | 4.5 | 18.4 | 26.6 | 57.5 | 1 | Secretory Prog. 57 | 5 / 14 |
+| UBE2C | 62.6 | 2.1 | 5.2 | 26.2 | 47.2 | 1 | Secretory Prog. 47 | 4 / 23 |
+| CCNA2 | 54.1 | 1.8 | 3.9 | 18.8 | 38.9 | 1 | Secretory Prog. 39 | 13 / 74 |
+| PCLAF | 73.2 | 7.9 | 34.6 | 35.8 | 51.7 | 1 | Secretory Prog. 52 | 69 / 17 |
+| HELLS | 54.7 | 15.1 | 51.1 | 42.7 | 48.2 | 1 | M cells 53 | 186 / 171 |
+| PCNA | 69.4 | 35.9 | 69.8 | 65.6 | 63.3 | 2 | Enterocyte Prog. 70 | – / 161 |
+| MCM5 | 43.7 | 16.1 | 49.6 | 41.8 | 39.6 | 2 | Enterocyte Prog. 50 | – / – |
+| OLFM4 | 93.8 | 90.0 | 99.1 | 77.2 | 67.4 | 2 | Enterocyte Prog. 99 | 81 / 11 |
+| STMN1 | 89.9 | 53.4 | 68.2 | 62.0 | 85.0 | 1 | EEC Prog. 89 | 70 / 5 |
+| HMGB2 | 94.1 | 49.7 | 66.4 | 75.3 | 83.3 | 1 | Secretory Prog. 83 | 66 / 1 |
+| LGR5 | 19.1 | 66.4 | 24.2 | 18.0 | 12.6 | 6 | ISC 66 | – / – |
+| SMOC2 | 5.2 | 51.9 | 4.8 | 16.8 | 5.9 | 9 | Paneth 67 | – / – |
+| ASCL2 | 31.1 | 75.7 | 42.9 | 27.3 | 26.2 | 8 | ISC 76 | – / – |
+| ATOH1 | 2.5 | 1.8 | 1.4 | 3.2 | 39.7 | 11 | Mature Goblet 58 | – / – |
+| LEFTY1 | 10.9 | 32.7 | 7.8 | 84.1 | 8.5 | 10 | Colonocyte Prog. 84 | – / – |
+| PARD6B | 25.3 | 23.7 | 25.2 | 30.4 | 25.7 | 14 | Brunners 39 | – / – |
+| NOTCH1 | 35.6 | 39.0 | 32.3 | 47.9 | 31.6 | 3 | Colonocyte Prog. 48 | – / – |
+
+UBE2C's DE rank by logFC is 4. STMN1 and HMGB2 lead the score ranking.
+
+### What the data support
+
+- **Mitotic genes separate TA best.** MKI67, TOP2A, UBE2C and CCNA2 are each detected most in TA, at 54-75%. ISC detects them in 2-6% of cells, and the progenitor labels in 4-35%. Secretory Progenitors come closest (39-60%).
+- **Three of the authors' seven markers are weak.** PCNA and MCM5 are detected more in Enterocyte Progenitors, and are in about 40-50% of many labels. HELLS is detected in about half the cells of most crypt labels, ranks 186 by logFC, and has no TA literature (see above).
+- **VG's "TA" genes do not mark this label.** OLFM4 is in 94% of TA cells, but also in 90-99% of ISC and Enterocyte Progenitors. LEFTY1 (11%) and PARD6B (25%) are low and not specific.
+- **Negative markers separate TA from neighbours.** LGR5 (19% against 66% in ISC) and SMOC2 (5% against 52%) separate TA from ISC. ATOH1 (2.5% against 40% in Secretory Progenitors) separates it from the secretory branch.
+- **Secretory Progenitors are clearly cycling** (MKI67 60%, TOP2A 57%). That fits the "remaining proliferative" clause in the new CL:0019044 definition, even though their CAP marker list has no cycling gene.
+
+### Composition, from obs
+
+- **Tissue:** 85% ileum (15,517 cells), 13% colorectum. Normal 61%, Crohn's disease 36%.
+- **Earlier HGCA labels (`hgca_celltype_v0`):** TA 10,243; Cycling TA 3,269; Absorptive TA 2,338; Enterocytes Early 1,554; Colonocytes 715; Secretory TA 180.
+- **Most cycling cells are not in this label.** Of 10,579 v0 "Cycling TA" cells, 6,840 went to Enterocyte Progenitors and 3,269 to TA.
+- **Half the cells were stem cells in their source study.** 8,875 TA cells (48.5%) carry a stem-cell `author_cell_type`, mainly from Krzak 2023 (5,858) and Kong 2023 (2,824). Many of these may be cycling stem cells; this needs an annotation check (step 3) against ISC.
+
+### Proposed annotation for the authors
+
+**Sent 2026-11-17 (CAP feedback, by the curator):** the mapping to CL:4047017, and a comment that the markers and rationale were copied from Paneth Cells. The marker list and rationale below were not sent; they are kept here in case the authors ask.
+
+| field | proposal |
+|---|---|
+| CL term | CL:4047017 *transit amplifying cell of gut* (the authors' own fill-in) |
+| canonical markers | MKI67, TOP2A, UBE2C |
+| marker genes | MKI67, TOP2A, UBE2C, CCNA2, PCLAF, OLFM4 |
+| negative markers | LGR5, SMOC2, ATOH1 |
+| rationale (draft) | "Proliferating crypt epithelial cells, mostly from ileum, sitting between stem cells and the absorptive and secretory progenitors. They have the highest cell-cycle gene expression in the epithelium (MKI67, TOP2A, UBE2C, CCNA2, PCLAF) and keep OLFM4, but have lower LGR5 and SMOC2 than ISC and lack ATOH1, unlike secretory progenitors. Cycling genes alone do not separate them from Secretory or Enterocyte Progenitors, which also cycle." |
+| rationale DOI | 10.1084/jem.20191130 (Wang et al. 2019, human TA markers MKI67, TOP2A, MCM5, PCNA, CCNA2) |
+
+Keeping PCNA, MCM5 or HELLS is the authors' call. They are true cell-cycle genes, but they do not point to TA in this dataset. UBE2C was not in the literature search above; its support here is from data only.
+
+The v0 cross-tab inside the TA label (`--group-by hgca_celltype_v0`) returned no sub-label values from CAP, so detection per v0 sub-label was not measured.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:4047017 *transit amplifying cell of gut*
+- **Parents:** CL:0002563 *intestinal epithelial cell*; CL:0009010 *transit amplifying cell*
+- **Against CAP:** **Change needed.** The CAP term was copied from Paneth Cells in error; this is the authors' own term.
+- **Definition:** "A transit amplifying cell of the gut epithelium, located in the wall of the intestinal crypt, just above intestinal stem cells from which they derive. These are rapidly dividing cells, capable of multiple rounds of division before differentiating into the various cell types of the gut epithelium (enterocyte, goblet, eneterodendocrine, paneth cells)."
+- **Genes named in the definition:** None. The definition says these are rapidly dividing cells, which fits the authors' cycling markers (MKI67, TOP2A, MCM5, PCNA, CCNA2, PCLAF, HELLS) rather than the copied Paneth markers.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** MKI67, TOP2A, MCM5, PCNA, CCNA2
+- **indirect:** PLA2G2A, PCLAF
+- **none found:** DEFA5, DEFA6, PRSS2, ITLN2, REG3A, HELLS
+- **contradicts:** LYZ
+- The CAP markers (DEFA5, LYZ, PLA2G2A, DEFA6, PRSS2, ITLN2, REG3A) are the copied Paneth set. The markers to attach to CL:4047017 are the authors' cycling genes.
 
 ## Gaps
 

@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Secretory Progenitors", CAP label 951565, 4,875 cells
 - **CAP term:** CL:1100001 *secretory epithelial cell*
+- **Best term in CL v2026-11-13:** CL:0019044 *gut secretory progenitor cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -159,6 +160,23 @@ All of this places tissue kallikrein in goblet cells (human and rodent), mostly 
 - The list describes a goblet-leaning secretory cell. It has no proliferation gene, although the CAP rationale says the cells show "clear proliferative markers". The parent TA row lists MCM5, TOP2A, CCNA2, PCLAF, HELLS, PCNA and MKI67. Adding one or two of these would match RZ's definition ("ATOH1, TFF3, CLCA1 + cycling markers"). Their levels in this label have not been checked.
 - CLCA1 is the weakest of the three canonical markers. Mouse papers tie it to mature, upper-crypt goblet cells.
 - The CL term is unclear. CAP gives CL:1100001 as "secretory epithelial cell"; the authors' table names the same id "secretory progenitor cell" and gives CL:4047019 as a fill-in. OLS4 shows CL:4047019 is *early enterocyte*, so it should not be used; no intestinal secretory progenitor term exists (NTR 071).
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0019044 *gut secretory progenitor cell*
+- **Parents:** CL:0019043 *gut epithelial progenitor cell*
+- **Against CAP:** Change. A more specific term fits the label. CAP's CL:1100001 *secretory epithelial cell* is a broad grouping term. CL:0019044 is new in this release.
+- **Definition:** "A gut epithelial progenitor cell that is committed to the secretory lineage rather than the absorptive lineage, giving rise to goblet, Paneth and enteroendocrine cells, and remaining proliferative. Commitment is driven by the transcription factor ATOH1, which specifies secretory over absorptive fate from the crypt progenitor pool (Lin et al., 2022). In mouse, these cells are marked by strong upregulation of the Notch ligand DLL1 in immediate stem cell daughters (van Es et al., 2012); in human, they express ATOH1 together with early secretory markers including TFF3, CLCA1, KLK1, HEPACAM2, ANXA13 and PHLDA2, and overlap transcriptionally with the transit-amplifying compartment and with nascent goblet cells."
+- **Genes named in the definition:** ATOH1, TFF3, CLCA1, KLK1, HEPACAM2, ANXA13 and PHLDA2 in human, and DLL1 in mouse. The seven human genes are exactly the seven CAP markers, and the definition cites the HGCA project on CAP (doi:10.57772/cap.lr1qubc8lvq53byicflpmnedecs2.1030). This report found weak support for them: ATOH1 has direct support from mouse only; TFF3 and KLK1 have indirect support only; CLCA1 is contradicted (mouse papers place it in mature goblet cells); HEPACAM2, ANXA13 and PHLDA2 have none. In this dataset every one of the seven is higher in a goblet or tuft label. The definition also says the cells remain proliferative, but no cycling gene is in the list. The definition's human marker sentence may need revising.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** ATOH1
+- **indirect:** TFF3, KLK1
+- **none found:** HEPACAM2, ANXA13, PHLDA2
+- **contradicts:** CLCA1
 
 ## Gaps
 

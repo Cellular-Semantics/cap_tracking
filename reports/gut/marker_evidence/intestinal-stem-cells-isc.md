@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Intestinal Stem Cells (ISC)", CAP label 951566, 9,717 cells
 - **CAP term:** CL:0002250 *intestinal crypt stem cell*
+- **Best term in CL v2026-11-13:** CL:0002250 *intestinal crypt stem cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -149,6 +150,22 @@ Two searches found no paper naming RGMB as a marker of, or expressed in, intesti
 - CLDN3 and TSPAN8 are broad epithelial genes. They are near-universal across the 27 labels, and no paper ties them to stem cells. Reviewer VG flagged both. They could be removed from the CAP marker list.
 - RGMB has strong DE here but no literature found. It should be kept only as a data-derived marker, and labelled as such.
 - The CAP term CL:0002250 *intestinal crypt stem cell*, with the synonym "crypt base columnar cell", fits the canonical markers. The mapping was not re-checked with OLS4 in this step.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0002250 *intestinal crypt stem cell*
+- **Parents:** CL:0000048 *multi fate stem cell*; CL:0002563 *intestinal epithelial cell*
+- **Against CAP:** No change. The CAP term is still the best match.
+- **Definition:** "A stem cell located in epithelium the based of the crypt of Lieberkuhn. Division of these cells serve both to maintain the stem cell population and produce the transit amplifying cells that are all precursors of all cell types that populate the intestinal epithelium."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** LGR5, ASCL2, SMOC2, OLFM4
+- **none found:** RGMB, TSPAN8
+- **contradicts:** CLDN3
 
 ## Gaps
 

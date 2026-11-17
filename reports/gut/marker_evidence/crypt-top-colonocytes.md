@@ -4,7 +4,8 @@
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Crypt Top Colonocytes", CAP label 951559, 18,075 cells
-- **CAP term:** CL:1000347 *colonocyte*
+- **CAP term:** CL:1000347 *colonocyte*. In CL v2026-11-13 this id is renamed *crypt top colonocyte*.
+- **Best term in CL v2026-11-13:** CL:1000347 *crypt top colonocyte*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -173,6 +174,21 @@ No paper was found naming TFF1 as a colonocyte marker. Two searches were run.
 - TFF1 looks misplaced. The paper the authors cite for it puts TFF1 in mature goblet cells at the crypt top, and in this dataset TFF1 is far higher in Mature Goblet Cells (90%) than here (27%). It could be dropped from this label's markers, or kept with a note that it marks crypt-top position, not colonocyte identity.
 - The CL note on Supplemental Table 2 says DUOX2 was added, but DUOX2 is in neither the table nor CAP. DUOX2 was not checked here.
 - The mapping to CL:1000347 *colonocyte* was not assessed here; the authors chose it on purpose ("late colonocytes are what the CL term colonocyte is refering to").
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:1000347 *crypt top colonocyte*
+- **Parents:** CL:0000584 *mature enterocyte*; CL:0019036 *colonocyte*
+- **Against CAP:** No change. The CAP id was renamed in this release and now matches the label exactly. CL:1000347 was *colonocyte*.
+- **Definition:** "A mature, surface colonocyte at the top of the crypt of Lieberkuhn. This cell is responsible for the absorption, transport, and metabolization of short-chain fatty acids (SCFAs) produced by gut bacteria, as well as the transport and absorption of water and electrolytes."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** AQP8, FABP1, SLC26A3, CEACAM7, GUCA2A
+- **indirect:** CEACAM5, TFF1
 
 ## Gaps
 

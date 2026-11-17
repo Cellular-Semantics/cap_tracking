@@ -4,7 +4,8 @@
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Colonocyte Progenitors", CAP label 951557, 13,609 cells
-- **CAP term:** CL:4047018 *early colonocyte*
+- **CAP term:** CL:4047018 *early colonocyte*. In CL v2026-11-13 this id is renamed *lower crypt colonocyte*.
+- **Best term in CL v2026-11-13:** CL:0019039 *colonocyte progenitor cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -94,6 +95,21 @@ The preprint's main text never mentions "colonocyte progenitors", NOTCH1 or EDN1
 - Neither separates this label from Intestinal Stem Cells (ISC). EDN1 is also detected in BEST4 Enterocytes and Crypt Top Colonocytes at similar rates.
 - The CAP rationale defines the label partly by "some residual cycling" and the absence of AQP8. Neither is captured in the marker fields. AQP8 could be added as a negative marker on CAP.
 - The CAP rationale says there is no CL term for colonocyte progenitors, so the label maps to CL:4047018 *early colonocyte*. Lower Crypt Colonocytes maps to the same term. If a progenitor term is wanted, NOTCH1 has mouse support; EDN1 would need better evidence.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0019039 *colonocyte progenitor cell*
+- **Parents:** CL:0019037 *enterocyte progenitor cell*
+- **Against CAP:** **Change needed.** The CAP id was renamed in this release and now means a different cell type. CAP's CL:4047018 was *early colonocyte* and is now *lower crypt colonocyte*. CL:0019039 is new in this release.
+- **Definition:** "An enterocyte progenitor cell that is part of the epithelium of the colon."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** NOTCH1
+- **indirect:** EDN1
 
 ## Gaps
 

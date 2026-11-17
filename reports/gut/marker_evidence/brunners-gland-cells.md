@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Brunners Gland Cells", CAP label 951580, 247 cells
 - **CAP term:** CL:1001589 *duodenum secretory cell*
+- **Best term in CL v2026-11-13:** CL:1001589 *duodenum secretory cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -148,6 +149,21 @@ From the h5ad obs, the 247 cells are mostly not from ileum, despite the CAP rati
 - **Pyloric-gland (MUC6+) metaplasia** is documented in Crohn's ileum (Ramai et al. 2017, DOI 10.7759/cureus.1817; Goldenring 2018, DOI 10.1002/path.5066). That supports only the 5 ileal cells.
 
 The label needs an annotation check (step 3) before its mapping is reviewed.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:1001589 *duodenum secretory cell*
+- **Parents:** CL:1001598 *small intestine secretory cell*
+- **Against CAP:** No new term in this release. The CAP term is kept for now, but it is in doubt (see the update section above). The term names the duodenum, while most of the 247 cells come from colon and caecum.
+- **Definition:** "Glandular cell of duodenal epithelium. Example: Enterocytes, Goblet cells, enteroendocrine cells; Paneth cells; M cells; Brunner's gland cell."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** MUC6, PGC, TFF2, AQP5
+- **none found:** HDAC9
 
 ## Gaps
 

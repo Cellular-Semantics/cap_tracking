@@ -4,7 +4,8 @@
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Mid Villus Enterocytes", CAP label 951574, 30,619 cells
-- **CAP term:** CL:0000584 *enterocyte*
+- **CAP term:** CL:0000584 *enterocyte*. In CL v2026-11-13 this id is renamed *mature enterocyte*.
+- **Best term in CL v2026-11-13:** CL:0019041 *mid villus enterocyte*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -133,6 +134,21 @@ No paper in the ASTA index was found naming APOC3 as a marker of mid-villus ente
 - So the label is defined by position on a gradient, as the CAP rationale says ("middle of the enterocyte maturation trajectory"), not by any one marker. That fits mid-villus zonation in Moor et al. 2018, which is the best citation for the concept but not for these genes.
 - The CAP rationale says "partway up the crypt". For a villus enterocyte this should probably read "partway up the villus".
 - The CAP term, CL:0000584 *enterocyte*, matches the authors' parent row. No more specific term was checked here.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0019041 *mid villus enterocyte*
+- **Parents:** CL:0019040 *intermediate enterocyte*; CL:1000335 *enterocyte of epithelium of intestinal villus*
+- **Against CAP:** Change. A more specific term fits the label. CAP's CL:0000584 is now *mature enterocyte*. CL:0019041 is new in this release.
+- **Definition:** "An enterocyte located partway up the intestinal villus, in which the apical microvilli and absorptive transporter expression characteristic of the mature state are partially but not fully developed."
+- **Genes named in the definition:** None. The definition rests on position and partial maturity. This report found no marker specific to mid villus: APOA1 and APOC3 are higher in Villus Tip Enterocytes.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** APOA1, ANPEP
+- **indirect:** APOC3, ALDOB
 
 ## Gaps
 

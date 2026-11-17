@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "EEC S", CAP label 951579, 177 cells
 - **CAP term:** CL:0002281 *type S enteroendocrine cell*
+- **Best term in CL v2026-11-13:** CL:0002281 *type S enteroendocrine cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -117,6 +118,22 @@ In this dataset SLC5A1 is detected in 74% of EEC S cells, but in 81-96% of villu
 - GIPR and SLC5A1 are on CAP as canonical markers but not in the authors' table. No paper supports either as an S-cell marker. Both are higher in other labels in this dataset.
 - This label has 177 cells. Whether it is a real cell type or SCT-high cells from other EEC groups needs the annotation check (step 3): compare it with EEC N, EC and EEC L, and check regional source (duodenum vs ileum vs colon) in obs.
 - The CAP term CL:0002281 *type S enteroendocrine cell* matches the label name. The authors' fill-in, CL:0000164 *enteroendocrine cell*, may be the safer mapping if this is not a distinct type. Neither term id has been re-checked in OLS4 here.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0002281 *type S enteroendocrine cell*
+- **Parents:** CL:0000167 *peptide hormone secreting cell*; CL:0000458 *serotonin secreting cell*; CL:0009006 *enteroendocrine cell of small intestine*
+- **Against CAP:** No change. The CAP term is still the best match. **The definition was rewritten in this release.** It now says S cells are "not a single transcriptomically distinct type" but a secretin-expressing state of several mature EEC types. That agrees with this report's literature finding. The label can keep the term, but the definition implies these 177 cells are SCT-high cells from several EEC types rather than a type of their own, which the step 3 check would test.
+- **Definition:** "Any intestinal enteroendocrine cell that expresses secretin (sct). This is not a single transcriptomically distinct type, but rather a state exhibited by multiple transcriptomically distinct types of intestinal enteroendocrine cell when they mature."
+- **Genes named in the definition:** SCT. Expressed across most mature EEC types in the literature, and higher in EEC N (98%) than in this label (71%), which fits the new definition.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **indirect:** SLC5A1
+- **none found:** GIPR
+- **contradicts:** SCT
 
 ## Gaps
 

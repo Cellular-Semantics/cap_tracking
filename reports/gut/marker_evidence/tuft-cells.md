@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Tuft Cells", CAP label 951564, 2,993 cells
 - **CAP term:** CL:0002204 *tuft cell*
+- **Best term in CL v2026-11-13:** CL:0019032 *mature intestinal tuft cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -168,6 +169,21 @@ IRAG2 is the current HGNC symbol for LRMP. The evidence is under LRMP above. In 
 - No marker separates Tuft Cells from Tuft Progenitors well. All four top genes are detected in 59-91% of Tuft Progenitors. The literature says POU2F3 is on in "early tuft cells in intestinal crypts" and CD24 in tuft precursors, so this is expected.
 - SOX4, CD24 and SPIB are weak markers here. Each is higher in at least three other labels.
 - The authors' Supplemental Table 2 maps this label to CL:0019032 *intestinal tuft cell*. CAP uses the broader CL:0002204 *tuft cell*. This should be checked at step 2 (mapping check), with OLS4.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0019032 *mature intestinal tuft cell*
+- **Parents:** CL:0019046 *intestinal tuft cell*
+- **Against CAP:** Change. A more specific term fits the label. CAP's CL:0002204 *tuft cell* is not gut-specific. CL:0019032 existed as *intestinal tuft cell* and was renamed *mature intestinal tuft cell* in this release.
+- **Definition:** "An intestinal tuft cell that is no longer proliferative and has developed a mature chemosensory apparatus, including a fully formed apical tuft and lateral cytospinules connecting to neighbouring cells. This cell senses luminal stimuli via taste receptors and succinate signalling, initiating type 2 immune responses through the secretion of interleukin-25 while modulating epithelial regeneration through prostaglandin synthesis. It expresses doublecortin-like kinase 1 (DCLK1) in mice (Hendel et al., 2022), and KIT proto-oncogene in humans (Huang et al., 2024). In human, this cell expresses the mature tuft markers TRPM5 and LRMP."
+- **Genes named in the definition:** TRPM5 and LRMP (human), KIT (human) and DCLK1 (mouse). This report found direct support for TRPM5 and LRMP (IRAG2), and both are detected most in this label. They are also detected in Tuft Progenitors (TRPM5 70.4%, IRAG2 89.5%), so they do not mark the mature state alone. KIT and DCLK1 were not checked.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** POU2F3, TRPM5, LRMP, SOX4, CD24, SPIB, IRAG2
+- **indirect:** SH2D6
 
 ## Gaps
 

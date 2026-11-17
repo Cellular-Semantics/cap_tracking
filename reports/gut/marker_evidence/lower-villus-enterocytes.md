@@ -4,7 +4,8 @@
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Lower Villus Enterocytes", CAP label 951577, 18,149 cells
-- **CAP term:** CL:4047019 *early enterocyte*
+- **CAP term:** CL:4047019 *early enterocyte*. In CL v2026-11-13 this id is renamed *lower villus enterocyte*.
+- **Best term in CL v2026-11-13:** CL:4047019 *lower villus enterocyte*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -117,6 +118,21 @@ Several papers that score enterocyte position use the villus-zonation landmark g
 - In this dataset all four are detected in more cells of Mid Villus and Villus Tip Enterocytes than of this label. They mark the enterocyte lineage, not this position.
 - The CAP rationale says position on the villus axis is what defines the label, and that the "mature apolipoprotein program isn't there yet". That is a definition by absence. APOA4 at the villus tip (Gomez-Martinez 2022) could be a candidate negative marker, and DMBT1 (upper crypt and lower villus in the same paper) a candidate positive one. Neither has been checked in this dataset.
 - The authors' only comment asks for a clear difference from TA cells. None of the four markers addresses that; the TA markers listed (MKI67, TOP2A etc.) could be added as negative markers.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:4047019 *lower villus enterocyte*
+- **Parents:** CL:0019034 *immature enterocyte*; CL:1000335 *enterocyte of epithelium of intestinal villus*
+- **Against CAP:** No change. The CAP id was renamed in this release and now matches the label exactly. CL:4047019 was *early enterocyte*.
+- **Definition:** "An enterocyte located in the lower part of the intestinal villus, which has withdrawn from the cell cycle but has not yet acquired the apical microvilli and absorptive transporter expression characteristic of the mature state."
+- **Genes named in the definition:** None. The definition says the cell "has withdrawn from the cell cycle" and lacks mature transporter expression, which a negative or low marker could capture.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** ANPEP, PRAP1, FABP1
+- **indirect:** ALDOB
 
 ## Gaps
 

@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Enteroendocrine Cells (EEC)", CAP label 951570, 195 cells
 - **CAP term:** CL:0000164 *enteroendocrine cell*
+- **Best term in CL v2026-11-13:** CL:0000164 *enteroendocrine cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -165,6 +166,21 @@ The HGCA preprint itself uses CA2 as a colonic BEST4 marker (see above).
 - FXYD3 is detected almost everywhere in the epithelium. It does not mark EECs.
 - The CL mapping (CL:0000164 enteroendocrine cell) fits a broad, unresolved EEC group. Taking the annotation at face value, no change is suggested.
 - JC's comment on the authors' table notes that ghrelin/motilin (X/M) cells are missing as a subtype. Some of this label's cells may be those cells. That was not checked here.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0000164 *enteroendocrine cell*
+- **Parents:** CL:0000163 *endocrine cell*; CL:1100001 *secretory epithelial cell*
+- **Against CAP:** No change. The CAP term is still the best match.
+- **Definition:** "An endocrine cell that is located in the epithelium of the gastrointestinal tract or in the pancreas."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** CHGA, CHGB, NEUROD1, PCSK1N, CPE, SCG5
+- **none found:** FXYD3, CA2, SLC26A2, SLC4A4
 
 ## Gaps
 

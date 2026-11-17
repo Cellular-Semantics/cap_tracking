@@ -4,7 +4,8 @@
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Villus Tip Enterocytes", CAP label 951572, 62,858 cells
-- **CAP term:** CL:0000584 *enterocyte*
+- **CAP term:** CL:0000584 *enterocyte*. In CL v2026-11-13 this id is renamed *mature enterocyte*.
+- **Best term in CL v2026-11-13:** CL:1000334 *villus tip enterocyte*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -151,6 +152,21 @@ These were not in the search plan. They are noted as leads only.
 - The papers that do define the villus tip name other genes: APOA4 (human ISH, Gomez-Martinez 2022), AQP10 (human, Barkai 2026), and ADA, NT5E, KLF4 in mouse. These could be checked in this dataset as better tip markers.
 - DUOX2 should probably be dropped. It is barely detected here, and both the authors and the literature tie it to inflammation.
 - The mapping to CL:0000584 *enterocyte* was taken at face value; this report does not test it.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:1000334 *villus tip enterocyte*
+- **Parents:** CL:0000584 *mature enterocyte*; CL:0002254 *epithelial cell of small intestine*; CL:1000335 *enterocyte of epithelium of intestinal villus*
+- **Against CAP:** Change. A more specific term fits the label. CAP's CL:0000584 is now *mature enterocyte*, which is still true but less specific. CL:1000334 was renamed *villus tip enterocyte* in this release, but its definition was not updated and still describes any small-intestine enterocyte.
+- **Definition:** "An enterocyte that is part of the epithelium of small intestine."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** APOA1, APOB, GUCA2A, DUOX2
+- **indirect:** APOC3, CDHR5
 
 ## Gaps
 

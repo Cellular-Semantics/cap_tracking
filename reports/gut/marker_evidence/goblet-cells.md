@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Goblet Cells", CAP label 951558, 20,309 cells
 - **CAP term:** CL:0000160 *goblet cell*
+- **Best term in CL v2026-11-13:** CL:0019031 *intestine goblet cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -173,6 +174,21 @@ In this dataset, Mature Goblet Cells detect MUC2, TFF3, SPINK4, CLCA1 and REG4 m
 - In this dataset, Mature Goblet Cells detect MUC2, SPINK4, CLCA1 and REG4 more often than Goblet Cells do. Only ITLN1 is more frequent in Goblet Cells. So this label looks like the less mature goblet state, but that is inferred from detection rates, not stated by the authors.
 - The rationale names MUC2, TFF3 and REG4. REG4 is the weakest of these: in healthy human colon it is reported in enteroendocrine cells, and in this dataset it is detected in more EEC EC cells than Goblet Cells.
 - Mapping (not re-checked here): CAP uses CL:0000160 *goblet cell*; the authors' table gives CL:0019031 *intestine goblet cell*. A step 2 mapping check should look at this.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0019031 *intestine goblet cell*
+- **Parents:** CL:0000160 *goblet cell*; CL:0002563 *intestinal epithelial cell*
+- **Against CAP:** Change. A more specific term fits the label. CAP's CL:0000160 *goblet cell* is not gut-specific. CL:0019031 is not new; the release adds no immature or mature goblet terms, so this label and Mature Goblet Cells map to the same term.
+- **Definition:** "Goblet cells reside throughout the length of the small and large intestine and are responsible for the production and maintenance of the protective mucus blanket by synthesizing and secreting high-molecular-weight glycoproteins known as mucins. Human intestinal goblet cells secrete the MUC2 mucin, as well as a number of typical mucus components: CLCA1, FCGBP, AGR2, ZG16, and TFF3."
+- **Genes named in the definition:** MUC2, CLCA1, FCGBP, AGR2, ZG16 and TFF3. This report found direct support for MUC2, TFF3 and CLCA1 as goblet markers. TFF3 is detected in at least half the cells of 25 of 27 labels. FCGBP, AGR2 and ZG16 were not checked.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** MUC2, TFF3, SPINK4, CLCA1, ITLN1
+- **indirect:** REG4, FXYD3
 
 ## Gaps
 

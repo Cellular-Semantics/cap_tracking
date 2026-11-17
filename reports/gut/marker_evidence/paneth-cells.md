@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Paneth Cells", CAP label 951578, 468 cells
 - **CAP term:** CL:0000510 *paneth cell*
+- **Best term in CL v2026-11-13:** CL:0000510 *paneth cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -164,6 +165,20 @@ The preprint's main text has no sentence that mentions "Paneth cells" or any of 
 - DEFA5, DEFA6 and REG3A are also seen in 30-42% of Secretory Progenitors. This fits reports of these genes in human stem cells (Wang 2023 reply to reviewers).
 - PLA2G2A is shared with colonocytes. In the colon, Paneth cells are rare and mostly metaplastic (Oliver 2024; Nonnecke 2022). If this label holds colon cells, they may be metaplastic Paneth cells; region of origin has not been checked.
 - The CAP rationale calls these cells "even rarer than tuft cells". This was not checked.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0000510 *paneth cell*
+- **Parents:** CL:0000150 *glandular secretory epithelial cell*; CL:0000323 *lysozyme secreting cell*; CL:0002563 *intestinal epithelial cell*
+- **Against CAP:** No change. The CAP term is still the best match.
+- **Definition:** "An epithelial cell found in the basal part of the intestinal glands (crypts of Lieberkuhn) including the appendix. Paneth cells synthesize and secrete lysozyme and cryptdins. Numerous in the deeper parts of the intestinal crypts, particularly in the duodenum, rich in zinc, contain large acidophilic granules, with irregular apical microvilli and prominent membrane-bound vacuoles containing matrix."
+- **Genes named in the definition:** Lysozyme (LYZ), named as a product. LYZ is supported but is not unique to Paneth cells; in this dataset it is high in M cells and Brunners Gland Cells.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** DEFA5, LYZ, PLA2G2A, DEFA6, PRSS2, ITLN2, REG3A
 
 ## Gaps
 

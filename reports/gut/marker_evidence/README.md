@@ -11,7 +11,7 @@ Each report checks the curated CAP markers against four sources:
 
 Lower Crypt Colonocytes was written by hand and used as the template. The other 27 were written by subagents, one per label.
 
-Per-marker verdicts for all labels are in [`marker_evidence_summary.tsv`](marker_evidence_summary.tsv).
+Per-marker verdicts for all labels are in [`marker_evidence_summary.tsv`](marker_evidence_summary.tsv). Its `best_term_cl_v2026_11_13` column gives each label's best term in CL v2026-11-13.
 
 ## Literature verdicts
 
@@ -34,7 +34,7 @@ Across all 28 labels (158 marker checks): 94 direct, 28 indirect, 27 none found,
 | [Intestinal Stem Cells (ISC)](intestinal-stem-cells-isc.md) | 7 | 4 | 0 | 2 | 1 | The canonical markers LGR5, ASCL2 and SMOC2 are well supported in the literature and in this dataset; LGR5 and ASCL2 are most detected in this label. OLFM4 is a cited stem cell marker but is higher in Enterocyte Progenitors and TA cells here, as reviewer VG noted. CLDN3 and TSPAN8 are broad epithelial genes with no stem cell literature (one paper places CLDN3 at the surface), so they could be dropped from the CAP list. RGMB has strong DE but no literature found. |
 | [BEST4 Colonocytes](best4-colonocytes.md) | 4 | 4 | 0 | 0 | 0 | All four CAP markers have direct human support as markers of BEST4+ cells, but none separates BEST4 Colonocytes from BEST4 Enterocytes; OTOP2 comes closest. The HGCA preprint's own colon-versus-small-intestine markers (VSIG2, C10orf99, CA2, HMGCS2 up; CFTR down) are not on CAP and could be added. ASTA timed out several times, so there is no verbatim quote from Parikh 2019 itself, and some citations have DOIs only from ASTA's open-access notices or no identifiers. |
 | [Mid Crypt Colonocytes](mid-crypt-colonocytes.md) | 5 | 2 | 1 | 1 | 1 | No listed marker is specific to a mid-crypt state, either in the literature or in this dataset. The list mixes genes that fall going up the crypt (LEFTY1, ADH1C) with genes that rise (CEACAM5, AQP8). That fits an intermediate state, but on its own each gene points to a neighbouring label. AQP8 is contradicted as a positive marker because it is a surface-cell marker, and SPINK5 has strong DE support here but no literature support. The searches that had timed out were re-run on 2026-11-17 and changed no verdict. Li 2024's "intermediate colonocytes" (ATP5G1, PCNP) is the closest published state; neither gene has been checked here. |
-| [Secretory Progenitors](secretory-progenitors.md) | 7 | 1 | 2 | 3 | 1 | All seven CAP markers match the authors' Supplemental Table 2, but none separates this label from the goblet labels: every marker is higher in Goblet, Mature Goblet or Tuft Cells. The list has no cycling gene, even though the rationale and RZ's "secretory TA" definition (ATOH1, TFF3, CLCA1 + cycling markers) call for one; adding MKI67, TOP2A or PCLAF is worth checking. The direct ATOH1 evidence is all from mouse, and mouse papers place CLCA1 in mature upper-crypt goblet cells. OLS4 confirms CL:1100001 is "secretory epithelial cell", and the authors' fill-in CL:4047019 is "early enterocyte", which does not fit; no intestinal secretory progenitor term exists (NTR 071). |
+| [Secretory Progenitors](secretory-progenitors.md) | 7 | 1 | 2 | 3 | 1 | All seven CAP markers match the authors' Supplemental Table 2, but none separates this label from the goblet labels: every marker is higher in Goblet, Mature Goblet or Tuft Cells. The list has no cycling gene, even though the rationale and RZ's "secretory TA" definition (ATOH1, TFF3, CLCA1 + cycling markers) call for one; adding MKI67, TOP2A or PCLAF is worth checking. The direct ATOH1 evidence is all from mouse, and mouse papers place CLCA1 in mature upper-crypt goblet cells. OLS4 confirms CL:1100001 is "secretory epithelial cell", and the authors' fill-in CL:4047019 is "early enterocyte", which does not fit; no intestinal secretory progenitor term existed (NTR 071); CL v2026-11-13 adds CL:0019044. |
 | [Tuft Cells](tuft-cells.md) | 8 | 7 | 1 | 0 | 0 | The three canonical markers (POU2F3, TRPM5, LRMP/IRAG2) are well supported in the literature and are each most detected in this label, but none separates Tuft Cells from Tuft Progenitors (59-91% there). LRMP and IRAG2 are the same gene listed twice on CAP; the authors' table writes "LRMP (IRAG2)". SOX4, CD24 and SPIB are real tuft-associated genes but are higher in other labels (progenitors, Brunner's/foveolar, M and BEST4 cells). The authors map the label to CL:0019032 intestinal tuft cell while CAP uses CL:0002204 tuft cell; OLS4 shows CL:0019032 is a subclass of CL:0002204, so the authors' term should be used. |
 | [BEST4 Enterocytes](best4-enterocytes.md) | 6 | 5 | 0 | 1 | 0 | BEST4, CA7 and SPIB are well-cited human BEST4+ cell markers, but none of them separates this label from BEST4 Colonocytes, and M cells express SPIB too. The literature (Burclaff 2022) calls OTOP2 colon-specific within BEST4+ cells, and the data agree, so CFTR would be a better second canonical marker for this small-intestine label. KLK15 has no support and is barely detected (0.2%), so it should be removed. The authors' table maps this label to CL:4047051, a subclass of CAP's CL:4030026 (OLS4-checked), so the more specific term should be used. ASTA gave no DOIs or PMIDs for most papers, so the report cites PMC ids taken from snippet notices. |
 | [EEC Enterochromaffin (EC)](eec-enterochromaffin-ec.md) | 5 | 3 | 0 | 2 | 0 | TPH1 is well supported in human and mouse literature and is the marker that separates this label from other EECs in the data. CHGA is correct but pan-enteroendocrine, as the authors' reviewer notes. TAC1 is a known EC gene but weak here (19%, higher in EEC N) and is not in the authors' table. GULP1 and IGFBP3 are specific in this dataset but have no literature support in ASTA. |
@@ -52,9 +52,34 @@ Across all 28 labels (158 marker checks): 94 direct, 28 indirect, 27 none found,
 
 ## Updates 2026-11-17
 
-- **New CL release:** [`cl_release_v2026-11-13.md`](cl_release_v2026-11-13.md) checks every label against CL v2026-11-13 (GitHub only, not yet in OLS4).
+- **New CL release:** [`cl_release_v2026-11-13.md`](cl_release_v2026-11-13.md) checks every label against CL v2026-11-13 (confirmed in OLS4 on 2026-11-17, after OLS4 loaded the release).
   - The release adds terms for secretory progenitors, enterocyte and colonocyte progenitors, mid villus and mid crypt states, and immature or mature tuft cells.
   - It renames six existing ids. Three CAP mappings become wrong because of this: Enterocyte Progenitors, Colonocyte Progenitors and Mid Crypt Colonocytes.
+- **Best terms in CL v2026-11-13 added to every report.** Each report keeps the CAP term and adds the best term in the new release, with a section "Best term in CL v2026-11-13" before Gaps. That section gives the term's definition from the release file, the genes the definition names, and this report's markers grouped by literature support. The table below lists them.
+
+| label | CAP term | best term in CL v2026-11-13 | change |
+|---|---|---|---|
+| Villus Tip Enterocytes | CL:0000584 | CL:1000334 villus tip enterocyte | more specific |
+| Mid Villus Enterocytes | CL:0000584 | CL:0019041 mid villus enterocyte | more specific (new term) |
+| Lower Villus Enterocytes | CL:4047019 | CL:4047019 lower villus enterocyte | none; id renamed, now exact |
+| Enterocyte Progenitors | CL:4047019 | CL:0019038 small intestine enterocyte progenitor cell | **needed: CAP id now means lower villus enterocyte** |
+| Lower Crypt Colonocytes | CL:4047018 | CL:4047018 lower crypt colonocyte | none; id renamed, now exact |
+| Colonocyte Progenitors | CL:4047018 | CL:0019039 colonocyte progenitor cell | **needed: CAP id now means lower crypt colonocyte** |
+| Mid Crypt Colonocytes | CL:1000347 | CL:0019042 mid crypt colonocyte | **needed: CAP id now means crypt top colonocyte** |
+| Crypt Top Colonocytes | CL:1000347 | CL:1000347 crypt top colonocyte | none; id renamed, now exact |
+| Secretory Progenitors | CL:1100001 | CL:0019044 gut secretory progenitor cell | more specific (new term) |
+| Tuft Cells | CL:0002204 | CL:0019032 mature intestinal tuft cell | more specific |
+| Tuft Progenitors | CL:0002204 | CL:0019047 immature intestinal tuft cell | more specific (new term) |
+| Goblet Cells | CL:0000160 | CL:0019031 intestine goblet cell | more specific |
+| Mature Goblet Cells | CL:0000160 | CL:0019031 intestine goblet cell | more specific |
+| BEST4 Enterocytes | CL:4030026 | CL:4047051 small intestine BEST4+ enterocyte | more specific |
+| Transiently Amplifying Cells (TA) | CL:0000510 | CL:4047017 transit amplifying cell of gut | **needed: copy error** |
+| EEC S | CL:0002281 | CL:0002281 type S enteroendocrine cell | none; definition rewritten as a state, not a type |
+| BEST4 Colonocytes, ISC, Paneth, M cells, EEC Progenitors, EC, EEC L, EEC N, broad EEC, Neutrophils | unchanged | unchanged | none |
+| Foveolar Cells, Brunners Gland Cells | unchanged | no new term | CAP term in doubt; step 3 needed |
+
+  - **New definitions that name genes.** CL:0019044 *gut secretory progenitor cell* lists the seven CAP Secretory Progenitors markers as its human markers, and this work found weak support for most of them. CL:0019047 and CL:0019032 use POU2F3, STMN1, TRPM5 and LRMP; this dataset detects TRPM5 and LRMP (IRAG2) in most Tuft Progenitors. Details are in each report.
+
 - **Foveolar Cells and Brunners Gland Cells:** most of these cells do not come from ileum.
   - Foveolar Cells: 115 of 119 are from one healthy caecum donor.
   - Brunners Gland Cells: 132 of 247 are from one tumour-adjacent colon sample.
@@ -66,6 +91,6 @@ Across all 28 labels (158 marker checks): 94 direct, 28 indirect, 27 none found,
 - **Timed-out searches have all been re-run.** The last ones were in Mid Crypt Colonocytes and Lower Villus Enterocytes, re-run on 2026-11-17. No report has an open timeout.
 - **ASTA does not index figure legends.** Marker claims that appear only in figures were missed.
 - **"None found" means none in ASTA.** It does not mean none in the literature.
-- **All CL ids in the reports were checked in OLS4 on 2026-11-17.** All 29 exist and none is obsolete. The results and suggested mapping changes are in [`cl_term_check.md`](cl_term_check.md).
+- **All CL ids in the reports were checked in OLS4 on 2026-11-17, twice.** The first check, in [`cl_term_check.md`](cl_term_check.md), was against the previous release (v2026-06-08). After OLS4 loaded v2026-11-13 the same day, all 64 ids now in the reports were checked again: none is obsolete, and labels, definitions and direct parents match the release. Names quoted in the per-label key findings above and in the reports' earlier sections are from the previous release; each report's "Best term in CL v2026-11-13" section is current.
 - **Five reports were regenerated.** Colonocyte Progenitors, Crypt Top Colonocytes, Enterocyte Progenitors, ISC and Mature Goblet were rewritten after a failed workflow resume. The Enterocyte Progenitors OLFM4 section was carried over and was not re-checked.
 - **Neutrophils have no DE or expression results**, because they were excluded from the background and the ranks.

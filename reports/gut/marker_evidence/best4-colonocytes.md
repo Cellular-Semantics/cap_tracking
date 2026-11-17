@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "BEST4 Colonocytes", CAP label 951561, 6,154 cells
 - **CAP term:** CL:4047052 *BEST4+ colonocyte*
+- **Best term in CL v2026-11-13:** CL:4047052 *BEST4+ colonocyte*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -144,6 +145,20 @@ CA7 marks BEST4+ cells in general. The "colon-specific" wording in Mitrofanova i
 - None of the four separates BEST4 Colonocytes from BEST4 Enterocytes. OTOP2 comes closest.
 - The HGCA preprint itself names other genes that do separate them: VSIG2, C10orf99 (GPR15L), CA2 and HMGCS2 up in colonic BEST4 cells, and CFTR down. CAP could add one or two of these as markers, and CFTR as a negative marker. Their detection in this label has not been checked here.
 - The authors' table notes the CL term needed "published literature on this cell". Parikh et al. 2019 is that literature for the colon; the CAP rationale cites no DOIs and could cite it.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:4047052 *BEST4+ colonocyte*
+- **Parents:** CL:0019036 *colonocyte*; CL:4030026 *BEST4+ enterocyte*
+- **Against CAP:** No change. The CAP term is still the best match. Its parent changed in this release to the new CL:0019036 *colonocyte*.
+- **Definition:** "An enterocyte of the human colon expressing bestrophin-4 (BEST4) calcium-activated ion channels.  These cells have a distinct transcriptomic profile compared to other enterocytes and are scattered through the colon epithelium."
+- **Genes named in the definition:** BEST4. Direct support in human, but it does not separate colon from small intestine; OTOP2 does better.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** BEST4, OTOP2, SPIB, CA7
 
 ## Gaps
 

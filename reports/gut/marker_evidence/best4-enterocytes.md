@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "BEST4 Enterocytes", CAP label 951576, 2,691 cells
 - **CAP term:** CL:4030026 *BEST4+ enterocyte*
+- **Best term in CL v2026-11-13:** CL:4047051 *small intestine BEST4+ enterocyte*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -140,6 +141,21 @@ CFTR is the one marker in this list that the literature uses to split small-inte
 - KLK15 has no literature support and is barely detected here (0.2%). It should be removed from the marker list.
 - The preprint names VSIG2, C10orf99, CA2 and HMGCS2 as colon BEST4+ markers. These could be added as negative markers on CAP. Their levels in this label have not been checked.
 - The authors' table maps this label to CL:4047051 *small intestine BEST4+ enterocyte*; CAP uses CL:4030026 *BEST4+ enterocyte*. The marker evidence (CFTR, small-intestine enrichment) fits the more specific term. OLS4 (2026-11-17) confirms CL:4047051 is a subclass of CL:4030026.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:4047051 *small intestine BEST4+ enterocyte*
+- **Parents:** CL:0019035 *small intestine enterocyte*; CL:4030026 *BEST4+ enterocyte*
+- **Against CAP:** Change. A more specific term fits the label. CAP's CL:4030026 *BEST4+ enterocyte* covers small intestine and colon. CL:4047051 is not new, but its parent changed in this release to the new CL:0019035 *small intestine enterocyte*.
+- **Definition:** "An enterocyte of the human small intestine expressing bestrophin-4 (BEST4) calcium-activated ion channels.  These enterocytes have a distinctive transcriptomic profile and are scattered through the small intestine epithelium."
+- **Genes named in the definition:** BEST4. Direct support in human, but it marks all BEST4+ cells and does not separate this label from BEST4 Colonocytes.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** BEST4, OTOP2, SPIB, CA7, CFTR
+- **none found:** KLK15
 
 ## Gaps
 

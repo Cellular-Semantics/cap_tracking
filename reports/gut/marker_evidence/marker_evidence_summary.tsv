@@ -1,159 +1,159 @@
-label	gene	canonical	literature	verdict	report
-Villus Tip Enterocytes	APOA1	True	direct	Mature enterocyte marker (human, Gomez-Martinez 2022); villus tip in mouse (Cohen 2021); not tip-specific in human	villus-tip-enterocytes.md
-Villus Tip Enterocytes	APOC3	True	indirect	Only cited as a small intestine vs colon marker (Negoro 2018); plausible, weakly cited	villus-tip-enterocytes.md
-Villus Tip Enterocytes	APOB	True	direct	Protein in villus surface enterocytes, human (Patterson 2003); whole villus, not the tip alone	villus-tip-enterocytes.md
-Villus Tip Enterocytes	GUCA2A	False	direct	Mouse villus tip enterocytes (Dye 2019), but scarce in human duodenal villi (Brenna 2016); also Paneth and colonocytes	villus-tip-enterocytes.md
-Villus Tip Enterocytes	CDHR5	False	indirect	Pan-enterocyte brush border protocadherin; broad in this dataset; weak as a tip marker	villus-tip-enterocytes.md
-Villus Tip Enterocytes	DUOX2	False	direct	Apical villus enterocytes in mouse but inflammation-induced; 1.7% detected here; consider removing	villus-tip-enterocytes.md
-Mid Villus Enterocytes	APOA1	True	direct	Enterocyte marker but called a villus-tip gene in mouse (Xin 2025, Cohen 2021); higher in Villus Tip here; not mid-specific	mid-villus-enterocytes.md
-Mid Villus Enterocytes	APOC3	True	indirect	Villus/general enterocyte gene (Krzak 2023 human via Moor 2018; Wang 2023 mouse); tip-biased here; not mid-specific	mid-villus-enterocytes.md
-Mid Villus Enterocytes	ALDOB	True	indirect	Pan-villus enterocyte marker in mouse organoids (Caracci 2026); DE rank 2 but ~100% in Villus Tip too	mid-villus-enterocytes.md
-Mid Villus Enterocytes	ANPEP	False	direct	Villus enterocyte apical marker in human and mouse (Lou 2024); also in crypt and colon; broad, not mid-specific	mid-villus-enterocytes.md
-Lower Crypt Colonocytes	LEFTY1	True	indirect	Basal crypt mRNA, second-hand (Skok 2021 citing Yashiro 2000); progenitors higher here	lower-crypt-colonocytes.md
-Lower Crypt Colonocytes	ADH1C	True	direct	Mid-lower crypt and early colonocytes (Zeineldin 2026; Li 2024); not specific here	lower-crypt-colonocytes.md
-Goblet Cells	MUC2	True	direct	Sound goblet marker (human, Dalerba 2011); higher in mature goblet cells (Pandey & Zafar 2022), so it leans toward Mature Goblet Cells	goblet-cells.md
-Goblet Cells	TFF3	True	direct	Goblet marker in the literature (human), but detected in >=50% of cells in 25 of 27 labels here; does not separate the two goblet labels	goblet-cells.md
-Goblet Cells	SPINK4	True	direct	Early, crypt-base goblet stage in human colon (Owen 2018; Pandey & Zafar 2022); detected slightly more often in Mature Goblet Cells here	goblet-cells.md
-Goblet Cells	CLCA1	False	direct	Upper-crypt, more mature goblet cells (mouse; human organoids); leans toward Mature Goblet Cells	goblet-cells.md
-Goblet Cells	REG4	False	indirect	Deep crypt secretory goblet subset in mouse (second-hand); in healthy human colon REG4 is in enteroendocrine cells; weak marker	goblet-cells.md
-Goblet Cells	ITLN1	False	direct	Human-specific goblet marker (Wang 2019; Nonnecke 2021); early goblet stage (Owen 2018); the only marker detected most often in this label	goblet-cells.md
-Goblet Cells	FXYD3	False	indirect	Mouse goblet function, abstract only (Yang 2025); broad here (>=50% in 26 of 27 labels); consider dropping	goblet-cells.md
-Transiently Amplifying Cells (TA)	DEFA5	True	none_found	Paneth marker copied in error; no TA link; remove	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	LYZ	True	contradicts	Used to tell Paneth from TA cells (mouse); copy error; remove	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	PLA2G2A	True	indirect	Progenitor marker in Wang 2019, kept apart from TA; copy error; remove	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	DEFA6	False	none_found	Paneth marker copied in error; remove	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	PRSS2	False	none_found	Paneth marker copied in error; 2% detected; remove	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	ITLN2	False	none_found	Paneth marker (Zhao 2025); copy error; remove	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	REG3A	False	none_found	Paneth marker (Zhao 2025); copy error; remove	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	MKI67	False	direct	Authors' TA marker; human support (Wang 2019, Zhao 2025, Qiu 2026); also marks cycling stem cells	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	TOP2A	False	direct	Authors' TA marker; human support (Wang 2019, Zhao 2025, Qiu 2026)	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	MCM5	False	direct	Authors' TA marker; one human source (Wang 2019)	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	PCNA	False	direct	Authors' TA marker; Wang 2019 human, Zhang 2022 mouse	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	CCNA2	False	direct	Authors' TA marker; one human source (Wang 2019)	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	PCLAF	False	indirect	Authors' TA marker; mouse stem/progenitor expression only (Kim 2018)	transiently-amplifying-cells-ta.md
-Transiently Amplifying Cells (TA)	HELLS	False	none_found	Authors' TA marker; uncited, only a colorectal cancer cell-line study	transiently-amplifying-cells-ta.md
-Lower Villus Enterocytes	ALDOB	True	indirect	Mouse organoid villus enterocyte marker (Caracci 2026 citing Serra 2019); higher in Mid/Tip villus here; not lower-villus specific	lower-villus-enterocytes.md
-Lower Villus Enterocytes	ANPEP	True	direct	Villus enterocyte marker in human and mouse (Lou 2024); no paper places it in the lower villus (2 re-run searches); not lower-villus specific	lower-villus-enterocytes.md
-Lower Villus Enterocytes	PRAP1	True	direct	Small intestinal enterocyte marker in human and mouse (Wolfarth 2020); small intestine vs colon, not villus position	lower-villus-enterocytes.md
-Lower Villus Enterocytes	FABP1	False	direct	Enterocyte marker; human ISH puts it mid-villus (Gomez-Martinez 2022); broad in this dataset (22/27 labels)	lower-villus-enterocytes.md
-Crypt Top Colonocytes	AQP8	True	direct	Strong and specific: human surface-only mRNA (Fischer 2001); DE rank 1; 86% detected vs 16% next	crypt-top-colonocytes.md
-Crypt Top Colonocytes	CEACAM5	True	indirect	Human reviews place it at the upper crypt and surface, in both columnar and goblet cells; broad in this dataset	crypt-top-colonocytes.md
-Crypt Top Colonocytes	FABP1	True	direct	Human surface and upper-crypt staining (Lawrie 2004), but expressed in 22 of 27 labels; not specific	crypt-top-colonocytes.md
-Crypt Top Colonocytes	TFF1	False	indirect	The authors' own citation (Wang 2019) puts it in crypt-top goblet cells; only 27% here vs 90% in Mature Goblet Cells	crypt-top-colonocytes.md
-Crypt Top Colonocytes	SLC26A3	False	direct	Upper crypt in mouse; human top-of-crypt sorted cells (Dalerba 2011); DE score rank 2; good marker within colon	crypt-top-colonocytes.md
-Crypt Top Colonocytes	CEACAM7	False	direct	Human scRNA-seq mature colonocyte cluster (Kanke 2022); DE score rank 1; best marker alongside AQP8	crypt-top-colonocytes.md
-Crypt Top Colonocytes	GUCA2A	False	direct	Colonocytes and goblet cells in human; surface-enriched in mouse; equally high in villus tip enterocytes and Paneth cells	crypt-top-colonocytes.md
-Mature Goblet Cells	MUC2	True	direct	Human goblet marker that rises toward the crypt top and is called a maturity marker (Kanke 2022, Owen 2018), but it is also on immature goblet cells (Uhlitz 2020)	mature-goblet-cells.md
-Mature Goblet Cells	TFF3	True	contradicts	Goblet marker in human and mouse, but higher in immature or lower-crypt goblet cells (Serigado 2022, Cuttitta 2025, Uhlitz 2020, Asada 2012 in mouse); broad in this dataset	mature-goblet-cells.md
-Mature Goblet Cells	SPINK4	True	contradicts	Human goblet marker that sits at the crypt base and early stage (Owen 2018, Serigado 2022); not a maturity marker	mature-goblet-cells.md
-Mature Goblet Cells	CLCA1	False	direct	Goblet marker; upper-crypt and mature in mouse (Erickson 2015, Vornewald 2023), but immature or mitotic in human (Serigado 2022, Wang 2022)	mature-goblet-cells.md
-Mature Goblet Cells	REG4	False	indirect	Marks a crypt-base goblet subset in mouse only (Harnack 2019, Sirvinskas 2022); no human source found; points away from maturity	mature-goblet-cells.md
-Mature Goblet Cells	ITLN1	False	contradicts	Strong human goblet marker (Wang 2019, Nonnecke 2021) but of the early stage (Owen 2018, Serigado 2022); higher in Goblet Cells (89%) than in this label (65%)	mature-goblet-cells.md
-Mature Goblet Cells	FXYD3	False	indirect	Has a goblet cell role in mouse (Yang 2025, abstract only); nothing found on maturity; detected in 26 of 27 labels here	mature-goblet-cells.md
-Colonocyte Progenitors	NOTCH1	True	direct	Mouse: 'Notch1+ absorptive progenitor cells' (Castillo-Azofeifa 2019, abstract only); human support is for progenitors in general. Not in top 200 DE; 48% detected but ISC 39%.	colonocyte-progenitors.md
-Colonocyte Progenitors	EDN1	True	indirect	Only a second-hand mouse claim that Edn1 marks the least differentiated stem cells (Mikuda 2020). Not in top 200 DE; detected at the same rate in ISC (42%).	colonocyte-progenitors.md
-Enterocyte Progenitors	OLFM4	True	direct	Supported for early absorptive cells (human, Zhao 2025, Reynolds 2013); shared with stem and TA cells	enterocyte-progenitors.md
-Enterocyte Progenitors	ADH1C	True	direct	Absorptive progenitors in human colon only (Zeineldin 2026); not specific here, higher in Lower Villus Enterocytes	enterocyte-progenitors.md
-Enterocyte Progenitors	REG1A	True	direct	Villus-base immature enterocyte marker in mouse (Diez-Sanchez 2024); human small-intestine enterocytes and Paneth cells; shared with Paneth Cells here	enterocyte-progenitors.md
-Enterocyte Progenitors	LCN2	False	none_found	No progenitor evidence; inflammation-induced epithelial gene (Toyonaga 2016); weak, consider dropping	enterocyte-progenitors.md
-Intestinal Stem Cells (ISC)	LGR5	True	direct	Supported (Barker 2007 mouse, Becker 2008 human); 66%, top label; one paper finds no LGR5 in human SI CBCs	intestinal-stem-cells-isc.md
-Intestinal Stem Cells (ISC)	ASCL2	True	direct	Supported in mouse (van der Flier 2009, Murata 2020); 76%, top label	intestinal-stem-cells-isc.md
-Intestinal Stem Cells (ISC)	SMOC2	True	direct	Supported by human IHC (Jang 2020); 52%, but Paneth Cells higher (67%)	intestinal-stem-cells-isc.md
-Intestinal Stem Cells (ISC)	RGMB	False	none_found	Strong DE here (score rank 2) but no literature found; data-derived only	intestinal-stem-cells-isc.md
-Intestinal Stem Cells (ISC)	CLDN3	False	contradicts	Broad epithelial; Raya-Sandino 2023 puts CLDN3 at surface not crypt base; suggest dropping	intestinal-stem-cells-isc.md
-Intestinal Stem Cells (ISC)	TSPAN8	False	none_found	General GI epithelial gene (Min 2023); ~99% in many labels; suggest dropping	intestinal-stem-cells-isc.md
-Intestinal Stem Cells (ISC)	OLFM4	False	direct	Well cited (human and mouse) but higher in Enterocyte Progenitors and TA here; enriched, not exclusive	intestinal-stem-cells-isc.md
-BEST4 Colonocytes	BEST4	True	direct	Strong human marker of BEST4+ cells (Parikh 2019, Malonga 2024), but it does not separate colon from small intestine	best4-colonocytes.md
-BEST4 Colonocytes	OTOP2	True	direct	Best of the four for colon (Parikh's 'BEST4/OTOP2 cells'); ranks 1st here but BEST4 Enterocytes are at 61%	best4-colonocytes.md
-BEST4 Colonocytes	SPIB	True	direct	Supported for BEST4+ cells (Malonga 2024, Wang 2025); also the M-cell factor; not specific here	best4-colonocytes.md
-BEST4 Colonocytes	CA7	False	direct	Supported for BEST4+ cells (Wang 2025, Spoelstra); not colon-specific; BEST4 Enterocytes are higher	best4-colonocytes.md
-Mid Crypt Colonocytes	CEACAM5	True	direct	Human CEA protein rises as colonocytes move up the crypt (Ilantzis 2002); a general maturation marker, not specific (83% here, 50% or more in 12 labels)	mid-crypt-colonocytes.md
-Mid Crypt Colonocytes	LEFTY1	True	indirect	mRNA in basal crypt cells (Skok 2021 citing Yashiro 2000); M cells (Dong 2019 preprint); points to the crypt base, weak for this label	mid-crypt-colonocytes.md
-Mid Crypt Colonocytes	ADH1C	True	direct	Human: mid-lower crypt, TA and absorptive cells (Zeineldin 2026); early-colonocyte marker (Li 2024); partial at best here, not specific	mid-crypt-colonocytes.md
-Mid Crypt Colonocytes	SPINK5	False	none_found	Best DE marker here (logFC rank 3) but no paper links it to colonocytes; also high in M cells	mid-crypt-colonocytes.md
-Mid Crypt Colonocytes	AQP8	False	contradicts	Surface-only in human ISH (Fischer 2001), 86% in Crypt Top vs 13% here; better read as low than as a positive marker	mid-crypt-colonocytes.md
-Secretory Progenitors	ATOH1	True	direct	Mouse papers show it in Atoh1+ cycling secretory progenitors (Sato 2020, Tomic 2018, Lo 2016), but it is also in mature secretory cells; goblet labels are higher here	secretory-progenitors.md
-Secretory Progenitors	TFF3	True	indirect	A pan-secretory and goblet gene (Miller 2020, CRC cell lines; Janeckova 2025, mouse tumour cluster); detected in at least 50% of cells in 25 of 27 labels, so not specific	secretory-progenitors.md
-Secretory Progenitors	CLCA1	True	contradicts	Mouse papers tie it to mature upper-crypt goblet cells (Vornewald 2023, Erickson 2015, Lennicke 2017, Xie 2022); weakest canonical marker	secretory-progenitors.md
-Secretory Progenitors	HEPACAM2	False	none_found	No gut cell-type evidence; broad here and higher in goblet and tuft labels	secretory-progenitors.md
-Secretory Progenitors	ANXA13	False	none_found	Intestine-specific, but the papers link it to microvilli, not secretory progenitors; tuft cells are higher here	secretory-progenitors.md
-Secretory Progenitors	PHLDA2	False	none_found	No evidence; ranks 12th of 27 labels, higher in Brunners gland, foveolar and colonocyte progenitor cells	secretory-progenitors.md
-Secretory Progenitors	KLK1	False	indirect	Tissue kallikrein protein is found in goblet cells in human and rodent (Stadnicki 2011, Pastorelli 2013); the gene name is assumed and nothing ties it to progenitors	secretory-progenitors.md
-Tuft Cells	POU2F3	True	direct	Supported; lineage-defining in mouse (Gerbe 2016), human organoids (Bomidi 2026); 88%, top label	tuft-cells.md
-Tuft Cells	TRPM5	True	direct	Supported in mouse and human ileum; also reported in some EECs; 89%, top label	tuft-cells.md
-Tuft Cells	LRMP	True	direct	Same gene as IRAG2; mouse direct (Chang 2021), no human text found; top DE gene here	tuft-cells.md
-Tuft Cells	SH2D6	False	indirect	Tuft-2 subset gene via review citing Xiong 2022 (mouse); 97%, acts pan-tuft here	tuft-cells.md
-Tuft Cells	SOX4	False	direct	Drives tuft fate but marks stem/progenitor cells (Gracz 2018, mouse); broad, weak marker here	tuft-cells.md
-Tuft Cells	CD24	False	direct	Mouse tuft marker, also in precursors; broad in this dataset, not useful	tuft-cells.md
-Tuft Cells	SPIB	False	direct	Expressed in human tuft cells (Tsukamoto 2026) but shared with M cells; higher in M and BEST4 cells here	tuft-cells.md
-Tuft Cells	IRAG2	False	direct	Current symbol for LRMP; duplicate entry in CAP marker list	tuft-cells.md
-BEST4 Enterocytes	BEST4	True	direct	Human\: Ito 2013, Burclaff 2022. Marks all BEST4+ cells, so it does not pick out the small-intestine subtype.	best4-enterocytes.md
-BEST4 Enterocytes	OTOP2	True	direct	Human. Burclaff 2022 calls it colon-specific within BEST4+ cells, and the data agree (69% in BEST4 Colonocytes vs 61% here). Weak canonical marker for this label.	best4-enterocytes.md
-BEST4 Enterocytes	KLK15	False	none_found	Nothing found in the literature and only 0.2% detected here. Drop it.	best4-enterocytes.md
-BEST4 Enterocytes	SPIB	False	direct	Human\: Wang 2025, Malonga 2024. Needed for BEST4+ cells to form, but it is also the M cell factor (99% in M cells).	best4-enterocytes.md
-BEST4 Enterocytes	CA7	False	direct	Human\: Wang 2025 (BEST4/CA7+ cells), Burclaff 2022. Supported, but not specific to the small intestine.	best4-enterocytes.md
-BEST4 Enterocytes	CFTR	False	direct	Human\: Burclaff 2022, Malonga 2024. Splits small-intestine from colon BEST4+ cells, but only within BEST4+ cells. Broad elsewhere.	best4-enterocytes.md
-EEC Enterochromaffin (EC)	TPH1	True	direct	Supported; defining EC marker (human: Alcaino 2025, Kidd 2008, Hickey 2023); 98% detected, next EEC S 41%	eec-enterochromaffin-ec.md
-EEC Enterochromaffin (EC)	CHGA	True	direct	Supported for EEC identity but pan-EEC, not EC-specific; high in EEC L/N/S too	eec-enterochromaffin-ec.md
-EEC Enterochromaffin (EC)	TAC1	True	direct	Known EC gene (Alcaino 2025; mouse Tsakmaki 2019) but only 19% here, higher in EEC N; not in authors' table	eec-enterochromaffin-ec.md
-EEC Enterochromaffin (EC)	GULP1	False	none_found	Data-driven only; most detected here (55%) but no literature found	eec-enterochromaffin-ec.md
-EEC Enterochromaffin (EC)	IGFBP3	False	none_found	Data-driven only; most detected here (77%) but no literature found	eec-enterochromaffin-ec.md
-Tuft Progenitors	POU2F3	True	direct	Tuft lineage marker (mouse Gerbe 2016; human Huang 2024, Bomidi 2026); 59% here vs 88% in Tuft Cells, so not progenitor-specific	tuft-progenitors.md
-Tuft Progenitors	STMN1	True	none_found	No tuft link in ASTA; general proliferation gene, higher in TA, EEC and secretory progenitors (85-90%) than here (55%)	tuft-progenitors.md
-EEC N	NTS	True	direct	Supported. It is the hormone that defines N cells, and it is 94% detected here (1st of 27 labels). L cells near the villus tip also make it.	eec-n.md
-EEC N	CHGA	True	direct	A marker of all EECs, not of N cells. It is higher in EC cells (100%) and EEC L (87%) than here (83%).	eec-n.md
-EEC N	PCSK1	True	indirect	Plausible but not specific. It is a general EEC processing enzyme and is also in EC cells (88% vs 77% here). This is the weakest of the three.	eec-n.md
-EEC Progenitors	NEUROG3	True	direct	Well supported (mouse; human organoids); top logFC and 43% detected vs 6% next label	eec-progenitors.md
-EEC Progenitors	DLL1	True	indirect	Marks mouse early secretory progenitors in general; higher in goblet and Paneth labels here; weak	eec-progenitors.md
-EEC L	PYY	True	direct	Classic L-cell marker (mouse Billing 2019; human Mazzawi 2022, Grunddal 2021), but detected more often in EEC N (87% vs 70%)	eec-l.md
-EEC L	GCG	True	direct	Classic L-cell marker (mouse Billing 2019; human Goldspink 2020, Smith 2024), but higher in EEC N (79% vs 72%)	eec-l.md
-EEC L	INSL5	True	direct	Specific (top label, 14%), mouse and human support (Billing 2018, Fernando 2023); marks distal colonic L cells only	eec-l.md
-EEC L	TNNC1	False	none_found	No literature found; weak (15%) and higher in Brunners Gland Cells; candidate to drop	eec-l.md
-Paneth Cells	DEFA5	True	direct	Supported, human (Jones and Bevins 1992, Burclaff 2022, He 2022, Oliver 2024); 99% detected, also 42% of Secretory Progenitors	paneth-cells.md
-Paneth Cells	LYZ	True	direct	Expressed but not specific: Burclaff 2022 says it is not unique to human Paneth cells; 90% of M cells here. Consider demoting	paneth-cells.md
-Paneth Cells	PLA2G2A	True	direct	Supported in small intestine (human and mouse); also in colon epithelium, 69% of Colonocyte Progenitors here	paneth-cells.md
-Paneth Cells	DEFA6	False	direct	Supported, human (Markasz 2018 'specific marker', Burclaff 2022); top DE score; a better canonical pick than LYZ	paneth-cells.md
-Paneth Cells	PRSS2	False	direct	Thin support (He 2022 module, Wang 2023 reviewer reply, trypsin in Paneth cells); specific but only 24% detected	paneth-cells.md
-Paneth Cells	ITLN2	False	direct	Strong: Nonnecke 2022 calls it a specific human Paneth marker; 90% here vs 6% next label	paneth-cells.md
-Paneth Cells	REG3A	False	direct	Supported, human (George 2008, Weber 2017, He 2022); also in stem cells, 30% of Secretory Progenitors here	paneth-cells.md
-Neutrophils	PROK2	True	direct	Best-backed: specific neutrophil marker in human IBD colon (Garrido-Trigo 2023); some macrophage expression reported	neutrophils.md
-Neutrophils	IFIT2	True	direct	Mouse colon only, one interferon-exposed neutrophil subset (Huber 2026); a state marker, not a lineage marker	neutrophils.md
-Neutrophils	CCL3L1	True	indirect	Only paralogues CCL3/CCL3L3 found in tissue neutrophil subsets; shared with monocytes and macrophages	neutrophils.md
-Neutrophils	G0S2	False	indirect	Used to call neutrophils in human gingiva, not gut; also high in mouse lymphocytes and NK cells	neutrophils.md
-Neutrophils	CXCR2	False	direct	Supported in human colon neutrophils (Garrido-Trigo 2023; Eshghi 2024 bioRxiv)	neutrophils.md
-Neutrophils	S100A8	False	direct	Expressed by mouse colon neutrophils, but also monocytes, macrophages and inflamed epithelium; not specific	neutrophils.md
-Neutrophils	S100A9	False	direct	Mouse colon direct (Zhang 2023); human colon only second-hand via review; not specific vs monocytes	neutrophils.md
-Brunners Gland Cells	MUC6	True	direct	Supported (human: Oliver 2024, Hoshimoto 2023, Kamei 2013). Top label by detection at 17%. Also marks stomach pyloric glands.	brunners-gland-cells.md
-Brunners Gland Cells	PGC	True	direct	Supported (human: Oliver 2024, Banks 2019, Ning 2005). Ranks 1st by logFC and is the most specific marker here.	brunners-gland-cells.md
-Brunners Gland Cells	TFF2	True	direct	Supported for Brunner's glands (Heuer 2019, Znalesniak 2023 in mouse). Oliver 2024 finds it lower in INFLAREs. Not specific: Foveolar Cells are higher.	brunners-gland-cells.md
-Brunners Gland Cells	HDAC9	False	none_found	No literature found. Weak (10%) and not specific (Crypt Top Colonocytes 30%). Consider dropping it.	brunners-gland-cells.md
-Brunners Gland Cells	AQP5	False	direct	Supported (Oliver 2024 human single-cell and smFISH; Matsuzaki 2003 rat). Top label by detection at 17%.	brunners-gland-cells.md
-Microfold Cells (M Cells)	SPIB	True	direct	Master regulator of M cells (Kanaya 2012 mouse + human ISH; Wang 2025 human), but in this dataset it is equally high in BEST4 and tuft cells	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	GP2	True	direct	Marks mature M cells (mouse, human), but only 44% detected here; also picks up Brunner's gland cells (Wang 2025)	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	TGM2	True	direct	One human organoid study, compared with enterocytes only; ranks 5th here, behind foveolar and villus cells; weak as a canonical marker	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	NOS2	False	none_found	No literature found; detected in 2% of cells here; drop	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	CCL20	False	indirect	Marks the whole FAE (mouse, second-hand citation); top-detected here but can't separate M cells from FAE	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	REG3G	False	none_found	No M cell literature found; 7% here, higher in progenitors; drop	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	RANK	False	indirect	Search used TNFRSF11A. It is the RANKL receptor M cells need, but it is expressed across the epithelium (mouse). An upstream receptor, not a marker	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	SOX8	False	direct	Specific to M cells in human and mouse Peyer's patches (Kimura 2019; Wang 2025); 75% here vs 8% at most elsewhere; best canonical candidate	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	CLU	False	indirect	Wang 2025 citing Hase 2009 (claim not checked at source); higher in EEC N here; not specific	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	TNFAIP2	False	direct	Immature M cell marker in human (Wang 2025), depends on Spi-B in mouse; 83% here vs 28% next; good marker	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	CCL23	False	direct	Human M cell marker (Wang 2025, organoids and primary cells); 72% here vs 14% next; good marker	microfold-cells-m-cells.md
-Microfold Cells (M Cells)	MIA	False	none_found	No literature found (may be in figure-only gene lists); still 69% here vs 7% next	microfold-cells-m-cells.md
-Enteroendocrine Cells (EEC)	CHGA	True	direct	Pan-EEC marker (human, Lyu 2022; mouse); 45% here, higher in every EEC subtype	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	CHGB	True	direct	Pan-EEC marker in human colon (Lyu 2022, Tingler 2026); 56% here, higher in subtypes	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	NEUROD1	True	direct	EEC lineage marker in mouse (Hayashi 2022, Li 2019); human text support not found	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	PCSK1N	False	direct	Used to identify human colon EECs (Lyu 2022); supported	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	FXYD3	False	none_found	No EEC link; detected in 26 of 27 labels; drop	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	CPE	False	direct	Mouse only, preprint (Hasnah 2025); supported but weakly cited	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	SCG5	False	direct	Enriched in human colon EC cells (Lyu 2022); supported	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	CA2	False	none_found	Colonocyte marker in literature (Mitrofanova 2023, Dalerba 2011); 3% here; drop	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	SLC26A2	False	none_found	Colonocyte marker in literature (Mitrofanova 2023); 12% here; drop	enteroendocrine-cells-eec.md
-Enteroendocrine Cells (EEC)	SLC4A4	False	none_found	No EEC link; epithelial transporter; 6% here, lowest of 27; drop	enteroendocrine-cells-eec.md
-EEC S	SCT	True	contradicts	Defining hormone, but expressed across most mature EECs (Hysenaj 2024 human; Haber 2017 mouse); higher in EEC N here (98% vs 71%)	eec-s.md
-EEC S	GIPR	True	none_found	No support as S-cell marker; mouse gut Gipr is in lamina propria (Hammoud 2024); only 13% here, higher in EC and EEC L; consider removing	eec-s.md
-EEC S	SLC5A1	True	indirect	SGLT1 is an enterocyte gene also in K, L and EC cells; SGLT-dependent secretin release only in rat (Modvig); higher in villus enterocytes; consider removing	eec-s.md
-Foveolar Cells	TFF2	True	contradicts	Marks mucous neck, antral and Brunner's gland cells and the gland base in Crohn's metaplasia, not surface foveolar cells (human)	foveolar-cells.md
-Foveolar Cells	TFF1	True	direct	Gastric foveolar marker in human and mouse; also high in Mature Goblet Cells (90%), so not specific here	foveolar-cells.md
-Foveolar Cells	MUC5AC	True	direct	Best-supported, most specific; foveolar-like cells at the top of Crohn's ileal metaplastic glands (Oliver 2024, human)	foveolar-cells.md
-Foveolar Cells	AGR2	False	indirect	General GI mucus-cell gene; mouse stomach mucous neck only; detected in at least 50% of cells in 25 of 27 labels, so not useful	foveolar-cells.md
+label	gene	canonical	literature	verdict	best_term_cl_v2026_11_13	report
+Villus Tip Enterocytes	APOA1	True	direct	Mature enterocyte marker (human, Gomez-Martinez 2022); villus tip in mouse (Cohen 2021); not tip-specific in human	CL:1000334 villus tip enterocyte	villus-tip-enterocytes.md
+Villus Tip Enterocytes	APOC3	True	indirect	Only cited as a small intestine vs colon marker (Negoro 2018); plausible, weakly cited	CL:1000334 villus tip enterocyte	villus-tip-enterocytes.md
+Villus Tip Enterocytes	APOB	True	direct	Protein in villus surface enterocytes, human (Patterson 2003); whole villus, not the tip alone	CL:1000334 villus tip enterocyte	villus-tip-enterocytes.md
+Villus Tip Enterocytes	GUCA2A	False	direct	Mouse villus tip enterocytes (Dye 2019), but scarce in human duodenal villi (Brenna 2016); also Paneth and colonocytes	CL:1000334 villus tip enterocyte	villus-tip-enterocytes.md
+Villus Tip Enterocytes	CDHR5	False	indirect	Pan-enterocyte brush border protocadherin; broad in this dataset; weak as a tip marker	CL:1000334 villus tip enterocyte	villus-tip-enterocytes.md
+Villus Tip Enterocytes	DUOX2	False	direct	Apical villus enterocytes in mouse but inflammation-induced; 1.7% detected here; consider removing	CL:1000334 villus tip enterocyte	villus-tip-enterocytes.md
+Mid Villus Enterocytes	APOA1	True	direct	Enterocyte marker but called a villus-tip gene in mouse (Xin 2025, Cohen 2021); higher in Villus Tip here; not mid-specific	CL:0019041 mid villus enterocyte	mid-villus-enterocytes.md
+Mid Villus Enterocytes	APOC3	True	indirect	Villus/general enterocyte gene (Krzak 2023 human via Moor 2018; Wang 2023 mouse); tip-biased here; not mid-specific	CL:0019041 mid villus enterocyte	mid-villus-enterocytes.md
+Mid Villus Enterocytes	ALDOB	True	indirect	Pan-villus enterocyte marker in mouse organoids (Caracci 2026); DE rank 2 but ~100% in Villus Tip too	CL:0019041 mid villus enterocyte	mid-villus-enterocytes.md
+Mid Villus Enterocytes	ANPEP	False	direct	Villus enterocyte apical marker in human and mouse (Lou 2024); also in crypt and colon; broad, not mid-specific	CL:0019041 mid villus enterocyte	mid-villus-enterocytes.md
+Lower Crypt Colonocytes	LEFTY1	True	indirect	Basal crypt mRNA, second-hand (Skok 2021 citing Yashiro 2000); progenitors higher here	CL:4047018 lower crypt colonocyte	lower-crypt-colonocytes.md
+Lower Crypt Colonocytes	ADH1C	True	direct	Mid-lower crypt and early colonocytes (Zeineldin 2026; Li 2024); not specific here	CL:4047018 lower crypt colonocyte	lower-crypt-colonocytes.md
+Goblet Cells	MUC2	True	direct	Sound goblet marker (human, Dalerba 2011); higher in mature goblet cells (Pandey & Zafar 2022), so it leans toward Mature Goblet Cells	CL:0019031 intestine goblet cell	goblet-cells.md
+Goblet Cells	TFF3	True	direct	Goblet marker in the literature (human), but detected in >=50% of cells in 25 of 27 labels here; does not separate the two goblet labels	CL:0019031 intestine goblet cell	goblet-cells.md
+Goblet Cells	SPINK4	True	direct	Early, crypt-base goblet stage in human colon (Owen 2018; Pandey & Zafar 2022); detected slightly more often in Mature Goblet Cells here	CL:0019031 intestine goblet cell	goblet-cells.md
+Goblet Cells	CLCA1	False	direct	Upper-crypt, more mature goblet cells (mouse; human organoids); leans toward Mature Goblet Cells	CL:0019031 intestine goblet cell	goblet-cells.md
+Goblet Cells	REG4	False	indirect	Deep crypt secretory goblet subset in mouse (second-hand); in healthy human colon REG4 is in enteroendocrine cells; weak marker	CL:0019031 intestine goblet cell	goblet-cells.md
+Goblet Cells	ITLN1	False	direct	Human-specific goblet marker (Wang 2019; Nonnecke 2021); early goblet stage (Owen 2018); the only marker detected most often in this label	CL:0019031 intestine goblet cell	goblet-cells.md
+Goblet Cells	FXYD3	False	indirect	Mouse goblet function, abstract only (Yang 2025); broad here (>=50% in 26 of 27 labels); consider dropping	CL:0019031 intestine goblet cell	goblet-cells.md
+Transiently Amplifying Cells (TA)	DEFA5	True	none_found	Paneth marker copied in error; no TA link; remove	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	LYZ	True	contradicts	Used to tell Paneth from TA cells (mouse); copy error; remove	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	PLA2G2A	True	indirect	Progenitor marker in Wang 2019, kept apart from TA; copy error; remove	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	DEFA6	False	none_found	Paneth marker copied in error; remove	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	PRSS2	False	none_found	Paneth marker copied in error; 2% detected; remove	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	ITLN2	False	none_found	Paneth marker (Zhao 2025); copy error; remove	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	REG3A	False	none_found	Paneth marker (Zhao 2025); copy error; remove	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	MKI67	False	direct	Authors' TA marker; human support (Wang 2019, Zhao 2025, Qiu 2026); also marks cycling stem cells	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	TOP2A	False	direct	Authors' TA marker; human support (Wang 2019, Zhao 2025, Qiu 2026)	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	MCM5	False	direct	Authors' TA marker; one human source (Wang 2019)	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	PCNA	False	direct	Authors' TA marker; Wang 2019 human, Zhang 2022 mouse	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	CCNA2	False	direct	Authors' TA marker; one human source (Wang 2019)	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	PCLAF	False	indirect	Authors' TA marker; mouse stem/progenitor expression only (Kim 2018)	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Transiently Amplifying Cells (TA)	HELLS	False	none_found	Authors' TA marker; uncited, only a colorectal cancer cell-line study	CL:4047017 transit amplifying cell of gut	transiently-amplifying-cells-ta.md
+Lower Villus Enterocytes	ALDOB	True	indirect	Mouse organoid villus enterocyte marker (Caracci 2026 citing Serra 2019); higher in Mid/Tip villus here; not lower-villus specific	CL:4047019 lower villus enterocyte	lower-villus-enterocytes.md
+Lower Villus Enterocytes	ANPEP	True	direct	Villus enterocyte marker in human and mouse (Lou 2024); no paper places it in the lower villus (2 re-run searches); not lower-villus specific	CL:4047019 lower villus enterocyte	lower-villus-enterocytes.md
+Lower Villus Enterocytes	PRAP1	True	direct	Small intestinal enterocyte marker in human and mouse (Wolfarth 2020); small intestine vs colon, not villus position	CL:4047019 lower villus enterocyte	lower-villus-enterocytes.md
+Lower Villus Enterocytes	FABP1	False	direct	Enterocyte marker; human ISH puts it mid-villus (Gomez-Martinez 2022); broad in this dataset (22/27 labels)	CL:4047019 lower villus enterocyte	lower-villus-enterocytes.md
+Crypt Top Colonocytes	AQP8	True	direct	Strong and specific: human surface-only mRNA (Fischer 2001); DE rank 1; 86% detected vs 16% next	CL:1000347 crypt top colonocyte	crypt-top-colonocytes.md
+Crypt Top Colonocytes	CEACAM5	True	indirect	Human reviews place it at the upper crypt and surface, in both columnar and goblet cells; broad in this dataset	CL:1000347 crypt top colonocyte	crypt-top-colonocytes.md
+Crypt Top Colonocytes	FABP1	True	direct	Human surface and upper-crypt staining (Lawrie 2004), but expressed in 22 of 27 labels; not specific	CL:1000347 crypt top colonocyte	crypt-top-colonocytes.md
+Crypt Top Colonocytes	TFF1	False	indirect	The authors' own citation (Wang 2019) puts it in crypt-top goblet cells; only 27% here vs 90% in Mature Goblet Cells	CL:1000347 crypt top colonocyte	crypt-top-colonocytes.md
+Crypt Top Colonocytes	SLC26A3	False	direct	Upper crypt in mouse; human top-of-crypt sorted cells (Dalerba 2011); DE score rank 2; good marker within colon	CL:1000347 crypt top colonocyte	crypt-top-colonocytes.md
+Crypt Top Colonocytes	CEACAM7	False	direct	Human scRNA-seq mature colonocyte cluster (Kanke 2022); DE score rank 1; best marker alongside AQP8	CL:1000347 crypt top colonocyte	crypt-top-colonocytes.md
+Crypt Top Colonocytes	GUCA2A	False	direct	Colonocytes and goblet cells in human; surface-enriched in mouse; equally high in villus tip enterocytes and Paneth cells	CL:1000347 crypt top colonocyte	crypt-top-colonocytes.md
+Mature Goblet Cells	MUC2	True	direct	Human goblet marker that rises toward the crypt top and is called a maturity marker (Kanke 2022, Owen 2018), but it is also on immature goblet cells (Uhlitz 2020)	CL:0019031 intestine goblet cell	mature-goblet-cells.md
+Mature Goblet Cells	TFF3	True	contradicts	Goblet marker in human and mouse, but higher in immature or lower-crypt goblet cells (Serigado 2022, Cuttitta 2025, Uhlitz 2020, Asada 2012 in mouse); broad in this dataset	CL:0019031 intestine goblet cell	mature-goblet-cells.md
+Mature Goblet Cells	SPINK4	True	contradicts	Human goblet marker that sits at the crypt base and early stage (Owen 2018, Serigado 2022); not a maturity marker	CL:0019031 intestine goblet cell	mature-goblet-cells.md
+Mature Goblet Cells	CLCA1	False	direct	Goblet marker; upper-crypt and mature in mouse (Erickson 2015, Vornewald 2023), but immature or mitotic in human (Serigado 2022, Wang 2022)	CL:0019031 intestine goblet cell	mature-goblet-cells.md
+Mature Goblet Cells	REG4	False	indirect	Marks a crypt-base goblet subset in mouse only (Harnack 2019, Sirvinskas 2022); no human source found; points away from maturity	CL:0019031 intestine goblet cell	mature-goblet-cells.md
+Mature Goblet Cells	ITLN1	False	contradicts	Strong human goblet marker (Wang 2019, Nonnecke 2021) but of the early stage (Owen 2018, Serigado 2022); higher in Goblet Cells (89%) than in this label (65%)	CL:0019031 intestine goblet cell	mature-goblet-cells.md
+Mature Goblet Cells	FXYD3	False	indirect	Has a goblet cell role in mouse (Yang 2025, abstract only); nothing found on maturity; detected in 26 of 27 labels here	CL:0019031 intestine goblet cell	mature-goblet-cells.md
+Colonocyte Progenitors	NOTCH1	True	direct	Mouse: 'Notch1+ absorptive progenitor cells' (Castillo-Azofeifa 2019, abstract only); human support is for progenitors in general. Not in top 200 DE; 48% detected but ISC 39%.	CL:0019039 colonocyte progenitor cell	colonocyte-progenitors.md
+Colonocyte Progenitors	EDN1	True	indirect	Only a second-hand mouse claim that Edn1 marks the least differentiated stem cells (Mikuda 2020). Not in top 200 DE; detected at the same rate in ISC (42%).	CL:0019039 colonocyte progenitor cell	colonocyte-progenitors.md
+Enterocyte Progenitors	OLFM4	True	direct	Supported for early absorptive cells (human, Zhao 2025, Reynolds 2013); shared with stem and TA cells	CL:0019038 small intestine enterocyte progenitor cell	enterocyte-progenitors.md
+Enterocyte Progenitors	ADH1C	True	direct	Absorptive progenitors in human colon only (Zeineldin 2026); not specific here, higher in Lower Villus Enterocytes	CL:0019038 small intestine enterocyte progenitor cell	enterocyte-progenitors.md
+Enterocyte Progenitors	REG1A	True	direct	Villus-base immature enterocyte marker in mouse (Diez-Sanchez 2024); human small-intestine enterocytes and Paneth cells; shared with Paneth Cells here	CL:0019038 small intestine enterocyte progenitor cell	enterocyte-progenitors.md
+Enterocyte Progenitors	LCN2	False	none_found	No progenitor evidence; inflammation-induced epithelial gene (Toyonaga 2016); weak, consider dropping	CL:0019038 small intestine enterocyte progenitor cell	enterocyte-progenitors.md
+Intestinal Stem Cells (ISC)	LGR5	True	direct	Supported (Barker 2007 mouse, Becker 2008 human); 66%, top label; one paper finds no LGR5 in human SI CBCs	CL:0002250 intestinal crypt stem cell	intestinal-stem-cells-isc.md
+Intestinal Stem Cells (ISC)	ASCL2	True	direct	Supported in mouse (van der Flier 2009, Murata 2020); 76%, top label	CL:0002250 intestinal crypt stem cell	intestinal-stem-cells-isc.md
+Intestinal Stem Cells (ISC)	SMOC2	True	direct	Supported by human IHC (Jang 2020); 52%, but Paneth Cells higher (67%)	CL:0002250 intestinal crypt stem cell	intestinal-stem-cells-isc.md
+Intestinal Stem Cells (ISC)	RGMB	False	none_found	Strong DE here (score rank 2) but no literature found; data-derived only	CL:0002250 intestinal crypt stem cell	intestinal-stem-cells-isc.md
+Intestinal Stem Cells (ISC)	CLDN3	False	contradicts	Broad epithelial; Raya-Sandino 2023 puts CLDN3 at surface not crypt base; suggest dropping	CL:0002250 intestinal crypt stem cell	intestinal-stem-cells-isc.md
+Intestinal Stem Cells (ISC)	TSPAN8	False	none_found	General GI epithelial gene (Min 2023); ~99% in many labels; suggest dropping	CL:0002250 intestinal crypt stem cell	intestinal-stem-cells-isc.md
+Intestinal Stem Cells (ISC)	OLFM4	False	direct	Well cited (human and mouse) but higher in Enterocyte Progenitors and TA here; enriched, not exclusive	CL:0002250 intestinal crypt stem cell	intestinal-stem-cells-isc.md
+BEST4 Colonocytes	BEST4	True	direct	Strong human marker of BEST4+ cells (Parikh 2019, Malonga 2024), but it does not separate colon from small intestine	CL:4047052 BEST4+ colonocyte	best4-colonocytes.md
+BEST4 Colonocytes	OTOP2	True	direct	Best of the four for colon (Parikh's 'BEST4/OTOP2 cells'); ranks 1st here but BEST4 Enterocytes are at 61%	CL:4047052 BEST4+ colonocyte	best4-colonocytes.md
+BEST4 Colonocytes	SPIB	True	direct	Supported for BEST4+ cells (Malonga 2024, Wang 2025); also the M-cell factor; not specific here	CL:4047052 BEST4+ colonocyte	best4-colonocytes.md
+BEST4 Colonocytes	CA7	False	direct	Supported for BEST4+ cells (Wang 2025, Spoelstra); not colon-specific; BEST4 Enterocytes are higher	CL:4047052 BEST4+ colonocyte	best4-colonocytes.md
+Mid Crypt Colonocytes	CEACAM5	True	direct	Human CEA protein rises as colonocytes move up the crypt (Ilantzis 2002); a general maturation marker, not specific (83% here, 50% or more in 12 labels)	CL:0019042 mid crypt colonocyte	mid-crypt-colonocytes.md
+Mid Crypt Colonocytes	LEFTY1	True	indirect	mRNA in basal crypt cells (Skok 2021 citing Yashiro 2000); M cells (Dong 2019 preprint); points to the crypt base, weak for this label	CL:0019042 mid crypt colonocyte	mid-crypt-colonocytes.md
+Mid Crypt Colonocytes	ADH1C	True	direct	Human: mid-lower crypt, TA and absorptive cells (Zeineldin 2026); early-colonocyte marker (Li 2024); partial at best here, not specific	CL:0019042 mid crypt colonocyte	mid-crypt-colonocytes.md
+Mid Crypt Colonocytes	SPINK5	False	none_found	Best DE marker here (logFC rank 3) but no paper links it to colonocytes; also high in M cells	CL:0019042 mid crypt colonocyte	mid-crypt-colonocytes.md
+Mid Crypt Colonocytes	AQP8	False	contradicts	Surface-only in human ISH (Fischer 2001), 86% in Crypt Top vs 13% here; better read as low than as a positive marker	CL:0019042 mid crypt colonocyte	mid-crypt-colonocytes.md
+Secretory Progenitors	ATOH1	True	direct	Mouse papers show it in Atoh1+ cycling secretory progenitors (Sato 2020, Tomic 2018, Lo 2016), but it is also in mature secretory cells; goblet labels are higher here	CL:0019044 gut secretory progenitor cell	secretory-progenitors.md
+Secretory Progenitors	TFF3	True	indirect	A pan-secretory and goblet gene (Miller 2020, CRC cell lines; Janeckova 2025, mouse tumour cluster); detected in at least 50% of cells in 25 of 27 labels, so not specific	CL:0019044 gut secretory progenitor cell	secretory-progenitors.md
+Secretory Progenitors	CLCA1	True	contradicts	Mouse papers tie it to mature upper-crypt goblet cells (Vornewald 2023, Erickson 2015, Lennicke 2017, Xie 2022); weakest canonical marker	CL:0019044 gut secretory progenitor cell	secretory-progenitors.md
+Secretory Progenitors	HEPACAM2	False	none_found	No gut cell-type evidence; broad here and higher in goblet and tuft labels	CL:0019044 gut secretory progenitor cell	secretory-progenitors.md
+Secretory Progenitors	ANXA13	False	none_found	Intestine-specific, but the papers link it to microvilli, not secretory progenitors; tuft cells are higher here	CL:0019044 gut secretory progenitor cell	secretory-progenitors.md
+Secretory Progenitors	PHLDA2	False	none_found	No evidence; ranks 12th of 27 labels, higher in Brunners gland, foveolar and colonocyte progenitor cells	CL:0019044 gut secretory progenitor cell	secretory-progenitors.md
+Secretory Progenitors	KLK1	False	indirect	Tissue kallikrein protein is found in goblet cells in human and rodent (Stadnicki 2011, Pastorelli 2013); the gene name is assumed and nothing ties it to progenitors	CL:0019044 gut secretory progenitor cell	secretory-progenitors.md
+Tuft Cells	POU2F3	True	direct	Supported; lineage-defining in mouse (Gerbe 2016), human organoids (Bomidi 2026); 88%, top label	CL:0019032 mature intestinal tuft cell	tuft-cells.md
+Tuft Cells	TRPM5	True	direct	Supported in mouse and human ileum; also reported in some EECs; 89%, top label	CL:0019032 mature intestinal tuft cell	tuft-cells.md
+Tuft Cells	LRMP	True	direct	Same gene as IRAG2; mouse direct (Chang 2021), no human text found; top DE gene here	CL:0019032 mature intestinal tuft cell	tuft-cells.md
+Tuft Cells	SH2D6	False	indirect	Tuft-2 subset gene via review citing Xiong 2022 (mouse); 97%, acts pan-tuft here	CL:0019032 mature intestinal tuft cell	tuft-cells.md
+Tuft Cells	SOX4	False	direct	Drives tuft fate but marks stem/progenitor cells (Gracz 2018, mouse); broad, weak marker here	CL:0019032 mature intestinal tuft cell	tuft-cells.md
+Tuft Cells	CD24	False	direct	Mouse tuft marker, also in precursors; broad in this dataset, not useful	CL:0019032 mature intestinal tuft cell	tuft-cells.md
+Tuft Cells	SPIB	False	direct	Expressed in human tuft cells (Tsukamoto 2026) but shared with M cells; higher in M and BEST4 cells here	CL:0019032 mature intestinal tuft cell	tuft-cells.md
+Tuft Cells	IRAG2	False	direct	Current symbol for LRMP; duplicate entry in CAP marker list	CL:0019032 mature intestinal tuft cell	tuft-cells.md
+BEST4 Enterocytes	BEST4	True	direct	Human\: Ito 2013, Burclaff 2022. Marks all BEST4+ cells, so it does not pick out the small-intestine subtype.	CL:4047051 small intestine BEST4+ enterocyte	best4-enterocytes.md
+BEST4 Enterocytes	OTOP2	True	direct	Human. Burclaff 2022 calls it colon-specific within BEST4+ cells, and the data agree (69% in BEST4 Colonocytes vs 61% here). Weak canonical marker for this label.	CL:4047051 small intestine BEST4+ enterocyte	best4-enterocytes.md
+BEST4 Enterocytes	KLK15	False	none_found	Nothing found in the literature and only 0.2% detected here. Drop it.	CL:4047051 small intestine BEST4+ enterocyte	best4-enterocytes.md
+BEST4 Enterocytes	SPIB	False	direct	Human\: Wang 2025, Malonga 2024. Needed for BEST4+ cells to form, but it is also the M cell factor (99% in M cells).	CL:4047051 small intestine BEST4+ enterocyte	best4-enterocytes.md
+BEST4 Enterocytes	CA7	False	direct	Human\: Wang 2025 (BEST4/CA7+ cells), Burclaff 2022. Supported, but not specific to the small intestine.	CL:4047051 small intestine BEST4+ enterocyte	best4-enterocytes.md
+BEST4 Enterocytes	CFTR	False	direct	Human\: Burclaff 2022, Malonga 2024. Splits small-intestine from colon BEST4+ cells, but only within BEST4+ cells. Broad elsewhere.	CL:4047051 small intestine BEST4+ enterocyte	best4-enterocytes.md
+EEC Enterochromaffin (EC)	TPH1	True	direct	Supported; defining EC marker (human: Alcaino 2025, Kidd 2008, Hickey 2023); 98% detected, next EEC S 41%	CL:0000577 type EC enteroendocrine cell	eec-enterochromaffin-ec.md
+EEC Enterochromaffin (EC)	CHGA	True	direct	Supported for EEC identity but pan-EEC, not EC-specific; high in EEC L/N/S too	CL:0000577 type EC enteroendocrine cell	eec-enterochromaffin-ec.md
+EEC Enterochromaffin (EC)	TAC1	True	direct	Known EC gene (Alcaino 2025; mouse Tsakmaki 2019) but only 19% here, higher in EEC N; not in authors' table	CL:0000577 type EC enteroendocrine cell	eec-enterochromaffin-ec.md
+EEC Enterochromaffin (EC)	GULP1	False	none_found	Data-driven only; most detected here (55%) but no literature found	CL:0000577 type EC enteroendocrine cell	eec-enterochromaffin-ec.md
+EEC Enterochromaffin (EC)	IGFBP3	False	none_found	Data-driven only; most detected here (77%) but no literature found	CL:0000577 type EC enteroendocrine cell	eec-enterochromaffin-ec.md
+Tuft Progenitors	POU2F3	True	direct	Tuft lineage marker (mouse Gerbe 2016; human Huang 2024, Bomidi 2026); 59% here vs 88% in Tuft Cells, so not progenitor-specific	CL:0019047 immature intestinal tuft cell	tuft-progenitors.md
+Tuft Progenitors	STMN1	True	none_found	No tuft link in ASTA; general proliferation gene, higher in TA, EEC and secretory progenitors (85-90%) than here (55%)	CL:0019047 immature intestinal tuft cell	tuft-progenitors.md
+EEC N	NTS	True	direct	Supported. It is the hormone that defines N cells, and it is 94% detected here (1st of 27 labels). L cells near the villus tip also make it.	CL:0002280 type N enteroendocrine cell	eec-n.md
+EEC N	CHGA	True	direct	A marker of all EECs, not of N cells. It is higher in EC cells (100%) and EEC L (87%) than here (83%).	CL:0002280 type N enteroendocrine cell	eec-n.md
+EEC N	PCSK1	True	indirect	Plausible but not specific. It is a general EEC processing enzyme and is also in EC cells (88% vs 77% here). This is the weakest of the three.	CL:0002280 type N enteroendocrine cell	eec-n.md
+EEC Progenitors	NEUROG3	True	direct	Well supported (mouse; human organoids); top logFC and 43% detected vs 6% next label	CL:4052006 intestinal enteroendocrine progenitor	eec-progenitors.md
+EEC Progenitors	DLL1	True	indirect	Marks mouse early secretory progenitors in general; higher in goblet and Paneth labels here; weak	CL:4052006 intestinal enteroendocrine progenitor	eec-progenitors.md
+EEC L	PYY	True	direct	Classic L-cell marker (mouse Billing 2019; human Mazzawi 2022, Grunddal 2021), but detected more often in EEC N (87% vs 70%)	CL:0002279 type L enteroendocrine cell	eec-l.md
+EEC L	GCG	True	direct	Classic L-cell marker (mouse Billing 2019; human Goldspink 2020, Smith 2024), but higher in EEC N (79% vs 72%)	CL:0002279 type L enteroendocrine cell	eec-l.md
+EEC L	INSL5	True	direct	Specific (top label, 14%), mouse and human support (Billing 2018, Fernando 2023); marks distal colonic L cells only	CL:0002279 type L enteroendocrine cell	eec-l.md
+EEC L	TNNC1	False	none_found	No literature found; weak (15%) and higher in Brunners Gland Cells; candidate to drop	CL:0002279 type L enteroendocrine cell	eec-l.md
+Paneth Cells	DEFA5	True	direct	Supported, human (Jones and Bevins 1992, Burclaff 2022, He 2022, Oliver 2024); 99% detected, also 42% of Secretory Progenitors	CL:0000510 paneth cell	paneth-cells.md
+Paneth Cells	LYZ	True	direct	Expressed but not specific: Burclaff 2022 says it is not unique to human Paneth cells; 90% of M cells here. Consider demoting	CL:0000510 paneth cell	paneth-cells.md
+Paneth Cells	PLA2G2A	True	direct	Supported in small intestine (human and mouse); also in colon epithelium, 69% of Colonocyte Progenitors here	CL:0000510 paneth cell	paneth-cells.md
+Paneth Cells	DEFA6	False	direct	Supported, human (Markasz 2018 'specific marker', Burclaff 2022); top DE score; a better canonical pick than LYZ	CL:0000510 paneth cell	paneth-cells.md
+Paneth Cells	PRSS2	False	direct	Thin support (He 2022 module, Wang 2023 reviewer reply, trypsin in Paneth cells); specific but only 24% detected	CL:0000510 paneth cell	paneth-cells.md
+Paneth Cells	ITLN2	False	direct	Strong: Nonnecke 2022 calls it a specific human Paneth marker; 90% here vs 6% next label	CL:0000510 paneth cell	paneth-cells.md
+Paneth Cells	REG3A	False	direct	Supported, human (George 2008, Weber 2017, He 2022); also in stem cells, 30% of Secretory Progenitors here	CL:0000510 paneth cell	paneth-cells.md
+Neutrophils	PROK2	True	direct	Best-backed: specific neutrophil marker in human IBD colon (Garrido-Trigo 2023); some macrophage expression reported	CL:0000775 neutrophil	neutrophils.md
+Neutrophils	IFIT2	True	direct	Mouse colon only, one interferon-exposed neutrophil subset (Huber 2026); a state marker, not a lineage marker	CL:0000775 neutrophil	neutrophils.md
+Neutrophils	CCL3L1	True	indirect	Only paralogues CCL3/CCL3L3 found in tissue neutrophil subsets; shared with monocytes and macrophages	CL:0000775 neutrophil	neutrophils.md
+Neutrophils	G0S2	False	indirect	Used to call neutrophils in human gingiva, not gut; also high in mouse lymphocytes and NK cells	CL:0000775 neutrophil	neutrophils.md
+Neutrophils	CXCR2	False	direct	Supported in human colon neutrophils (Garrido-Trigo 2023; Eshghi 2024 bioRxiv)	CL:0000775 neutrophil	neutrophils.md
+Neutrophils	S100A8	False	direct	Expressed by mouse colon neutrophils, but also monocytes, macrophages and inflamed epithelium; not specific	CL:0000775 neutrophil	neutrophils.md
+Neutrophils	S100A9	False	direct	Mouse colon direct (Zhang 2023); human colon only second-hand via review; not specific vs monocytes	CL:0000775 neutrophil	neutrophils.md
+Brunners Gland Cells	MUC6	True	direct	Supported (human: Oliver 2024, Hoshimoto 2023, Kamei 2013). Top label by detection at 17%. Also marks stomach pyloric glands.	CL:1001589 duodenum secretory cell	brunners-gland-cells.md
+Brunners Gland Cells	PGC	True	direct	Supported (human: Oliver 2024, Banks 2019, Ning 2005). Ranks 1st by logFC and is the most specific marker here.	CL:1001589 duodenum secretory cell	brunners-gland-cells.md
+Brunners Gland Cells	TFF2	True	direct	Supported for Brunner's glands (Heuer 2019, Znalesniak 2023 in mouse). Oliver 2024 finds it lower in INFLAREs. Not specific: Foveolar Cells are higher.	CL:1001589 duodenum secretory cell	brunners-gland-cells.md
+Brunners Gland Cells	HDAC9	False	none_found	No literature found. Weak (10%) and not specific (Crypt Top Colonocytes 30%). Consider dropping it.	CL:1001589 duodenum secretory cell	brunners-gland-cells.md
+Brunners Gland Cells	AQP5	False	direct	Supported (Oliver 2024 human single-cell and smFISH; Matsuzaki 2003 rat). Top label by detection at 17%.	CL:1001589 duodenum secretory cell	brunners-gland-cells.md
+Microfold Cells (M Cells)	SPIB	True	direct	Master regulator of M cells (Kanaya 2012 mouse + human ISH; Wang 2025 human), but in this dataset it is equally high in BEST4 and tuft cells	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	GP2	True	direct	Marks mature M cells (mouse, human), but only 44% detected here; also picks up Brunner's gland cells (Wang 2025)	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	TGM2	True	direct	One human organoid study, compared with enterocytes only; ranks 5th here, behind foveolar and villus cells; weak as a canonical marker	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	NOS2	False	none_found	No literature found; detected in 2% of cells here; drop	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	CCL20	False	indirect	Marks the whole FAE (mouse, second-hand citation); top-detected here but can't separate M cells from FAE	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	REG3G	False	none_found	No M cell literature found; 7% here, higher in progenitors; drop	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	RANK	False	indirect	Search used TNFRSF11A. It is the RANKL receptor M cells need, but it is expressed across the epithelium (mouse). An upstream receptor, not a marker	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	SOX8	False	direct	Specific to M cells in human and mouse Peyer's patches (Kimura 2019; Wang 2025); 75% here vs 8% at most elsewhere; best canonical candidate	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	CLU	False	indirect	Wang 2025 citing Hase 2009 (claim not checked at source); higher in EEC N here; not specific	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	TNFAIP2	False	direct	Immature M cell marker in human (Wang 2025), depends on Spi-B in mouse; 83% here vs 28% next; good marker	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	CCL23	False	direct	Human M cell marker (Wang 2025, organoids and primary cells); 72% here vs 14% next; good marker	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Microfold Cells (M Cells)	MIA	False	none_found	No literature found (may be in figure-only gene lists); still 69% here vs 7% next	CL:0000682 M cell of gut	microfold-cells-m-cells.md
+Enteroendocrine Cells (EEC)	CHGA	True	direct	Pan-EEC marker (human, Lyu 2022; mouse); 45% here, higher in every EEC subtype	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	CHGB	True	direct	Pan-EEC marker in human colon (Lyu 2022, Tingler 2026); 56% here, higher in subtypes	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	NEUROD1	True	direct	EEC lineage marker in mouse (Hayashi 2022, Li 2019); human text support not found	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	PCSK1N	False	direct	Used to identify human colon EECs (Lyu 2022); supported	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	FXYD3	False	none_found	No EEC link; detected in 26 of 27 labels; drop	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	CPE	False	direct	Mouse only, preprint (Hasnah 2025); supported but weakly cited	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	SCG5	False	direct	Enriched in human colon EC cells (Lyu 2022); supported	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	CA2	False	none_found	Colonocyte marker in literature (Mitrofanova 2023, Dalerba 2011); 3% here; drop	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	SLC26A2	False	none_found	Colonocyte marker in literature (Mitrofanova 2023); 12% here; drop	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+Enteroendocrine Cells (EEC)	SLC4A4	False	none_found	No EEC link; epithelial transporter; 6% here, lowest of 27; drop	CL:0000164 enteroendocrine cell	enteroendocrine-cells-eec.md
+EEC S	SCT	True	contradicts	Defining hormone, but expressed across most mature EECs (Hysenaj 2024 human; Haber 2017 mouse); higher in EEC N here (98% vs 71%)	CL:0002281 type S enteroendocrine cell	eec-s.md
+EEC S	GIPR	True	none_found	No support as S-cell marker; mouse gut Gipr is in lamina propria (Hammoud 2024); only 13% here, higher in EC and EEC L; consider removing	CL:0002281 type S enteroendocrine cell	eec-s.md
+EEC S	SLC5A1	True	indirect	SGLT1 is an enterocyte gene also in K, L and EC cells; SGLT-dependent secretin release only in rat (Modvig); higher in villus enterocytes; consider removing	CL:0002281 type S enteroendocrine cell	eec-s.md
+Foveolar Cells	TFF2	True	contradicts	Marks mucous neck, antral and Brunner's gland cells and the gland base in Crohn's metaplasia, not surface foveolar cells (human)	CL:0002179 foveolar cell of stomach	foveolar-cells.md
+Foveolar Cells	TFF1	True	direct	Gastric foveolar marker in human and mouse; also high in Mature Goblet Cells (90%), so not specific here	CL:0002179 foveolar cell of stomach	foveolar-cells.md
+Foveolar Cells	MUC5AC	True	direct	Best-supported, most specific; foveolar-like cells at the top of Crohn's ileal metaplastic glands (Oliver 2024, human)	CL:0002179 foveolar cell of stomach	foveolar-cells.md
+Foveolar Cells	AGR2	False	indirect	General GI mucus-cell gene; mouse stomach mucous neck only; detected in at least 50% of cells in 25 of 27 labels, so not useful	CL:0002179 foveolar cell of stomach	foveolar-cells.md

@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "EEC L", CAP label 951567, 473 cells
 - **CAP term:** CL:0002279 *type L enteroendocrine cell*
+- **Best term in CL v2026-11-13:** CL:0002279 *type L enteroendocrine cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -116,6 +117,21 @@ Two searches ("TNNC1 enteroendocrine L cells"; "troponin C1 TNNC1 expression int
 - INSL5 is the only marker most detected in this label. It is a distal marker, so it will miss ileal L cells.
 - TNNC1 has no literature support and is weak here. It could be dropped from the CAP marker list, or kept with a note that it is from the authors' table only.
 - NTS could be added as a negative marker to separate EEC L from EEC N. Its detection in this label has not been checked.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0002279 *type L enteroendocrine cell*
+- **Parents:** CL:0000167 *peptide hormone secreting cell*; CL:1001516 *intestinal enteroendocrine cell*
+- **Against CAP:** No change. The CAP term is still the best match. The definition gained "This is a transcriptomically distinct type" in this release.
+- **Definition:** "A enteroendocrine cell type that is numerous in ileum, present in jejunum and large intestine, few in duodenum. This cell type produces glucagon-like immunoreactants (glicentin, glucagon-37, glucagon-29, GLP-1 and -2) and PYY.This is a transcriptomically distinct type."
+- **Genes named in the definition:** None by symbol; it names GLP-1, GLP-2 and PYY as products, matching the CAP markers GCG and PYY.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** PYY, GCG, INSL5
+- **none found:** TNNC1
 
 ## Gaps
 

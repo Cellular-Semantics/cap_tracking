@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "EEC N", CAP label 951575, 593 cells
 - **CAP term:** CL:0002280 *type N enteroendocrine cell*
+- **Best term in CL v2026-11-13:** CL:0002280 *type N enteroendocrine cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -133,6 +134,21 @@ Species: human (review, genetics), mouse, rat cell lines.
 - CHGA and PCSK1 were added as canonical markers on CAP but are not in the authors' table. Both are general EEC genes and are higher in Enterochromaffin cells. They confirm EEC identity but do not pick out N cells.
 - Several single-cell papers find NTS in L cells, especially villus-tip L cells under BMP signalling (Beumer 2022, citing Beumer 2018). Adult human atlases often report no separate N cell cluster (Hickey 2023 lists D, I, K, Mo, S, L and EC cells only). So "EEC N" may partly be mature villus L cells. This is an annotation question (step 3), not a mapping one. GCG, PYY and SCT detection in this label has not been checked.
 - The mapping to CL:0002280 *type N enteroendocrine cell* matches the label name and the authors' choice, taking the annotation at face value.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0002280 *type N enteroendocrine cell*
+- **Parents:** CL:0000167 *peptide hormone secreting cell*; CL:0009006 *enteroendocrine cell of small intestine*
+- **Against CAP:** No change. The CAP term is still the best match. The definition gained "This is a transcriptomically distinct type" in this release, with a comment citing DOI 10.1016/j.cell.2018.12.029.
+- **Definition:** "An enteroendocrine cell found in the ileum and jejunum that produces neurotensin. This is a transcriptomically distinct type."
+- **Genes named in the definition:** None by symbol; it names neurotensin as the product.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** NTS, CHGA
+- **indirect:** PCSK1
 
 ## Gaps
 

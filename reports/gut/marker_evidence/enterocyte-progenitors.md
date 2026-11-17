@@ -4,7 +4,8 @@
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Enterocyte Progenitors", CAP label 951563, 12,589 cells
-- **CAP term:** CL:4047019 *early enterocyte*
+- **CAP term:** CL:4047019 *early enterocyte*. In CL v2026-11-13 this id is renamed *lower villus enterocyte*.
+- **Best term in CL v2026-11-13:** CL:0019038 *small intestine enterocyte progenitor cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -126,6 +127,21 @@ Two searches were run.
 - ADH1C evidence is from the colon. It does not separate this label from colon progenitors or from lower villus enterocytes.
 - LCN2 has no literature support as a progenitor marker and is not in this label's top DE genes.
 - The label sits on CL:4047019 *early enterocyte*. The authors say no CL term exists for enterocyte progenitors, and the CAP synonyms are "absorptive progenitor" and "absorptive TA". The markers fit "early enterocyte" as well as they fit a progenitor. Whether a new term is needed is a mapping question, not settled here.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0019038 *small intestine enterocyte progenitor cell*
+- **Parents:** CL:0019037 *enterocyte progenitor cell*
+- **Against CAP:** **Change needed.** The CAP id was renamed in this release and now means a different cell type. CAP's CL:4047019 was *early enterocyte* and is now *lower villus enterocyte*. CL:0019038 is new in this release.
+- **Definition:** "An enterocyte progenitor cell that is part of the epithelium of small intestine."
+- **Genes named in the definition:** none.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** OLFM4, ADH1C, REG1A
+- **none found:** LCN2
 
 ## Gaps
 

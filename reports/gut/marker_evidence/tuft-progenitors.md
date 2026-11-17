@@ -5,6 +5,7 @@
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Tuft Progenitors", CAP label 951569, 686 cells
 - **CAP term:** CL:0002204 *tuft cell*
+- **Best term in CL v2026-11-13:** CL:0019047 *immature intestinal tuft cell*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -110,6 +111,21 @@ The paper does not mention TRPM5 or LRMP in this context, and it does not mentio
 - STMN1 is higher in seven other progenitor labels. It only helps in combination with POU2F3.
 - The authors' table also lists TRPM5 and MKI67. Adding them to CAP would make the "tuft + cycling" logic explicit. Their DE and detection in this dataset have not been checked.
 - The literature supports a proliferating tuft state in both mouse and human. Buissant des Amorie 2025 found no single gene specific to it.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:0019047 *immature intestinal tuft cell*
+- **Parents:** CL:0019046 *intestinal tuft cell*
+- **Against CAP:** Change. A more specific term fits the label. CAP's CL:0002204 *tuft cell* is not gut-specific and says nothing about maturity. CL:0019047 is new in this release.
+- **Definition:** "An intestinal tuft cell that has acquired tuft lineage identity but has not yet developed a mature chemosensory apparatus, and retains proliferative capacity. In human, this cell expresses the tuft lineage transcription factor POU2F3 together with the proliferation-associated marker STMN1, while lacking the mature tuft markers TRPM5 and LRMP."
+- **Genes named in the definition:** POU2F3 and STMN1, with TRPM5 and LRMP absent. These match the CAP markers. This report found direct support for POU2F3, but it is higher in Tuft Cells (88%) than here (59%). STMN1 had no tuft-specific literature; it is a general proliferation gene, higher in TA, EEC and secretory progenitors than here. TRPM5 (70.4%) and IRAG2 (LRMP, 89.5%) are detected in this label, so "lacking" is stronger than this dataset supports. Gerbe et al. 2016 (PMID 26762460, mouse) separates early from mature tuft cells by Gfi1b and Dclk1, which were not checked.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** POU2F3
+- **none found:** STMN1
 
 ## Gaps
 

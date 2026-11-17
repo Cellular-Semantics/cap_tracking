@@ -4,7 +4,8 @@
 
 - **Dataset:** Human Gut Cell Atlas (HGCA) v1 - Epithelial, CAP project 1070, dataset 3546 (CAP project version 5.0)
 - **Label:** `hgca_celltype_v1` "Lower Crypt Colonocytes", CAP label 951556, 21,199 cells
-- **CAP term:** CL:4047018 *early colonocyte*
+- **CAP term:** CL:4047018 *early colonocyte*. In CL v2026-11-13 this id is renamed *lower crypt colonocyte*.
+- **Best term in CL v2026-11-13:** CL:4047018 *lower crypt colonocyte*. See [below](#best-term-in-cl-v2026-11-13).
 - **Checked:** 2026-11-12
 - **Steps:** literature search (ASTA), HGCA preprint text, authors' Supplemental Table 2, this dataset's DE and expression
 
@@ -82,6 +83,21 @@ The preprint's main text never mentions "lower crypt colonocytes", LEFTY1 or ADH
 - Both markers point to the progenitor end of the crypt.
 - Neither separates this label from Colonocyte Progenitors or Mid Crypt Colonocytes. The authors list LEFTY1 and ADH1C for Mid Crypt Colonocytes too.
 - The authors' comment and the CAP rationale both define the label by the absence of AQP8. AQP8 could be added as a negative marker on CAP; it is detected in 86% of Crypt Top Colonocytes and 13% of Mid Crypt Colonocytes. Its level in Lower Crypt Colonocytes has not been checked.
+
+## Best term in CL v2026-11-13
+
+Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
+
+- **Term:** CL:4047018 *lower crypt colonocyte*
+- **Parents:** CL:0019034 *immature enterocyte*; CL:0019036 *colonocyte*
+- **Against CAP:** No change. The CAP id was renamed in this release and now matches the label exactly. CL:4047018 was *early colonocyte*.
+- **Definition:** "A colonocyte located in the lower part of the colonic crypt of Lieberkuhn, which has withdrawn from the cell cycle but has not yet acquired the apical microvilli and absorptive transporter expression characteristic of the mature state."
+- **Genes named in the definition:** None. The definition says the cell has "not yet acquired the apical microvilli and absorptive transporter expression characteristic of the mature state". That matches the CAP rationale, which defines the label by missing AQP8. AQP8 could be recorded as a negative marker.
+
+Markers from this report, grouped by literature support. Detection and DE for each are in the Summary above.
+
+- **direct:** ADH1C
+- **indirect:** LEFTY1
 
 ## Gaps
 
