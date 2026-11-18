@@ -27,7 +27,8 @@ covers three linked activities:
    (see [`docs/evidence_dossiers.md`](docs/evidence_dossiers.md)). New to
    the repo? [`docs/process_walkthrough.md`](docs/process_walkthrough.md)
    follows four real rows through every step. Step 2 is
-   the `mapping-check` skill; the others are being built. See
+   the `mapping-check` skill and step 1 the `triage` skill; steps 3 and 4 are
+   still to be built. See
    [`docs/reconciliation_plan.md`](docs/reconciliation_plan.md).
 
 2. **Post suggested improvements to CL mappings on CAP.** CAP has no API for
@@ -180,6 +181,16 @@ just gen-cap-note ROW_ID   # draft a checklist under reports/{atlas}/cap_edit_no
 just mark-cap-done ROW_ID  # comment_status -> done
 ```
 
+### Triage (analysis, step 1)
+
+```sh
+just triage-labels <CAP dataset URL> ...   # label table with cheap signals
+```
+
+Writes `reports/triage/raw/<date>_<ids>.labels.tsv` (gitignored). The
+`triage` skill judges it into `reports/triage/<date>_<atlas>.candidates.tsv`.
+Neither writes the tracker.
+
 ### Evidence files (analysis)
 
 ```sh
@@ -210,6 +221,10 @@ just sync-tickets [ROW_ID] # check filed issues' real GitHub state + closing PR
 - **`draft-cap-comment`** — polishes a `gen-cap-note` checklist. Never marks
   it done itself — only the curator can confirm the CAP edit actually
   happened.
+- **`triage`** — step 1 of the analysis ladder: sweeps every label in an
+  atlas using CAP's export, one batched CL name search and CAP feedback, and
+  writes a prioritised candidates file to `reports/triage/`. Also spots
+  tracked new-term requests that CL has since added. Never touches the tracker.
 - **`mapping-check`** — step 2 of the analysis ladder: is the row mapped to
   the best CL term, taking the annotation at face value? Ontology queries
   only, via `onto-mapping` (plus OLS4 semantic search if loaded). Writes to
@@ -338,11 +353,15 @@ src/cap_tracking/                # CLI + renderers (see cli.py for commands)
   ntr_preview.py                   # drafts -> paste-ready issue text, paragraph reflow
   gh_sync.py                       # read-only: real issue state + closing PR, via gh api graphql
   evidence.py                      # evidence dossiers: header from a row, verdict-block parser
+  triage.py                        # triage: CAS JSON -> label table, CL name search, signals
 tests/                           # pytest; run in CI (.github/workflows/test.yml)
 reports/{atlas}/
   cl_term_requests/{row_id}_ntr.md       # generated NTR drafts
   cap_edit_notes/{row_id}_cap_note.md    # generated CAP edit checklists
   evidence/{row_id}.md                   # evidence dossier, one section per step
+reports/triage/
+  {date}_{atlas}.candidates.tsv          # triage results, judged (committed)
+  raw/                                   # label tables and CAS JSON cache (gitignored)
   raw/{row_id}/                          # raw CAP skill outputs (gitignored)
 .claude/skills/                  # the repo's own skills (above)
 .claude/settings.json            # project plugin marketplaces + enabled plugins

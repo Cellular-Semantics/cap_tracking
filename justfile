@@ -47,6 +47,10 @@ gen-evidence ROW_ID:
 evidence *ARGS:
     uv run python -m cap_tracking evidence {{ARGS}}
 
+# Triage (step 1): labels of CAP datasets with cheap signals. Never touches the tracker.
+triage-labels *ARGS:
+    uv run python -m cap_tracking triage-labels {{ARGS}}
+
 # Audit
 status:
     uv run python -m cap_tracking status

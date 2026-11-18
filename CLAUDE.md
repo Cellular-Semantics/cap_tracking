@@ -25,8 +25,12 @@ at a time and stop as soon as the evidence is enough to act on:
 
 Do not run a later step unless the earlier one says it is needed, or the
 user asks. New-term requests need all four steps; most mapping fixes stop at
-step 2. Step 2 is the `mapping-check` skill; the others are being built, so
-follow their order by hand for now.
+step 2. Step 1 is the `triage` skill and step 2 the `mapping-check` skill;
+steps 3 and 4 are still to be built, so follow their order by hand for now.
+
+CL changes under existing mappings: terms get relabelled and new ones added
+(often from our own new-term requests). Read current labels from OLS4, which
+carries the newest CL release; Ubergraph can lag by months.
 
 Each step writes to the row's evidence dossier,
 `reports/{atlas}/evidence/{row_id}.md`, and ends with a `verdict` block (format

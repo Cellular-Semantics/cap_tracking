@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
-from cap_tracking import cap_note, evidence, gh_sync, ntr_preview, ntr_render, xlsx_store
+from cap_tracking import cap_note, evidence, gh_sync, ntr_preview, ntr_render, triage, xlsx_store
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 from cap_tracking.status import StatusReport, build_status_report, format_report
 
@@ -174,6 +176,34 @@ def cmd_evidence(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_triage_labels(args: argparse.Namespace) -> int:
+    # Reads the tracker only to hint which labels may already be tracked.
+    rows: list[dict] = []
+    for url in args.dataset_urls:
+        payload = triage.fetch_cas(url)
+        got = triage.flatten(payload, url)
+        print(f"{url}: {len(got)} labels ({payload.get('name', '')})", file=sys.stderr)
+        rows.extend(got)
+    if not args.no_ontology and rows:
+        print("Searching CL for each label's name (batched)…", file=sys.stderr)
+        for w in triage.ontology_pass(rows):
+            print(f"  oq warning: {w}", file=sys.stderr)
+    triage.add_signals(rows)
+    triage.mark_tracked(rows, xlsx_store.load_rows())
+
+    out = args.out or Path("reports/triage/raw") / (
+        f"{date.today().isoformat()}_" + "_".join(r for r in dict.fromkeys(x["dataset_id"] for x in rows)) + ".labels.tsv"
+    )
+    triage.write_tsv(rows, out)
+
+    counts = Counter(sig.split(":")[0] for r in rows for sig in r["signals"].split())
+    print(f"{len(rows)} labels -> {out}")
+    for sig, n in counts.most_common():
+        print(f"  {sig:30} {n}")
+    print(f"  {'already in tracker (by name)':30} {sum(1 for r in rows if r['tracker_rows'])}")
+    return 0
+
+
 def cmd_sync_tickets(args: argparse.Namespace) -> int:
     rows = xlsx_store.load_rows()
     targets = [r for r in rows if r.get("github_ticket")]
@@ -293,6 +323,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("row_id", nargs="?", default=None)
     p.add_argument("--check", action="store_true", help="Validate verdict blocks; exit 1 on problems.")
     p.set_defaults(func=cmd_evidence)
+
+    p = sub.add_parser(
+        "triage-labels",
+        help="Flatten CAP datasets' labels with cheap triage signals into a TSV (never writes the tracker).",
+    )
+    p.add_argument("dataset_urls", nargs="+", metavar="DATASET_URL",
+                   help="https://celltype.info/project/<p>/dataset/<d>; check it is current first")
+    p.add_argument("--out", type=Path, default=None,
+                   help="default: reports/triage/raw/<date>_<dataset ids>.labels.tsv (gitignored)")
+    p.add_argument("--no-ontology", action="store_true", help="skip the CL name search")
+    p.set_defaults(func=cmd_triage_labels)
 
     p = sub.add_parser(
         "sync-tickets",
