@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from cap_tracking import cap_note, gh_sync, ntr_preview, ntr_render, xlsx_store
+from cap_tracking import cap_note, evidence, gh_sync, ntr_preview, ntr_render, xlsx_store
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 from cap_tracking.status import StatusReport, build_status_report, format_report
 
@@ -114,6 +114,66 @@ def cmd_mark_cap_done(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gen_evidence(args: argparse.Namespace) -> int:
+    # Reads the tracker; never writes it.
+    rows = xlsx_store.load_rows()
+    row = xlsx_store.get_row(rows, args.row_id)
+    path, created = evidence.write_header(row)
+    if created:
+        print(f"Evidence dossier started: {path}")
+    else:
+        print(f"Evidence dossier already exists, left as is: {path}")
+    return 0
+
+
+def _short(text: str, width: int) -> str:
+    return text if len(text) <= width else text[: width - 1] + "…"
+
+
+def cmd_evidence(args: argparse.Namespace) -> int:
+    dossiers = evidence.find_dossiers()
+    if args.row_id:
+        if args.row_id not in dossiers:
+            print(f"ERROR: no evidence dossier for {args.row_id!r} under reports/*/evidence/.", file=sys.stderr)
+            return 1
+        dossiers = {args.row_id: dossiers[args.row_id]}
+
+    n_problems = 0
+    for row_id, path in dossiers.items():
+        verdicts = evidence.parse_dossier(path.read_text())
+        n_problems += sum(len(v.problems) for v in verdicts)
+        if args.check:
+            for i, v in enumerate(verdicts, 1):
+                for problem in v.problems:
+                    print(f"{path}: verdict {i} ({v.step or '?'}): {problem}")
+            continue
+        if args.row_id:
+            print(f"{row_id}  ({path})")
+            if not verdicts:
+                print("  no verdicts yet")
+            for v in verdicts:
+                f = v.fields
+                print(f"\n  [{f.get('date', '?')}] {v.step or '?'}")
+                for key in ("verdict", "confidence", "assumptions", "next"):
+                    print(f"    {key + ':':13}{f.get(key, '')}")
+                for problem in v.problems:
+                    print(f"    PROBLEM:     {problem}")
+        else:
+            last = verdicts[-1] if verdicts else None
+            step = last.step if last else "—"
+            nxt = last.next_step if last else "—"
+            text = _short(last.fields.get("verdict", ""), 60) if last else "no verdicts yet"
+            flag = "  !" if any(v.problems for v in verdicts) else ""
+            print(f"{row_id:55} {step:17} next: {nxt:17} {text}{flag}")
+
+    if args.check:
+        print(f"Checked {len(dossiers)} dossier(s): {n_problems} problem(s).")
+        return 1 if n_problems else 0
+    if not args.row_id:
+        print(f"\n{len(dossiers)} dossier(s).{' ! = has format problems; run with --check.' if n_problems else ''}")
+    return 0
+
+
 def cmd_sync_tickets(args: argparse.Namespace) -> int:
     rows = xlsx_store.load_rows()
     targets = [r for r in rows if r.get("github_ticket")]
@@ -218,6 +278,21 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("mark-cap-done", help="Mark a row's manual CAP edit as done.")
     p.add_argument("row_id")
     p.set_defaults(func=cmd_mark_cap_done)
+
+    p = sub.add_parser(
+        "gen-evidence",
+        help="Start an evidence dossier for a row (reads the tracker, never writes it).",
+    )
+    p.add_argument("row_id")
+    p.set_defaults(func=cmd_gen_evidence)
+
+    p = sub.add_parser(
+        "evidence",
+        help="Read-only: latest verdict and next step per dossier, or all verdicts for one row.",
+    )
+    p.add_argument("row_id", nargs="?", default=None)
+    p.add_argument("--check", action="store_true", help="Validate verdict blocks; exit 1 on problems.")
+    p.set_defaults(func=cmd_evidence)
 
     p = sub.add_parser(
         "sync-tickets",

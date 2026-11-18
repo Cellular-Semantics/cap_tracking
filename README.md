@@ -22,7 +22,10 @@ covers three linked activities:
    Suspected misannotations start at step 3, since a mapping can't be better
    than the annotation under it.
 
-   The skills for these steps are being built. See
+   Each investigated row gets an evidence file,
+   `reports/{atlas}/evidence/{row_id}.md`, with one section per step
+   (see [`docs/evidence_dossiers.md`](docs/evidence_dossiers.md)). Step 2 is
+   the `mapping-check` skill; the others are being built. See
    [`docs/reconciliation_plan.md`](docs/reconciliation_plan.md).
 
 2. **Post suggested improvements to CL mappings on CAP.** CAP has no API for
@@ -175,6 +178,16 @@ just gen-cap-note ROW_ID   # draft a checklist under reports/{atlas}/cap_edit_no
 just mark-cap-done ROW_ID  # comment_status -> done
 ```
 
+### Evidence files (analysis)
+
+```sh
+just gen-evidence ROW_ID   # start reports/{atlas}/evidence/{ROW_ID}.md from the row
+just evidence [ROW_ID]     # latest verdict and next step (all rows, or one in full)
+just evidence --check      # validate the verdict blocks
+```
+
+Neither command writes the tracker.
+
 ### Everything else
 
 ```sh
@@ -195,6 +208,10 @@ just sync-tickets [ROW_ID] # check filed issues' real GitHub state + closing PR
 - **`draft-cap-comment`** — polishes a `gen-cap-note` checklist. Never marks
   it done itself — only the curator can confirm the CAP edit actually
   happened.
+- **`mapping-check`** — step 2 of the analysis ladder: is the row mapped to
+  the best CL term, taking the annotation at face value? Ontology queries
+  only, via `onto-mapping` (plus OLS4 semantic search if loaded). Writes to
+  the row's evidence file; never touches the tracker.
 - **`cap-current-dataset`** — run before pulling any data from a CAP link:
   checks it points at the current published version, since CAP republishes
   atlases under new ids and old links keep working silently.
@@ -318,9 +335,12 @@ src/cap_tracking/                # CLI + renderers (see cli.py for commands)
   xlsx_export.py                   # the formatted-workbook renderer xlsx_store writes through
   ntr_preview.py                   # drafts -> paste-ready issue text, paragraph reflow
   gh_sync.py                       # read-only: real issue state + closing PR, via gh api graphql
+  evidence.py                      # evidence dossiers: header from a row, verdict-block parser
+tests/                           # pytest
 reports/{atlas}/
   cl_term_requests/{row_id}_ntr.md       # generated NTR drafts
   cap_edit_notes/{row_id}_cap_note.md    # generated CAP edit checklists
+  evidence/{row_id}.md                   # evidence dossier, one section per step
   raw/{row_id}/                          # raw CAP skill outputs (gitignored)
 .claude/skills/                  # the repo's own skills (above)
 .claude/settings.json            # project plugin marketplaces + enabled plugins

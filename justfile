@@ -40,6 +40,13 @@ sync-tickets ROW_ID="":
 export-xlsx OUT="data/findings_tracker.xlsx":
     uv run python -m cap_tracking export-xlsx {{OUT}}
 
+# Evidence dossiers (reports/{atlas}/evidence/{row_id}.md). Neither touches the tracker.
+gen-evidence ROW_ID:
+    uv run python -m cap_tracking gen-evidence {{ROW_ID}}
+
+evidence *ARGS:
+    uv run python -m cap_tracking evidence {{ARGS}}
+
 # Audit
 status:
     uv run python -m cap_tracking status
