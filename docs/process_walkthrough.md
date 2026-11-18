@@ -72,10 +72,12 @@ step 2 like any other row.
 
 ---
 
-## Example B: an easy fix that stops at step 2
+## Example B: a quick check that stops at step 2, and corrects the tracker
 
 **Row `011_optic-nerve_fibro-sclera`.** The optic nerve atlas labels a cluster
-`Fibro_sclera` and maps it to `fibroblast`, which is correct but vague.
+`Fibro_sclera` and maps it to `fibroblast`. The tracker calls this
+`under-specific` and proposes `CL:0000347 scleral cell`, with a CAP edit as the
+fix.
 
 **1. Start the dossier**
 
@@ -92,6 +94,13 @@ just gen-evidence 011_optic-nerve_fibro-sclera
 - compares the candidates side by side, including the current term and the
   tracker's proposed term;
 - classifies the result and decides whether to stop.
+
+The side-by-side comparison shows something the tracker missed: in CL,
+`CL:0000347 scleral cell` is **not** a kind of fibroblast. It sits directly
+under `eukaryotic cell`, and its definition is just "A cell of the sclera of
+the eye". Moving the mapping there would gain the tissue but lose
+"fibroblast". So the tracker's "under-specific" is wrong, and the proposed CAP
+edit shouldn't be made as it stands.
 
 **The finished dossier:** `reports/optic-nerve/evidence/011_optic-nerve_fibro-sclera.md`
 
@@ -113,46 +122,49 @@ Evidence dossier, started 2026-11-20 from the tracker row.
 
 ## mapping-check — 2026-11-20
 
-**Read as:** a fibroblast-like cell of the sclera, from the label (`Fibro_` =
-fibroblast, `sclera` = tissue). Tissue context: optic nerve and surrounding
-sheaths, human adult.
+**Read as:** a fibroblast of the sclera, from the label (`Fibro_` =
+fibroblast, `sclera` = tissue). Tissue context: optic nerve and its sheaths,
+human adult.
 
-**Searches:** lexical `exact` on "scleral fibroblast" (no hit), `alt-names`
+**Searches:** lexical `exact` on "scleral fibroblast" (no hit); `alt-names`
 "scleral cell", "sclera fibroblast" (hit: CL:0000347). Semantic search:
-"fibroblast of the sclera of the eye, collagen-producing connective tissue
-cell" (model llama-embed-nemotron-8b_pca512): CL:0000347 top.
+"collagen-producing fibroblast of the sclera of the eye" (<results>).
 
 | Candidate | Label | Relation to current | Outcome |
 |---|---|---|---|
-| CL:0000347 | scleral cell | under current | chosen |
+| CL:0000057 | fibroblast | is current | kept |
+| CL:0000347 | scleral cell | other branch: directly under eukaryotic cell | rejected: not a fibroblast in CL; definition is location only |
 | <CURIE> | <fibroblast of a nearby eye tissue> | under current | rejected: different tissue |
-| CL:0000057 | fibroblast | is current | rejected: less specific |
 
-**Why this and not the nearest rival:** the definition names the sclera as
-its location; the rival is a fibroblast of a different tissue.
+**Why this and not the nearest rival:** CL:0000347 names the right tissue but
+not the cell type, so moving to it would trade one fact for another.
 
-**Against the tracker:** agree with class `under-specific` and proposal
-CL:0000347.
+**Against the tracker:** **disagree.** The tracker says `under-specific` with
+CL:0000347; in CL that term isn't under fibroblast.
 
 ```verdict
 step: mapping-check
 date: 2026-11-20
-verdict: under-specific; CL:0000347 scleral cell sits under the current
-  CL:0000057 fibroblast
-confidence: high — lexical and semantic search agree; definition names the sclera
+verdict: correct-mapping for now; no fibroblast term for the sclera. The
+  tracker's CL:0000347 scleral cell is on another branch (not a fibroblast)
+confidence: med — hierarchy checked; semantic search found nothing closer
 assumptions: annotation taken at face value
-next: stop — label and tissue consistent with the term; CAP edit
-term: CL:0000347 scleral cell
-class: under-specific
+next: stop — a person decides: leave as fibroblast, request "scleral
+  fibroblast", or ask CL to place scleral cell under fibroblast
+term: CL:0000057 fibroblast
+class: correct-mapping
 data: none (ontology queries only)
 versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 llama-embed-nemotron-8b_pca512
 ```
 ````
 
-`next: stop`, so no expression data and no papers. Nobody needs to check what
-the cells are when it's only the mapping that's vague.
+`next: stop`. No expression data or papers were needed to find this: a few
+ontology queries were enough, which is the point of checking cheaply first.
 
-**3. Make the fix.**
+**3. Act on it.** This time the dossier says the tracker is wrong, so a
+person updates the row (how that is done is being agreed with the team). If the
+mapping check had agreed with the tracker, the fix would have used the
+existing tools:
 
 ```sh
 just gen-cap-note 011_optic-nerve_fibro-sclera   # checklist for the curator
@@ -160,7 +172,7 @@ just gen-cap-note 011_optic-nerve_fibro-sclera   # checklist for the curator
 just mark-cap-done 011_optic-nerve_fibro-sclera  # tracker: comment_status -> done
 ```
 
-Cost: one short session. Most rows should look like this.
+Cost: one short session. Most rows should take about this long.
 
 ---
 

@@ -12,12 +12,12 @@ Prose for people.
 ```verdict
 step: mapping-check
 date: 2026-11-18
-verdict: under-specific; CL:0000347 scleral cell is a descendant of the
-  current CL:0000057 fibroblast
+verdict: under-specific; CL:0009113 T follicular regulatory cell is a
+  descendant of the current CL:0000815 regulatory T cell
 confidence: med — two channels agree
 assumptions: annotation taken at face value
 next: stop — label sound on its face; CAP edit
-term: CL:0000347 scleral cell
+term: CL:0009113 T follicular regulatory cell
 ```
 
 ## annotation-check — 2026-11-19
@@ -41,7 +41,7 @@ def test_parse_reads_every_block_in_order():
 
 def test_continuation_lines_join_onto_the_value():
     v = evidence.parse_dossier(GOOD)[0]
-    assert v.fields["verdict"].endswith("is a descendant of the current CL:0000057 fibroblast")
+    assert v.fields["verdict"].endswith("descendant of the current CL:0000815 regulatory T cell")
 
 
 def test_next_step_and_reason():
@@ -58,7 +58,7 @@ def test_next_can_name_a_step():
 
 
 def test_extra_keys_are_kept():
-    assert evidence.parse_dossier(GOOD)[0].fields["term"] == "CL:0000347 scleral cell"
+    assert evidence.parse_dossier(GOOD)[0].fields["term"] == "CL:0009113 T follicular regulatory cell"
 
 
 def test_problems_are_reported_not_raised():

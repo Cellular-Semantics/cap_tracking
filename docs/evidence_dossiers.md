@@ -34,12 +34,12 @@ with the tracker's own class and proposal.
 ```verdict
 step: mapping-check
 date: 2026-11-18
-verdict: under-specific; CL:0000347 scleral cell sits under the current
-  CL:0000057 fibroblast
+verdict: under-specific; CL:0009113 T follicular regulatory cell sits under
+  the current CL:0000815 regulatory T cell
 confidence: med — lexical and semantic search agree; markers not checked
 assumptions: annotation taken at face value
 next: stop — label sound on its face; CAP edit
-term: CL:0000347 scleral cell
+term: CL:0009113 T follicular regulatory cell
 class: under-specific
 data: none (ontology queries only)
 versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 MCP llama-embed-nemotron-8b_pca512
