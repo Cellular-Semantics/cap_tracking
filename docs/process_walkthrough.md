@@ -4,7 +4,8 @@ For anyone new to the repo. It follows four real tracker rows through the
 whole process, from first spotting a problem to the fix on CAP or in the Cell
 Ontology (CL).
 
-> **The rows are real; the investigation results are illustrative.** Some CL
+> **The rows are real. Example A is a real run; the results in B–D are
+> illustrative.** Some CL
 > ids come from the tracker or from earlier analysis in `cap-report-hacking`,
 > and none has been checked in a real run. Measurements from that earlier
 > analysis are marked as such; anything in `<angle brackets>` is a
@@ -42,33 +43,66 @@ The tracker says **what** to do. The dossier says **why**.
 
 ---
 
-## Example A: triage finds something new
+## Example A: triage finds something new (a real run)
 
-**Starting point:** nobody has looked at the gut atlas's immune cells.
+This one is real: the first triage run, on the gut atlas, 2026-11-18.
 
-You ask Claude to triage the gut atlas. The `triage` skill reads CAP's exports
-for every label. For each one it checks the mapped CL term against the label's
-wording, the term's place in the ontology, the label's markers, and any
-feedback already filed on CAP. It runs no expression analysis and reads no
-papers.
+**Starting point:** the tracker has a new-term request for the gut label
+`Mid Crypt Colonocytes` (row 068, filed with CL). Nobody has looked at the gut
+atlas since.
 
-It writes a **candidates file**, not tracker rows:
+You ask Claude to triage the gut atlas. The `triage` skill:
 
-`reports/triage/2026-11-20_gut.tsv` (one line shown)
+1. finds the current gut dataset and checks the link is current;
+2. builds a table of every label (`just triage-labels <dataset URL>`) from CAP's
+   own export, with one batched name search against CL and the current label
+   of every mapped CL term;
+3. reads the CAP feedback on the dataset;
+4. judges each flagged label, and writes a **candidates file**, not tracker
+   rows.
+
+It runs no expression analysis and reads no papers. The whole run took a few
+minutes for 93 labels; 22 were flagged.
+
+`reports/triage/2026-11-18_hgca.candidates.tsv` (one row, shown as a list)
 
 ```
-id    label                currentTerm  currentLabel  proposedTerm  proposedLabel       class        priority  notes
-T014  Gamma Delta T Cells  CL:0000893   thymocyte     CL:0000798    gamma-delta T cell  mis-mapping  high      Mature gut T cells mapped to a thymic precursor. Label and markers (TRDC) say mature gd T. No CAP feedback filed.
+id            T002
+label         Mid Crypt Colonocytes        (5431 cells)
+current       CL:1000347 colonocyte (now 'crypt top colonocyte')
+proposed      CL:0019042 mid crypt colonocyte
+class         mis-mapping
+status        tracked-needs-update
+priority      high
+signals       curator-says-no-term has-assessment mapped-to-category
+              term-relabelled-in-cl name-matches-other-term:other-branch
+tracker_rows  068_gut_mid-crypt-colonocytes
+next          mapping-check
+notes         The new-term request in row 068 is now CL:0019042. CL has
+              relabelled the current CL:1000347 'crypt top colonocyte', so the
+              mapping now claims crypt-top cells. Row needs to become a CAP edit.
 ```
 
-`priority: high` because this is a mapping on the wrong branch, not just a
-vague one. A thymocyte is a developing T cell in the thymus, a different kind
-of cell.
+Two things happened in CL's 2026-11-13 release, and triage caught both:
 
-**Then a person decides** which candidates go into the tracker. How that
-happens (all at once, or after review) is still to be agreed with the team.
-Once it is a row, its dossier starts with the triage result, and it goes to
-step 2 like any other row.
+- **Our new-term request worked.** CL added `CL:0019042 mid crypt colonocyte`.
+  The tracker still says "waiting on CL".
+- **The existing mapping changed meaning.** CL relabelled `CL:1000347` from
+  "colonocyte" to "crypt top colonocyte". CAP still maps `Mid Crypt Colonocytes`
+  to it, so the atlas now says these cells are crypt-top colonocytes. Nobody
+  edited anything on CAP; the ontology moved underneath it.
+
+`priority: high` because a mapping is now wrong and the fix is a simple CAP
+edit. The same run found the same pattern for colonocyte progenitors,
+enterocyte progenitors and mid villus enterocytes, and new candidates not in the
+tracker at all (e.g. `CD4 Tfr` → `T follicular regulatory cell`).
+
+**Then a person decides** what to do with each candidate. A
+`tracked-needs-update` row is a change to an existing tracker row (here:
+switch row 068 from a new-term request to a CAP edit). A `new` candidate may
+become a tracker row. How both happen is still being agreed with the team.
+Either way, the next step for the row is `mapping-check`, which confirms the
+proposed term before any CAP edit is drafted.
 
 ---
 
@@ -359,6 +393,6 @@ CL's review bot kept finding papers we should have cited.
 | Tracker, CAP edit notes, new-term drafting, status | Working |
 | Dossier files; `gen-evidence` and `evidence` commands | Built |
 | `mapping-check` | Built, not yet tried on real rows |
-| `triage` | Next |
+| `triage` | Built; first run on the gut atlas |
 | `annotation-check`, `literature-check` | Later; until then, done by hand |
 | Moving triage results and verdicts into the tracker | To be agreed with the team (Pause 1 in [`reconciliation_plan.md`](reconciliation_plan.md)) |
