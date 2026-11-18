@@ -338,7 +338,7 @@ src/cap_tracking/                # CLI + renderers (see cli.py for commands)
   ntr_preview.py                   # drafts -> paste-ready issue text, paragraph reflow
   gh_sync.py                       # read-only: real issue state + closing PR, via gh api graphql
   evidence.py                      # evidence dossiers: header from a row, verdict-block parser
-tests/                           # pytest
+tests/                           # pytest; run in CI (.github/workflows/test.yml)
 reports/{atlas}/
   cl_term_requests/{row_id}_ntr.md       # generated NTR drafts
   cap_edit_notes/{row_id}_cap_note.md    # generated CAP edit checklists
