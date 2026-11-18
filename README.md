@@ -24,7 +24,9 @@ covers three linked activities:
 
    Each investigated row gets an evidence file,
    `reports/{atlas}/evidence/{row_id}.md`, with one section per step
-   (see [`docs/evidence_dossiers.md`](docs/evidence_dossiers.md)). Step 2 is
+   (see [`docs/evidence_dossiers.md`](docs/evidence_dossiers.md)). New to
+   the repo? [`docs/process_walkthrough.md`](docs/process_walkthrough.md)
+   follows four real rows through every step. Step 2 is
    the `mapping-check` skill; the others are being built. See
    [`docs/reconciliation_plan.md`](docs/reconciliation_plan.md).
 
