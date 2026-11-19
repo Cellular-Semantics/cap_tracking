@@ -140,30 +140,31 @@ def cmd_evidence(args: argparse.Namespace) -> int:
 
     n_problems = 0
     for row_id, path in dossiers.items():
-        verdicts = evidence.parse_dossier(path.read_text())
-        n_problems += sum(len(v.problems) for v in verdicts)
+        dossier = evidence.parse_dossier(path.read_text())
+        verdicts = dossier.verdicts
+        n_problems += dossier.n_problems
         if args.check:
-            for i, v in enumerate(verdicts, 1):
-                for problem in v.problems:
-                    print(f"{path}: verdict {i} ({v.step or '?'}): {problem}")
+            for problem in evidence.check_file(path):
+                print(problem)
             continue
         if args.row_id:
             print(f"{row_id}  ({path})")
             if not verdicts:
                 print("  no verdicts yet")
             for v in verdicts:
-                f = v.fields
-                print(f"\n  [{f.get('date', '?')}] {v.step or '?'}")
-                for key in ("verdict", "confidence", "assumptions", "next"):
-                    print(f"    {key + ':':13}{f.get(key, '')}")
-                for problem in v.problems:
-                    print(f"    PROBLEM:     {problem}")
+                print(f"\n  [{v.get('date') or '?'}] {v.step or '?'}")
+                for key, reason in (("verdict", ""), ("confidence", "confidence_reason"),
+                                    ("assumptions", ""), ("next", "next_reason")):
+                    value = v.get(key) + (f" — {v.get(reason)}" if reason and v.get(reason) else "")
+                    print(f"    {key + ':':13}{value}")
+            for problem in dossier.problem_lines():
+                print(f"  PROBLEM: {problem}")
         else:
             last = verdicts[-1] if verdicts else None
             step = last.step if last else "—"
             nxt = last.next_step if last else "—"
-            text = _short(last.fields.get("verdict", ""), 60) if last else "no verdicts yet"
-            flag = "  !" if any(v.problems for v in verdicts) else ""
+            text = _short(last.get("verdict"), 60) if last else "no verdicts yet"
+            flag = "  !" if dossier.n_problems else ""
             print(f"{row_id:55} {step:17} next: {nxt:17} {text}{flag}")
 
     if args.check:

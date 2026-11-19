@@ -119,12 +119,14 @@ verdict: under-specific; CL:0019004 renin secreting kidney vascular associated
   smooth muscle cell sits under the current CL:0000359 vascular associated
   smooth muscle cell (CL 2026-11-13). One term fits both VSMC_REN and
   VSMC_REN+.
-confidence: med — the semantic and lexical searches agree, and the definition
+confidence: med
+confidence_reason: the semantic and lexical searches agree, and the definition
   matches the labels and markers. The placement holds only in the 2026-11-13
   release; in 2026-06-08 CL:0000648 was outside the VSMC branch and CL:0019004
   appears absent.
 assumptions: annotation taken at face value
-next: stop — CAP edit to CL:0019004, once it is confirmed that CAP's CL
+next: stop
+next_reason: CAP edit to CL:0019004, once it is confirmed that CAP's CL
   version has it. CL:0000648 instead would need an annotation-check for the
   JG location.
 term: CL:0019004 renin secreting kidney vascular associated smooth muscle cell
@@ -178,9 +180,11 @@ step: mapping-check
 date: 2026-11-20
 verdict: new-term-needed; no CL term for a contractile subtype of pericyte;
   CL:0000669 pericyte is the closest
-confidence: med — lexical and semantic search both found nothing more specific
+confidence: med
+confidence_reason: lexical and semantic search both found nothing more specific
 assumptions: annotation taken at face value
-next: annotation-check — a new-term request needs it; label makes two claims
+next: annotation-check
+next_reason: a new-term request needs it; label makes two claims
   (pericyte AND contractile) to test separately
 term: CL:0000669 pericyte
 class: new-term-needed
@@ -198,11 +202,13 @@ expression data:
 step: annotation-check
 date: 2026-11-21
 verdict: misannotation; not pericytes. Lacks the pericyte K-ATP channel pair
-  (ABCC9 2.6%, KCNJ8 5.8%) while keeping PDGFRB, NOTCH3, RGS5: the profile of
+  (ABCC9 2.6%, KCNJ8 5.8%) while keeping PDGFRB, NOTCH3, RGS5, the profile of
   arteriolar vascular smooth muscle
-confidence: med — clear expression evidence; not yet backed by literature
+confidence: med
+confidence_reason: clear expression evidence; not yet backed by literature
 assumptions: none
-next: mapping-check — re-map as vascular smooth muscle, not pericyte
+next: mapping-check
+next_reason: re-map as vascular smooth muscle, not pericyte
 data: reports/gut/raw/074_gut_contractile-pericytes/3400.hgca_celltype_v1.ContractilePericytes-vs-Pericytes.logfc.csv
   reports/gut/raw/074_gut_contractile-pericytes/3400.hgca_celltype_v1.mural_panel.csv
 ```
@@ -219,9 +225,11 @@ step: mapping-check
 date: 2026-11-21
 verdict: mis-mapping; best fit CL:0008035 microcirculation associated smooth
   muscle cell, on a different branch from the current CL:0000669 pericyte
-confidence: med — semantic search found it; label wording would not
+confidence: med
+confidence_reason: semantic search found it; label wording would not
 assumptions: annotation per annotation-check of 2026-11-21
-next: literature-check — we are contradicting the curators; need citations
+next: literature-check
+next_reason: we are contradicting the curators; need citations
 term: CL:0008035 microcirculation associated smooth muscle cell
 class: mis-mapping
 ```
@@ -241,8 +249,10 @@ verdict: supported; ABCC9/KCNJ8 as pericyte markers and their absence in
   arteriolar SMC are documented in <PMCID>, <PMCID>; RERGL is a known
   arteriolar SMC marker <PMCID>
 confidence: high
+confidence_reason: each claim has at least one quoted source
 assumptions: none
-next: stop — evidence ready for a CAP correction with citations
+next: stop
+next_reason: evidence ready for a CAP correction with citations
 data: data/literature/jats/<PMCID>.xml
 ```
 
@@ -271,9 +281,11 @@ date: 2026-11-20
 verdict: new-term-needed; no dura fibroblast term. CL:1000298 rejected
   (mesothelial, not fibroblast); <meningeal fibroblast term, if any> is the
   nearest parent
-confidence: med — semantic search run, nothing closer
+confidence: med
+confidence_reason: semantic search run, nothing closer
 assumptions: annotation taken at face value
-next: annotation-check — a new-term request needs discriminating markers
+next: annotation-check
+next_reason: a new-term request needs discriminating markers
 term: CL:0000057 fibroblast
 class: new-term-needed
 ```
@@ -286,10 +298,12 @@ cluster but not in its sibling fibroblasts (pia, arachnoid, sclera).
 step: annotation-check
 date: 2026-11-21
 verdict: label supported; a distinct fibroblast population. Discriminating vs
-  Fibro_pia / Fibro_arachnoid: <GENE1> (<n>% vs ≤<n>%), <GENE2> (<n>% vs ≤<n>%)
+  Fibro_pia and Fibro_arachnoid by <GENE1> (<n>% vs ≤<n>%), <GENE2> (<n>% vs ≤<n>%)
 confidence: med
+confidence_reason: clear expression evidence; not yet backed by literature
 assumptions: none
-next: literature-check — the new-term request needs citations for location,
+next: literature-check
+next_reason: the new-term request needs citations for location,
   markers and function
 data: reports/optic-nerve/raw/007_optic-nerve_fibro-dura/...
 ```
@@ -302,8 +316,10 @@ date: 2026-11-22
 verdict: supported; dural fibroblasts described in <PMCID>; <GENE1> as a dural
   fibroblast marker in <PMCID>; location and function quotes cached
 confidence: high
+confidence_reason: each claim has at least one quoted source
 assumptions: none
-next: stop — ready to draft the new-term request
+next: stop
+next_reason: ready to draft the new-term request
 data: data/literature/jats/<PMCID>.xml
 ```
 

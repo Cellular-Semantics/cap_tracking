@@ -1,10 +1,10 @@
 """Per-row evidence dossiers: reports/{atlas}/evidence/{row_id}.md.
 
 One section per investigation step (triage, mapping-check, annotation-check,
-literature-check). Each section ends with a fenced ```verdict block of
-`key: value` lines, which is the only part this module parses — the prose
-above it is for people. A value can continue onto following lines indented
-by two or more spaces.
+literature-check), headed `## <step> — <date>`. Each section ends with one
+fenced ```verdict block of YAML, checked against the LinkML schema in
+schemas/evidence_verdict.yaml. The verdict blocks and the section headings are
+the only parts read here; the prose is for people.
 
 Read-only with respect to the tracker: nothing here writes the xlsx.
 """
@@ -14,83 +14,161 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from datetime import date
+from functools import cache
 from pathlib import Path
+
+import yaml
 
 from cap_tracking.slugify import slug
 
+SCHEMA = Path(__file__).parent / "schemas" / "evidence_verdict.yaml"
 STEPS = ("triage", "mapping-check", "annotation-check", "literature-check")
-REQUIRED_KEYS = ("step", "date", "verdict", "confidence", "assumptions", "next")
-CONFIDENCE = {"low", "med", "high"}
 
-_BLOCK_RE = re.compile(r"^```verdict[ \t]*\n(.*?)^```[ \t]*$", re.MULTILINE | re.DOTALL)
-_KEY_RE = re.compile(r"^([a-z_]+):[ \t]?(.*)$")
-# "stop", or "<step>" optionally followed by a dash and a reason.
-_NEXT_RE = re.compile(r"^(stop|[a-z-]+)\s*(?:(?:—|–|-{1,2})\s*(.*))?$", re.DOTALL)
+_FENCE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})(.*)$")
+_TOP_KEY_RE = re.compile(r"^([A-Za-z_][\w-]*):")
 
 
 @dataclass
 class Verdict:
-    fields: dict[str, str]
+    fields: dict
+    line: int  # line number of the opening fence
     problems: list[str] = field(default_factory=list)
+
+    def get(self, key: str) -> str:
+        value = self.fields.get(key, "")
+        return value if isinstance(value, str) else str(value)
 
     @property
     def step(self) -> str:
-        return self.fields.get("step", "")
+        return self.get("step")
 
     @property
     def next_step(self) -> str:
-        m = _NEXT_RE.match(self.fields.get("next", ""))
-        return m.group(1) if m else ""
+        return self.get("next")
 
     @property
     def next_reason(self) -> str:
-        m = _NEXT_RE.match(self.fields.get("next", ""))
-        return (m.group(2) or "").strip() if m else ""
+        return self.get("next_reason")
 
 
-def _parse_block(body: str) -> Verdict:
-    fields: dict[str, str] = {}
+@dataclass
+class Dossier:
+    verdicts: list[Verdict]
+    problems: list[str] = field(default_factory=list)  # about the file, not one verdict
+
+    @property
+    def n_problems(self) -> int:
+        return len(self.problems) + sum(len(v.problems) for v in self.verdicts)
+
+    def problem_lines(self) -> list[str]:
+        out = list(self.problems)
+        for v in self.verdicts:
+            out += [f"line {v.line}: verdict ({v.step or '?'}): {p}" for p in v.problems]
+        return out
+
+
+@cache
+def _validator():
+    # Imported here so that commands which never read a dossier don't pay for linkml.
+    from linkml.validator import Validator
+    from linkml.validator.plugins import JsonschemaValidationPlugin
+
+    return Validator(str(SCHEMA), validation_plugins=[JsonschemaValidationPlugin(closed=True)])
+
+
+def _parse_block(body: str, line: int) -> Verdict:
     problems: list[str] = []
-    key = None
-    for line in body.splitlines():
-        if not line.strip():
-            continue
-        m = _KEY_RE.match(line)
-        if m and not line.startswith(" "):
-            key = m.group(1)
-            if key in fields:
-                problems.append(f"duplicate key {key!r}")
-            fields[key] = m.group(2).strip()
-        elif key and line.startswith("  "):
-            fields[key] = f"{fields[key]} {line.strip()}".strip()
-        else:
-            problems.append(f"unreadable line: {line.strip()!r}")
+    seen: set[str] = set()
+    for text in body.splitlines():
+        m = _TOP_KEY_RE.match(text)
+        if m:
+            if m.group(1) in seen:
+                problems.append(f"duplicate key {m.group(1)!r}")
+            seen.add(m.group(1))
+    try:
+        # BaseLoader keeps every value a string, so dates stay YYYY-MM-DD text.
+        data = yaml.load(body, Loader=yaml.BaseLoader)
+    except yaml.YAMLError as e:
+        mark = getattr(e, "problem_mark", None)
+        where = f" (line {line + 1 + mark.line})" if mark else ""
+        problem = getattr(e, "problem", None) or str(e)
+        hint = "; quote the value, or write it as `key: >-` with the text indented below" if "mapping" in problem else ""
+        return Verdict({}, line, problems + [f"not valid YAML{where}: {problem}{hint}"])
+    if not isinstance(data, dict):
+        return Verdict({}, line, problems + ["should be `key: value` lines"])
 
-    verdict = Verdict(fields, problems)
-    for k in REQUIRED_KEYS:
-        if not fields.get(k):
-            problems.append(f"missing {k!r}")
-    if verdict.step and verdict.step not in STEPS:
-        problems.append(f"unknown step {verdict.step!r}")
-    conf = fields.get("confidence", "").split()[0:1]
-    if conf and conf[0].rstrip(",;—-") not in CONFIDENCE:
-        problems.append(f"confidence must start with one of {sorted(CONFIDENCE)}")
-    if fields.get("next"):
-        if not verdict.next_step:
-            problems.append(f"unreadable next {fields['next']!r}")
-        elif verdict.next_step not in ("stop", *STEPS):
-            problems.append(f"next must be 'stop' or a step, not {verdict.next_step!r}")
-    if fields.get("date"):
+    fields = {k: v.strip() if isinstance(v, str) else v for k, v in data.items()}
+    fields = {k: v for k, v in fields.items() if v != ""}  # an empty value counts as missing
+    for result in _validator().validate(fields, "Verdict").results:
+        problems.append(result.message)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(fields.get("date", ""))):
         try:
             date.fromisoformat(fields["date"])
         except ValueError:
-            problems.append(f"date is not YYYY-MM-DD: {fields['date']!r}")
-    return verdict
+            problems.append(f"{fields['date']!r} is not a real date")
+    return Verdict(fields, line, problems)
 
 
-def parse_dossier(text: str) -> list[Verdict]:
-    """Every verdict block in file order; the last one is the latest."""
-    return [_parse_block(m.group(1)) for m in _BLOCK_RE.finditer(text)]
+def check_file(path: Path) -> list[str]:
+    """Every problem in one dossier, each prefixed with the path."""
+    return [f"{path}: {p}" for p in parse_dossier(path.read_text()).problem_lines()]
+
+
+def parse_dossier(text: str) -> Dossier:
+    """Every verdict block in file order (the last is the latest), plus layout problems.
+
+    Layout rules: every `## <step> ...` section has exactly one verdict block,
+    whose `step` matches the heading; every verdict sits in such a section;
+    every code block is closed; verdict fences are written exactly ```verdict.
+    """
+    verdicts: list[Verdict] = []
+    problems: list[str] = []
+    sections: list[tuple[str | None, int, list[Verdict]]] = [(None, 0, [])]  # (step, line, verdicts)
+    fence: tuple[str, str, int, str] | None = None  # (marker, info, line, opening text)
+    body: list[str] = []
+
+    for n, text in enumerate(text.splitlines(), 1):
+        if fence is None:
+            m = _FENCE_RE.match(text)
+            if m:
+                fence, body = (m.group(1), m.group(2).strip(), n, text), []
+            elif text.startswith("## "):
+                words = text[3:].split()
+                step = words[0] if words and words[0] in STEPS else None
+                sections.append((step, n, []))
+            continue
+        marker, info, start, opening = fence
+        if re.fullmatch(rf"[ \t]*{re.escape(marker[0])}{{{len(marker)},}}[ \t]*", text):
+            fence = None
+            if "verdict" in info.lower():
+                v = _parse_block("\n".join(body), start)
+                if opening != "```verdict":
+                    v.problems.insert(0, f"write the opening fence as ```verdict, not {opening.strip()!r}")
+                verdicts.append(v)
+                sections[-1][2].append(v)
+        else:
+            if "verdict" not in info.lower() and text.lstrip().lower().startswith(("```verdict", "``` verdict")):
+                problems.append(f"line {n}: a verdict fence inside the code block opened on line {start}; "
+                                "is that block's closing ``` missing?")
+            body.append(text)
+
+    if fence is not None:
+        problems.append(f"line {fence[2]}: code block {fence[3].strip()!r} is never closed")
+
+    for step, line, in_section in sections:
+        if step is None:
+            for v in in_section:
+                v.problems.append("not under a step section (`## <step> — <date>`)")
+            continue
+        if not in_section:
+            problems.append(f"line {line}: the {step} section has no ```verdict block")
+        elif len(in_section) > 1:
+            problems.append(f"line {line}: the {step} section has {len(in_section)} verdict blocks; keep one")
+        for v in in_section:
+            if v.step and v.step != step:
+                v.problems.append(f"step is {v.step!r} but the section is {step!r}")
+
+    return Dossier(verdicts, problems)
 
 
 def evidence_path(row: dict, reports_dir: Path = Path("reports")) -> Path:

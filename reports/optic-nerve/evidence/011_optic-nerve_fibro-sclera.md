@@ -67,11 +67,13 @@ verdict: new-term-needed; no CL term is both a fibroblast and part of the
   sclera. CL:0000347 scleral cell is on another branch (under eukaryotic
   cell), not under the current CL:0000057 fibroblast. Keep fibroblast and
   request "fibroblast of sclera".
-confidence: med — lexical, cohort and semantic searches all found no scleral
+confidence: med
+confidence_reason: lexical, cohort and semantic searches all found no scleral
   fibroblast, and both CL releases agree on where CL:0000347 sits. Semantic
   search on CL was noisy, and the label has not been checked.
 assumptions: annotation taken at face value
-next: annotation-check — a new-term request needs every step. Also check that
+next: annotation-check
+next_reason: a new-term request needs every step. Also check that
   the cells are scleral and not optic nerve sheath (meningeal) fibroblasts.
 term: none (proposed new term "fibroblast of sclera"; interim CL:0000057 fibroblast)
 class: new-term-needed
