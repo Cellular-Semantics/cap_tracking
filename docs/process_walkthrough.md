@@ -108,105 +108,88 @@ proposed term before any CAP edit is drafted.
 
 ## Example B: a quick check that stops at step 2, and corrects the tracker
 
-**Row `011_optic-nerve_fibro-sclera`.** The optic nerve atlas labels a cluster
-`Fibro_sclera` and maps it to `fibroblast`. The tracker calls this
-`under-specific` and proposes `CL:0000347 scleral cell`, with a CAP edit as the
-fix.
+**Row `055_kidney_vsmc-ren-vsmc-ren`.** The kidney atlas has two labels,
+`VSMC_REN` and `VSMC_REN+`: vascular smooth muscle cells that make renin. Both
+are mapped to `CL:0000359 vascular associated smooth muscle cell`. The tracker
+calls this a `mis-mapping` and proposes `CL:0000648 kidney granular cell`, with
+a CAP edit as the fix.
 
 **1. Start the dossier**
 
 ```sh
-just gen-evidence 011_optic-nerve_fibro-sclera
+just gen-evidence 055_kidney_vsmc-ren-vsmc-ren
 ```
 
-**2. Run the mapping check.** Ask Claude: "mapping-check row 011". The skill:
+This fills the header from the tracker row: both CAP links, markers (REN;
+canonical ACTA2, MYH11, TAGLN, CNN1, PDGFRB), CAP's synonym "granular cell",
+CAP's own `ontologyAssessment`, and the tracker's evidence and notes.
 
-- reads the label as "fibroblast of the sclera" (the white outer coat of the
-  eye);
-- searches CL by name and by graph, plus a semantic search describing the
-  biology;
-- compares the candidates side by side, including the current term and the
-  tracker's proposed term;
+**2. Run the mapping check.** Ask Claude: "mapping-check row 055". The skill:
+
+- reads both labels as "kidney vascular smooth muscle cell that makes renin",
+  and decides one term fits both;
+- searches CL by name (`renin secreting cell`, `juxtaglomerular cell`,
+  `granular cell`, …) and with a semantic search describing the biology;
+- compares the candidates in one table, including the current term, the
+  tracker's proposal and CAP's own suggestion (`CL:1001066`);
 - classifies the result and decides whether to stop.
 
-The side-by-side comparison shows something the tracker missed: in CL,
-`CL:0000347 scleral cell` is **not** a kind of fibroblast. It sits directly
-under `eukaryotic cell`, and its definition is just "A cell of the sclera of
-the eye". Moving the mapping there would gain the tissue but lose
-"fibroblast". So the tracker's "under-specific" is wrong, and the proposed CAP
-edit shouldn't be made as it stands.
+The comparison shows that **CL changed under the tracker's feet.** In the CL
+release the tracker was written against, `CL:0000648` was "kidney granular
+cell" and sat outside the vascular smooth muscle branch, so "mis-mapping" was
+right. In the 2026-11-13 release it is "juxtaglomerular granular cell" and
+sits under a new term, `CL:0019004 renin secreting kidney vascular associated
+smooth muscle cell`, which sits under the current mapping. So the mapping is
+now under-specific, not wrong, and `CL:0019004` says exactly what the row
+shows, without the extra location claim `CL:0000648` makes.
 
-**The finished dossier:** `reports/optic-nerve/evidence/011_optic-nerve_fibro-sclera.md`
-
-````markdown
-# 011_optic-nerve_fibro-sclera: Fibro_sclera
-
-Evidence dossier, started 2026-11-20 from the tracker row.
-
-## The row as recorded in the tracker
-
-| Field | Value |
-|---|---|
-| Atlas | Optic nerve |
-| Current CL mapping | `CL:0000057` fibroblast |
-| Tracker's proposed mapping | `CL:0000347` scleral cell |
-| Tracker class | under-specific |
-| Action route | cap_comment |
-| Tracker evidence | NOX4, BICC1 |
-
-## mapping-check — 2026-11-20
-
-**Read as:** a fibroblast of the sclera, from the label (`Fibro_` =
-fibroblast, `sclera` = tissue). Tissue context: optic nerve and its sheaths,
-human adult.
-
-**Searches:** lexical `exact` on "scleral fibroblast" (no hit); `alt-names`
-"scleral cell", "sclera fibroblast" (hit: CL:0000347). Semantic search:
-"collagen-producing fibroblast of the sclera of the eye" (<results>).
-
-| Candidate | Label | Relation to current | Outcome |
-|---|---|---|---|
-| CL:0000057 | fibroblast | is current | kept |
-| CL:0000347 | scleral cell | other branch: directly under eukaryotic cell | rejected: not a fibroblast in CL; definition is location only |
-| <CURIE> | <fibroblast of a nearby eye tissue> | under current | rejected: different tissue |
-
-**Why this and not the nearest rival:** CL:0000347 names the right tissue but
-not the cell type, so moving to it would trade one fact for another.
-
-**Against the tracker:** **disagree.** The tracker says `under-specific` with
-CL:0000347; in CL that term isn't under fibroblast.
+**The finished dossier:** [`reports/kidney/evidence/055_kidney_vsmc-ren-vsmc-ren.md`](../reports/kidney/evidence/055_kidney_vsmc-ren-vsmc-ren.md).
+Its verdict block:
 
 ```verdict
 step: mapping-check
-date: 2026-11-20
-verdict: correct-mapping for now; no fibroblast term for the sclera. The
-  tracker's CL:0000347 scleral cell is on another branch (not a fibroblast)
-confidence: med — hierarchy checked; semantic search found nothing closer
+date: 2026-11-19
+verdict: under-specific; CL:0019004 renin secreting kidney vascular associated
+  smooth muscle cell sits under the current CL:0000359 vascular associated
+  smooth muscle cell (CL 2026-11-13). One term fits both VSMC_REN and
+  VSMC_REN+.
+confidence: med — the semantic and lexical searches agree, and the definition
+  matches the labels and markers. The placement holds only in the 2026-11-13
+  release; in 2026-06-08 CL:0000648 was outside the VSMC branch and CL:0019004
+  appears absent.
 assumptions: annotation taken at face value
-next: stop — a person decides: leave as fibroblast, request "scleral
-  fibroblast", or ask CL to place scleral cell under fibroblast
-term: CL:0000057 fibroblast
-class: correct-mapping
+next: stop — CAP edit to CL:0019004, once it is confirmed that CAP's CL
+  version has it. CL:0000648 instead would need an annotation-check for the
+  JG location.
+term: CL:0019004 renin secreting kidney vascular associated smooth muscle cell
+class: under-specific
 data: none (ontology queries only)
-versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 llama-embed-nemotron-8b_pca512
+versions: onto-mapping 0.5.0 (onto-query 0.4.0); CL OLS4 2026-11-13,
+  Ubergraph 2026-06-08; OLS4 MCP llama-embed-nemotron-8b_pca512
 ```
-````
 
-`next: stop`. No expression data or papers were needed to find this: a few
-ontology queries were enough, which is the point of checking cheaply first.
+`next: stop`. No expression data or papers were needed: a few ontology queries
+were enough, which is the point of checking cheaply first.
 
-**3. Act on it.** This time the dossier says the tracker is wrong, so a
-person updates the row (how that is done is being agreed with the team). If the
-mapping check had agreed with the tracker, the fix would have used the
-existing tools:
+**3. Act on it.** The dossier disagrees with the tracker's class, so a person
+updates the row (how that is done is being agreed with the team). Once the row
+proposes `CL:0019004`, the fix uses the existing tools:
 
 ```sh
-just gen-cap-note 011_optic-nerve_fibro-sclera   # checklist for the curator
+just gen-cap-note 055_kidney_vsmc-ren-vsmc-ren   # checklist for the curator
 # the curator logs into CAP and changes the mapping by hand
-just mark-cap-done 011_optic-nerve_fibro-sclera  # tracker: comment_status -> done
+just mark-cap-done 055_kidney_vsmc-ren-vsmc-ren  # tracker: comment_status -> done
 ```
 
 Cost: one short session. Most rows should take about this long.
+
+**A check that doesn't stop.** Row `011_optic-nerve_fibro-sclera`
+(`Fibro_sclera`, mapped to `fibroblast`) also corrects the tracker, but goes
+on. The tracker proposes `CL:0000347 scleral cell`, which in CL is not a
+fibroblast at all: it sits directly under `eukaryotic cell`. No CL term is both
+a fibroblast and part of the sclera, so the verdict is `new-term-needed`, and a
+new-term request needs every step (`next: annotation-check`). See
+[`reports/optic-nerve/evidence/011_optic-nerve_fibro-sclera.md`](../reports/optic-nerve/evidence/011_optic-nerve_fibro-sclera.md).
 
 ---
 
@@ -386,13 +369,13 @@ CL's review bot kept finding papers we should have cited.
 | Fix on CAP | Draft a checklist | Make the edit; mark it done |
 | New CL term | Draft the request | Post it; record the link |
 
-## What exists today (2026-11-18)
+## What exists today (2026-11-19)
 
 | Piece | Status |
 |---|---|
 | Tracker, CAP edit notes, new-term drafting, status | Working |
 | Dossier files; `gen-evidence` and `evidence` commands | Built |
-| `mapping-check` | Built, not yet tried on real rows |
+| `mapping-check` | Built; tried on rows 011, 021, 055 and 090 (their dossiers are in `reports/`) |
 | `triage` | Built; first run on the gut atlas |
 | `annotation-check`, `literature-check` | Later; until then, done by hand |
 | Moving triage results and verdicts into the tracker | To be agreed with the team (Pause 1 in [`reconciliation_plan.md`](reconciliation_plan.md)) |
