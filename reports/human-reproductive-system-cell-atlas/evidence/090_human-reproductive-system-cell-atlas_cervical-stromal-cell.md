@@ -76,11 +76,13 @@ verdict: new-term-needed; no CL term places a stromal cell or fibroblast in
   the uterine cervix. The current CL:0000499 stromal cell is the best existing
   term for Cervix stroma, and CL:0000057 fibroblast is a possible interim term
   for the two Fib labels.
-confidence: med — lexical, cohort and two semantic searches all found no
+confidence: med
+confidence_reason: lexical, cohort and two semantic searches all found no
   cervical stromal term. The nearest rival (endometrial stroma) is excluded by
   its own definition. The labels have not been checked.
 assumptions: annotation taken at face value
-next: annotation-check — a new-term request needs every step (DE against
+next: annotation-check
+next_reason: a new-term request needs every step (DE against
   endometrial and vaginal stroma, HOXA13 detection)
 term: none (proposed new term "cervical stromal cell"; interim CL:0000499
   stromal cell, or CL:0000057 fibroblast for the Fib labels)

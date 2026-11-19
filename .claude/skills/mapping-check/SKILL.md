@@ -123,7 +123,7 @@ why. A disagreement is a useful result, not a failure.
 | `new-term-needed` | `annotation-check` (a new-term request needs every step); `literature-check` if an annotation-check is already in the dossier |
 | `unresolved` | `annotation-check` if the label itself is ambiguous; otherwise `stop` and say a person must decide |
 
-Give the reason after the step name.
+Give the reason in `next_reason`.
 
 ## Step 5: Write the section
 
@@ -149,9 +149,11 @@ semantic search query and model, or "not run (OLS4 MCP not loaded)".
 step: mapping-check
 date: YYYY-MM-DD
 verdict: <class>; <CURIE label> <relation to the current mapping>
-confidence: <low|med|high> — <why>
+confidence: <low|med|high>
+confidence_reason: <why>
 assumptions: annotation taken at face value
-next: <stop | annotation-check | literature-check> — <reason>
+next: <stop | annotation-check | literature-check>
+next_reason: <reason>
 term: <CURIE label, or none>
 class: <class>
 data: none (ontology queries only)

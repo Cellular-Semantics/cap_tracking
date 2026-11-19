@@ -13,5 +13,18 @@
         "path": "./.claude/cs-plugin"
       }
     }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --project \"$CLAUDE_PROJECT_DIR\" python \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_dossier.py\""
+          }
+        ]
+      }
+    ]
   }
 }

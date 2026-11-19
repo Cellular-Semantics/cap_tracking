@@ -90,12 +90,14 @@ verdict: under-specific; CL:0019004 renin secreting kidney vascular associated
   smooth muscle cell sits under the current CL:0000359 vascular associated
   smooth muscle cell (CL 2026-11-13). One term fits both VSMC_REN and
   VSMC_REN+.
-confidence: med — the semantic and lexical searches agree, and the definition
+confidence: med
+confidence_reason: the semantic and lexical searches agree, and the definition
   matches the labels and markers. The placement holds only in the 2026-11-13
   release; in 2026-06-08 CL:0000648 was outside the VSMC branch and CL:0019004
   appears absent.
 assumptions: annotation taken at face value
-next: stop — CAP edit to CL:0019004, once it is confirmed that CAP's CL
+next: stop
+next_reason: CAP edit to CL:0019004, once it is confirmed that CAP's CL
   version has it. CL:0000648 instead would need an annotation-check for the
   JG location.
 term: CL:0019004 renin secreting kidney vascular associated smooth muscle cell

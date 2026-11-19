@@ -61,12 +61,14 @@ step: mapping-check
 date: 2026-11-19
 verdict: under-specific; CL:0000575 corneal epithelial cell sits under the
   current CL:0000066 epithelial cell
-confidence: high — the exact label match and the semantic search agree, and
+confidence: high
+confidence_reason: the exact label match and the semantic search agree, and
   CL:0000575 has no subtypes, so no finer term exists. The cornea location
   rests on the tracker's KRT12/KRT3 note.
 assumptions: annotation taken at face value; TDC read as terminally
   differentiated cell
-next: stop — the term fits the tissue and the markers as recorded; CAP edit
+next: stop
+next_reason: the term fits the tissue and the markers as recorded; CAP edit
 term: CL:0000575 corneal epithelial cell
 class: under-specific
 data: none (ontology queries only)

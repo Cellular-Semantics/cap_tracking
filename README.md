@@ -354,6 +354,7 @@ src/cap_tracking/                # CLI + renderers (see cli.py for commands)
   gh_sync.py                       # read-only: real issue state + closing PR, via gh api graphql
   evidence.py                      # evidence dossiers: header from a row, verdict-block parser
   triage.py                        # triage: CAS JSON -> label table, CL name search, signals
+  schemas/evidence_verdict.yaml    # LinkML schema for dossier verdict blocks
 tests/                           # pytest; run in CI (.github/workflows/test.yml)
 reports/{atlas}/
   cl_term_requests/{row_id}_ntr.md       # generated NTR drafts
