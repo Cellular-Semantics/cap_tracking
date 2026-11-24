@@ -96,6 +96,26 @@ The preprint's main text never mentions "colonocyte progenitors", NOTCH1 or EDN1
 - The CAP rationale defines the label partly by "some residual cycling" and the absence of AQP8. Neither is captured in the marker fields. AQP8 could be added as a negative marker on CAP.
 - The CAP rationale says there is no CL term for colonocyte progenitors, so the label maps to CL:4047018 *early colonocyte*. Lower Crypt Colonocytes maps to the same term. If a progenitor term is wanted, NOTCH1 has mouse support; EDN1 would need better evidence.
 
+## Update 2026-11-19: DE against colon siblings
+
+The vs-rest DE above compares against a background that is 65% ileum. The DE skill cannot filter by tissue, so these comparisons use colon siblings instead (`cap degs --vs`, on-demand, both directions, ranked by logFC and by score). Colonocyte Progenitors are 98.9% colorectum, Lower Crypt Colonocytes 97.6% and Mid Crypt Colonocytes 95.9%, so ileum drops out of those two comparisons. ISC is only 23.6% colorectum, so CP vs ISC still mixes in colon-versus-ileum genes. Raw output: `reports/gut/raw/markers_3546/degs/colonocyte_progenitors_vs/`.
+
+**NOTCH1 and EDN1 are in none of the 12 top-200 lists.** Neither CAP marker separates this label from its neighbours.
+
+| comparison | higher in Colonocyte Progenitors | higher in the sibling |
+|---|---|---|
+| vs Lower Crypt Colonocytes | DNA replication and cell cycle (CDC45, MCM10, GINS2, CDT1, CDK1, PCNA, MCM7, TYMS); stem-zone genes LGR5 (logFC rank 14), OLFM4 (score rank 11), SMOC2, ASCL2 | colonocyte differentiation: CA1, SLC26A3, KRT20, DHRS9, CEACAM7, MS4A12, FABP1, CA2, SLC26A2 |
+| vs Mid Crypt Colonocytes | the same cycling genes; MSI1 (6), SMOC2 (10), ASCL2 (17) by logFC; OLFM4 (19) by score | mature colonocyte genes: TMIGD1, SCNN1G, CA1, SLC26A3, CLDN8, MS4A12, SLC26A2, KRT20 |
+| vs ISC (tissue-confounded) | cell cycle (UBE2C, CCNA2, MKI67, TOP2A); early colonocyte genes CA2 (score rank 5), LGALS4 (8), FABP1 (23) | stem genes OLFM4, LGR5, ASCL2, SMOC2 (score ranks 6-30); small-intestine genes (CCL25, APOC3, DEFA5/6, ALDOB, FABP6, SI) from the tissue mix |
+
+The logFC list against Mid Crypt starts with a block at 25-27 (DTL to TICRR), the near-ceiling artefact described in the cap-degs skill; the ranks above are read below it.
+
+What this suggests:
+
+- **The label sits between ISC and Lower Crypt Colonocytes.** It cycles more than both colonocyte labels, keeps some stem-zone genes (LGR5, OLFM4, ASCL2, SMOC2) at lower levels than ISC, and has more early colonocyte genes (CA2, LGALS4, FABP1) than ISC. That fits the CAP rationale ("residual cycling, committed towards the colonocyte lineage") and the CL:0019039 definition.
+- **Candidate markers** that separate it from colon siblings: cycling genes (PCNA, MCM7, GINS2, TYMS) and OLFM4 against the colonocyte labels; CA2 or LGALS4 against ISC. Per-label detection for these has not been measured, and cycling genes will also be high in TA, which was not compared (TA is only 12.7% colon).
+- **LEFTY1 is higher here than in Lower Crypt Colonocytes** (score rank 77 on this side), although it is a canonical Lower Crypt marker on CAP. That matches the earlier detection result (84% here).
+
 ## Best term in CL v2026-11-13
 
 Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
