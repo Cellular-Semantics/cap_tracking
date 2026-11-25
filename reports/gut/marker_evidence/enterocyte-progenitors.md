@@ -86,7 +86,10 @@ Two searches were run.
 4. **Granlund et al. 2013**, "REG gene expression in inflamed and healthy colon mucosa explored by in situ hybridisation", *Cell and Tissue Research*. DOI 10.1007/s00441-013-1592-z, PMC3663985, PMID 23519454. Human colon. Section "ISH and IHC analyses":
    > "Normal samples showed no ISH staining for REG1A, REG1B and REG3."
 
-   They link REG1A to Paneth cells and to inflamed crypts. This fits our data: REG1A is detected in 99% of Paneth Cells, slightly more than here (98%). It also matches AA's comment that REG1A is not a pan-enterocyte marker.
+   The Paneth cells they link REG1A to are metaplastic Paneth cells in IBD colon (inflamed and un-inflamed) and in inflamed non-IBD colitis, not normal small-intestine Paneth cells. Section "Discussion":
+   > "Our analysis shows that metaplastic Paneth cells in both un-inflamed samples from IBD patients and in inflamed colonic mucosa express REG1A, REG1B and REG3A mRNA."
+
+   They suggest REG1A in healthy small intestine might also come from Paneth cells, but add: "we have as yet been unable to demonstrate such a correlation unequivocally." So this paper does not show REG1A in normal small-intestine Paneth cells. Our data does: REG1A is detected in 99% of Paneth Cells, slightly more than here (98%). That matches AA's comment that REG1A is not a pan-enterocyte marker.
 
 Two searches were run.
 
@@ -119,7 +122,7 @@ Two searches were run.
 |---|---|---|---|---|---|
 | OLFM4 | listed | direct: earlier-stage enterocytes have higher OLFM4 (Zhao 2025, human); OLFM4+ progenitors (Reynolds 2013, human colon) | rank 2 (logFC), 1 (score) | 99%, 1st; TA 94%, ISC 90% | supported for early absorptive cells; shared with stem and TA cells |
 | ADH1C | listed | direct, colon only: TA and absorptive progenitors (Zeineldin 2026) | not in top 200 | 60%, 2nd; Lower Villus Enterocytes higher | plausible; not specific; no small-intestine evidence found |
-| REG1A | listed; AA says not pan-enterocyte | direct in mouse: villus-base (immature) enterocyte marker (Díez-Sánchez 2024); human: small-intestine enterocytes (Zhou 2025) and Paneth cells (Koopen 2021, Granlund 2013) | rank 1 (logFC), 2 (score) | 98%, 2nd; Paneth Cells 99% | supported for small-intestine early enterocytes; shared with Paneth cells |
+| REG1A | listed; AA says not pan-enterocyte | direct in mouse: villus-base (immature) enterocyte marker (Díez-Sánchez 2024); human: small-intestine enterocytes (Zhou 2025) and Paneth cells (Koopen 2021); metaplastic Paneth cells in inflamed colon (Granlund 2013) | rank 1 (logFC), 2 (score) | 98%, 2nd; Paneth Cells 99% | supported for small-intestine early enterocytes; shared with Paneth cells |
 | LCN2 | listed | none found for this cell type; inflammation-induced epithelial gene (Toyonaga 2016) | not in top 200 | 48%, 7th; Foveolar Cells 89% | weak; consider dropping |
 
 - OLFM4 and REG1A are the strongest markers here. Together they fit a small-intestine absorptive cell just above the stem and TA zone.
