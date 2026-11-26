@@ -52,6 +52,11 @@ per label with its current mapping, CAP's markers, rationale and
 **signals**. It reads the tracker only to fill `tracker_rows` (a name match:
 a hint, not a fact).
 
+CAP's export is cached under `reports/triage/raw/cas/`, one file per dataset.
+A re-run uses the cached copy and prints its date. If CAP may have changed
+since then (for example, after a CAP edit), add `--refresh` to download it
+again.
+
 Read the printed warnings. The usual one is that OLS4 holds a newer CL
 release than Ubergraph; the tool then checks new terms against OLS4's
 hierarchy, but treat `unknown` relations as unchecked.
@@ -65,7 +70,7 @@ hierarchy, but treat `unknown` relations as unchecked.
 | `curator-says-no-term` | CAP's curators said no suitable term exists | A new-term request; check whether one now exists |
 | `has-assessment` | Curators wrote to the ontology in `ontologyAssessment` | Read it: often a ready-made new-term request or a question for CL |
 | `current-not-found` | The mapped term isn't in CL (obsolete or a typo) | `mis-mapping`, high priority |
-| `current-newer-than-ubergraph` | Term only in the newest CL release | Fine; note only |
+| `current-newer-than-ubergraph` | The mapped term is in OLS4 but not yet in Ubergraph: only in the newest CL release | Fine; note only |
 | `no-mapping` | No CL term at all | Candidate unless deliberately unmapped |
 | `no-markers`, `no-rationale` | Weak evidence behind the label | Lowers confidence; not a candidate on its own |
 

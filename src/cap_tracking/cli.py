@@ -181,7 +181,7 @@ def cmd_triage_labels(args: argparse.Namespace) -> int:
     # Reads the tracker only to hint which labels may already be tracked.
     rows: list[dict] = []
     for url in args.dataset_urls:
-        payload = triage.fetch_cas(url)
+        payload = triage.fetch_cas(url, refresh=args.refresh)
         got = triage.flatten(payload, url)
         print(f"{url}: {len(got)} labels ({payload.get('name', '')})", file=sys.stderr)
         rows.extend(got)
@@ -334,6 +334,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out", type=Path, default=None,
                    help="default: reports/triage/raw/<date>_<dataset ids>.labels.tsv (gitignored)")
     p.add_argument("--no-ontology", action="store_true", help="skip the CL name search")
+    p.add_argument("--refresh", action="store_true",
+                   help="download CAS JSON again instead of using the cached copy")
     p.set_defaults(func=cmd_triage_labels)
 
     p = sub.add_parser(

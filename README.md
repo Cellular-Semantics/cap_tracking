@@ -187,7 +187,9 @@ just mark-cap-done ROW_ID  # comment_status -> done
 just triage-labels <CAP dataset URL> ...   # label table with cheap signals
 ```
 
-Writes `reports/triage/raw/<date>_<ids>.labels.tsv` (gitignored). The
+Writes `reports/triage/raw/<date>_<ids>.labels.tsv` (gitignored). CAP's CAS
+JSON is cached under `reports/triage/raw/cas/`; a re-run uses the cache and
+prints its date, and `--refresh` downloads it again. The
 `triage` skill judges it into `reports/triage/<date>_<atlas>.candidates.tsv`.
 Neither writes the tracker.
 

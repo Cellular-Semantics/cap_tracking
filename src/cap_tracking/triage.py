@@ -20,10 +20,12 @@ import json
 import os
 import re
 import subprocess
+import sys
 import urllib.error
 import urllib.request
 import zipfile
 from collections.abc import Callable, Iterable
+from datetime import datetime
 from pathlib import Path
 
 CAP_FROM = os.environ.get(
@@ -37,13 +39,15 @@ OQ_FROM = os.environ.get(
 OLS_TERM_URL = "https://www.ebi.ac.uk/ols4/api/ontologies/cl/terms?obo_id={curie}"
 CACHE_DIR = Path("reports/triage/raw/cas")
 BATCH = 20
+TIMEOUT = 60  # seconds per HTTP request (OLS4, CAS download)
 
 COLUMNS = [
     "dataset_id", "project_id", "dataset_name", "labelset", "label_id", "label",
     "full_name", "n_cells", "current_id", "current_term", "curator_term_exists",
     "category_id", "category_term", "markers", "canonical_markers",
     "negative_markers", "synonyms", "rationale", "rationale_dois",
-    "ontology_assessment", "current_found", "current_label_now", "exact_hit_id", "exact_hit_term",
+    "ontology_assessment", "current_found", "current_label_now", "current_in_ubergraph",
+    "exact_hit_id", "exact_hit_term",
     "exact_hit_relation", "signals", "tracker_rows", "label_url",
 ]
 
@@ -53,9 +57,21 @@ Runner = Callable[[list[str]], str]
 Fetcher = Callable[[str], dict]
 
 
+def fetch_bytes(url: str, timeout: float = TIMEOUT) -> bytes:
+    """GET url. A timeout raises an error naming the URL instead of hanging."""
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            return r.read()
+    except TimeoutError as e:  # timed out while reading
+        raise RuntimeError(f"no response after {timeout:g}s from {url}") from e
+    except urllib.error.URLError as e:  # timed out while connecting
+        if isinstance(e.reason, TimeoutError):
+            raise RuntimeError(f"no response after {timeout:g}s from {url}") from e
+        raise
+
+
 def fetch_json(url: str) -> dict:
-    with urllib.request.urlopen(url) as r:
-        return json.load(r)
+    return json.loads(fetch_bytes(url))
 
 
 def run_tool(argv: list[str]) -> str:
@@ -77,17 +93,24 @@ def parse_dataset_url(url: str) -> tuple[str, str]:
     return m.group(1), m.group(2)
 
 
-def fetch_cas(url: str, cache_dir: Path = CACHE_DIR, runner: Runner = run_tool) -> dict:
-    """The dataset's CAS JSON, downloaded once and cached under cache_dir."""
+def fetch_cas(url: str, cache_dir: Path = CACHE_DIR, runner: Runner = run_tool,
+              refresh: bool = False, fetch: Callable[[str], bytes] = fetch_bytes) -> dict:
+    """The dataset's CAS JSON, cached under cache_dir.
+
+    A cached copy is used unless refresh is set, and its date is printed:
+    CAP edits made since then are not in it.
+    """
     _, dataset_id = parse_dataset_url(url)
     dest = cache_dir / f"{dataset_id}.json"
-    if dest.exists():
+    if dest.exists() and not refresh:
+        when = datetime.fromtimestamp(dest.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+        print(f"Using cached CAS JSON for dataset {dataset_id} from {when} ({dest}); "
+              "pass --refresh to download it again.", file=sys.stderr)
         return json.loads(dest.read_text())
     zip_url = cap(["download-urls", url], runner).get("capJsonUrlZip")
     if not zip_url:
         raise RuntimeError(f"dataset {dataset_id} exposes no CAS JSON download")
-    with urllib.request.urlopen(zip_url) as r:
-        blob = r.read()
+    blob = fetch(zip_url)
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         payload = json.loads(z.read(z.namelist()[0]))
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -121,7 +144,7 @@ def flatten(payload: dict, url: str) -> list[dict]:
                 "label_id": str(lab.get("id", "")),
                 "label": lab.get("name") or "",
                 "full_name": lab.get("fullName") or "",
-                "n_cells": str(lab.get("count") or ""),
+                "n_cells": "" if lab.get("count") is None else str(lab["count"]),
                 "current_id": lab.get("ontologyTermId") or "",
                 "current_term": lab.get("ontologyTerm") or "",
                 "curator_term_exists": "" if exists is None else str(bool(exists)).lower(),
@@ -136,6 +159,7 @@ def flatten(payload: dict, url: str) -> list[dict]:
                 "ontology_assessment": (lab.get("ontologyAssessment") or "").replace("\n", " ").strip(),
                 "current_found": "",
                 "current_label_now": "",
+                "current_in_ubergraph": "",
                 "exact_hit_id": "",
                 "exact_hit_term": "",
                 "exact_hit_relation": "",
@@ -169,7 +193,7 @@ def ols_status(curie: str, fetch: Fetcher = fetch_json) -> tuple[str, str]:
 
 
 def ontology_pass(rows: list[dict], runner: Runner = run_tool, fetch: Fetcher = fetch_json) -> list[str]:
-    """Fill current_found, current_label_now and exact_hit_* in place.
+    """Fill current_found, current_label_now, current_in_ubergraph and exact_hit_* in place.
 
     Returns warnings from oq, deduplicated.
     """
@@ -217,10 +241,11 @@ def ontology_pass(rows: list[dict], runner: Runner = run_tool, fetch: Fetcher = 
     # under, so each current/hit pair must land in the same call.
     batches: list[list[str]] = [[]]
     for _, cur, hit in pairs:
-        need = [c for c in (cur, hit) if c and c not in batches[-1]]
+        pair = list(dict.fromkeys(c for c in (cur, hit) if c))  # cur may equal hit
+        need = [c for c in pair if c not in batches[-1]]
         if len(batches[-1]) + len(need) > BATCH:
             batches.append([])
-            need = [c for c in (cur, hit) if c]
+            need = pair
         batches[-1].extend(need)
 
     found: dict[str, bool] = {}
@@ -231,6 +256,10 @@ def ontology_pass(rows: list[dict], runner: Runner = run_tool, fetch: Fetcher = 
         for b in out.get("result", {}).get("terms", []):
             found[b["curie"]] = bool(b.get("found")) and not _is_obsolete(b)
             under.update((b["curie"], a) for a in b.get("subsumed_by") or [])
+
+    for r, cur, _ in pairs:
+        if cur and cur in found:
+            r["current_in_ubergraph"] = str(found[cur]).lower()
 
     # Ubergraph can lag OLS4 by months. For a term it doesn't hold, fall back
     # to OLS4's ancestors: present there means new, not obsolete.
@@ -283,14 +312,18 @@ def add_signals(rows: list[dict]) -> None:
             s.append("current-not-found")
         elif r["current_found"] == "obsolete":
             s.append("current-obsolete")
-        elif r["current_label_now"] and _norm(r["current_label_now"]) != _norm(r["current_term"]):
-            s.append("term-relabelled-in-cl")
+        else:
+            if r["current_label_now"] and _norm(r["current_label_now"]) != _norm(r["current_term"]):
+                s.append("term-relabelled-in-cl")
+            if r["current_found"] == "true" and r["current_in_ubergraph"] == "false":
+                s.append("current-newer-than-ubergraph")
         if r["curator_term_exists"] == "false":
             s.append("curator-says-no-term")
         if r["ontology_assessment"]:
             s.append("has-assessment")
         if (r["current_id"] and r["current_id"] == r["category_id"]
-                and r["full_name"] and _norm(r["full_name"]) != _norm(r["current_term"])):
+                and (r["full_name"] or r["label"])
+                and _norm(r["full_name"] or r["label"]) != _norm(r["current_term"])):
             s.append("mapped-to-category")
         rel = r["exact_hit_relation"]
         if r["exact_hit_id"] and rel != "is-current":

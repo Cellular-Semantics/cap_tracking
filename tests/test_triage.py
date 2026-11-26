@@ -1,4 +1,7 @@
+import io
 import json
+import urllib.error
+import zipfile
 
 import pytest
 
@@ -160,3 +163,127 @@ def test_write_tsv_round_trips(tmp_path):
     triage.write_tsv(rows, out)
     lines = out.read_text().splitlines()
     assert lines[0].split("\t") == triage.COLUMNS and len(lines) == 4
+
+
+def test_count_of_zero_is_kept():
+    payload = {"labelsets": [{"name": "x", "mode": "cell-labels", "labels": [
+        {"id": 1, "name": "Empty", "count": 0}, {"id": 2, "name": "Unknown"}]}]}
+    assert [r["n_cells"] for r in triage.flatten(payload, URL)] == ["0", ""]
+
+
+def test_current_newer_than_ubergraph():
+    # CL:0019042 is in OLS4 but not in Ubergraph (FakeOQ's `term` says not found).
+    payload = {"labelsets": [{"name": "x", "mode": "cell-labels", "labels": [
+        {"id": 1, "name": "New", "fullName": "mid crypt colonocyte", "ontologyTermId": "CL:0019042",
+         "ontologyTerm": "mid crypt colonocyte", "markerGenes": ["A"], "rationale": "r"}]}]}
+
+    def fetch(url):
+        return {"_embedded": {"terms": [{"label": "mid crypt colonocyte", "is_obsolete": False}]}}
+
+    rows = triage.flatten(payload, URL)
+    triage.ontology_pass(rows, runner=FakeOQ(), fetch=fetch)
+    triage.add_signals(rows)
+    assert rows[0]["current_in_ubergraph"] == "false"
+    assert rows[0]["signals"] == "current-newer-than-ubergraph"
+
+    # A term Ubergraph holds gets no such signal.
+    rows = triage.flatten(PAYLOAD, URL)
+    triage.ontology_pass(rows, runner=FakeOQ(), fetch=fake_fetch)
+    triage.add_signals(rows)
+    assert rows[2]["current_in_ubergraph"] == "true"
+    assert "current-newer-than-ubergraph" not in rows[2]["signals"]
+
+
+def test_mapped_to_category_falls_back_to_label():
+    payload = {"labelsets": [{"name": "x", "mode": "cell-labels", "labels": [
+        {"id": 1, "name": "migDC", "fullName": None, "ontologyTermId": "CL:0000451",
+         "ontologyTerm": "dendritic cell", "categoryOntologyTermId": "CL:0000451"},
+        {"id": 2, "name": "Dendritic cell", "fullName": None, "ontologyTermId": "CL:0000451",
+         "ontologyTerm": "dendritic cell", "categoryOntologyTermId": "CL:0000451"}]}]}
+    rows = triage.flatten(payload, URL)
+    triage.add_signals(rows)
+    assert "mapped-to-category" in rows[0]["signals"]
+    assert "mapped-to-category" not in rows[1]["signals"]
+
+
+def test_term_batches_hold_each_curie_once():
+    # 15 labels whose exact hit is their current term, then 2 with distinct
+    # pairs: 19 CURIEs. Counting cur == hit twice would overflow into a
+    # second `term` call.
+    labels = [{"id": i, "name": f"same {i}", "ontologyTermId": f"CL:00000{i:02d}"} for i in range(15)]
+    labels += [{"id": 100 + i, "name": f"pair {i}", "ontologyTermId": f"CL:00001{i:02d}"} for i in range(2)]
+    payload = {"labelsets": [{"name": "x", "mode": "cell-labels", "labels": labels}]}
+    hits = {f"same {i}": f"CL:00000{i:02d}" for i in range(15)}
+    hits.update({f"pair {i}": f"CL:00002{i:02d}" for i in range(2)})
+    term_calls = []
+
+    def runner(argv):
+        cmd = argv[argv.index("oq") + 1]
+        args = argv[argv.index("oq") + 2 :]
+        if cmd == "release":
+            return json.dumps({"result": {"agree": True}})
+        if cmd == "lexical":
+            qs = [args[i + 1] for i, a in enumerate(args) if a == "-q"]
+            return json.dumps({"result": [{"query": q, "hits": [{"curie": hits[q], "label": q}]} for q in qs]})
+        if cmd == "term":
+            curies = [a for a in args if a.startswith("CL:")]
+            term_calls.append(curies)
+            return json.dumps({"result": {"terms": [{"curie": c, "found": True} for c in curies]}})
+        raise AssertionError(cmd)
+
+    rows = triage.flatten(payload, URL)
+    triage.ontology_pass(rows, runner=runner, fetch=lambda url: {})
+    assert len(term_calls) == 1 and len(term_calls[0]) == len(set(term_calls[0])) == 19
+
+
+def test_fetch_cas_uses_cache_unless_refresh(tmp_path, capsys):
+    (tmp_path / "3548.json").write_text(json.dumps({"name": "old"}))
+    blob = io.BytesIO()
+    with zipfile.ZipFile(blob, "w") as z:
+        z.writestr("cas.json", json.dumps({"name": "new"}))
+
+    def runner(argv):
+        return json.dumps({"capJsonUrlZip": "https://example.org/cas.zip"})
+
+    def fetch(url):
+        return blob.getvalue()
+
+    assert triage.fetch_cas(URL, cache_dir=tmp_path, runner=runner, fetch=fetch) == {"name": "old"}
+    err = capsys.readouterr().err
+    assert "cached CAS JSON for dataset 3548 from 20" in err and "--refresh" in err
+
+    got = triage.fetch_cas(URL, cache_dir=tmp_path, runner=runner, fetch=fetch, refresh=True)
+    assert got == {"name": "new"}
+    assert json.loads((tmp_path / "3548.json").read_text()) == {"name": "new"}
+
+
+def test_timeout_names_the_url(monkeypatch):
+    def slow_connect(url, timeout):
+        assert timeout == triage.TIMEOUT
+        raise urllib.error.URLError(TimeoutError("timed out"))
+
+    monkeypatch.setattr(triage.urllib.request, "urlopen", slow_connect)
+    with pytest.raises(RuntimeError, match=r"60s from https://example.org/x"):
+        triage.fetch_json("https://example.org/x")
+
+    def slow_read(url, timeout):
+        raise TimeoutError("timed out")
+
+    monkeypatch.setattr(triage.urllib.request, "urlopen", slow_read)
+    with pytest.raises(RuntimeError, match="https://example.org/y"):
+        triage.fetch_bytes("https://example.org/y")
+
+
+def test_refresh_flag_reaches_fetch_cas(monkeypatch, tmp_path):
+    from cap_tracking import cli
+
+    seen = {}
+
+    def fake_fetch_cas(url, refresh=False):
+        seen["refresh"] = refresh
+        return {"labelsets": []}
+
+    monkeypatch.setattr(triage, "fetch_cas", fake_fetch_cas)
+    monkeypatch.setattr(cli.xlsx_store, "load_rows", lambda: [])
+    cli.main(["triage-labels", URL, "--refresh", "--out", str(tmp_path / "t.tsv")])
+    assert seen["refresh"] is True
