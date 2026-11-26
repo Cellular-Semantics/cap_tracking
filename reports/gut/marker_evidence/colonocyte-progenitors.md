@@ -116,6 +116,49 @@ What this suggests:
 - **Candidate markers** that separate it from colon siblings: cycling genes (PCNA, MCM7, GINS2, TYMS) and OLFM4 against the colonocyte labels; CA2 or LGALS4 against ISC. Per-label detection for these has not been measured, and cycling genes will also be high in TA, which was not compared (TA is only 12.7% colon).
 - **LEFTY1 is higher here than in Lower Crypt Colonocytes** (score rank 77 on this side), although it is a canonical Lower Crypt marker on CAP. That matches the earlier detection result (84% here).
 
+## Update 2026-11-26: colon-only detection, and comparison with TA
+
+Detection of 20 candidate markers was measured with `cap expression --group-by tissue`, and the seven colorectal sites (ascending, transverse, descending and sigmoid colon, colon, rectum, caecum) were pooled. So these numbers are **colon cells only**, for every label. Rank is this label's place among the 20 labels with at least 100 colon cells. Raw output: `reports/gut/raw/markers_3546/expression/cp_candidates_by_tissue.json`.
+
+Colon cells per label: Colonocyte Progenitors 13,462; TA 2,333; ISC 2,289; Lower Crypt 20,690; Mid Crypt 5,209; Crypt Top 17,366; Secretory Progenitors 1,069; Goblet 7,809.
+
+| gene | CP | TA | ISC | Lower Crypt | Mid Crypt | Crypt Top | Secretory Prog. | rank | highest other label (colon) |
+|---|---|---|---|---|---|---|---|---|---|
+| OLFM4 | 77.3 | 56.6 | 64.6 | 47.9 | 21.4 | 6.6 | 28.1 | 1 | Enterocyte Prog. 74 |
+| GINS2 | 47.7 | 33.5 | 14.1 | 13.1 | 1.4 | 0.7 | 20.0 | 1 | TA 34 |
+| CDT1 | 37.8 | 30.7 | 8.8 | 10.4 | 0.9 | 0.4 | 26.7 | 1 | TA 31 |
+| MCM10 | 14.8 | 11.4 | 1.1 | 3.0 | 0.2 | 0.8 | 11.5 | 1 | Brunners 15 |
+| CDC45 | 15.9 | 10.2 | 1.3 | 3.1 | 0.2 | 0.3 | 11.3 | 1 | Secretory Prog. 11 |
+| EDN1 | 42.3 | 39.2 | 35.1 | 35.8 | 27.1 | 36.7 | 8.6 | 1 | Enterocyte Prog. 39 |
+| PCNA | 65.8 | 46.1 | 36.1 | 35.9 | 23.7 | 13.4 | 47.8 | 2 | Brunners 66 |
+| MCM7 | 60.8 | 53.3 | 33.6 | 27.5 | 12.1 | 7.0 | 48.2 | 2 | Brunners 65 |
+| TYMS | 48.7 | 49.2 | 10.8 | 18.5 | 4.2 | 1.3 | 38.6 | 2 | TA 49 |
+| NOTCH1 | 48.0 | 43.4 | 54.3 | 33.8 | 23.2 | 3.6 | 36.1 | 2 | ISC 54 |
+| LEFTY1 | 84.4 | 56.2 | 87.5 | 57.8 | 39.4 | 2.5 | 26.8 | 2 | ISC 88 |
+| MKI67 | 33.0 | 73.3 | 4.2 | 21.3 | 2.7 | 1.4 | 52.5 | 4 | TA 73 |
+| TOP2A | 26.5 | 68.2 | 4.0 | 17.2 | 1.5 | 1.1 | 45.3 | 4 | TA 68 |
+| LGR5 | 18.0 | 12.2 | 62.9 | 4.8 | 0.7 | 1.0 | 5.3 | 4 | ISC 63 |
+| SMOC2 | 16.8 | 12.6 | 74.7 | 4.4 | 0.5 | 0.8 | 13.1 | 4 | ISC 75 |
+| MSI1 | 8.9 | 6.4 | 12.8 | 2.9 | 0.4 | 0.2 | 6.4 | 4 | EEC Prog. 18 |
+| ASCL2 | 27.3 | 18.3 | 80.8 | 6.9 | 0.7 | 0.4 | 15.9 | 8 | ISC 81 |
+| CA2 | 82.4 | 70.9 | 42.1 | 87.8 | 97.5 | 95.5 | 23.7 | 4 | Mid Crypt 97 |
+| FABP1 | 89.6 | 89.6 | 58.1 | 93.8 | 97.7 | 98.4 | 55.6 | 8 | Villus Tip 99 |
+| LGALS4 | 100.0 | 98.8 | 99.3 | 99.9 | 100.0 | 99.0 | 99.3 | 3 | Foveolar 100 |
+
+Brunners Gland Cells and Enterocyte Progenitors appear because some of their cells are from colon.
+
+**DE against TA** (`--vs`, both directions). TA is 85% ileum, so the whole-label comparison is dominated by tissue: the TA side leads with small-intestine genes (APOC3, CCL25, REG1A, ALDOB, DEFA5/6, SI) and the CP side with colon genes (SATB2, CEACAM5, CA12, MUC4, VSIG2) plus LEFTY1 (logFC rank 10, score 3) and CA2 (21, 8). MKI67 and TOP2A rank 38-39 by score on the TA side. The colon-only detection above is the cleaner comparison.
+
+What this shows:
+
+- **Against colon TA, the difference is cell-cycle phase.** Colon TA cells detect the mitosis genes much more (MKI67 73% vs 33%, TOP2A 68% vs 27%). Colonocyte Progenitors detect the DNA replication genes more (GINS2 48% vs 34%, PCNA 66% vs 46%, CDT1 38% vs 31%, CDC45 16% vs 10%). They also detect OLFM4 (77% vs 57%) and LEFTY1 (84% vs 56%) more. One reading is that the two labels partly split one cycling compartment by phase (S-phase vs G2/M), rather than by lineage. This needs an annotation check (step 3); it is not shown here.
+- **Against ISC:** LGR5, SMOC2 and ASCL2 are 3-4 times lower in Colonocyte Progenitors, and CA2 is twice as high (82% vs 42%). LEFTY1 and NOTCH1 are similar.
+- **Against Lower Crypt Colonocytes:** GINS2 (48% vs 13%), CDT1 (38% vs 10%), PCNA (66% vs 36%), OLFM4 (77% vs 48%) and LEFTY1 (84% vs 58%) are all higher here.
+- **The CAP markers are weak.** EDN1 tops the colon ranking but only just: 42% here against 35-39% in TA, ISC, Lower Crypt and Crypt Top. NOTCH1 is higher in ISC (54% vs 48%).
+- **Not useful:** LGALS4 is in nearly every colon cell, and FABP1 is high in all colonocytes.
+
+**Candidate markers for this label in colon** (data only; not searched in the literature): OLFM4, GINS2 and CDT1 as positives; LGR5 and SMOC2 as negatives against ISC. LEFTY1 is high here too, but higher in ISC. No gene separates this label cleanly from TA; the split is quantitative and looks phase-related.
+
 ## Best term in CL v2026-11-13
 
 Checked 2026-11-17 against `cl-basic.obo` from the CL GitHub release v2026-11-13. Labels, definitions, parents and obsolete status were then confirmed in OLS4 the same day, after OLS4 loaded this release. The annotation is taken at face value (mapping check, step 2).
