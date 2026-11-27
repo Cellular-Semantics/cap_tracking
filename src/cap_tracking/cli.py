@@ -8,7 +8,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from cap_tracking import cap_note, evidence, gh_sync, ntr_preview, ntr_render, triage, xlsx_store
+from cap_tracking import cap_note, evidence, gh_sync, import_findings, ntr_preview, ntr_render, triage, xlsx_store
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 from cap_tracking.status import StatusReport, build_status_report, format_report
 
@@ -114,6 +114,20 @@ def cmd_mark_cap_done(args: argparse.Namespace) -> int:
     xlsx_store.save_rows(rows)
     print(f"{args.row_id}: comment_status -> done")
     return 0
+
+
+def cmd_import_findings(args: argparse.Namespace) -> int:
+    # Reads the tracker; never writes it. Never overwrites an existing
+    # data/findings/*.yaml either -- rerunning is always safe.
+    results = import_findings.import_all()
+    report = import_findings.render_report(results)
+    out_dir = Path("reports/import_findings")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"{date.today().isoformat()}.md"
+    out_path.write_text(report)
+    print(report)
+    print(f"Report written: {out_path}")
+    return 1 if any(r.status == "invalid" for r in results) else 0
 
 
 def cmd_gen_evidence(args: argparse.Namespace) -> int:
@@ -309,6 +323,13 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("mark-cap-done", help="Mark a row's manual CAP edit as done.")
     p.add_argument("row_id")
     p.set_defaults(func=cmd_mark_cap_done)
+
+    p = sub.add_parser(
+        "import-findings",
+        help="Migrate findings_tracker.xlsx into data/findings/*.yaml and data/decisions.jsonl. "
+             "Reads the xlsx, never writes it; never overwrites an existing finding file.",
+    )
+    p.set_defaults(func=cmd_import_findings)
 
     p = sub.add_parser(
         "gen-evidence",

@@ -40,6 +40,11 @@ sync-tickets ROW_ID="":
 export-xlsx OUT="data/findings_tracker.xlsx":
     uv run python -m cap_tracking export-xlsx {{OUT}}
 
+# Migrate the tracker into data/findings/*.yaml + data/decisions.jsonl. Reads
+# the xlsx, never writes it; never overwrites an existing finding file.
+import-findings:
+    uv run python -m cap_tracking import-findings
+
 # Evidence dossiers (reports/{atlas}/evidence/{row_id}.md). Neither touches the tracker.
 gen-evidence ROW_ID:
     uv run python -m cap_tracking gen-evidence {{ROW_ID}}
