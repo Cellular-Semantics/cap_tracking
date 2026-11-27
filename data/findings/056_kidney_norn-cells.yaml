@@ -1,0 +1,40 @@
+row_id: 056_kidney_norn-cells
+atlas: Kidney
+cap_links:
+- label_name: Norn_cells
+  project_id: '1006'
+  dataset_id: '3329'
+  label_id: '882006'
+  canonical_markers: NOX4, CXCL14, TCF21, MFAP5, CXCL14, TCF21, PI16, MFAP5
+  rationale: Annotation with CXCL14, TCF21, MFAP5, Annotation with CXCL14, TCF21,
+    PI16, MFAP5
+  ontology_assessment: https://doi.org/10.1038/s41591-023-02314-7, https://doi.org/10.1016/j.kint.2020.04.040,
+  labelset_name: fine_annotation
+  n_cells: 77
+- label_name: Norn_cells
+  project_id: '1006'
+  dataset_id: '3330'
+  label_id: '882601'
+  canonical_markers: NOX4, CXCL14, TCF21, MFAP5, CXCL14, TCF21, PI16, MFAP5
+  rationale: Annotation with CXCL14, TCF21, MFAP5, Annotation with CXCL14, TCF21,
+    PI16, MFAP5
+  ontology_assessment: https://doi.org/10.1038/s41591-023-02314-7, https://doi.org/10.1016/j.kint.2020.04.040,
+  labelset_name: fine_annotation
+  n_cells: 226
+current_cl_id: CL:0000057
+current_cl_term: fibroblast
+class:
+- mis-mapping
+- new-term-found-here
+dataset_name: Single cell human kidney cell atlas, Single nucleus human kidney cell
+  atlas
+project_name: Human kidney cell atlas
+project_version: '2.0'
+publication_date: '2026-07-09'
+source_tags:
+- OLS
+evidence: CAP proposed CL:4052030 adventitial fibroblast, which is wrong (vascular-adventitia
+  cell, not the EPO-producing peritubular interstitial cell); CL has no Norn cell
+  term
+feedback_filed: 'no'
+created: '2026-11-27'

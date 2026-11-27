@@ -1,0 +1,18 @@
+row_id: 111_human-reproductive-system-cell-atlas_arteriolar-smooth-muscle-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: arteriolar smooth muscle cell
+  markers: RERGL, NRGN, NET1
+  rationale: Every arterial smooth muscle term in CL is organ-specific, so there is
+    no calibre-based term for medium artery / arteriolar SMC.
+current_cl_id: CL:0000359
+current_cl_term: vascular associated smooth muscle cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (1): L4:Mesen_vSMCs_medArt | Current mappings: CL:0000359
+  vascular associated smooth muscle cell (broad match) | Location evidence: Mesen_vSMCs_medArt
+  [Organ_part=Ovarian Cortex:0.37 Cortex:0.18]'
+created: '2026-11-27'

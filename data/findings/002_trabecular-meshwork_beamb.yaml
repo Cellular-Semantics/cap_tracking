@@ -1,0 +1,15 @@
+row_id: 002_trabecular-meshwork_beamb
+atlas: Trabecular meshwork
+cap_links:
+- label_name: BeamB
+  project_id: '574'
+current_cl_id: CL:0000057
+current_cl_term: fibroblast
+class:
+- under-specific
+source_tags:
+- CAS
+- CL
+feedback_filed: partial
+feedback_scope: filed on dataset 1242 only, not 1241
+created: '2026-11-27'

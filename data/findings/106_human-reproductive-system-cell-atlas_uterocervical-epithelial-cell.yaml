@@ -1,0 +1,20 @@
+row_id: 106_human-reproductive-system-cell-atlas_uterocervical-epithelial-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: uterocervical epithelial cell
+  markers: UCA1, DLX5
+  rationale: Fetal uterocervical epithelium currently on the bare epithelial cell
+    term. UCA1/DLX5.
+current_cl_id: CL:0000066
+current_cl_term: epithelial cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (2): L4:Epi_Uterocervical_Fetal; L3:Uterocervical undifferentiated
+  epithelial | Current mappings: - ; CL:0000066 epithelial cell (broad match; ungraded)
+  | Location evidence: Epi_Uterocervical_Fetal [Organ_part=uterus, cervix, vagina:0.55
+  fallopian tube, uterux, cervix, vagina:0.16] || Uterocervical undifferentiated epithelial
+  [Organ_part=uterus, cervix, vagina:0.55 fallopian tube, uterux, cervix, vagina:0.16]'
+created: '2026-11-27'

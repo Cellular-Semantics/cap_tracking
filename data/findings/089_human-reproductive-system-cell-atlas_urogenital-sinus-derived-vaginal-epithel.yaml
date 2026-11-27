@@ -1,0 +1,22 @@
+row_id: 089_human-reproductive-system-cell-atlas_urogenital-sinus-derived-vaginal-epithel
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: urogenital sinus-derived vaginal epithelial cell
+  markers: FOXA1, PRAC1
+  rationale: The upper (Mullerian) / lower (UGS) origin split of vaginal epithelium
+    has no CL representation; the lower set is currently on secretory epithelial cell.
+    FOXA1/PRAC1.
+current_cl_id: CL:1100001
+current_cl_term: secretory epithelial cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (2): L4:Epi_Vagina_Lower_Fetal; L3:Vaginal urogenital sinus-derived
+  epithelial | Current mappings: - ; CL:1100001 secretory epithelial cell (broad match;
+  ungraded) | Location evidence: Epi_Vagina_Lower_Fetal [Organ_part=uterus, cervix,
+  vagina:0.77 fallopian tube, uterux, cervix, vagina:0.09] || Vaginal urogenital sinus-derived
+  epithelial [Organ_part=uterus, cervix, vagina:0.77 fallopian tube, uterux, cervix,
+  vagina:0.09]'
+created: '2026-11-27'

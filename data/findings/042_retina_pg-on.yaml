@@ -1,0 +1,42 @@
+row_id: 042_retina_pg-on
+atlas: Retina
+cap_links:
+- label_name: PG_ON
+  project_id: '544'
+  dataset_id: '1153'
+  label_id: '210057'
+  markers: ARPP21, CDH8, TMEM132D, SLC6A1, MAN1A1, ADRA1A, CHRNA2, IGFBP5, TNR, GABRA1,
+    AC011995.2
+  canonical_markers: CHRNA2
+  rationale: 99.7%PG-ON of the Sanes dataset; 99.9%PG_ON of the Shekhar dataset; 99.5%PG_ON
+    of the macaque dataset; 96.6%Unassigned of the mouse dataset; Known markers are
+    curated from human, macaque, and mouse markers.
+  synonyms: M cell,  M ganglion cell
+  labelset_name: author_cell_type
+  n_cells: 6184
+- label_name: PG_ON
+  project_id: '544'
+  dataset_id: '1156'
+  label_id: '713552'
+  markers: ARPP21, CDH8, TMEM132D, SLC6A1, MAN1A1, ADRA1A, CHRNA2, IGFBP5, TNR, GABRA1,
+    AC011995.2
+  canonical_markers: CHRNA2
+  rationale: 99.7%PG-ON of the Sanes dataset; 99.9%PG_ON of the Shekhar dataset; 99.5%PG_ON
+    of the macaque dataset; 96.6%Unassigned of the mouse dataset; Known markers are
+    curated from human, macaque, and mouse markers.
+  synonyms: M cell,  M ganglion cell
+  labelset_name: author_cell_type
+  n_cells: 6184
+current_cl_id: CL:4023189
+current_cl_term: parasol ganglion cell of retina
+class:
+- under-specific
+dataset_name: snRNA-seq of human retina - retinal ganglion cell subset, snRNA-seq
+  of human retina - all cells
+project_name: Single cell atlas of the human retina
+project_version: '4.0'
+publication_date: '2024-12-04'
+source_tags:
+- OLS
+feedback_filed: 'no'
+created: '2026-11-27'

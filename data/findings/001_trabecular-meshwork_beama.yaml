@@ -1,0 +1,16 @@
+row_id: 001_trabecular-meshwork_beama
+atlas: Trabecular meshwork
+cap_links:
+- label_name: BeamA
+  project_id: '574'
+current_cl_id: CL:0000057
+current_cl_term: fibroblast
+class:
+- under-specific
+source_tags:
+- CAS
+- CL
+evidence: BMP5, FABP4, EDN3; CL def specifies FABP4 in humans
+feedback_filed: partial
+feedback_scope: filed on dataset 1242 (scRNA) only, not 1241 (snRNA)
+created: '2026-11-27'

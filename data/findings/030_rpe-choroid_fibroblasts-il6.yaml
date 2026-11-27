@@ -1,0 +1,12 @@
+row_id: 030_rpe-choroid_fibroblasts-il6
+atlas: RPE & choroid
+cap_links:
+- label_name: Fibroblasts IL6+
+  project_id: '1058'
+current_cl_id: CL:0000057
+current_cl_term: fibroblast
+class:
+- annotation-defect
+evidence: label says IL6; markerGenes field says IL16 (unrelated gene)
+feedback_filed: 'no'
+created: '2026-11-27'

@@ -1,0 +1,18 @@
+row_id: 108_human-reproductive-system-cell-atlas_tolerogenic-dendritic-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: tolerogenic dendritic cell
+  markers: PRDM16, RORC, IDO1, FLT3
+  rationale: Currently the bare dendritic cell term; no tolerogenic DC term exists
+    in CL. PRDM16/RORC/IDO1/FLT3.
+current_cl_id: CL:0000451
+current_cl_term: dendritic cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (1): L4:Immune_tolDC | Current mappings: CL:0000451 dendritic
+  cell (broad match) | Location evidence: Immune_tolDC [Organ_part=Endometrium:0.70
+  Fallopian Tube Fimbria:0.11]'
+created: '2026-11-27'

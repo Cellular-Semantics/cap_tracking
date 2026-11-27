@@ -1,0 +1,16 @@
+row_id: 038_human-liver-cell-atlas_cycling
+atlas: Human liver cell atlas
+cap_links:
+- label_name: Cycling
+  project_id: '1045'
+current_cl_id: CL:4033069
+current_cl_term: cycling T cell
+class:
+- mis-mapping
+source_tags:
+- OBS
+- CAS
+evidence: TOP2A, MKI67 only; recurs on endothelia(3440), hepatocyte(3441), all cells(3442),
+  lymphocyte(3443) datasets
+feedback_filed: 'no'
+created: '2026-11-27'

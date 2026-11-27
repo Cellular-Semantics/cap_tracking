@@ -1,0 +1,24 @@
+row_id: 059_hlca-core_smooth-muscle-fam83d
+atlas: HLCA core
+cap_links:
+- label_name: Smooth muscle FAM83D+
+  project_id: '684'
+  dataset_id: '1780'
+  label_id: '560777'
+  markers: MYH11, FAM83D
+  synonyms: non-striated muscle cell, myocytes, smooth muscle, smooth muscle fiber,
+    SMCs
+  labelset_name: ann_finest_level
+  n_cells: 335
+current_cl_id: CL:0000192
+current_cl_term: smooth muscle cell
+class:
+- annotation-defect
+dataset_name: An integrated cell atlas of the human lung in health and disease (core)
+project_name: The integrated Human Lung Cell Atlas
+project_version: '1.0'
+publication_date: '2025-07-25'
+evidence: FAM83D is a mitotic-spindle/proliferation-state gene, not a cell-type marker;
+  label also lacks airway/vascular distinction
+feedback_filed: 'no'
+created: '2026-11-27'

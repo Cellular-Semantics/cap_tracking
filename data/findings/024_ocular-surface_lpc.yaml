@@ -1,0 +1,13 @@
+row_id: 024_ocular-surface_lpc
+atlas: Ocular surface
+cap_links:
+- label_name: LPC
+  project_id: '565'
+current_cl_id: CL:0011026
+current_cl_term: progenitor cell
+class:
+- under-specific
+source_tags:
+- CAS
+feedback_filed: 'no'
+created: '2026-11-27'

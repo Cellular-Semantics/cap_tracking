@@ -1,0 +1,14 @@
+row_id: 052_heoca-lung-organoid_progenitors
+atlas: HEOCA lung organoid
+cap_links:
+- label_name: progenitors
+  project_id: '604'
+current_cl_id: CL:0011026
+current_cl_term: progenitor cell
+class:
+- annotation-defect
+source_tags:
+- CAS
+evidence: 'markerGenes: unknown; rationale: N/A'
+feedback_filed: 'no'
+created: '2026-11-27'

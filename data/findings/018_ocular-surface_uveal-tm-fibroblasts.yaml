@@ -1,0 +1,14 @@
+row_id: 018_ocular-surface_uveal-tm-fibroblasts
+atlas: Ocular surface
+cap_links:
+- label_name: Uveal/TM Fibroblasts
+  project_id: '565'
+current_cl_id: CL:0000057
+current_cl_term: fibroblast
+class:
+- mis-mapping
+source_tags:
+- CAS
+evidence: TRPM1, PMEL, TYR, PAX3, ABCB5 are melanocyte markers
+feedback_filed: 'no'
+created: '2026-11-27'

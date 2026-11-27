@@ -1,0 +1,21 @@
+row_id: 091_human-reproductive-system-cell-atlas_vaginal-stromal-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: vaginal stromal cell
+  markers: PDGFRA, DCN, FOXF1, SRD5A2, FENDRR, GAP43
+  rationale: No CL term for vaginal stroma; currently the bare stromal cell term.
+    PDGFRA/DCN/FOXF1.
+current_cl_id: CL:0000499
+current_cl_term: stromal cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (4): L4:Mesen_VaginaFibs; L4:Mesen_VaginaFibs_Upper_Fetal;
+  L4:Mesen_VaginaFib_Lower_Fetal; L3:Vagina stroma | Current mappings: CL:0000499
+  stromal cell (broad match) | Location evidence: Mesen_VaginaFibs [Organ_part=Vagina:1.00
+  cervix:0.00] || Mesen_VaginaFibs_Upper_Fetal [Organ_part=Vagina:0.55 uterus, cervix,
+  vagina:0.27] || Mesen_VaginaFib_Lower_Fetal [Organ_part=Gonad_and_extragonadal:0.96
+  Whole_tract:0.03] || Vagina stroma [Organ_part=Vagina:0.58 uterus, cervix, vagina:0.21]'
+created: '2026-11-27'

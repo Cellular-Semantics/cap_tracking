@@ -1,0 +1,20 @@
+row_id: 083_human-reproductive-system-cell-atlas_epoophoron-fibroblast
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: epoophoron fibroblast
+  markers: PLAC1
+  rationale: No CL term contains epoophoron. Mesonephric remnant adjacent to the ovary.
+    PLAC1.
+current_cl_id: CL:0000057
+current_cl_term: fibroblast
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (2): L4:Mesen_EpoophronFib_Fetal; L3:Epoophoron fibroblast
+  | Current mappings: - ; CL:0000057 fibroblast (broad match; ungraded) | Location
+  evidence: Mesen_EpoophronFib_Fetal [Organ_part=Gonad_and_extragonadal:0.50 Fallopian
+  Tube:0.41] || Epoophoron fibroblast [Organ_part=Gonad_and_extragonadal:0.50 Fallopian
+  Tube:0.41]'
+created: '2026-11-27'

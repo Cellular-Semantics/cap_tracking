@@ -1,0 +1,18 @@
+row_id: 082_human-reproductive-system-cell-atlas_rete-ovarii-epithelial-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: rete ovarii epithelial cell
+  rationale: No CL term contains rete ovarii. A distinct Wolffian-derived epithelial
+    structure of the fetal ovary.
+current_cl_id: CL:1100001
+current_cl_term: secretory epithelial cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (2): L4:Epi_reteOvarii_Fetal_Undiff; L3:Rete ovarii epithelial
+  | Current mappings: - ; CL:1100001 secretory epithelial cell (broad match; ungraded)
+  | Location evidence: Epi_reteOvarii_Fetal_Undiff [Organ_part=Gonad_and_extragonadal:0.56
+  Gonad:0.42] || Rete ovarii epithelial [Organ_part=Gonad_and_extragonadal:0.56 Gonad:0.42]'
+created: '2026-11-27'

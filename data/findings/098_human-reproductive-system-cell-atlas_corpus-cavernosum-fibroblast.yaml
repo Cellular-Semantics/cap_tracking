@@ -1,0 +1,19 @@
+row_id: 098_human-reproductive-system-cell-atlas_corpus-cavernosum-fibroblast
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: corpus cavernosum fibroblast
+  markers: SOX9, PRR16
+  rationale: No CL term contains corpus cavernosum. SOX9/PRR16.
+current_cl_id: CL:0000057
+current_cl_term: fibroblast
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (2): L4:Mesen_CorpusCavernosumFib_Fetal; L3:Corpus cavernosum
+  fibroblast | Current mappings: - ; CL:0000057 fibroblast (broad match; ungraded)
+  | Location evidence: Mesen_CorpusCavernosumFib_Fetal [Organ_part=Whole_tract:0.38
+  lower tract:0.37] || Corpus cavernosum fibroblast [Organ_part=Whole_tract:0.38 lower
+  tract:0.37]'
+created: '2026-11-27'

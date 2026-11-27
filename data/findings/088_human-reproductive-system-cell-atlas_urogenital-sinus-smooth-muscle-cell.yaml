@@ -1,0 +1,17 @@
+row_id: 088_human-reproductive-system-cell-atlas_urogenital-sinus-smooth-muscle-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: urogenital sinus smooth muscle cell
+  rationale: Currently the bare smooth muscle cell term; no urogenital sinus term
+    exists.
+current_cl_id: CL:0000192
+current_cl_term: smooth muscle cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (1): L3:Mesen_UGSSMCs | Current mappings: CL:0000192 smooth
+  muscle cell (broad match) | Location evidence: Mesen_UGSSMCs [Organ_part=uterus,
+  cervix, vagina:0.50 lower tract:0.24]'
+created: '2026-11-27'

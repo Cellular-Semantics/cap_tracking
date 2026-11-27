@@ -1,0 +1,15 @@
+row_id: 027_ocular-surface_fetal-endothelium-and-endothelial-progen
+atlas: Ocular surface
+cap_links:
+- label_name: Fetal Endothelium and Endothelial Progenitors
+  project_id: '565'
+current_cl_id: CL:0011026
+current_cl_term: progenitor cell
+class:
+- annotation-defect
+source_tags:
+- CAS
+evidence: TPM1, TPM2, MYL9, TAGLN, SORBS1 are mural/myofibroblast markers, not endothelial;
+  rationale admits 'unsure majorclass'
+feedback_filed: 'no'
+created: '2026-11-27'

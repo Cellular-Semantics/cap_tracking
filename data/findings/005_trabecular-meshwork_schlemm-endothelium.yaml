@@ -1,0 +1,16 @@
+row_id: 005_trabecular-meshwork_schlemm-endothelium
+atlas: Trabecular meshwork
+cap_links:
+- label_name: Schlemm_Endothelium
+  project_id: '574'
+current_cl_id: CL:0000115
+current_cl_term: endothelial cell
+class:
+- under-specific
+source_tags:
+- CAS
+- CL
+evidence: feedback also adds marker PROX1
+feedback_filed: partial
+feedback_scope: filed on dataset 1242 only, not 1241
+created: '2026-11-27'

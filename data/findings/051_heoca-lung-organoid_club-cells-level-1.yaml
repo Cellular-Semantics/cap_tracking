@@ -1,0 +1,15 @@
+row_id: 051_heoca-lung-organoid_club-cells-level-1
+atlas: HEOCA lung organoid
+cap_links:
+- label_name: club cells (level_1)
+  project_id: '604'
+current_cl_id: CL:0000066
+current_cl_term: epithelial cell
+class:
+- internal-inconsistency
+source_tags:
+- CAS
+evidence: same label name, same dataset, mapped correctly in level_2 but to generic
+  parent in level_1
+feedback_filed: 'no'
+created: '2026-11-27'

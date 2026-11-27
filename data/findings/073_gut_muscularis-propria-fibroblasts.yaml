@@ -1,0 +1,57 @@
+row_id: 073_gut_muscularis-propria-fibroblasts
+atlas: Gut
+cap_links:
+- label_name: Muscularis Propria Fibroblasts
+  project_id: '1030'
+  dataset_id: '3400'
+  label_id: '895716'
+  markers: DPT, C7, KCNN3, CA8, PLCB4
+  canonical_markers: DPT, KCNN3, PDGFRA
+  rationale: These fibroblasts are defined by DPT, C7, KCNN3, CA8 and PLCB4 expression
+    and were initially annotated as Muscularis Propria fibroblasts in the hierarchy,
+    but our experts repeatedly note that some clusters with this label are present
+    in many biopsy-derived datasets, which is difficult to reconcile with a strictly
+    muscularis-only population. Marker profiles suggest a deeper S3-like or muscle-adjacent
+    fibroblast population, but current spatial evidence is insufficient to cleanly
+    separate muscularis propria fibroblasts from subserosal or submucosal fibroblasts
+    in the integrated data. We therefore keep this label as a provisional deeper muscle-layer
+    fibroblast class with moderate confidence and flag the spatial assignment as uncertain.
+    Do we need a "deep S3" sub-label?
+  ontology_assessment: Muscularis propria fibroblast exists as a subtype that doesn't
+    fit under the other "S1/S2/S3" nomenclature. We should find a consensus from fibroblast
+    experts and create a new label for these that fits the nomenclature, Do we need
+    a "deep S3 fibroblast" sublabel?
+  labelset_name: hgca_celltype_v1
+- label_name: Muscularis Propria Fibroblasts
+  project_id: '1030'
+  dataset_id: '3401'
+  label_id: '895995'
+  markers: DPT, C7, KCNN3, CA8, PLCB4
+  canonical_markers: DPT, KCNN3, PDGFRA
+  rationale: These fibroblasts are defined by DPT, C7, KCNN3, CA8 and PLCB4 expression
+    and were initially annotated as Muscularis Propria fibroblasts in the hierarchy,
+    but our experts repeatedly note that some clusters with this label are present
+    in many biopsy-derived datasets, which is difficult to reconcile with a strictly
+    muscularis-only population. Marker profiles suggest a deeper S3-like or muscle-adjacent
+    fibroblast population, but current spatial evidence is insufficient to cleanly
+    separate muscularis propria fibroblasts from subserosal or submucosal fibroblasts
+    in the integrated data. We therefore keep this label as a provisional deeper muscle-layer
+    fibroblast class with moderate confidence and flag the spatial assignment as uncertain.
+    Do we need a "deep S3" sub-label?
+  ontology_assessment: Muscularis propria fibroblast exists as a subtype that doesn't
+    fit under the other "S1/S2/S3" nomenclature. We should find a consensus from fibroblast
+    experts and create a new label for these that fits the nomenclature, Do we need
+    a "deep S3 fibroblast" sublabel?
+  labelset_name: hgca_celltype_v1
+current_cl_id: CL:0000057
+current_cl_term: fibroblast
+class:
+- new-term-requested-by-curators
+dataset_name: Human Gut Cell Atlas (HGCA) v1 - All Cells, Human Gut Cell Atlas (HGCA)
+  v1 - Stromal Lineage
+project_name: Integrated Human Gut Cell Atlas
+project_version: '4.0'
+publication_date: '2026-08-14'
+evidence: doesn't fit existing S1/S2/S3 fibroblast scheme
+feedback_filed: 'no'
+created: '2026-11-27'

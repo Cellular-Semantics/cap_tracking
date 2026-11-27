@@ -1,0 +1,14 @@
+row_id: 021_ocular-surface_epi-tdc
+atlas: Ocular surface
+cap_links:
+- label_name: Epi-TDC
+  project_id: '565'
+current_cl_id: CL:0000066
+current_cl_term: epithelial cell
+class:
+- under-specific
+source_tags:
+- CAS
+evidence: KRT12, rising KRT3
+feedback_filed: 'no'
+created: '2026-11-27'

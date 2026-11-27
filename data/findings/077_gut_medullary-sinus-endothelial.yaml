@@ -1,0 +1,40 @@
+row_id: 077_gut_medullary-sinus-endothelial
+atlas: Gut
+cap_links:
+- label_name: Medullary Sinus Endothelial
+  project_id: '1030'
+  dataset_id: '3400'
+  label_id: '895711'
+  markers: MRC1, STAB2, MARCO
+  rationale: Lymphatic and sinus endothelium lining the medullary sinuses of the gut-associated
+    lymphoid tissue, MRC1, STAB2, and MARCO separate these from other LYVE1, MRC1
+    lymphatic endothelium
+  synonyms: lymph node medulla endothelial cell, medullary sinus endothelium
+  labelset_name: hgca_celltype_v1
+  n_cells: 835
+- label_name: Medullary Sinus Endothelial
+  project_id: '1030'
+  dataset_id: '3401'
+  label_id: '895990'
+  markers: MRC1, STAB2, MARCO
+  rationale: Lymphatic and sinus endothelium lining the medullary sinuses of the gut-associated
+    lymphoid tissue, MRC1, STAB2, and MARCO separate these from other LYVE1, MRC1
+    lymphatic endothelium
+  synonyms: lymph node medulla endothelial cell, medullary sinus endothelium
+  labelset_name: hgca_celltype_v1
+  n_cells: 835
+current_cl_id: CL:0009110
+current_cl_term: lymphatic endothelial cell of medulla ceiling
+class:
+- mis-mapping
+dataset_name: Human Gut Cell Atlas (HGCA) v1 - All Cells, Human Gut Cell Atlas (HGCA)
+  v1 - Stromal Lineage
+project_name: Integrated Human Gut Cell Atlas
+project_version: '4.0'
+publication_date: '2026-08-14'
+source_tags:
+- OLS
+evidence: CL:0009110 is lymph-node 'medulla ceiling'-specific, not appropriate for
+  gut tissue
+feedback_filed: 'no'
+created: '2026-11-27'

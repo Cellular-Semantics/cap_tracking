@@ -1,0 +1,19 @@
+row_id: 112_human-reproductive-system-cell-atlas_first-wave-pre-granulosa-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: first wave pre-granulosa cell
+  markers: GATA4, WNT6, OSR1, FOXL2, WNT4, LHX9, LHX2, TOX3
+  rationale: Wave-1 (coelomic-epithelium-derived) and wave-2 (OSE-derived) pre-granulosa
+    have distinct origins that CL cannot express.
+current_cl_id: CL:4033066
+current_cl_term: pre-granulosa cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (2): L3:Gonadal_preGranulosa-CEderived; L4:Gonadal_preGranulosa-OSEderived_early
+  | Current mappings: CL:0000501 granulosa cell; CL:0000630 supporting cell (broad
+  match) | Location evidence: Gonadal_preGranulosa-CEderived [Organ_part=Gonad_and_extragonadal:0.65
+  Gonad:0.35] || Gonadal_preGranulosa-OSEderived_early [Organ_part=Gonad:0.62 Gonad_and_extragonadal:0.37]'
+created: '2026-11-27'

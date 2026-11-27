@@ -1,0 +1,14 @@
+row_id: 026_ocular-surface_fetal-epi-lsc-lpc
+atlas: Ocular surface
+cap_links:
+- label_name: Fetal_Epi/LSC/LPC
+  project_id: '565'
+current_cl_id: CL:0011026
+current_cl_term: progenitor cell
+class:
+- needs-resolution-before-mapping
+source_tags:
+- CAS
+evidence: annotators flag same doubt as Unknown Epithelium
+feedback_filed: 'no'
+created: '2026-11-27'

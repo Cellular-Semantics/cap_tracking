@@ -1,0 +1,56 @@
+row_id: 046_retina_db4a-db4b
+atlas: Retina
+cap_links:
+- label_name: DB4a
+  project_id: '544'
+  dataset_id: '1154'
+  label_id: '211302'
+  markers: DIRC3, KCNJ3, LINC01915, PTPRK
+  canonical_markers: TTR
+  rationale: Mapped to mouse BC5A, macaque DB4. Known markers are curated from macaque
+    markers.
+  synonyms: DB4 cell
+  labelset_name: author_cell_type
+- label_name: DB4a
+  project_id: '544'
+  dataset_id: '1156'
+  label_id: '713435'
+  markers: DIRC3, KCNJ3, LINC01915, PTPRK
+  canonical_markers: TTR
+  rationale: Mapped to mouse BC5A, macaque DB4. Known markers are curated from macaque
+    markers.
+  synonyms: DB4 cell
+  labelset_name: author_cell_type
+- label_name: DB4b
+  project_id: '544'
+  dataset_id: '1154'
+  label_id: '211305'
+  markers: NOS1AP
+  canonical_markers: PRSS12
+  rationale: Mapped to mouse BC5D, macaque DB4. Known markers are curated from macaque
+    markers.
+  synonyms: DB4b cell
+  labelset_name: author_cell_type
+- label_name: DB4b
+  project_id: '544'
+  dataset_id: '1156'
+  label_id: '713436'
+  markers: NOS1AP
+  canonical_markers: PRSS12
+  rationale: Mapped to mouse BC5D, macaque DB4. Known markers are curated from macaque
+    markers.
+  synonyms: DB4b cell
+  labelset_name: author_cell_type
+current_cl_id: CL:4033031
+class:
+- new-term-found-here
+dataset_name: snRNA-seq of human retina - bipolar cell subset, snRNA-seq of human
+  retina - all cells
+project_name: Single cell atlas of the human retina
+project_version: '4.0'
+publication_date: '2024-12-04'
+source_tags:
+- OLS
+evidence: genuine gap
+feedback_filed: 'no'
+created: '2026-11-27'

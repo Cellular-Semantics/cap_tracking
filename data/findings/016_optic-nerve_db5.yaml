@@ -1,0 +1,15 @@
+row_id: 016_optic-nerve_db5
+atlas: Optic nerve
+cap_links:
+- label_name: DB5
+  project_id: '621'
+current_cl_id: CL:0004215
+current_cl_term: type 5a cone bipolar cell
+class:
+- mis-mapping
+source_tags:
+- CAS
+evidence: label's own rationale says 'Mapped to mouse BC5C' (a type it says it is
+  not); mapped to mouse type though primate term exists
+feedback_filed: 'no'
+created: '2026-11-27'

@@ -1,0 +1,41 @@
+row_id: 040_retina_mg-off
+atlas: Retina
+cap_links:
+- label_name: MG_OFF
+  project_id: '544'
+  dataset_id: '1153'
+  label_id: '210054'
+  markers: ADAMTSL3, GRB14, LIFR, MAML2, MYLIP, NLGN1, PYGL, SORCS1, SOX6, SVEP1
+  canonical_markers: TBR1
+  rationale: 97.0%MG-OFF of the Sanes dataset; 99.3%MG_OFF of the Shekhar dataset;
+    76.3%MG_OFF+23.7%Unassigned of the macaque dataset; 80.8%17_Tbr1_S1+14.8%Unassigned
+    of the mouse dataset; Known markers are curated from human, macaque, and mouse
+    markers.
+  labelset_name: author_cell_type
+  n_cells: 200402
+- label_name: MG_OFF
+  project_id: '544'
+  dataset_id: '1156'
+  label_id: '713551'
+  markers: ADAMTSL3, GRB14, LIFR, MAML2, MYLIP, NLGN1, PYGL, SORCS1, SOX6, SVEP1
+  canonical_markers: TBR1
+  rationale: 97.0%MG-OFF of the Sanes dataset; 99.3%MG_OFF of the Shekhar dataset;
+    76.3%MG_OFF+23.7%Unassigned of the macaque dataset; 80.8%17_Tbr1_S1+14.8%Unassigned
+    of the mouse dataset; Known markers are curated from human, macaque, and mouse
+    markers.
+  labelset_name: author_cell_type
+  n_cells: 200402
+current_cl_id: CL:4023188
+current_cl_term: midget ganglion cell of retina
+class:
+- under-specific
+dataset_name: snRNA-seq of human retina - retinal ganglion cell subset, snRNA-seq
+  of human retina - all cells
+project_name: Single cell atlas of the human retina
+project_version: '4.0'
+publication_date: '2024-12-04'
+source_tags:
+- OLS
+feedback_filed: 'yes'
+feedback_scope: filed (refine + an independent disagree)
+created: '2026-11-27'

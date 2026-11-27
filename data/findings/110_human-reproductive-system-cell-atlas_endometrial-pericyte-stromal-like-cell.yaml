@@ -1,0 +1,18 @@
+row_id: 110_human-reproductive-system-cell-atlas_endometrial-pericyte-stromal-like-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: endometrial pericyte-stromal-like cell
+  markers: MMP11, ANO4, RORB, DIO2, MMP1, MMP10, STC1, MMP3
+  rationale: Currently mapped to pericyte. MMP11/ANO4/RORB/DIO2.
+current_cl_id: CL:0000669
+current_cl_term: pericyte
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (2): L4:Mesen_Pericyte_EndoStromalLike; L4:Mesen_Pericyte_EndoStromalLike_MenstrualFluid
+  | Current mappings: CL:0000669 pericyte (broad match) | Location evidence: Mesen_Pericyte_EndoStromalLike
+  [Organ_part=Endometrium:0.95 Whole_Uterus:0.04] || Mesen_Pericyte_EndoStromalLike_MenstrualFluid
+  [Organ_part=Mentrual fluid:0.99 Endometrium:0.01]'
+created: '2026-11-27'

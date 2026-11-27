@@ -1,0 +1,19 @@
+row_id: 105_human-reproductive-system-cell-atlas_genital-surface-squamous-epithelial-cell
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: genital surface squamous epithelial cell
+  markers: KRT14, KRTDAP
+  rationale: Currently the bare squamous epithelial cell term. KRT14/KRTDAP.
+current_cl_id: CL:0000076
+current_cl_term: squamous epithelial cell
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (2): L4:Epi_GenitalSurf_Fetal; L3:Genital surface squamous
+  epithelial | Current mappings: - ; CL:0000076 squamous epithelial cell (broad match;
+  ungraded) | Location evidence: Epi_GenitalSurf_Fetal [Organ_part=uterus, cervix,
+  vagina:0.49 external genitalia:0.29] || Genital surface squamous epithelial [Organ_part=uterus,
+  cervix, vagina:0.49 external genitalia:0.29]'
+created: '2026-11-27'

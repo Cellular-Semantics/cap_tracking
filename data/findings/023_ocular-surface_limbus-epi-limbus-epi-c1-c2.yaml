@@ -1,0 +1,13 @@
+row_id: 023_ocular-surface_limbus-epi-limbus-epi-c1-c2
+atlas: Ocular surface
+cap_links:
+- label_name: Limbus_Epi, Limbus_Epi-C1/C2
+  project_id: '565'
+current_cl_id: CL:0000066
+current_cl_term: epithelial cell
+class:
+- under-specific
+source_tags:
+- CAS
+feedback_filed: 'no'
+created: '2026-11-27'

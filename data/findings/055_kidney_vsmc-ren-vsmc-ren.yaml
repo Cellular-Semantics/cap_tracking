@@ -1,0 +1,46 @@
+row_id: 055_kidney_vsmc-ren-vsmc-ren
+atlas: Kidney
+cap_links:
+- label_name: VSMC_REN
+  project_id: '1006'
+  dataset_id: '3329'
+  label_id: '881842'
+  markers: REN
+  canonical_markers: ACTA2, MYH11, TAGLN, CNN1, PDGFRB
+  rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell
+    categories.
+  synonyms: granular cell
+  ontology_assessment: 'Parent term - CL:0000359, Synonym term: CL:1001066, DOIs:
+    https://doi.org/10.1152/ajpregu.00428.2014, https://doi.org/10.1016/j.kint.2017.04.014,
+    https://doi.org/10.1016/S1534-5807(04)00134-0'
+  labelset_name: coarse_annotation
+  n_cells: 184
+- label_name: VSMC_REN+
+  project_id: '1006'
+  dataset_id: '3329'
+  label_id: '881988'
+  markers: REN
+  canonical_markers: ACTA2, MYH11, TAGLN, CNN1, PDGFRB
+  rationale: Annotation with ACTA2, MYH11, TAGLN, CNN1, PDGFRB. Differential expression
+    showed REN.
+  synonyms: granular cell
+  ontology_assessment: 'Parent term - CL:0000359, Synonym term: CL:1001066, DOIs:
+    https://doi.org/10.1152/ajpregu.00428.2014, https://doi.org/10.1016/j.kint.2017.04.014,
+    https://doi.org/10.1016/S1534-5807(04)00134-0'
+  labelset_name: fine_annotation
+  n_cells: 184
+current_cl_id: CL:0000359
+current_cl_term: vascular associated smooth muscle cell
+class:
+- mis-mapping
+dataset_name: Single cell human kidney cell atlas
+project_name: Human kidney cell atlas
+project_version: '2.0'
+publication_date: '2026-07-09'
+source_tags:
+- OLS
+evidence: CAP's own ontologyAssessment proposed CL:1001066 kidney arteriole SMC, also
+  wrong; CAP's own synonyms field says 'granular cell'; CL:0000648 synonyms are JG
+  cell/juxtaglomerular cell/renin secreting cell, matching the renin-secretion definition
+feedback_filed: 'no'
+created: '2026-11-27'

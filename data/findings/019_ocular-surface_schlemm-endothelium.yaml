@@ -1,0 +1,12 @@
+row_id: 019_ocular-surface_schlemm-endothelium
+atlas: Ocular surface
+cap_links:
+- label_name: Schlemm Endothelium
+  project_id: '565'
+current_cl_id: CL:0000115
+current_cl_term: endothelial cell
+class:
+- under-specific
+evidence: CL:4033098/4033099 inner/outer wall available if clusters separate
+feedback_filed: 'no'
+created: '2026-11-27'

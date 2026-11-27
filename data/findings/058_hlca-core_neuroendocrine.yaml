@@ -1,0 +1,23 @@
+row_id: 058_hlca-core_neuroendocrine
+atlas: HLCA core
+cap_links:
+- label_name: Neuroendocrine
+  project_id: '684'
+  dataset_id: '1780'
+  label_id: '560759'
+  markers: FOXI1, CALCA, TMEM61, ASCL5, CHGA
+  synonyms: pulmonary neuroendocrine cell, PNEC
+  labelset_name: ann_finest_level
+  n_cells: 159
+current_cl_id: CL:1000223
+current_cl_term: pulmonary neuroendocrine cell
+class:
+- annotation-defect
+dataset_name: An integrated cell atlas of the human lung in health and disease (core)
+project_name: The integrated Human Lung Cell Atlas
+project_version: '1.0'
+publication_date: '2025-07-25'
+evidence: markers FOXI1, CALCA, TMEM61, ASCL5, CHGA; CALCA/CHGA/ASCL5 are PNEC markers,
+  FOXI1 is the defining ionocyte TF -- cluster likely pools PNECs and ionocytes
+feedback_filed: 'no'
+created: '2026-11-27'

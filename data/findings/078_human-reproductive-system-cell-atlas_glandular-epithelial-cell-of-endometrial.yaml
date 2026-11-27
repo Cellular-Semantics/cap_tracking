@@ -1,0 +1,28 @@
+row_id: 078_human-reproductive-system-cell-atlas_glandular-epithelial-cell-of-endometrial
+atlas: Human Reproductive System Cell Atlas
+cap_links:
+- label_name: glandular epithelial cell of endometrial functionalis
+  markers: SOX9, MMP7, TRH, IHH, MKI67, SPP1, S100P, SCGB2A2
+  rationale: CL has no basalis/functionalis distinction, which is why 14 annotations
+    collapse onto CL:0009084. The functionalis/basalis split is the primary anatomical
+    axis of endometrial epithelium and is shed and regenerated each cycle.
+current_cl_id: CL:0009084
+current_cl_term: glandular epithelial cell of endometrium
+class:
+- new-term-requested-by-curators
+project_name: Human Reproductive System Cell Atlas
+source_tags:
+- cl_new_term_candidates.tsv
+evidence: 'Atlas labels (8): L4:Epi_EndoGlandFun_Prof; L4:Epi_EndoGlandFun_Prof_Cyc;
+  L4:Epi_EndoGlandFun_emSec; L4:Epi_EndoGlandFun_lProf; L4:Epi_EndoGlandFun_lSec;
+  L4:Epi_EndoGlandFun_mSec; L4:Epi_EndoGlandFun_Menstr; L3:Endometrial functionalis
+  glandular epithelia | Current mappings: - ; CL:0009084 glandular epithelial cell
+  of endometrium (broad match; ungraded) | Location evidence: Epi_EndoGlandFun_Prof
+  [Organ_part=Endometrium:0.97 Whole_Uterus:0.03] || Epi_EndoGlandFun_Prof_Cyc [Organ_part=Endometrium:0.99
+  Whole_Uterus:0.01] || Epi_EndoGlandFun_emSec [Organ_part=Endometrium:1.00 Whole_Uterus:0.00]
+  || Epi_EndoGlandFun_lProf [Tissue_ROI=Superficial_Endometrium:0.71 Endometrium:0.29]
+  || Epi_EndoGlandFun_lSec [Organ_part=Endometrium:1.00 Whole_Uterus:0.00] || Epi_EndoGlandFun_mSec
+  [Organ_part=Endometrium:0.97 Whole_Uterus:0.03] || Epi_EndoGlandFun_Menstr [Organ_part=Mentrual
+  fluid:0.97 Endometrium:0.03] || Endometrial functionalis glandular epithelia [Organ_part=Endometrium:0.94
+  Mentrual fluid:0.04]'
+created: '2026-11-27'

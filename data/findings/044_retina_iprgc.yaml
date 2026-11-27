@@ -1,0 +1,41 @@
+row_id: 044_retina_iprgc
+atlas: Retina
+cap_links:
+- label_name: ipRGC
+  project_id: '544'
+  dataset_id: '1153'
+  label_id: '210059'
+  markers: AL445433.2, CAMK2A, CDH6, CHL1, CPA6, CPNE8, DMD, KIAA1217, KIRREL3, NDST4,
+    OPRM1, PLPPR5, PPFIBP1, RASGRP1, TGFA, TMEFF2
+  canonical_markers: OPN4
+  rationale: 84.7%hRGC5+12.5%Unassigned of the Sanes dataset; 99.2%RGC6 of the Shekhar
+    dataset; 93.6%RGC8 of the macaque dataset; 77.0%8_Novel of the mouse dataset;
+    Known markers are curated from human, macaque, and mouse markers.
+  labelset_name: author_cell_type
+  n_cells: 1292
+- label_name: ipRGC
+  project_id: '544'
+  dataset_id: '1156'
+  label_id: '713553'
+  markers: AL445433.2, CAMK2A, CDH6, CHL1, CPA6, CPNE8, DMD, KIAA1217, KIRREL3, NDST4,
+    OPRM1, PLPPR5, PPFIBP1, RASGRP1, TGFA, TMEFF2
+  canonical_markers: OPN4
+  rationale: 84.7%hRGC5+12.5%Unassigned of the Sanes dataset; 99.2%RGC6 of the Shekhar
+    dataset; 93.6%RGC8 of the macaque dataset; 77.0%8_Novel of the mouse dataset;
+    Known markers are curated from human, macaque, and mouse markers.
+  labelset_name: author_cell_type
+  n_cells: 1292
+current_cl_id: CL:0000740
+current_cl_term: retinal ganglion cell
+class:
+- under-specific
+dataset_name: snRNA-seq of human retina - retinal ganglion cell subset, snRNA-seq
+  of human retina - all cells
+project_name: Single cell atlas of the human retina
+project_version: '4.0'
+publication_date: '2024-12-04'
+source_tags:
+- OLS
+evidence: canonicalMarkerGenes is OPN4 (melanopsin gene, which defines CL's term)
+feedback_filed: 'no'
+created: '2026-11-27'
