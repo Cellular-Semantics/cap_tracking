@@ -208,29 +208,144 @@ options include TSV or YAML in the repo with a validating import, a synced
 Google Sheet, and edits made only through an agent. They should be judged
 against these stories once the stories are agreed.
 
-## 7. Today's columns against the stories
+## 7. Identity: what is a record, and what is its key
 
-| Column | Filled | Story | Proposal |
+### What CAP can give us
+
+CAP has no identifier that survives republication. Project, dataset and label
+ids all change when an atlas is republished (gut: project 1030 → 1070,
+dataset 3400 → 3548, label 895707 → 952181). Old links keep working. Dataset
+titles can change ("Stromal Lineage" became "Stroma"), and so can label
+names. The `cap-current-dataset` skill links versions by title plus label
+overlap, and labels by labelset and name. Where that fails, it asks a person.
+
+So CAP gives us a **locator** for each version (project, dataset and label
+ids, labelset, label name, version), but not a **key**. A key built from CAP
+values (atlas title + labelset + label name) is unique in today's 96 rows,
+but it breaks on any rename, and nearly three-quarters of rows have no
+labelset recorded.
+
+### What we must keep that CAP doesn't
+
+1. **Continuity across versions.** Which label in v5.0 is the same population
+   as a label in v4.0. CAP doesn't record this. When names match, it can be
+   worked out again; when they don't, a person's link is the only record.
+2. **One population across datasets.** The same label in several datasets of
+   one atlas (retina 1153, 1154 and 1156; kidney scRNA 1242 and snRNA 1241)
+   is one piece of work (A3).
+3. **Several labels in one finding.** Eight rows today name more than one
+   label, e.g. `VSMC_REN / VSMC_REN+`, `ON-SAC / OFF-SAC`, and
+   `HAC* (10 labels …)`.
+4. **Findings not yet located on CAP.** The 35 reproductive-atlas rows came
+   from a curators' term list and have no project or dataset id.
+5. **Our history.** Decisions, dossiers, drafts, and what we filed where,
+   each tied to the version it was made against.
+
+### Proposal
+
+Three kinds of record, each with a local key that never changes and carries
+no meaning. Anything readable (atlas name, label name) is a generated
+column next to it, so renames don't touch keys or file names.
+
+| Record | Key | Holds | Locators from CAP |
 |---|---|---|---|
-| `row_id` | 96/96 | all | Keep as the finding id |
-| `atlas` | 96/96 | F1 | Generate from CAP's project; keep a short display name if wanted (see issue #17) |
-| `project_id`, `dataset_ids`, `labelset_name`, `dataset_name`, `project_name`, `project_version`, `publication_date`, `cap_url` | 16–61/96 | A1, A3, A4 | Generate from CAP |
-| `label`, `n_cells` | 96, 79/96 | A1 | Generate from CAP |
-| `current_cl_id`, `current_cl_term` | 96/96 | A1, D3 | Generate from CAP; current CL label from OLS4 |
-| `proposed_cl_id`, `proposed_cl_term` | 33, 85/96 | B1 | From the dossier's latest verdict; a person can override |
-| `class` | 96/96 | B1 | From the dossier; agree one list of values (15 in use, some combined) |
-| `action_route` | 96/96 | B2 | Decision |
-| `issue_template` | 51/96, one value | E1 | Drop, or derive from the route |
-| `github_issue_status`, `comment_status` | 51, 44/96 | D2, E2 | Generate: drafted when a draft exists, filed or done from CAP and GitHub |
-| `evidence` | 85/96 | B1, C2 | Move into the dossier; show the latest verdict instead |
-| `markers`, `canonical_markers`, `rationale`, `synonyms`, `ontology_assessment` | 13–58/96 | C3 | Generate from CAP |
-| `marker_source` | 0/96 | none | Drop |
-| `source_tags`, `section_ref` | 79, 58/96 | A2 | Keep as the finding's origin; *check what `section_ref` numbers refer to* |
-| `feedback_filed`, `feedback_scope` | 61, 6/96 | D2 | Generate from CAP feedback |
-| `notes` | 63/96 | B2, B4 | Becomes the reason on decisions; some are evidence and belong in the dossier |
-| `github_ticket`, `github_issue_state`, `closing_pr` | 7/96 | E2 | Issue link given once; state and PR generated |
+| **Atlas** | short id set once, e.g. `gut` | display name (generated from CAP's title) | project and dataset ids per version |
+| **Population** (a CAP label, or several treated as one) | local id | the label names it covers, per dataset | label id, labelset and name, per dataset and version |
+| **Work item** (one kind of work on one population) | local id | kind (mapping fix, new term, marker review, reference link), decisions, outputs, dossier | none of its own |
 
-## 8. Questions for the team
+One population can have several work items (a mapping fix and a reference
+link). Finer records hang off a work item: one marker verdict per gene (H),
+one template row per CL term and label (I).
+
+When CAP republishes, an agent adds the new locators to each population,
+matching by labelset and name. Anything it can't match goes to a person.
+Nothing else changes, because nothing else is keyed on CAP ids.
+
+Existing `row_id`s become work-item keys. They stay as they are, because
+dossiers and drafts are named after them, but nothing should read meaning
+from the atlas and label slugs inside them: these go stale on renames (issue
+#17). New ids drop the slugs.
+
+## 8. Fields, starting from the stories
+
+Each field below is needed by at least one story. "Where" says where it
+lives:
+
+- **table**: a column in the review table;
+- **dossier**: detail for one work item, linked from the table;
+- **record**: stored, but shown only in its own view or log.
+
+The last column shows which of today's columns it replaces, if any.
+
+### Atlas and population
+
+| Field | Stories | Source | Where | Replaces |
+|---|---|---|---|---|
+| `atlas` (key) and `atlas_name` | F1, J1, J2 | set once; name generated | table | `atlas`, `project_name` |
+| `cap_versions`: project id, dataset ids, version, date for each | A3, A4, I3 | generated | record | `project_id`, `dataset_ids`, `project_version`, `publication_date`, `dataset_name` |
+| `population` (key) | all | set once | table | — |
+| `labels`: labelset and name per dataset | A1, A3 | generated; a person links them when names change | table (names only) | `label`, `labelset_name` |
+| `cap_link`: the current label URL | A1, C2 | generated | table | `cap_url` |
+| `cells` | A1, B3, J2 | generated | table | `n_cells` |
+| `cap_term`: the CL term CAP shows now, id and label | A1, D3, J2 | generated (CAP, OLS4) | table | `current_cl_id`, `current_cl_term` |
+| `author_markers`, `author_rationale`, `author_synonyms` | C3, H1 | generated (CAP) | dossier | `markers`, `canonical_markers`, `rationale`, `synonyms`, `ontology_assessment` |
+
+### Work item
+
+| Field | Stories | Source | Where | Replaces |
+|---|---|---|---|---|
+| `id` (key) | all | set once | table | `row_id` |
+| `kind`: mapping fix, new term, marker review, reference link | §2, F1 | set when created | table | — (today implied by `class`) |
+| `found_by`: triage, marker review, CAP feedback, curators' list, paper, by hand | A2, H5 | set when created | table | `source_tags` |
+| `found_note`: free text on where it came from | A2 | person | dossier | `section_ref`, part of `notes` |
+| `problem`: one value from an agreed list | B1 | agent proposes, person confirms | table | `class` (see below) |
+| `proposed_term`: id and label | B1 | from the latest verdict; a person can override | table | `proposed_cl_id`, `proposed_cl_term` |
+| `step`, `verdict`, `confidence`, `next` (latest) | B1, C1 | generated from the dossier | table | `evidence` (short form) |
+| evidence, reasoning, citations | B1, C2, E1 | agent | dossier | `evidence`, part of `notes` |
+| `action`: fix on CAP, new term, both, none, blocked | B2 | decision | table | `action_route` |
+| `priority` | B3 | decision | table | — |
+| decision log: what, who, when, why | B2, B4, F2, F4, F5 | decision | record (latest reason shown in the table) | `notes` (in part) |
+| `public`: may outside readers see it | J4 | rule | record | — |
+
+`class` mixes two things: where the finding came from
+(`new-term-requested-by-curators`, `new-term-found-here`) and what is wrong
+(`mis-mapping`, `under-specific`, `annotation-defect`). These belong in
+`found_by` and `problem`. `kind` and `action` then say what is done about
+it.
+
+### Outputs
+
+Each output is its own small record, linked to a work item, with a status
+that is generated wherever possible.
+
+| Output | Fields | Stories | Status from | Replaces |
+|---|---|---|---|---|
+| CAP feedback | datasets, what it proposed, date, outcome | D1–D3, H3 | CAP feedback and the mapping CAP shows | `comment_status`, `feedback_filed`, `feedback_scope` |
+| CL new-term request | issue link, state, closing PR, new term id, release | E1–E3 | GitHub, OLS4 | `github_issue_status`, `github_ticket`, `github_issue_state`, `closing_pr`, `issue_template` |
+| Marker template row | gene, CL term, support, citations, accepted, PR | H2, H4, H6 | decision; PR state from GitHub | — |
+| Reference-link row | CL term, CAP label URL, version linked, accepted, PR, released, withdrawn | I1–I4 | decision; PR and release from GitHub and OLS4 | — |
+
+A draft (CAP edit note, new-term request) is a file. Its existence is the
+"drafted" status, so nobody records it.
+
+### Not carried over
+
+| Column | Why |
+|---|---|
+| `marker_source` | Never filled |
+| `issue_template` | One value in use; follows from the kind of work |
+| `feedback_scope` | Free-text form of the CAP feedback record's dataset list |
+| `dataset_ids` as typed text | Excel has turned 4 of 9 values into numbers (`12,411,242` was 1241,1242). Ids are generated, never typed. |
+
+### The review table
+
+Put together, the table for F1 has about a dozen columns: `id`, `atlas_name`,
+`labels`, `cells`, `kind`, `problem`, `cap_term`, `proposed_term`, `step`,
+`verdict`, `confidence`, `next`, `action`, `priority`, and the status of each
+output. All but `action` and `priority` are generated. Everything else is
+one click away in the dossier or the output records.
+
+## 9. Questions for the team
 
 1. **Outside summaries (J).** What should an atlas summary for authors
    contain, and what should HCA see? Is per-atlas coverage of exact matches
@@ -252,3 +367,9 @@ against these stories once the stories are agreed.
    does a curator open the PR, or the CL repo's own agent (as in #3877)?
 10. **The 13 old dataset-level CAP links in CL** (dataset 544/1157). Do we
     track their move to label-level links here?
+11. **Problem values (§8).** If `class` is split into `found_by` and
+    `problem`, what should the list of problems be? Today there are 15
+    values, some combined.
+12. **Several labels in one finding (§7).** Should `VSMC_REN / VSMC_REN+`
+    stay one population, or become two populations sharing one new-term
+    request?
