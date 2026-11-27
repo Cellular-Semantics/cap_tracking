@@ -1,0 +1,100 @@
+id: https://w3id.org/cellular-semantics/cap-tracking/decision
+name: decision
+title: Decision
+description: >-
+  One line of data/decisions.jsonl: a dated, attributed record of a choice
+  someone made about one finding. Append-only; never edited once written. See
+  docs/findings_and_decisions.md.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  cap_tracking: https://w3id.org/cellular-semantics/cap-tracking/
+default_prefix: cap_tracking
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Decision:
+    tree_root: true
+    description: One decision about one finding.
+    slots:
+      - row_id
+      - date
+      - who
+      - action
+      - route
+      - proposed_cl_id
+      - proposed_cl_term
+      - priority
+      - issue_url
+      - reason
+      - dossier_ref
+
+slots:
+  row_id:
+    description: Which finding this decision is about.
+    required: true
+  date:
+    description: The day the decision was made.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+    required: true
+  who:
+    description: A person's name, or agent:<skill> for an agent-proposed decision a person accepted.
+    required: true
+  action:
+    description: What kind of decision this is.
+    range: DecisionAction
+    required: true
+  route:
+    description: Required when action is set_route (checked in code, not here).
+    range: ActionRoute
+  proposed_cl_id:
+    description: Required when action is accept_proposal or override (checked in code, not here).
+  proposed_cl_term:
+    description: The CL term name that goes with proposed_cl_id.
+  priority:
+    description: Required when action is set_priority (checked in code, not here).
+    range: Priority
+  issue_url:
+    description: Required when action is file_ntr (checked in code, not here). The GitHub issue URL, once a curator has posted it.
+  reason:
+    description: Why. Required on every decision, whatever the action.
+    required: true
+  dossier_ref:
+    description: A path and section into the finding's dossier, when the decision follows from one.
+
+enums:
+  DecisionAction:
+    description: The kinds of decision a row can carry.
+    permissible_values:
+      add_finding:
+        description: A new finding was added by hand, not from import or sync.
+      set_route:
+        description: The route (cap_comment, github_issue, both, skip, blocked) was set or changed.
+      accept_proposal:
+        description: A proposed CL mapping was accepted.
+      reject_proposal:
+        description: A proposed CL mapping was rejected.
+      override:
+        description: A person overrode an agent's verdict with their own mapping.
+      set_priority:
+        description: The finding's priority was set or changed.
+      file_ntr:
+        description: A curator posted a new-term request to GitHub and recorded its issue_url.
+      mark_cap_done:
+        description: A curator made the proposed edit on CAP by hand.
+  ActionRoute:
+    description: Same five values as today's action_route column.
+    permissible_values:
+      cap_comment:
+      skip:
+      github_issue:
+      blocked:
+      both:
+  Priority:
+    description: Low, medium or high.
+    permissible_values:
+      low:
+      med:
+      high:

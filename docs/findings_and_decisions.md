@@ -38,45 +38,63 @@ One file per CAP label under investigation, same `row_id` as its evidence
 dossier at `reports/{atlas}/evidence/{row_id}.md`. Example (the kidney row
 in `reports/kidney/evidence/055_kidney_vsmc-ren-vsmc-ren.md`):
 
+The real kidney row turns out to bundle **two CAP labels** into one tracker
+row (`VSMC_REN` and `VSMC_REN+`), so each one's own markers and rationale
+live on its own `cap_links` entry, not joined into one string on the
+finding:
+
 ```yaml
 row_id: 055_kidney_vsmc-ren-vsmc-ren
 atlas: Kidney
 cap_links:
   - project_id: "1006"
     dataset_id: "3329"
-    labelset_name: author_cell_type
+    labelset_name: coarse_annotation
     label_id: "881842"
     label_name: VSMC_REN
+    markers: REN
+    n_cells: 184
+    rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell categories.
+  - project_id: "1006"
+    dataset_id: "3329"
+    labelset_name: fine_annotation
+    label_id: "881988"
+    label_name: VSMC_REN+
+    markers: REN
+    n_cells: 184
+    rationale: Annotation with ACTA2, MYH11, TAGLN, CNN1, PDGFRB. Differential expression showed REN.
 current_cl_id: CL:0000359
 current_cl_term: vascular associated smooth muscle cell
 class:
   - mis-mapping
 evidence_level: mapping-check
-markers: REN, AGT
-canonical_markers: REN
-rationale: renin-producing vascular associated smooth muscle cell
-n_cells: 412
-labelset_name: author_cell_type
-dataset_name: Kidney reference atlas
-project_name: Kidney
-project_version: "2"
-publication_date: "2026-08-01"
+dataset_name: Single cell human kidney cell atlas
+project_name: Human kidney cell atlas
+project_version: "2.0"
+publication_date: "2026-07-09"
+source_tags:
+  - OLS
 created: "2026-11-05"
 last_synced: "2026-11-05"
 ```
+
+A row with only one CAP label — most rows — looks exactly the same, just
+with a one-item `cap_links` list.
 
 | Field | Required | Content |
 |---|---|---|
 | `row_id` | yes | Same id as the dossier, e.g. `055_kidney_vsmc-ren-vsmc-ren` |
 | `atlas` | yes | Display name, e.g. `Kidney` |
-| `cap_links` | yes, at least one | List of `{project_id, dataset_id, labelset_name, label_id, label_name}` — one entry per dataset the label appears in |
+| `cap_links` | yes, at least one | List of `{project_id, dataset_id, labelset_name, label_id, label_name, markers, canonical_markers, rationale, synonyms, ontology_assessment, n_cells}` — one entry per CAP label the finding covers. Each label's own markers and rationale stay with it, never joined across labels into one string. `n_cells` varies per *dataset occurrence* rather than per label (a label's cell count differs between dataset versions), so it lives here too, not shared across links the way the other fields can be. Only `label_name` is required: a curator's new-term request may name just a label, with the rest filled in once someone looks it up on CAP — the entire Human Reproductive System Cell Atlas (35 rows) is like this today. |
 | `current_cl_id` / `current_cl_term` | no | The mapping CAP shows now |
 | `class` | no | List of problem classes (see below), from the latest accepted verdict or carried over at import |
 | `evidence_level` | no | How far up the investigation ladder this finding has gone: `triage`, `mapping-check`, `annotation-check` or `literature-check` |
-| `markers` / `canonical_markers` / `rationale` / `synonyms` / `ontology_assessment` | no | Copied from CAP |
-| `n_cells` | no | Cells carrying this label |
-| `labelset_name` / `dataset_name` / `project_name` / `project_version` / `publication_date` | no | Copied from CAP |
+| `dataset_name` / `project_name` / `project_version` / `publication_date` | no | Copied from CAP |
 | `source_tags` | no | List — where this finding came from, e.g. `curator-request` |
+| `evidence` | no | Legacy free-text support for the mapping, carried over from the xlsx on import. Once this row has a real evidence dossier, prefer its latest verdict over this field. |
+| `feedback_filed` / `feedback_scope` | no | Legacy carryover from the xlsx (whether CAP feedback was found, and which datasets it covers). Superseded once `cap_sync` records real, structured per-label feedback on `cap_links` instead of this one summary. |
+| `github_issue_state` | no | GitHub's own state (`open`/`closed`) for this row's CL issue, cached from `gh_sync` |
+| `closing_pr` | no | The PR that closed the CL issue, cached from `gh_sync` |
 | `created` | yes | `YYYY-MM-DD`, the day the finding was first recorded |
 | `last_synced` | no | `YYYY-MM-DD`, the day its cached facts were last refreshed from CAP |
 
@@ -87,11 +105,30 @@ last_synced: "2026-11-05"
 `new-term-needed`, `new-term-proposal-needs-work`, `internal-inconsistency`,
 `correct-mapping-but-annotation-defect`, `new-term-rejected`.
 
+**A `cap_links` entry doesn't have to be a resolved link.** Every finding is
+still *about* a specific CAP label — that's the whole point of this tracker
+— but for a curator's new-term request, often nobody has looked that label
+up on CAP yet, so there's no project, dataset or label id to record, only
+its name. `label_name` is the one thing every finding always has; the rest
+gets filled in once a sync run resolves it against CAP.
+
 **Not stored on a finding**: `action_route`, `proposed_cl_id`/
-`proposed_cl_term`, `priority`, `github_issue_status`, `comment_status`,
-`notes`. These are what someone decided, so they live in `decisions.jsonl`
-instead — see below for how a finding's current route or proposed term is
-worked out from them.
+`proposed_cl_term`, `priority`, `notes`. These are what someone decided, so
+they live in `decisions.jsonl` instead — see below for how a finding's
+current route or proposed term is worked out from them.
+
+**Not stored anywhere — computed instead**: today's `github_issue_status`
+and `comment_status` columns (`not_started`/`drafted`/`filed`/`done`) aren't
+stored on a finding or a decision. They're worked out when needed, from
+three things that already separately exist:
+
+1. whether a draft file exists on disk (`reports/{atlas}/cl_term_requests/{row_id}_ntr.md`
+   or `reports/{atlas}/cap_edit_notes/{row_id}_cap_note.md`) — gives `drafted`;
+2. whether a `file_ntr` or `mark_cap_done` decision has been recorded (below) — gives `filed`/`done`;
+3. what GitHub currently shows via `github_issue_state` — gives `done` once that's `closed`.
+
+No value is ever typed for these; they are read straight off things that are
+already real.
 
 Validated against `src/cap_tracking/schemas/finding.yaml`.
 
@@ -115,12 +152,17 @@ written. Example lines for the row above:
 | `row_id` | yes | Which finding this decision is about |
 | `date` | yes | `YYYY-MM-DD` |
 | `who` | yes | A person's name, or `agent:<skill>` for an agent-proposed decision a person accepted |
-| `action` | yes | `add_finding`, `set_route`, `accept_proposal`, `reject_proposal`, `override` or `set_priority` |
+| `action` | yes | `add_finding`, `set_route`, `accept_proposal`, `reject_proposal`, `override`, `set_priority`, `file_ntr` or `mark_cap_done` |
 | `route` | only on `set_route` | `cap_comment`, `skip`, `github_issue`, `blocked` or `both` |
 | `proposed_cl_id` / `proposed_cl_term` | only on `accept_proposal` / `override` | The mapping being accepted |
 | `priority` | only on `set_priority` | `low`, `med` or `high` |
+| `issue_url` | only on `file_ntr` | The GitHub issue URL, once a curator has posted the draft request — replaces today's `mark-ntr-filed` command |
 | `reason` | **always** | Why — this is the one thing every decision must carry |
 | `dossier_ref` | no | A path and section into the finding's dossier, when the decision follows from one |
+
+`mark_cap_done` needs no extra field beyond the usual ones — it replaces
+today's `mark-cap-done` command, and its `reason` is what used to go in the
+`notes` column when a curator applied a CAP edit by hand.
 
 No other keys are allowed. Validated against
 `src/cap_tracking/schemas/decision.yaml`.
