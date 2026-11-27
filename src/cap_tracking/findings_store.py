@@ -60,8 +60,11 @@ def _rejoin_cap_links(cap_links: list[dict]) -> dict[str, str]:
     # n_cells varies per CAP link (per dataset occurrence), not per label --
     # the kidney-style grouping doesn't apply, so it's joined with ";", matching
     # how the xlsx already wrote it when one label spans several datasets.
+    # Identical values collapse to one (two links sharing the same migrated
+    # count shouldn't read as "184;184" when the xlsx only ever had "184").
     n_cells_vals = [str(l["n_cells"]) for l in cap_links if l.get("n_cells") not in (None, "")]
-    n_cells = n_cells_vals[0] if len(n_cells_vals) == 1 else ";".join(n_cells_vals)
+    distinct = list(dict.fromkeys(n_cells_vals))
+    n_cells = (distinct[0] if distinct else "") if len(distinct) <= 1 else ";".join(n_cells_vals)
 
     return {
         "dataset_ids": dataset_ids,

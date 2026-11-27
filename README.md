@@ -40,6 +40,13 @@ covers three linked activities:
    grounded in the evidence gathered above. A curator posts them by hand and
    the tracker follows the issue and its PR to completion.
 
+`data/findings_tracker.xlsx` is still the tracker everyone uses today. A
+typed, schema-validated replacement (`data/findings/*.yaml` +
+`data/decisions.jsonl`) is being built alongside it — see
+[`docs/findings_and_decisions.md`](docs/findings_and_decisions.md) for the
+design, and `just import-findings` / `just findings ROW_ID` to try it. It
+doesn't change how the xlsx is used yet.
+
 ## Setup
 
 Needs [`uv`](https://docs.astral.sh/uv/), `git` and Claude Code.

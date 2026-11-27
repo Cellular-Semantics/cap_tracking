@@ -1,3 +1,6 @@
+import json
+import subprocess
+import sys
 from pathlib import Path
 
 from cap_tracking import findings
@@ -181,3 +184,18 @@ def test_check_file_reports_problems_prefixed_with_path(tmp_path):
 def test_render_round_trips_through_write_and_parse(tmp_path):
     path, _ = findings.write(GOOD, tmp_path)
     assert findings.parse(path.read_text()).fields["cap_links"][0]["label_name"] == "VSMC_REN"
+
+
+def test_hook_blocks_a_broken_finding_and_ignores_other_files(tmp_path):
+    hook = Path(__file__).parent.parent / ".claude" / "hooks" / "check_dossier.py"
+    path, _ = findings.write(GOOD, tmp_path / "data" / "findings")
+
+    def run(p: Path) -> subprocess.CompletedProcess:
+        payload = json.dumps({"tool_input": {"file_path": str(p)}})
+        return subprocess.run([sys.executable, str(hook)], input=payload, capture_output=True, text=True)
+
+    assert run(path).returncode == 0
+    path.write_text(findings.render({**GOOD, "class": ["bogus"]}))
+    result = run(path)
+    assert result.returncode == 2 and "'bogus' is not one of" in result.stderr
+    assert run(tmp_path / "data" / "findings" / "notes.md").returncode == 0

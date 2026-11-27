@@ -1,4 +1,7 @@
 import json
+import subprocess
+import sys
+from pathlib import Path
 
 from cap_tracking import decisions
 
@@ -151,3 +154,20 @@ def test_malformed_json_line_is_caught(tmp_path):
 def test_a_json_array_line_is_rejected():
     d = decisions.parse_line("[1, 2, 3]", 1)
     assert "should be a JSON object" in d.problems
+
+
+def test_hook_checks_only_the_last_line_and_ignores_other_files(tmp_path):
+    hook = Path(__file__).parent.parent / ".claude" / "hooks" / "check_dossier.py"
+    path = tmp_path / "data" / "decisions.jsonl"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps(GOOD) + "\n")
+
+    def run(p: Path) -> subprocess.CompletedProcess:
+        payload = json.dumps({"tool_input": {"file_path": str(p)}})
+        return subprocess.run([sys.executable, str(hook)], input=payload, capture_output=True, text=True)
+
+    assert run(path).returncode == 0
+    path.write_text(json.dumps(GOOD) + "\n" + json.dumps({**GOOD, "action": "bogus"}) + "\n")
+    result = run(path)
+    assert result.returncode == 2 and "'bogus' is not one of" in result.stderr
+    assert run(tmp_path / "data" / "notes.md").returncode == 0

@@ -66,6 +66,15 @@ def test_n_cells_rejoins_with_semicolons_when_links_differ(tmp_path):
     assert row["n_cells"] == "77;226"  # matches the kidney Norn_cells row's real xlsx shape
 
 
+def test_n_cells_collapses_to_one_value_when_links_share_the_same_count(tmp_path):
+    # Both the real kidney row's links migrated with the same shared count
+    # (184) -- it should read back as "184", not "184;184".
+    fd, dp, rd = setup(tmp_path)
+    findings.write(KIDNEY, fd)
+    row = findings_store.get_row(KIDNEY["row_id"], fd, dp, rd)
+    assert row["n_cells"] == "184"
+
+
 def test_single_cap_link_is_not_prefixed_with_its_own_label_name(tmp_path):
     fd, dp, rd = setup(tmp_path)
     one_label = {**KIDNEY, "cap_links": [{**KIDNEY["cap_links"][0]}]}

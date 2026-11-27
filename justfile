@@ -45,6 +45,11 @@ export-xlsx OUT="data/findings_tracker.xlsx":
 import-findings:
     uv run python -m cap_tracking import-findings
 
+# Read-only: list every finding, or print one row's assembled current state
+# (data/findings/{row_id}.yaml combined with its decisions.jsonl history).
+findings ROW_ID="":
+    uv run python -m cap_tracking findings {{ROW_ID}}
+
 # Evidence dossiers (reports/{atlas}/evidence/{row_id}.md). Neither touches the tracker.
 gen-evidence ROW_ID:
     uv run python -m cap_tracking gen-evidence {{ROW_ID}}

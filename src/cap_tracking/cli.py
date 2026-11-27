@@ -8,7 +8,19 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from cap_tracking import cap_note, evidence, gh_sync, import_findings, ntr_preview, ntr_render, triage, xlsx_store
+from cap_tracking import (
+    cap_note,
+    evidence,
+    findings,
+    findings_store,
+    gh_sync,
+    import_findings,
+    ntr_preview,
+    ntr_render,
+    schema,
+    triage,
+    xlsx_store,
+)
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 from cap_tracking.status import StatusReport, build_status_report, format_report
 
@@ -128,6 +140,28 @@ def cmd_import_findings(args: argparse.Namespace) -> int:
     print(report)
     print(f"Report written: {out_path}")
     return 1 if any(r.status == "invalid" for r in results) else 0
+
+
+def cmd_findings(args: argparse.Namespace) -> int:
+    # Read-only: the new store, combined the same way findings_store.get_row()
+    # combines it for cap_note.py etc. Nothing here writes anything.
+    row_ids = sorted(findings.find_findings())
+    if not row_ids:
+        print("No findings yet. Run `just import-findings` first.", file=sys.stderr)
+        return 1
+    if args.row_id:
+        if args.row_id not in row_ids:
+            print(f"ERROR: no finding for {args.row_id!r} under data/findings/.", file=sys.stderr)
+            return 1
+        row = findings_store.get_row(args.row_id)
+        for key in schema.FIELDNAMES:
+            if row[key]:
+                print(f"{key}: {row[key]}")
+        return 0
+    for row_id in row_ids:
+        row = findings_store.get_row(row_id)
+        print(f"{row_id}  [{row['action_route'] or '?'}]  {row['class']}")
+    return 0
 
 
 def cmd_gen_evidence(args: argparse.Namespace) -> int:
@@ -330,6 +364,13 @@ def build_parser() -> argparse.ArgumentParser:
              "Reads the xlsx, never writes it; never overwrites an existing finding file.",
     )
     p.set_defaults(func=cmd_import_findings)
+
+    p = sub.add_parser(
+        "findings",
+        help="Read-only: list every finding, or print one row's assembled current state.",
+    )
+    p.add_argument("row_id", nargs="?", default=None)
+    p.set_defaults(func=cmd_findings)
 
     p = sub.add_parser(
         "gen-evidence",
