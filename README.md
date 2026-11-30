@@ -45,7 +45,9 @@ typed, schema-validated replacement (`data/findings/*.yaml` +
 `data/decisions.jsonl`) is being built alongside it — see
 [`docs/findings_and_decisions.md`](docs/findings_and_decisions.md) for the
 design, and `just import-findings` / `just findings ROW_ID` to try it. It
-doesn't change how the xlsx is used yet.
+doesn't change how the xlsx is used yet. A read-only web dashboard over this
+new store — a live work queue plus a progress view — is a prototype in
+[`dashboard/`](dashboard/README.md); see that file to launch it.
 
 ## Setup
 
@@ -356,6 +358,7 @@ curator posts by hand and records the links with `mark-ntr-filed`.
 ```
 data/findings.tsv                # raw upstream export (no tooling reads this yet)
 data/findings_tracker.xlsx       # source of truth (tracked in git)
+dashboard/                       # Streamlit work-queue/progress dashboard prototype (see dashboard/README.md)
 src/cap_tracking/                # CLI + renderers (see cli.py for commands)
   xlsx_store.py                    # load/save the tracker workbook in place
   xlsx_export.py                   # the formatted-workbook renderer xlsx_store writes through

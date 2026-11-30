@@ -1,0 +1,411 @@
+"""Builds the same 'whose turn is it' work queue as the Artifact dashboard,
+straight from the real cap_tracking store. No network calls, no writes."""
+
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+from cap_tracking import decisions as dec_mod
+from cap_tracking import findings, findings_store
+
+REPO = Path("/Users/ct31/Documents/GitHub/cap_tracking")
+LAST_SYNC_DATE = "2026-11-27"
+ACTIONABLE_FB = {"refine", "split", "merge", "disagree"}
+COMPARABLE = {"correct-mapping", "under-specific", "mis-mapping", "new-term-needed", "unresolved"}
+
+# Feedback from someone we can't identify as one of these needs a team
+# curator's own review before it's trusted -- it never silently lets a
+# finding stay marked Done.
+TEAM_NAMES = ("courtney", "maria", "david", "ugur")
+
+
+def is_team_member(author):
+    if not author:
+        return False
+    a = author.strip().lower()
+    return any(a == name or a.startswith(name + " ") for name in TEAM_NAMES)
+
+
+def _dossier_verdicts():
+    out = {}
+    for p in (REPO / "reports").glob("*/evidence/*.md"):
+        text = p.read_text()
+        m = re.search(r"```verdict\n(.*?)\n```", text, re.S)
+        if not m:
+            continue
+        block = m.group(1)
+        cm = re.search(r"^class:\s*(.+)$", block, re.M)
+        vm = re.search(r"^verdict:\s*(.+?);", block, re.M)
+        conf = re.search(r"^confidence:\s*(.+)$", block, re.M)
+        out[p.stem] = {
+            "class": cm.group(1).strip() if cm else "",
+            "headline": vm.group(1).strip() if vm else (block.splitlines()[0] if block else ""),
+            "confidence": conf.group(1).strip() if conf else "",
+            "path": str(p.relative_to(REPO)),
+        }
+    return out
+
+
+def _issue_tags(route):
+    """One tag per real thing this route involves -- never the same kind
+    twice, and CAP/CL are always exactly "CAP"/"CL" so they read as one
+    consistent, colour-coded pair rather than route-specific phrasing."""
+    return {
+        "cap_comment": [("CAP", "cap")],
+        "github_issue": [("CL", "cl")],
+        "both": [("CAP", "cap"), ("CL", "cl")],
+        "blocked": [("Blocked", "blocked")],
+        "skip": [("Skip", "skip")],
+    }.get(route, [])
+
+
+def build():
+    row_ids = sorted(findings.find_findings(REPO / "data" / "findings"))
+    rows = {r: findings_store.get_row(r, findings_dir=REPO / "data" / "findings",
+                                       decisions_path=REPO / "data" / "decisions.jsonl",
+                                       reports_dir=REPO / "reports") for r in row_ids}
+    raw = {r: yaml.safe_load((REPO / "data" / "findings" / f"{r}.yaml").read_text()) for r in row_ids}
+    decisions_all = dec_mod.read_all(REPO / "data" / "decisions.jsonl")
+    by_row = defaultdict(list)
+    for d in decisions_all:
+        by_row[d.row_id].append(d.fields)
+    dossier_verdict = _dossier_verdicts()
+
+    needs_you, waiting, done, agent_next = [], [], [], []
+    seen = set()
+
+    def add(bucket, rid, group, desc, reason, source):
+        seen.add(rid)
+        r = rows[rid]
+        # "Easy" proxy: a proposed mapping already exists (the investigation
+        # is done, only mechanical drafting/posting is left), and fewer CAP
+        # links to touch. priority (set_priority) isn't used here -- it's
+        # never actually been set on any real row, so there's nothing to rank by.
+        bucket.append({
+            "row_id": rid, "label": r["label"], "atlas": r["atlas"], "route": r["action_route"],
+            "group": group, "group_desc": desc, "reason": reason, "source": source,
+            "issue_tags": _issue_tags(r["action_route"]),
+            "dossier": rid in dossier_verdict,
+            "has_proposed": bool(r["proposed_cl_id"]),
+            "n_links": len(raw[rid].get("cap_links", [])),
+        })
+
+    def latest_mapping_who(rid):
+        """Who most recently decided this row's mapping (accept_proposal/
+        override/reject_proposal), or None if nobody real has yet --
+        "migration" is a backfilled guess, not a decision anyone made."""
+        mapping_decs = [d for d in by_row.get(rid, []) if d.get("action") in ("accept_proposal", "override", "reject_proposal")]
+        return mapping_decs[-1].get("who") if mapping_decs else None
+
+    for rid, dv in dossier_verdict.items():
+        if rid not in rows:
+            continue
+        tracker_classes = rows[rid]["class"].split("; ") if rows[rid]["class"] else []
+        comparable_tracker = [c for c in tracker_classes if c in COMPARABLE]
+        disagrees = dv["class"] in COMPARABLE and comparable_tracker and dv["class"] not in comparable_tracker
+        # A decision someone actually made (not a migration backfill) IS the
+        # resolution -- it doesn't matter whether it agrees with the dossier
+        # or keeps the tracker's own answer, either way a person has decided.
+        if disagrees and latest_mapping_who(rid) in (None, "migration"):
+            add(needs_you, rid, "Decide: check disagrees with tracker",
+                "The mapping check reached a different answer from the sheet. Read the dossier, then accept or override it, with a reason.",
+                f"Mapping check says {dv['class']} ({dv['confidence']} confidence); tracker says {rows[rid]['class']}",
+                "from dossier")
+
+    for rid in row_ids:
+        if rid in seen:
+            continue
+        if rows[rid]["action_route"] == "blocked":
+            r = rows[rid]
+            why = r["evidence"].strip() if r["evidence"] else "no evidence recorded -- needs investigation first"
+            add(needs_you, rid, "Decide: route is blocked",
+                "This row is marked blocked. Decide what unblocks it, or confirm it should stay that way.",
+                f"{r['class'] or 'unresolved'} -- {why}", "from tracker")
+
+    def newest_actionable_feedback(rid):
+        newest_fb = None
+        for cl in raw[rid].get("cap_links", []):
+            for fb in (cl.get("feedback") or []):
+                if fb.get("fb_type") in ACTIONABLE_FB:
+                    if newest_fb is None or fb.get("fb_date", "") > newest_fb.get("fb_date", ""):
+                        newest_fb = fb
+        return newest_fb
+
+    # Feedback from outside the team (Courtney, Maria, David, Ugur) -- or
+    # with no author at all -- always needs a team curator's own review
+    # before it's trusted. This runs before the Done check specifically so
+    # it can't be marked complete off the back of unreviewed outside
+    # feedback; it isn't just a note on an already-Done card like team
+    # feedback is.
+    for rid in row_ids:
+        if rid in seen:
+            continue
+        fb = newest_actionable_feedback(rid)
+        if fb and rows[rid]["feedback_filed"] != "yes" and not is_team_member(fb.get("fb_author")):
+            author = fb.get("fb_author") or "an unidentified CAP user"
+            add(needs_you, rid, "Decide: feedback from outside the team",
+                "This feedback isn't from a recognized team member (Courtney, Maria, David, Ugur). "
+                "A team curator needs to review it directly before trusting it or marking this complete.",
+                f"Feedback from {author} ({fb['fb_date']}); not yet reviewed by the team",
+                "from CAP sync")
+
+    # Done means our side of the work is actually finished: the CAP edit is
+    # posted (comment_status == "done"), and/or the CL issue is actually
+    # closed/merged (github_issue_status == "done" -- NOT "filed", which
+    # just means open and awaiting the CL maintainers; status.classify()'s
+    # own _github_complete() predates this "done" value and checks for
+    # "filed", so it isn't reused here). Posting it is OUR job; nothing
+    # downstream (CL merging it, CAP showing community feedback afterwards)
+    # un-does that -- it stays Done, with any such follow-up noted, not
+    # excluded.
+    for rid in row_ids:
+        if rid in seen:
+            continue
+        r = rows[rid]
+        route = r["action_route"]
+        cap_part_done = r["comment_status"] == "done"
+        issue_part_done = r["github_issue_status"] == "done"
+        is_done = (
+            (route == "cap_comment" and cap_part_done)
+            or (route == "github_issue" and issue_part_done)
+            or (route == "both" and cap_part_done and issue_part_done)
+            or (route == "skip")
+        )
+        if is_done:
+            if route == "skip":
+                reason = "Route is skip -- no action needed."
+            else:
+                parts = []
+                if route in ("cap_comment", "both") and cap_part_done:
+                    parts.append("Feedback sent on CAP.")
+                if route in ("github_issue", "both") and issue_part_done:
+                    parts.append("CL NTR completed and merged.")
+                reason = " ".join(parts)
+            # Any feedback reaching here is necessarily from a team member --
+            # outside-the-team feedback was already claimed above and never
+            # gets this far, so it can't ride along as a mere footnote.
+            fb = newest_actionable_feedback(rid)
+            if fb and r["feedback_filed"] != "yes":
+                author = fb.get("fb_author") or "Unknown"
+                reason += f" New CAP feedback since, not yet reviewed: from {author} ({fb['fb_date']})."
+            add(done, rid, "Done", "Applied, closed, or marked skip.", reason, "from tracker")
+
+    for rid in row_ids:
+        if rid in seen:
+            continue
+        fb = newest_actionable_feedback(rid)
+        if fb and rows[rid]["feedback_filed"] != "yes":
+            author = fb.get("fb_author") or "Unknown"
+            add(needs_you, rid, "Confirm: feedback found on CAP",
+                "The CAP sync found feedback we filed that the sheet does not record. Accept the update as a batch.",
+                f"Sync found feedback from {author} ({fb['fb_date']}); tracker still says not filed",
+                "from CAP sync")
+
+    for rid in row_ids:
+        if rid in seen:
+            continue
+        r = rows[rid]
+        if r["action_route"] in ("github_issue", "both") and r["github_issue_status"] == "filed" and r["github_issue_state"] == "open":
+            add(waiting, rid, "Waiting: CL issue open, not yet merged",
+                "Filed. Nothing to do until the CL maintainers act, beyond an occasional check.",
+                f"Issue open: {r['github_ticket']}", "from GitHub")
+
+    def mapping_note(r):
+        if r["proposed_cl_id"]:
+            return f" Change from {r['current_cl_term'] or '(unmapped)'} ({r['current_cl_id'] or '?'}) to {r['proposed_cl_term']} ({r['proposed_cl_id']})."
+        return " No proposed mapping recorded yet -- needs a decision first."
+
+    # Exactly two subheadings, by what kind of draft it is (CAP comment or
+    # CL NTR) -- not by the fine-grained step (draft vs. review-a-draft),
+    # which used to fragment one real task into near-duplicate headers. A
+    # "both" row with neither half done genuinely needs both, so it can
+    # appear once under each subheading rather than only the first checked.
+    for rid in row_ids:
+        if rid in seen:
+            continue
+        r = rows[rid]
+        route = r["action_route"]
+        cap_part_done = r["comment_status"] == "done"
+        issue_part_done = r["github_issue_status"] == "done"
+        needs_cap = route in ("cap_comment", "both") and not cap_part_done
+        needs_ntr = route in ("github_issue", "both") and r["github_issue_status"] in ("not_started", "drafted")
+
+        if needs_cap:
+            if route == "both" and issue_part_done:
+                reason = (f"CL term already done ({r['proposed_cl_term']}, {r['proposed_cl_id']}) -- "
+                          f"now post the matching CAP edit.{mapping_note(r)}")
+            else:
+                reason = f"Draft the CAP edit note.{mapping_note(r)}"
+            add(agent_next, rid, "CAP comments",
+                "An agent can prepare the CAP edit note; a person reviews it before posting.",
+                reason, "from tracker")
+
+        if needs_ntr:
+            verb = "Draft the NTR" if r["github_issue_status"] == "not_started" else "Review the draft NTR"
+            if route == "both" and cap_part_done:
+                reason = (f"{verb}: CAP edit already done -- the CL new-term request for {r['label']} still needs filing."
+                          + (f" Proposed: {r['proposed_cl_term']} ({r['proposed_cl_id']})." if r["proposed_cl_id"] else ""))
+            else:
+                reason = (f"{verb} for {r['label']}."
+                          + (f" Proposed: {r['proposed_cl_term']} ({r['proposed_cl_id']})." if r["proposed_cl_id"] else " No proposed term yet."))
+            add(agent_next, rid, "CL NTRs",
+                "An agent can prepare the NTR; a person reviews it before filing.",
+                reason, "from tracker")
+
+        if not needs_cap and not needs_ntr:
+            add(agent_next, rid, "Review next step",
+                "An agent can prepare this; a person reviews the result before it goes out.",
+                f"Route: {route}, class: {r['class'] or '(none)'}", "from tracker")
+
+    def group_order(bucket):
+        seen_g, by_group = [], defaultdict(list)
+        for item in bucket:
+            if item["group"] not in by_group:
+                seen_g.append((item["group"], item["group_desc"]))
+            by_group[item["group"]].append(item)
+        return [{"title": g, "desc": desc, "items": by_group[g]} for g, desc in seen_g]
+
+    queue = {
+        "needs_you": group_order(needs_you),
+        "waiting": group_order(waiting),
+        "agent_next": group_order(agent_next),
+        "done": group_order(done),
+    }
+    counts = {k: sum(len(g["items"]) for g in v) for k, v in queue.items()}
+
+    # Per-atlas progress, by what's actually true of each finding right now --
+    # not the queue categorisation above. Each finding is one CAP label that
+    # needs a better CL mapping or a new CL term:
+    #   blocked           -- route == blocked
+    #   no_change_needed  -- route == skip (decided no change was needed)
+    #   fix_landed        -- the fix is actually live: CAP's current mapping
+    #                        matches what we decided (cap_comment/both), or
+    #                        the CL issue is merged (github_issue/both)
+    #   fix_filed         -- submitted (comment marked done, or issue filed)
+    #                        but not yet confirmed landed -- "we did our part"
+    #                        is not the same claim as "CAP/CL actually shows it"
+    #   investigated      -- a proposed mapping/term exists, nothing filed yet
+    #   found             -- nothing beyond the finding existing
+    STAGE_ORDER = ["fix_landed", "fix_filed", "no_change_needed", "investigated", "found", "blocked"]
+    ADDRESSED_STAGES = {"fix_landed", "fix_filed", "no_change_needed"}
+    STAGE_RANK = {"found": 0, "investigated": 1, "fix_filed": 2, "fix_landed": 3}
+
+    def has_proposal(r):
+        return bool(r["proposed_cl_id"] or r["proposed_cl_term"])
+
+    def cap_sub_stage(r):
+        if r["action_route"] not in ("cap_comment", "both"):
+            return None
+        if r["comment_status"] == "done":
+            if r["proposed_cl_id"] and r["current_cl_id"] == r["proposed_cl_id"]:
+                return "fix_landed"
+            return "fix_filed"
+        return "investigated" if has_proposal(r) else "found"
+
+    def ntr_sub_stage(r):
+        if r["action_route"] not in ("github_issue", "both"):
+            return None
+        if r["github_issue_status"] == "done":
+            return "fix_landed"
+        if r["github_issue_status"] == "filed":
+            return "fix_filed"
+        return "investigated" if has_proposal(r) else "found"
+
+    def overall_stage(rid):
+        r = rows[rid]
+        route = r["action_route"]
+        if route == "blocked":
+            return "blocked"
+        if route == "skip":
+            return "no_change_needed"
+        subs = [s for s in (cap_sub_stage(r), ntr_sub_stage(r)) if s]
+        # A "both" row is only as far along as its slower half.
+        return min(subs, key=lambda s: STAGE_RANK[s]) if subs else "found"
+
+    stage_by_row = {rid: overall_stage(rid) for rid in row_ids}
+
+    progress_by_atlas = {}
+    for rid in row_ids:
+        atlas = rows[rid]["atlas"]
+        bucket = progress_by_atlas.setdefault(atlas, {s: 0 for s in STAGE_ORDER})
+        bucket[stage_by_row[rid]] += 1
+
+    addressed_count = sum(1 for s in stage_by_row.values() if s in ADDRESSED_STAGES)
+    ntr_merged_count = sum(1 for rid in row_ids if rows[rid]["action_route"] in ("github_issue", "both")
+                            and rows[rid]["github_issue_status"] == "done")
+    atlases_started = sum(1 for atlas, counts_ in progress_by_atlas.items()
+                           if sum(counts_[s] for s in STAGE_ORDER if s != "found") > 0)
+
+    progress_overview = {
+        "total_findings": len(row_ids),
+        "total_atlases": len(progress_by_atlas),
+        "addressed_count": addressed_count,
+        "addressed_pct": round(100 * addressed_count / len(row_ids)) if row_ids else 0,
+        "ntr_merged_count": ntr_merged_count,
+        "atlases_started": atlases_started,
+    }
+
+    route_counts = Counter(rows[r]["action_route"] or "(none)" for r in row_ids)
+    atlas_counts = Counter(rows[r]["atlas"] for r in row_ids)
+    class_counts = Counter()
+    for r in row_ids:
+        for c in (rows[r]["class"].split("; ") if rows[r]["class"] else []):
+            if c:
+                class_counts[c] += 1
+    ntr_rows = [r for r in row_ids if rows[r]["action_route"] in ("github_issue", "both")]
+
+    def ntr_stage(r):
+        rr = rows[r]
+        if rr["github_issue_status"] == "filed":
+            return "filed_closed" if rr["github_issue_state"] == "closed" else "filed_open"
+        if rr["github_issue_status"] == "drafted":
+            return "drafted"
+        return "not_started"
+
+    ntr_funnel = Counter(ntr_stage(r) for r in ntr_rows)
+
+    feedback_by_row = {}
+    cap_links_by_row = {}
+    for rid in row_ids:
+        entries = []
+        links = []
+        for cl in raw[rid].get("cap_links", []):
+            for fb in (cl.get("feedback") or []):
+                entries.append(fb)
+            links.append({
+                "label_name": cl.get("label_name", ""),
+                "project_id": cl.get("project_id", ""),
+                "dataset_id": cl.get("dataset_id", ""),
+                "label_id": cl.get("label_id", ""),
+                "markers": cl.get("markers", ""),
+                "canonical_markers": cl.get("canonical_markers", ""),
+                "rationale": cl.get("rationale", ""),
+                "ontology_assessment": cl.get("ontology_assessment", ""),
+            })
+        if entries:
+            entries.sort(key=lambda fb: fb.get("fb_date", ""), reverse=True)
+            feedback_by_row[rid] = entries
+        if links:
+            cap_links_by_row[rid] = links
+
+    return {
+        "rows": rows,
+        "decisions": by_row,
+        "feedback_by_row": feedback_by_row,
+        "cap_links_by_row": cap_links_by_row,
+        "queue": queue,
+        "counts": counts,
+        "route_counts": dict(route_counts),
+        "atlas_counts": dict(sorted(atlas_counts.items(), key=lambda kv: -kv[1])),
+        "class_counts": dict(class_counts.most_common()),
+        "ntr_funnel": dict(ntr_funnel),
+        "ntr_total": len(ntr_rows),
+        "total": len(row_ids),
+        "last_sync_date": LAST_SYNC_DATE,
+        "progress_by_atlas": progress_by_atlas,
+        "progress_overview": progress_overview,
+        "stage_order": STAGE_ORDER,
+        "addressed_stages": ADDRESSED_STAGES,
+    }
