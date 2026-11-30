@@ -50,7 +50,10 @@ def _rejoin_cap_links(cap_links: list[dict]) -> dict[str, str]:
         if l.get("project_id") and l.get("dataset_id") and l.get("label_id")
     ]
     labelset_name = ", ".join(dict.fromkeys(l["labelset_name"] for l in cap_links if l.get("labelset_name")))
-    label = " / ".join(l.get("label_name", "") for l in cap_links)
+    # Identical label_names collapse to one -- two links are often the same
+    # named population in two datasets (e.g. scRNA + snRNA), not two
+    # different labels, and shouldn't read as "BeamA / BeamA".
+    label = " / ".join(dict.fromkeys(l.get("label_name", "") for l in cap_links))
 
     def per_label(key: str) -> str:
         multi = len(cap_links) > 1

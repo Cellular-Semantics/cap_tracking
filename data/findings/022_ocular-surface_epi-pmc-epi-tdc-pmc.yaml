@@ -1,8 +1,26 @@
 row_id: 022_ocular-surface_epi-pmc-epi-tdc-pmc
 atlas: Ocular surface
 cap_links:
-- label_name: Epi-PMC, Epi-TDC/PMC
-  project_id: '565'
+- label_name: Epi-PMC
+  project_id: '1077'
+  dataset_id: '3578'
+  label_id: '985644'
+  labelset_name: author_cell_type
+- label_name: Epi-PMC
+  project_id: '1077'
+  dataset_id: '3581'
+  label_id: '986057'
+  labelset_name: author_cell_type
+- label_name: Epi-TDC/PMC
+  project_id: '1077'
+  dataset_id: '3578'
+  label_id: '985645'
+  labelset_name: author_cell_type
+- label_name: Epi-TDC/PMC
+  project_id: '1077'
+  dataset_id: '3581'
+  label_id: '986062'
+  labelset_name: author_cell_type
 current_cl_id: CL:0000066
 current_cl_term: epithelial cell
 class:

@@ -2,9 +2,9 @@ row_id: 066_gut_colonocyte-progenitors
 atlas: Gut
 cap_links:
 - label_name: Colonocyte Progenitors
-  project_id: '1030'
-  dataset_id: '3400'
-  label_id: '895628'
+  project_id: '1070'
+  dataset_id: '3548'
+  label_id: '952103'
   markers: NOTCH1, EDN1
   canonical_markers: NOTCH1, EDN1
   rationale: Absorptive colonic progenitors, NOTCH1 and EDN1 with some residual cycling,
@@ -14,6 +14,7 @@ cap_links:
   ontology_assessment: No specific CL term for colonocyte progenitors - we separate
     these from early colonocytes to provide more resolution on epithelial subtypes
   labelset_name: hgca_celltype_v1
+  n_cells: 13609
 - label_name: Colonocyte Progenitors
   project_id: '1030'
   dataset_id: '3397'
@@ -38,5 +39,5 @@ project_version: '4.0'
 publication_date: '2026-08-14'
 evidence: CL has only CL:1000347, CL:4047018 (early), CL:4047052 (BEST4+)
 feedback_filed: 'no'
-github_issue_state: open
+github_issue_state: closed
 created: '2026-11-27'

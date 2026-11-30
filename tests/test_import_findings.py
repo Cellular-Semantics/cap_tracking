@@ -152,7 +152,10 @@ def test_kidney_row_migrates_with_two_cap_links_and_three_decisions(tmp_path):
     assert f.fields["class"] == ["mis-mapping"]
 
     row_decisions = decisions.for_row(row_id, decisions_path)
-    assert [d.action for d in row_decisions] == ["set_route", "accept_proposal"]
+    # comment_status is "done" in the real xlsx (Maria Keays' CAP feedback was
+    # recorded against this row on 2026-11-30), so migration also backfills
+    # mark_cap_done alongside set_route/accept_proposal.
+    assert [d.action for d in row_decisions] == ["set_route", "accept_proposal", "mark_cap_done"]
     assert row_decisions[0].get("route") == "cap_comment"
     assert row_decisions[1].get("proposed_cl_id") == "CL:0000648"
     assert all(d.get("who") == "migration" and d.get("reason") == import_findings.REASON for d in row_decisions)

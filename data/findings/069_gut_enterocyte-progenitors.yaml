@@ -2,9 +2,9 @@ row_id: 069_gut_enterocyte-progenitors
 atlas: Gut
 cap_links:
 - label_name: Enterocyte Progenitors
-  project_id: '1030'
-  dataset_id: '3400'
-  label_id: '895634'
+  project_id: '1070'
+  dataset_id: '3548'
+  label_id: '952109'
   markers: OLFM4, ADH1C, REG1A, LCN2
   canonical_markers: OLFM4, ADH1C, REG1A
   rationale: These sit between the TA compartment and early enterocytes, with OLFM4,
@@ -17,6 +17,7 @@ cap_links:
   ontology_assessment: No specific CL term for enterocyte progenitors - we separate
     these from early enterocytes to provide more resolution on epithelial subtypes
   labelset_name: hgca_celltype_v1
+  n_cells: 12589
 - label_name: Enterocyte Progenitors
   project_id: '1030'
   dataset_id: '3397'
@@ -44,5 +45,5 @@ project_version: '4.0'
 publication_date: '2026-08-14'
 evidence: CL:4047019 early enterocyte is nearest but not equivalent
 feedback_filed: 'no'
-github_issue_state: open
+github_issue_state: closed
 created: '2026-11-27'

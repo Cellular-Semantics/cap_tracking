@@ -2,7 +2,15 @@ row_id: 076_rpe-choroid_melanocytes
 atlas: RPE & choroid
 cap_links:
 - label_name: Melanocytes
-  project_id: '1058'
+  project_id: '1091'
+  dataset_id: '3629'
+  label_id: '992759'
+  labelset_name: author_cell_type
+- label_name: Melanocytes
+  project_id: '1091'
+  dataset_id: '3631'
+  label_id: '993389'
+  labelset_name: author_cell_type
 current_cl_id: CL:0000148
 current_cl_term: melanocyte
 class:

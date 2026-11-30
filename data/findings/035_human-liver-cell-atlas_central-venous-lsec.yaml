@@ -3,6 +3,9 @@ atlas: Human liver cell atlas
 cap_links:
 - label_name: Central Venous LSEC
   project_id: '1045'
+  dataset_id: '3442'
+  label_id: '900700'
+  labelset_name: author_cell_type
 current_cl_id: CL:1000413
 current_cl_term: endothelial cell of artery
 class:

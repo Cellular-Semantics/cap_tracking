@@ -3,6 +3,10 @@ atlas: Human liver cell atlas
 cap_links:
 - label_name: Hepatic Artery
   project_id: '1045'
+  dataset_id: '3442'
+  label_id: '900707'
+  labelset_name: author_cell_type
+  n_cells: 23642
 current_cl_id: CL:0002544
 current_cl_term: aortic endothelial cell
 class:

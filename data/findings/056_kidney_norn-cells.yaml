@@ -2,9 +2,9 @@ row_id: 056_kidney_norn-cells
 atlas: Kidney
 cap_links:
 - label_name: Norn_cells
-  project_id: '1006'
-  dataset_id: '3329'
-  label_id: '882006'
+  project_id: '1073'
+  dataset_id: '3565'
+  label_id: '982329'
   canonical_markers: NOX4, CXCL14, TCF21, MFAP5, CXCL14, TCF21, PI16, MFAP5
   rationale: Annotation with CXCL14, TCF21, MFAP5, Annotation with CXCL14, TCF21,
     PI16, MFAP5
@@ -12,9 +12,9 @@ cap_links:
   labelset_name: fine_annotation
   n_cells: 77
 - label_name: Norn_cells
-  project_id: '1006'
-  dataset_id: '3330'
-  label_id: '882601'
+  project_id: '1073'
+  dataset_id: '3564'
+  label_id: '976815'
   canonical_markers: NOX4, CXCL14, TCF21, MFAP5, CXCL14, TCF21, PI16, MFAP5
   rationale: Annotation with CXCL14, TCF21, MFAP5, Annotation with CXCL14, TCF21,
     PI16, MFAP5
@@ -37,4 +37,6 @@ evidence: CAP proposed CL:4052030 adventitial fibroblast, which is wrong (vascul
   cell, not the EPO-producing peritubular interstitial cell); CL has no Norn cell
   term
 feedback_filed: 'no'
+github_issue_state: closed
+closing_pr: https://github.com/obophenotype/cell-ontology/pull/3752
 created: '2026-11-27'

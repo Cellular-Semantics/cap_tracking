@@ -2,9 +2,9 @@ row_id: 074_gut_contractile-pericytes
 atlas: Gut
 cap_links:
 - label_name: Contractile Pericytes
-  project_id: '1030'
-  dataset_id: '3400'
-  label_id: '895707'
+  project_id: '1070'
+  dataset_id: '3548'
+  label_id: '952181'
   markers: RERGL, NTRK2
   canonical_markers: NTRK2, RERGL, ACTA2
   rationale: Defined by RERGL and NTRK2, suggesting a pericyte subset with enhanced
@@ -13,6 +13,7 @@ cap_links:
     expression of functional programs, mostly paracrine/secretory modules versus contractile
     modules. This could also be a state change
   labelset_name: hgca_celltype_v1
+  n_cells: 1313
 - label_name: Contractile Pericytes
   project_id: '1030'
   dataset_id: '3401'

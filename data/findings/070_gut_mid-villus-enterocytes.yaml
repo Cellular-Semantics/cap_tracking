@@ -2,9 +2,9 @@ row_id: 070_gut_mid-villus-enterocytes
 atlas: Gut
 cap_links:
 - label_name: Mid Villus Enterocytes
-  project_id: '1030'
-  dataset_id: '3400'
-  label_id: '895645'
+  project_id: '1070'
+  dataset_id: '3548'
+  label_id: '952120'
   markers: APOA1, APOC3, ALDOB, ANPEP
   canonical_markers: APOA1, APOC3, ALDOB
   rationale: Enterocytes partway up the crypt, these display ANPEP and ALDOB alongside
@@ -16,6 +16,7 @@ cap_links:
     middling positioning on the continuum of epithelia
   labelset_name: hgca_celltype_v1
   n_cells: 30619
+  feedback: []
 - label_name: Mid Villus Enterocytes
   project_id: '1030'
   dataset_id: '3397'
@@ -44,6 +45,6 @@ publication_date: '2026-08-14'
 evidence: no mid-villus/zonation term exists, but a strictly-more-specific term than
   enterocyte is usable today without asserting zonation
 feedback_filed: 'no'
-github_issue_state: open
+github_issue_state: closed
 closing_pr: https://github.com/obophenotype/cell-ontology/pull/3783
 created: '2026-11-27'

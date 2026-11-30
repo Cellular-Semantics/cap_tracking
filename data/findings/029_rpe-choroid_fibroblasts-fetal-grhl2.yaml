@@ -2,7 +2,10 @@ row_id: 029_rpe-choroid_fibroblasts-fetal-grhl2
 atlas: RPE & choroid
 cap_links:
 - label_name: Fibroblasts_Fetal_GRHL2
-  project_id: '1058'
+  project_id: '1091'
+  dataset_id: '3629'
+  label_id: '992769'
+  labelset_name: author_cell_type
 current_cl_id: CL:0000057
 current_cl_term: fibroblast
 class:

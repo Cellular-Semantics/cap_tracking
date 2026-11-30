@@ -2,7 +2,11 @@ row_id: 016_optic-nerve_db5
 atlas: Optic nerve
 cap_links:
 - label_name: DB5
-  project_id: '621'
+  project_id: '1080'
+  dataset_id: '3591'
+  label_id: '990206'
+  labelset_name: author_cell_type
+  n_cells: 2075
 current_cl_id: CL:0004215
 current_cl_term: type 5a cone bipolar cell
 class:

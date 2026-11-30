@@ -2,7 +2,17 @@ row_id: 006_trabecular-meshwork_uveal-melanocyte
 atlas: Trabecular meshwork
 cap_links:
 - label_name: Uveal_Melanocyte
-  project_id: '574'
+  project_id: '1078'
+  dataset_id: '3582'
+  label_id: '986400'
+  labelset_name: author_cell_type
+  n_cells: 21599
+- label_name: Uveal_Melanocyte
+  project_id: '1078'
+  dataset_id: '3583'
+  label_id: '986991'
+  labelset_name: author_cell_type
+  n_cells: 69821
 current_cl_id: CL:0000148
 current_cl_term: melanocyte
 class:

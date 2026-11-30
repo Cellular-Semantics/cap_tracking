@@ -13,6 +13,15 @@ cap_links:
     Known markers are curated from human, macaque, and mouse markers.
   labelset_name: author_cell_type
   n_cells: 151685
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033046
+    fb_comment: Suggest updating the closest ontology term to "ON midget ganglion
+      cell" (http://purl.obolibrary.org/obo/CL_4033046) instead of "midget ganglion
+      cell of retina"
 - label_name: MG_ON
   project_id: '544'
   dataset_id: '1156'
@@ -25,6 +34,15 @@ cap_links:
     Known markers are curated from human, macaque, and mouse markers.
   labelset_name: author_cell_type
   n_cells: 151685
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: ''
+    fb_to_term_ids:
+    - CL:4033046
+    fb_comment: Suggest updating closest ontology term to "ON midget ganglion cell"
+      (http://purl.obolibrary.org/obo/CL_4033046) instead of "midget ganglion cell
+      of retina".
 current_cl_id: CL:4023188
 current_cl_term: midget ganglion cell of retina
 class:

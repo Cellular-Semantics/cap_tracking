@@ -2,9 +2,9 @@ row_id: 057_kidney_pod-ecmmodulating
 atlas: Kidney
 cap_links:
 - label_name: POD_ECMmodulating
-  project_id: '1006'
-  dataset_id: '3329'
-  label_id: '881841'
+  project_id: '1073'
+  dataset_id: '3565'
+  label_id: '982136'
   markers: AIF1, SPOCK2
   canonical_markers: NPHS1, NPHS2, PODXL
   rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell
@@ -13,9 +13,9 @@ cap_links:
   ontology_assessment: 'CL:0002525, DOIs: https://doi.org/10.1038/sj.ki.5001941, https://doi.org/10.1371/journal.pone.0200487,
     https://doi.org/10.1038/sj.ki.5001941'
 - label_name: POD_ECMmodulating
-  project_id: '1006'
-  dataset_id: '3329'
-  label_id: '881986'
+  project_id: '1073'
+  dataset_id: '3565'
+  label_id: '982309'
   markers: AIF1, SPOCK2
   canonical_markers: NPHS1, NPHS2, PODXL
   rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell
@@ -24,9 +24,9 @@ cap_links:
   ontology_assessment: 'CL:0002525, DOIs: https://doi.org/10.1038/sj.ki.5001941, https://doi.org/10.1371/journal.pone.0200487,
     https://doi.org/10.1038/sj.ki.5001941'
 - label_name: POD_ECMmodulating
-  project_id: '1006'
-  dataset_id: '3330'
-  label_id: '886087'
+  project_id: '1073'
+  dataset_id: '3564'
+  label_id: '976189'
   markers: AIF1, SPOCK2
   canonical_markers: NPHS1, NPHS2, PODXL
   rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell
@@ -35,9 +35,9 @@ cap_links:
   ontology_assessment: 'CL:0002525, DOIs: https://doi.org/10.1038/sj.ki.5001941, https://doi.org/10.1371/journal.pone.0200487,
     https://doi.org/10.1038/sj.ki.5001941'
 - label_name: POD_ECMmodulating
-  project_id: '1006'
-  dataset_id: '3330'
-  label_id: '882586'
+  project_id: '1073'
+  dataset_id: '3564'
+  label_id: '976800'
   markers: AIF1, SPOCK2
   canonical_markers: NPHS1, NPHS2, PODXL
   rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell

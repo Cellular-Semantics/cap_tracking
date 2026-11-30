@@ -3,6 +3,9 @@ atlas: HEOCA lung organoid
 cap_links:
 - label_name: progenitors
   project_id: '604'
+  dataset_id: '1375'
+  label_id: '297924'
+  labelset_name: level_2
 current_cl_id: CL:0011026
 current_cl_term: progenitor cell
 class:

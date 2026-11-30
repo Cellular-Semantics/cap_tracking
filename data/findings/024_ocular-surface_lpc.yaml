@@ -2,7 +2,15 @@ row_id: 024_ocular-surface_lpc
 atlas: Ocular surface
 cap_links:
 - label_name: LPC
-  project_id: '565'
+  project_id: '1077'
+  dataset_id: '3578'
+  label_id: '985654'
+  labelset_name: author_cell_type
+- label_name: LPC
+  project_id: '1077'
+  dataset_id: '3581'
+  label_id: '986068'
+  labelset_name: author_cell_type
 current_cl_id: CL:0011026
 current_cl_term: progenitor cell
 class:

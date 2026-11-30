@@ -12,6 +12,17 @@ cap_links:
     of the mouse dataset; Known markers are curated from human, macaque, and mouse
     markers.
   labelset_name: author_cell_type
+  feedback:
+  - fb_type: agree
+    fb_date: '2025-01-27'
+    fb_author: Rui Chen
+    fb_to_term_ids: []
+    fb_comment: Positive marker MEGF10
+  - fb_type: agree
+    fb_date: '2025-01-27'
+    fb_author: Petr Baranov
+    fb_to_term_ids: []
+    fb_comment: test agree.
 - label_name: ON-SAC
   project_id: '544'
   dataset_id: '1156'

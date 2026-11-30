@@ -2,7 +2,10 @@ row_id: 010_optic-nerve_fibro-lamina-cribrosa
 atlas: Optic nerve
 cap_links:
 - label_name: Fibro_lamina_cribrosa
-  project_id: '621'
+  project_id: '1080'
+  dataset_id: '3591'
+  label_id: '990275'
+  labelset_name: author_cell_type
 current_cl_id: CL:0000057
 current_cl_term: fibroblast
 class:

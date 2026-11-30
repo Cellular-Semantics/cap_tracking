@@ -2,9 +2,9 @@ row_id: 073_gut_muscularis-propria-fibroblasts
 atlas: Gut
 cap_links:
 - label_name: Muscularis Propria Fibroblasts
-  project_id: '1030'
-  dataset_id: '3400'
-  label_id: '895716'
+  project_id: '1070'
+  dataset_id: '3548'
+  label_id: '952190'
   markers: DPT, C7, KCNN3, CA8, PLCB4
   canonical_markers: DPT, KCNN3, PDGFRA
   rationale: These fibroblasts are defined by DPT, C7, KCNN3, CA8 and PLCB4 expression
@@ -22,6 +22,7 @@ cap_links:
     experts and create a new label for these that fits the nomenclature, Do we need
     a "deep S3 fibroblast" sublabel?
   labelset_name: hgca_celltype_v1
+  n_cells: 2419
 - label_name: Muscularis Propria Fibroblasts
   project_id: '1030'
   dataset_id: '3401'

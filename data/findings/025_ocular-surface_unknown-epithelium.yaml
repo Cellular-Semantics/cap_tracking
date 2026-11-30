@@ -2,7 +2,10 @@ row_id: 025_ocular-surface_unknown-epithelium
 atlas: Ocular surface
 cap_links:
 - label_name: Unknown Epithelium
-  project_id: '565'
+  project_id: '1077'
+  dataset_id: '3578'
+  label_id: '985655'
+  labelset_name: author_cell_type
 current_cl_id: CL:0000066
 current_cl_term: epithelial cell
 class:

@@ -13,6 +13,19 @@ cap_links:
     markers.
   labelset_name: author_cell_type
   n_cells: 200402
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-09-28'
+    fb_author: Courtney Townend
+    fb_to_term_ids:
+    - CL:4033047
+    fb_comment: Refined CL term to OFF midget ganglion cell.
+  - fb_type: disagree
+    fb_date: '2025-01-28'
+    fb_author: Aleix Puig-Barbe
+    fb_to_term_ids: []
+    fb_comment: The cluster can be annotated to a more specific CL term 'OFF midget
+      ganglion cell' CL:4033047
 - label_name: MG_OFF
   project_id: '544'
   dataset_id: '1156'
@@ -25,6 +38,15 @@ cap_links:
     markers.
   labelset_name: author_cell_type
   n_cells: 200402
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033047
+    fb_comment: Suggest updating closest ontology term to "OFF midget ganglion cell"
+      (http://purl.obolibrary.org/obo/CL_4033047) instead of "midget ganglion cell
+      of retina".
 current_cl_id: CL:4023188
 current_cl_term: midget ganglion cell of retina
 class:

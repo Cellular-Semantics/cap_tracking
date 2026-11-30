@@ -2,7 +2,15 @@ row_id: 001_trabecular-meshwork_beama
 atlas: Trabecular meshwork
 cap_links:
 - label_name: BeamA
-  project_id: '574'
+  project_id: '1078'
+  dataset_id: '3582'
+  label_id: '986389'
+  labelset_name: author_cell_type
+- label_name: BeamA
+  project_id: '1078'
+  dataset_id: '3583'
+  label_id: '986981'
+  labelset_name: author_cell_type
 current_cl_id: CL:0000057
 current_cl_term: fibroblast
 class:

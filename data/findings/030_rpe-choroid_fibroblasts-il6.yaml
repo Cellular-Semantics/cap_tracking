@@ -2,7 +2,10 @@ row_id: 030_rpe-choroid_fibroblasts-il6
 atlas: RPE & choroid
 cap_links:
 - label_name: Fibroblasts IL6+
-  project_id: '1058'
+  project_id: '1091'
+  dataset_id: '3634'
+  label_id: '993775'
+  labelset_name: author_cell_type
 current_cl_id: CL:0000057
 current_cl_term: fibroblast
 class:

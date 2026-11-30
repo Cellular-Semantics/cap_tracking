@@ -2,7 +2,10 @@ row_id: 027_ocular-surface_fetal-endothelium-and-endothelial-progen
 atlas: Ocular surface
 cap_links:
 - label_name: Fetal Endothelium and Endothelial Progenitors
-  project_id: '565'
+  project_id: '1077'
+  dataset_id: '3578'
+  label_id: '985666'
+  labelset_name: author_cell_type
 current_cl_id: CL:0011026
 current_cl_term: progenitor cell
 class:

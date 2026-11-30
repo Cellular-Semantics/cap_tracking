@@ -14,6 +14,15 @@ cap_links:
   synonyms: M cell,  M ganglion cell
   labelset_name: author_cell_type
   n_cells: 6184
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: ''
+    fb_to_term_ids:
+    - CL:4033052
+    fb_comment: Suggest updating closest ontology term to "ON parasol ganglion cell"
+      (http://purl.obolibrary.org/obo/CL_4033052) instead of "parasol ganglion cell
+      of retina"
 - label_name: PG_ON
   project_id: '544'
   dataset_id: '1156'
@@ -27,6 +36,15 @@ cap_links:
   synonyms: M cell,  M ganglion cell
   labelset_name: author_cell_type
   n_cells: 6184
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: ''
+    fb_to_term_ids:
+    - CL:4033052
+    fb_comment: Suggest updating closest ontology term to "ON parasol ganglion cell"
+      (http://purl.obolibrary.org/obo/CL_4033052) instead of "parasol ganglion cell
+      of retina"
 current_cl_id: CL:4023189
 current_cl_term: parasol ganglion cell of retina
 class:

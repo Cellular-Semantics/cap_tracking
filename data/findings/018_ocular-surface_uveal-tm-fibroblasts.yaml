@@ -2,7 +2,10 @@ row_id: 018_ocular-surface_uveal-tm-fibroblasts
 atlas: Ocular surface
 cap_links:
 - label_name: Uveal/TM Fibroblasts
-  project_id: '565'
+  project_id: '1077'
+  dataset_id: '3581'
+  label_id: '986077'
+  labelset_name: author_cell_type
 current_cl_id: CL:0000057
 current_cl_term: fibroblast
 class:
