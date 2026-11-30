@@ -9,4 +9,4 @@ hca_ontology_findings.csv
 2026_01_09_ols_report.csv
 sbx-policy-rebalance.sh
 ~$*
-reports/*/raw/
+reports/*/raw/reports/cap_sync/

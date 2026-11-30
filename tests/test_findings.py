@@ -101,6 +101,16 @@ def test_caplink_carries_its_own_markers_and_rationale():
     assert two_labels["cap_links"][0]["markers"] == two_labels["cap_links"][1]["markers"] == "REN"
 
 
+def test_feedback_lives_on_cap_link_and_its_type_is_a_closed_enum():
+    with_feedback = {**GOOD, "cap_links": [{**GOOD["cap_links"][0], "feedback": [
+        {"fb_type": "refine", "fb_date": "2026-11-05", "fb_author": "Maria Keays",
+         "fb_to_term_ids": ["CL:4033085"], "fb_comment": ""}]}]}
+    assert findings.validate(with_feedback) == []
+
+    bad = {**GOOD, "cap_links": [{**GOOD["cap_links"][0], "feedback": [{"fb_type": "bogus"}]}]}
+    assert "'bogus' is not one of" in problems(bad)
+
+
 def test_n_cells_lives_on_cap_link_not_finding():
     # Varies per dataset occurrence, not per label -- row 056_kidney_norn-cells
     # in the real tracker has n_cells "77;226" for one label across two datasets.

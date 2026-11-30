@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections import Counter
 from datetime import date
@@ -10,6 +11,7 @@ from pathlib import Path
 
 from cap_tracking import (
     cap_note,
+    cap_sync,
     evidence,
     findings,
     findings_store,
@@ -90,6 +92,27 @@ def cmd_mark_ntr_filed(args: argparse.Namespace) -> int:
     xlsx_store.save_rows(rows)
     summary = ", ".join(f"{k}={v}" for k, v in updates.items())
     print(f"Tracker updated: {args.row_id} -> {summary}")
+
+    who = (args.who or "").strip()
+    if who:
+        if args.row_id in findings.find_findings():
+            problems = findings_store.append_decision({
+                "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
+                "action": "file_ntr", "issue_url": issue_url,
+                "reason": f"Filed to GitHub: {issue_url}",
+            })
+            if problems:
+                print(f"WARNING: decision not recorded in data/decisions.jsonl: {problems}", file=sys.stderr)
+            else:
+                print(f"Decision recorded: {args.row_id} file_ntr by {who}")
+        else:
+            print(
+                f"NOTE: no data/findings/{args.row_id}.yaml yet, so no decision was recorded "
+                "there -- only the xlsx was updated.",
+                file=sys.stderr,
+            )
+    else:
+        print("NOTE: no --who given, so nothing was recorded in data/decisions.jsonl.", file=sys.stderr)
     return 0
 
 
@@ -125,6 +148,26 @@ def cmd_mark_cap_done(args: argparse.Namespace) -> int:
     xlsx_store.update_row(rows, args.row_id, comment_status="done")
     xlsx_store.save_rows(rows)
     print(f"{args.row_id}: comment_status -> done")
+
+    who = (args.who or "").strip()
+    if who:
+        if args.row_id in findings.find_findings():
+            problems = findings_store.append_decision({
+                "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
+                "action": "mark_cap_done", "reason": "CAP edit applied by hand.",
+            })
+            if problems:
+                print(f"WARNING: decision not recorded in data/decisions.jsonl: {problems}", file=sys.stderr)
+            else:
+                print(f"Decision recorded: {args.row_id} mark_cap_done by {who}")
+        else:
+            print(
+                f"NOTE: no data/findings/{args.row_id}.yaml yet, so no decision was recorded "
+                "there -- only the xlsx was updated.",
+                file=sys.stderr,
+            )
+    else:
+        print("NOTE: no --who given, so nothing was recorded in data/decisions.jsonl.", file=sys.stderr)
     return 0
 
 
@@ -162,6 +205,65 @@ def cmd_findings(args: argparse.Namespace) -> int:
         row = findings_store.get_row(row_id)
         print(f"{row_id}  [{row['action_route'] or '?'}]  {row['class']}")
     return 0
+
+
+def cmd_sync_cap(args: argparse.Namespace) -> int:
+    # Live reads against CAP and GitHub. Refreshes a finding's cached facts
+    # straight away (that part is auto-applied); anything needing a person
+    # goes to a proposals file, never straight into decisions.jsonl.
+    results = cap_sync.run(args.row_ids or None)
+    report = cap_sync.render_report(results)
+    out_dir = Path("reports/cap_sync")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"{date.today().isoformat()}.md").write_text(report)
+    proposals_path = cap_sync.write_proposals(results, out_dir)
+    print(report)
+    print(f"Report: {out_dir / f'{date.today().isoformat()}.md'}")
+    print(f"Proposals: {proposals_path}")
+    return 0
+
+
+def cmd_review_proposals(args: argparse.Namespace) -> int:
+    out_dir = Path("reports/cap_sync")
+    if args.date:
+        path = out_dir / f"{args.date}_proposals.jsonl"
+        if not path.exists():
+            print(f"ERROR: no proposals file for {args.date}.", file=sys.stderr)
+            return 1
+    else:
+        files = sorted(out_dir.glob("*_proposals.jsonl"))
+        if not files:
+            print("No proposals found. Run `just sync-cap` first.", file=sys.stderr)
+            return 0
+        path = files[-1]
+
+    proposals = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not args.row_ids:
+        if not proposals:
+            print(f"{path}: no proposals.")
+        for p in proposals:
+            print(f"{p['row_id']}: {p['action']} -- {p['reason']}")
+        return 0
+
+    if not args.who:
+        print("ERROR: --who is required when accepting proposals -- who is accepting them?", file=sys.stderr)
+        return 1
+
+    ok = True
+    for row_id in args.row_ids:
+        matches = [p for p in proposals if p["row_id"] == row_id]
+        if not matches:
+            print(f"ERROR: no proposal for {row_id!r} in {path}.", file=sys.stderr)
+            ok = False
+            continue
+        for p in matches:
+            problems = findings_store.append_decision({**p, "who": args.who})
+            if problems:
+                print(f"ERROR accepting {row_id}: {'; '.join(problems)}", file=sys.stderr)
+                ok = False
+            else:
+                print(f"Accepted: {row_id} {p['action']}")
+    return 0 if ok else 1
 
 
 def cmd_gen_evidence(args: argparse.Namespace) -> int:
@@ -348,6 +450,11 @@ def build_parser() -> argparse.ArgumentParser:
         "pr_url", nargs="?", default=None,
         help="Optional: https://github.com/obophenotype/cell-ontology/pull/N",
     )
+    p.add_argument(
+        "--who", default=None,
+        help="Your name. When given and the row has a data/findings/*.yaml, also records a "
+             "file_ntr decision in data/decisions.jsonl so this is attributed, not just filed.",
+    )
     p.set_defaults(func=cmd_mark_ntr_filed)
 
     p = sub.add_parser("gen-cap-note", help="Draft a CAP edit note for a cap_comment/both row.")
@@ -356,6 +463,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("mark-cap-done", help="Mark a row's manual CAP edit as done.")
     p.add_argument("row_id")
+    p.add_argument(
+        "--who", default=None,
+        help="Your name. When given and the row has a data/findings/*.yaml, also records a "
+             "mark_cap_done decision in data/decisions.jsonl so this is attributed, not just done.",
+    )
     p.set_defaults(func=cmd_mark_cap_done)
 
     p = sub.add_parser(
@@ -364,6 +476,23 @@ def build_parser() -> argparse.ArgumentParser:
              "Reads the xlsx, never writes it; never overwrites an existing finding file.",
     )
     p.set_defaults(func=cmd_import_findings)
+
+    p = sub.add_parser(
+        "sync-cap",
+        help="Check findings against live CAP and GitHub. Refreshes cached facts automatically; "
+             "writes a proposals file for anything needing a person.",
+    )
+    p.add_argument("row_ids", nargs="*", help="only these (default: every finding with a resolved CAP link)")
+    p.set_defaults(func=cmd_sync_cap)
+
+    p = sub.add_parser(
+        "review-proposals",
+        help="List the latest sync-cap proposals, or accept named ones with --who.",
+    )
+    p.add_argument("row_ids", nargs="*", help="accept the proposal(s) for these rows; omit to just list")
+    p.add_argument("--who", help="required when accepting: the curator accepting them")
+    p.add_argument("--date", help="which day's proposals file (default: the latest)")
+    p.set_defaults(func=cmd_review_proposals)
 
     p = sub.add_parser(
         "findings",

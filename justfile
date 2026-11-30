@@ -19,15 +19,15 @@ preview-ntr NTR_FILE:
 # This repo never posts to GitHub. Copy the preview-ntr output into a new
 # obophenotype/cell-ontology issue by hand, then record the issue URL (and the
 # PR URL, once there is one) against the row.
-mark-ntr-filed ROW_ID ISSUE_URL PR_URL="":
-    uv run python -m cap_tracking mark-ntr-filed {{ROW_ID}} {{ISSUE_URL}} {{PR_URL}}
+mark-ntr-filed ROW_ID ISSUE_URL PR_URL="" WHO="":
+    uv run python -m cap_tracking mark-ntr-filed {{ROW_ID}} {{ISSUE_URL}} {{PR_URL}} --who "{{WHO}}"
 
 # CAP manual-edit pipeline (cap_comment / both rows)
 gen-cap-note ROW_ID:
     uv run python -m cap_tracking gen-cap-note {{ROW_ID}}
 
-mark-cap-done ROW_ID:
-    uv run python -m cap_tracking mark-cap-done {{ROW_ID}}
+mark-cap-done ROW_ID WHO="":
+    uv run python -m cap_tracking mark-cap-done {{ROW_ID}} --who "{{WHO}}"
 
 # Check filed issues' real GitHub state (open/closed) and any closing PR.
 # Read-only. Omit ROW_ID to check every row with a github_ticket set.
@@ -49,6 +49,18 @@ import-findings:
 # (data/findings/{row_id}.yaml combined with its decisions.jsonl history).
 findings ROW_ID="":
     uv run python -m cap_tracking findings {{ROW_ID}}
+
+# Check findings against live CAP/GitHub. Refreshes cached facts straight
+# away; writes reports/cap_sync/{date}_proposals.jsonl for anything needing
+# a person. Live network reads, paced -- don't run two at once.
+sync-cap *ROW_IDS:
+    uv run python -m cap_tracking sync-cap {{ROW_IDS}}
+
+# List the latest sync-cap proposals, or accept named ones:
+#   just review-proposals                            # list
+#   just review-proposals 055_kidney_... --who Courtney
+review-proposals *ARGS:
+    uv run python -m cap_tracking review-proposals {{ARGS}}
 
 # Evidence dossiers (reports/{atlas}/evidence/{row_id}.md). Neither touches the tracker.
 gen-evidence ROW_ID:

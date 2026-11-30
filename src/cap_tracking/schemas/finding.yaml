@@ -59,6 +59,15 @@ classes:
       - synonyms
       - ontology_assessment
       - n_cells
+      - feedback
+  Feedback:
+    description: One piece of CAP community feedback on a label, as cap_sync finds it.
+    slots:
+      - fb_type
+      - fb_date
+      - fb_author
+      - fb_to_term_ids
+      - fb_comment
 
 slots:
   row_id:
@@ -112,6 +121,27 @@ slots:
   n_cells:
     description: Cells carrying this label.
     range: integer
+  feedback:
+    description: >-
+      Community feedback cap_sync found on this label, newest last. Replaces
+      the legacy feedback_filed/feedback_scope summary for any finding this
+      has been written on.
+    range: Feedback
+    multivalued: true
+    inlined_as_list: true
+  fb_type:
+    description: As CAP records it.
+    range: FeedbackType
+  fb_date:
+    description: When the feedback was posted.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  fb_author:
+    description: Who posted it, as CAP's own display name.
+  fb_to_term_ids:
+    description: CL term(s) the feedback proposes, where it's a refine/split/merge.
+    multivalued: true
+  fb_comment:
+    description: The feedback's own comment text, if any.
   dataset_name:
     description: CAP's name for the dataset.
   project_name:
@@ -174,3 +204,12 @@ enums:
     permissible_values:
       open:
       closed:
+  FeedbackType:
+    description: The kind of CAP community feedback entry.
+    permissible_values:
+      agree:
+      idk:
+      refine:
+      split:
+      merge:
+      disagree:
