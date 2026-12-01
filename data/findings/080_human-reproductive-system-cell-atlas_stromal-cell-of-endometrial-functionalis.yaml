@@ -19,4 +19,6 @@ evidence: 'Atlas labels (5): L3:Endometrial functionalis stroma; L4:Mesen_EndoSt
   Whole_Uterus:0.07] || Mesen_EndoStromalFib_eSec [Organ_part=Endometrium:1.00 Whole_Uterus:0.00]
   || Mesen_EndoStromalFib_mSec [Organ_part=Endometrium:0.99 Whole_Uterus:0.01] ||
   Mesen_EndoStromalFib_lSec [Organ_part=Endometrium:0.99 Whole_Uterus:0.00]'
+github_issue_state: closed
+closing_pr: https://github.com/obophenotype/cell-ontology/pull/3834
 created: '2026-11-27'
