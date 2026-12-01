@@ -65,7 +65,10 @@ It's read-only: nothing here writes back to either file. Status (To do /
 Waiting / Done) is computed fresh every time the page loads, never stored.
 If two curators are both working against the same repo, `git pull` before
 checking the dashboard to see each other's committed changes — the
-in-app "How this tracker works" panel covers this in more detail.
+in-app "How this tracker works" panel covers this in more detail. The
+dashboard checks this itself on load (one `git ls-remote` against this
+checkout's upstream, cached 60s) and shows a banner if you're behind, rather
+than relying on remembering to pull.
 
 ## Files
 

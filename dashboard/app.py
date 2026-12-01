@@ -1,6 +1,8 @@
 """Streamlit prototype of the CAP findings work queue -- reads the real
-cap_tracking store directly (no snapshot file, no network, no writes)."""
+cap_tracking store directly (no snapshot file, no writes). One network call:
+`git ls-remote` against this checkout's upstream, to warn if it's stale."""
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -43,7 +45,37 @@ def load_data():
     return build()
 
 
+@st.cache_data(ttl=60)
+def pull_status():
+    """Is this checkout behind its upstream right now, as distinct from
+    ahead of it (unpushed local commits -- normal mid-session, not a
+    reason to warn) or both (diverged). Needs a real `git fetch` to tell
+    those apart by commit count, not just a SHA match/mismatch from
+    `ls-remote` -- a bare mismatch can't say which side moved. Cached the
+    same 60s as the data itself: a real check, not a live one on every click."""
+    try:
+        subprocess.run(["git", "fetch", "--quiet"], capture_output=True, text=True, timeout=20, check=True)
+        upstream = subprocess.run(["git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"],
+                                   capture_output=True, text=True, timeout=5, check=True).stdout.strip()
+        counts = subprocess.run(["git", "rev-list", "--left-right", "--count", f"HEAD...{upstream}"],
+                                 capture_output=True, text=True, timeout=5, check=True).stdout.split()
+        ahead, behind = int(counts[0]), int(counts[1])
+        return {"ok": True, "ahead": ahead, "behind": behind, "upstream": upstream}
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+
+
 data = load_data()
+status = pull_status()
+if status["ok"] and status["behind"]:
+    n = status["behind"]
+    st.error(
+        f"This checkout is {n} commit{'s' if n != 1 else ''} behind `{status['upstream']}` -- "
+        "run `git pull` before trusting this view. Someone else's edit, or the "
+        "scheduled sync-cap job, may already be ahead of what's shown here."
+    )
+elif not status["ok"]:
+    st.caption(f":gray[Couldn't check whether this checkout is up to date ({status['error']}) -- `git pull` to be sure.]")
 TO_DO_ROW_IDS = {it["row_id"] for key in ("needs_you", "agent_next") for g in data["queue"][key] for it in g["items"]}
 
 if "selected_quad" not in st.session_state:
