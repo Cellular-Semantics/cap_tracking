@@ -1,39 +1,6 @@
-row_id: 045_retina_on-sac-off-sac
+row_id: 116_retina_off-sac
 atlas: Retina
 cap_links:
-- label_name: ON-SAC
-  project_id: '544'
-  dataset_id: '1155'
-  label_id: '212732'
-  markers: GRAMD2B, COL2A1, TNFRSF11A, FLT1, EFHD2, CHAT, CCDC39, TMEM255A, SLC5A7,
-    ADAMTS18
-  canonical_markers: MEGF10
-  rationale: 99.9%Gaba5 of the Sanes dataset; 91.5%Ga24 of the macaque dataset; 99.7%AC17
-    of the mouse dataset; Known markers are curated from human, macaque, and mouse
-    markers.
-  labelset_name: author_cell_type
-  feedback:
-  - fb_type: agree
-    fb_date: '2025-01-27'
-    fb_author: Rui Chen
-    fb_to_term_ids: []
-    fb_comment: Positive marker MEGF10
-  - fb_type: agree
-    fb_date: '2025-01-27'
-    fb_author: Petr Baranov
-    fb_to_term_ids: []
-    fb_comment: test agree.
-- label_name: ON-SAC
-  project_id: '544'
-  dataset_id: '1156'
-  label_id: '713541'
-  markers: GRAMD2B, COL2A1, TNFRSF11A, FLT1, EFHD2, CHAT, CCDC39, TMEM255A, SLC5A7,
-    ADAMTS18
-  canonical_markers: MEGF10
-  rationale: 99.9%Gaba5 of the Sanes dataset; 91.5%Ga24 of the macaque dataset; 99.7%AC17
-    of the mouse dataset; Known markers are curated from human, macaque, and mouse
-    markers.
-  labelset_name: author_cell_type
 - label_name: OFF-SAC
   project_id: '544'
   dataset_id: '1155'
@@ -67,6 +34,8 @@ project_version: '4.0'
 publication_date: '2024-12-04'
 source_tags:
 - OLS
-evidence: CL has no ON/OFF split for this type
+evidence: CL has no ON/OFF split for this type. Split from '045_retina_on-sac-off-sac',
+  which incorrectly bundled two distinct CAP clusters into one finding; data/findings.tsv's
+  original export (F016-F019) always had these as separate entries.
 feedback_filed: 'no'
 created: '2026-11-27'

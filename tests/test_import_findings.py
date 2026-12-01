@@ -130,13 +130,13 @@ def test_no_cap_url_records_label_name_and_project_id_only():
     assert "no cap_url" in notes[0]
 
 
-# ---- against the real 96-row tracker ----
+# ---- against the real tracker ----
 
 def test_every_real_row_produces_a_valid_finding(tmp_path):
     results = import_findings.import_all(REAL_XLSX, tmp_path / "findings", tmp_path / "decisions.jsonl", TODAY)
     invalid = [r for r in results if r.status == "invalid"]
     assert invalid == [], invalid
-    assert len(results) == 96
+    assert len(results) == 98
     assert all(r.status == "written" for r in results)
 
 
@@ -191,4 +191,4 @@ def test_report_mentions_flagged_rows(tmp_path):
     results = import_findings.import_all(REAL_XLSX, tmp_path / "findings", tmp_path / "decisions.jsonl", TODAY)
     report = import_findings.render_report(results, TODAY)
     assert "057_kidney_pod-ecmmodulating" in report
-    assert "96 rows read" in report
+    assert "98 rows read" in report
