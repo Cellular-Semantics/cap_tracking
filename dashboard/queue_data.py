@@ -10,7 +10,7 @@ import yaml
 from cap_tracking import decisions as dec_mod
 from cap_tracking import findings, findings_store
 
-REPO = Path("/Users/ct31/Documents/GitHub/cap_tracking")
+REPO = Path(__file__).resolve().parent.parent
 LAST_SYNC_DATE = "2026-11-27"
 ACTIONABLE_FB = {"refine", "split", "merge", "disagree"}
 COMPARABLE = {"correct-mapping", "under-specific", "mis-mapping", "new-term-needed", "unresolved"}

@@ -7,7 +7,6 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
-sys.path.insert(0, "/Users/ct31/Documents/GitHub/cap_tracking/src")
 
 from queue_data import build  # noqa: E402
 
