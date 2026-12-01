@@ -124,14 +124,14 @@ def build():
                 "This row is marked blocked. Decide what unblocks it, or confirm it should stay that way.",
                 f"{r['class'] or 'unresolved'} -- {why}", "from tracker")
 
+    def actionable_feedback(rid):
+        return [fb for cl in raw[rid].get("cap_links", [])
+                for fb in (cl.get("feedback") or [])
+                if fb.get("fb_type") in ACTIONABLE_FB]
+
     def newest_actionable_feedback(rid):
-        newest_fb = None
-        for cl in raw[rid].get("cap_links", []):
-            for fb in (cl.get("feedback") or []):
-                if fb.get("fb_type") in ACTIONABLE_FB:
-                    if newest_fb is None or fb.get("fb_date", "") > newest_fb.get("fb_date", ""):
-                        newest_fb = fb
-        return newest_fb
+        entries = actionable_feedback(rid)
+        return max(entries, key=lambda fb: fb.get("fb_date", ""), default=None)
 
     # Feedback from outside the team (Courtney, Maria, David, Ugur) -- or
     # with no author at all -- always needs a team curator's own review
@@ -185,11 +185,17 @@ def build():
                 reason = " ".join(parts)
             # Any feedback reaching here is necessarily from a team member --
             # outside-the-team feedback was already claimed above and never
-            # gets this far, so it can't ride along as a mere footnote.
+            # gets this far, so it can't ride along as a mere footnote. Kept
+            # short here (who/how-many only) since the detail dialog already
+            # breaks every entry out, with its own agreement/conflict read.
             fb = newest_actionable_feedback(rid)
-            if fb and r["feedback_filed"] != "yes":
+            team_authors = sorted({a for a in (fb.get("fb_author") for fb in actionable_feedback(rid))
+                                    if is_team_member(a)})
+            if len(team_authors) > 1:
+                reason += " Feedback from multiple users, not yet reviewed, see details for further information."
+            elif fb and r["feedback_filed"] != "yes":
                 author = fb.get("fb_author") or "Unknown"
-                reason += f" New CAP feedback since, not yet reviewed: from {author} ({fb['fb_date']})."
+                reason += f" Feedback from {author}, not yet reviewed, see details for further information."
             add(done, rid, "Done", "Applied, closed, or marked skip.", reason, "from tracker")
 
     for rid in row_ids:
@@ -373,7 +379,7 @@ def build():
         links = []
         for cl in raw[rid].get("cap_links", []):
             for fb in (cl.get("feedback") or []):
-                entries.append(fb)
+                entries.append({**fb, "project_id": cl.get("project_id", ""), "dataset_id": cl.get("dataset_id", "")})
             links.append({
                 "label_name": cl.get("label_name", ""),
                 "project_id": cl.get("project_id", ""),

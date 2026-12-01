@@ -201,25 +201,46 @@ def show_detail(row_id):
     if r.get("github_ticket"):
         st.markdown(f"- **GitHub:** [{r['github_ticket']}]({r['github_ticket']}) ({r['github_issue_state'] or '?'})")
 
-    if cap_links:
-        st.markdown(f"**CAP links ({len(cap_links)})**")
-        for cl in cap_links:
+    # Feedback carries its own project/dataset, so it's shown with the CAP
+    # link that produced it (underneath each entry) rather than as a second,
+    # parallel section -- two links to the same dataset page used to show up
+    # disconnected from the near-identical feedback filed on each.
+    fb_entries = data["feedback_by_row"].get(row_id, [])
+    fed_datasets = {(fb.get("project_id"), fb.get("dataset_id")) for fb in fb_entries}
+
+    if fb_entries:
+        st.markdown(f"**CAP feedback ({len(fb_entries)})**")
+        for fb in fb_entries:
+            author = fb.get("fb_author") or "*Unknown*"
+            pid, did = fb.get("project_id"), fb.get("dataset_id")
+            st.markdown(
+                f"- **{fb.get('fb_type', '?')}** by {author}, {fb.get('fb_date', '?')}"
+                + (f" -- _{fb['fb_comment']}_" if fb.get("fb_comment") else "")
+            )
+            if pid and did:
+                url = f"https://celltype.info/project/{pid}/dataset/{did}/feedback"
+                st.markdown(f"  &nbsp;&nbsp;&nbsp;&nbsp;[{url}]({url})")
+
+        # Agreement is about the term reviewers actually point at, not the
+        # feedback type -- a "disagree" that names the same term a "refine"
+        # proposes is agreement, not conflict. Entries naming no term at all
+        # (plain agree/idk) carry no signal either way.
+        term_ids = {tid for fb in fb_entries for tid in (fb.get("fb_to_term_ids") or [])}
+        conclusion = "Inconsistent feedback suggestions." if len(term_ids) > 1 else "All comments in agreement."
+        st.markdown(f"**CAP feedback conclusion:** {conclusion}")
+
+    # Links that have no feedback at all still get listed, just not mixed in
+    # with feedback that belongs to a different dataset.
+    other_links = [cl for cl in cap_links if (cl["project_id"], cl["dataset_id"]) not in fed_datasets]
+    if other_links:
+        st.markdown(f"**Other CAP links, no feedback yet ({len(other_links)})**")
+        for cl in other_links:
             pid, did, lid = cl["project_id"], cl["dataset_id"], cl["label_id"]
             if pid and did and lid:
                 url = f"https://celltype.info/project/{pid}/dataset/{did}/label/{lid}"
                 st.markdown(f"- **{cl['label_name']}** &mdash; project `{pid}`, dataset `{did}`, label `{lid}`  \n  [{url}]({url})")
             else:
                 st.markdown(f"- **{cl['label_name']}** &mdash; :gray[not yet looked up on CAP (no project/dataset/label id recorded)]")
-
-    fb_entries = data["feedback_by_row"].get(row_id, [])
-    if fb_entries:
-        st.markdown(f"**CAP feedback ({len(fb_entries)})**")
-        for fb in fb_entries:
-            author = fb.get("fb_author") or "*Unknown*"
-            st.markdown(
-                f"- **{fb.get('fb_type', '?')}** by {author}, {fb.get('fb_date', '?')}"
-                + (f" -- _{fb['fb_comment']}_" if fb.get("fb_comment") else "")
-            )
 
     decs = data["decisions"].get(row_id, [])
     if row_id in TO_DO_ROW_IDS:
