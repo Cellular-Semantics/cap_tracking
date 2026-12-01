@@ -348,10 +348,12 @@ def run(row_ids: list[str] | None = None, findings_dir: Path = Path("data/findin
             result["proposals"] += gh_result["proposals"]
             result["flags"] += gh_result["flags"]
 
-        if result["refresh"]:
-            problems = findings_store.refresh_finding(row_id, findings_dir, **result["refresh"])
-            if problems:
-                result["flags"].append(f"refresh rejected by validation: {'; '.join(problems)}")
+        # Recorded on every check, not just one that changed something --
+        # it answers "when was this last looked at", which silence can't.
+        result["refresh"]["last_synced"] = date.today().isoformat()
+        problems = findings_store.refresh_finding(row_id, findings_dir, **result["refresh"])
+        if problems:
+            result["flags"].append(f"refresh rejected by validation: {'; '.join(problems)}")
         results[row_id] = result
     return results
 
@@ -367,7 +369,9 @@ def write_proposals(results: dict[str, dict], out_dir: Path = Path("reports/cap_
 
 
 def render_report(results: dict[str, dict]) -> str:
-    refreshed = [rid for rid, r in results.items() if r["refresh"]]
+    # last_synced is written on every check, so it alone doesn't count as a
+    # refresh -- this is "did we learn something new", not "did we look".
+    refreshed = [rid for rid, r in results.items() if r["refresh"].keys() - {"last_synced"}]
     proposed = [rid for rid, r in results.items() if r["proposals"]]
     flagged = [rid for rid, r in results.items() if r["flags"]]
     lines = [

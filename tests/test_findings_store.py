@@ -37,7 +37,10 @@ def test_row_has_exactly_the_fieldnames_keys(tmp_path):
     fd, dp, rd = setup(tmp_path)
     findings.write(KIDNEY, fd)
     row = findings_store.get_row(KIDNEY["row_id"], fd, dp, rd)
-    assert set(row) == set(schema.FIELDNAMES)
+    # last_synced is a deliberate exception: it's not an xlsx column (adding
+    # one is paused -- docs/reconciliation_plan.md, Pause 1), but the new
+    # store and its readers (sync-cap, the dashboard) carry it anyway.
+    assert set(row) == set(schema.FIELDNAMES) | {"last_synced"}
 
 
 def test_cap_links_rejoin_to_the_legacy_shape(tmp_path):

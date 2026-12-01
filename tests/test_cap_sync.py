@@ -3,6 +3,7 @@ feedback() return canned data in the real shapes resolve_dataset.py and
 cap-client produce, so sync_finding's branching is verified without
 touching CAP."""
 
+from datetime import date
 from pathlib import Path
 
 from cap_tracking import cap_sync, decisions, findings, findings_store, gh_sync
@@ -204,6 +205,24 @@ def test_run_writes_proposals_file_and_report(tmp_path, monkeypatch):
     assert out.exists()
 
 
+def test_last_synced_is_written_every_check_but_not_counted_as_refreshed(tmp_path, monkeypatch):
+    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
+    fd = write(tmp_path, finding_with(links, current_cl_id="CL:SAME"))
+    cap = FakeCap(
+        resolves={"10": {"status": "current"}},
+        snapshots={"10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:SAME"}})},
+    )
+    monkeypatch.setattr(cap_sync, "load_resolver", lambda: None)
+    monkeypatch.setattr(cap_sync, "Cap", lambda rd: cap)
+    dp = tmp_path / "decisions.jsonl"
+    results = cap_sync.run(findings_dir=fd, decisions_path=dp)
+    assert results[ROW]["refresh"] == {"last_synced": date.today().isoformat()}
+    report = cap_sync.render_report(results)
+    assert "1 findings checked" in report and "0 refreshed" in report
+    f = findings.parse(findings.finding_path(ROW, fd).read_text())
+    assert f.fields["last_synced"] == date.today().isoformat()
+
+
 def test_run_skips_findings_with_no_resolved_cap_link(tmp_path, monkeypatch):
     no_link = write(tmp_path, {"row_id": "x_1", "atlas": "A", "cap_links": [{"label_name": "L"}], "created": "2026-11-27"})
     monkeypatch.setattr(cap_sync, "load_resolver", lambda: None)
@@ -268,6 +287,9 @@ def test_run_also_refreshes_github_issue_state_for_findings_with_no_cap_link(tmp
     monkeypatch.setattr(cap_sync, "Cap", lambda rd: FakeCap(resolves={}, snapshots={}))
     monkeypatch.setattr(gh_sync, "fetch_issue_state", lambda ticket: {"github_issue_state": "closed", "closing_pr": ""})
     results = cap_sync.run(findings_dir=fd, decisions_path=dp)
-    assert results[ROW]["refresh"] == {"github_issue_state": "closed"}
+    refresh = results[ROW]["refresh"]
+    assert refresh["github_issue_state"] == "closed"
+    assert refresh["last_synced"] == date.today().isoformat()
     f = findings.parse(findings.finding_path(ROW, fd).read_text())
     assert f.fields["github_issue_state"] == "closed"
+    assert f.fields["last_synced"] == date.today().isoformat()

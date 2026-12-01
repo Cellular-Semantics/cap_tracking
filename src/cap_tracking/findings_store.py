@@ -145,6 +145,7 @@ def get_row(row_id: str, findings_dir: Path = Path("data/findings"),
         "github_ticket": github_ticket,
         "github_issue_state": github_issue_state,
         "closing_pr": fi.get("closing_pr", ""),
+        "last_synced": fi.get("last_synced", ""),
     })
     return row
 
