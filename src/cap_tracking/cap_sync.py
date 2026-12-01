@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import importlib.util
 import json
-import subprocess
 import sys
 import time
 from datetime import date
@@ -40,7 +39,6 @@ from cap_tracking import decisions, findings, findings_store, gh_sync
 
 REPO = Path(__file__).resolve().parents[2]
 RESOLVER = REPO / ".claude" / "skills" / "cap-current-dataset" / "scripts" / "resolve_dataset.py"
-CAP_CLIENT = "git+https://github.com/Cellular-Semantics/cap_skills@v0.4.0#subdirectory=packages/cap-client"
 DELAY = 0.5
 GH_DELAY = 0.3
 
@@ -84,19 +82,51 @@ class Cap:
         return self.rd.snapshot(self.client, dataset)
 
     def feedback(self, project: str, dataset: str) -> dict:
-        """label_id -> {"entries": [...]}, or {"_error": msg}."""
+        """label_id -> [feedback entries], or {"_error": msg}.
+
+        Reads the same safelisted DatasetInitialStateQuery operation
+        snapshot() uses, straight off the raw response -- not through
+        CapClient's generated pydantic models, which declare only `uid`
+        on CapUser and silently drop `displayName` even though the
+        server returns it. That gap is also why cap-client's own
+        page-scraping feedback reader loses attribution (it hits a
+        second, un-safelisted operation and additionally loses names to
+        Next.js payload deduplication -- github.com/Cellular-Semantics/
+        cap_skills#14); reading this response directly avoids both.
+        """
         if dataset not in self._fb:
             ref = self.rd.url(project, dataset)
             print(f"  feedback  {ref}", file=sys.stderr)
             time.sleep(DELAY)
-            p = subprocess.run(["uv", "tool", "run", "--from", CAP_CLIENT, "cap", "feedback", ref, "--full"],
-                                capture_output=True, text=True)
-            if p.returncode:
-                self._fb[dataset] = {"_error": (p.stderr.strip().splitlines() or ["cap feedback failed"])[-1]}
-            else:
-                data = json.loads(p.stdout)
-                self._fb[dataset] = {str(lab["label_id"]): lab.get("feedbacks") or []
-                                      for lab in data.get("labels", [])}
+            try:
+                raw_client = self.client._CapClient__client
+                response = raw_client.execute(query="", operation_name="DatasetInitialStateQuery",
+                                               variables={"datasetId": str(dataset)})
+                ds = raw_client.get_data(response)["dataset"]
+            except Exception as e:
+                self._fb[dataset] = {"_error": f"{type(e).__name__}: {e}"}
+                return self._fb[dataset]
+
+            out: dict[str, list[dict]] = {}
+            for ls in ds.get("labelsets", []):
+                for label in ls.get("labels", []):
+                    entries = []
+                    for fb in label.get("feedbacks") or []:
+                        expl = fb.get("explanation") or {}
+                        data = expl.get("data") or {}
+                        changes = [{"attribute": c.get("attribute"), "from": c.get("originalValue"),
+                                    "to": c.get("newValue")}
+                                   for c in (data.get("changes") or []) if isinstance(c, dict)]
+                        user = fb.get("user") or {}
+                        entries.append({
+                            "type": expl.get("type"),
+                            "created_at": fb.get("createdAt"),
+                            "user": {"displayName": user["displayName"]} if user.get("displayName") else None,
+                            "comment": data.get("comment"),
+                            "changes": changes,
+                        })
+                    out[str(label["id"])] = entries
+            self._fb[dataset] = out
         return self._fb[dataset]
 
 

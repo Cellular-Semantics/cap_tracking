@@ -34,7 +34,7 @@ cap_links:
   feedback:
   - fb_type: refine
     fb_date: '2026-11-05'
-    fb_author: ''
+    fb_author: Maria Keays
     fb_to_term_ids:
     - CL:4033085
     fb_comment: Suggest updating closest ontology term to "diffuse bipolar 5 cell"
