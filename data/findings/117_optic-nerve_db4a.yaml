@@ -1,0 +1,23 @@
+row_id: 117_optic-nerve_db4a
+atlas: Optic nerve
+cap_links:
+- label_name: DB4a
+  project_id: '1080'
+  dataset_id: '3591'
+  label_id: '990209'
+  markers: TTR, LINC01915
+  canonical_markers: TTR
+  rationale: Predicted as DB4a based on human retina cell atlas reference using scArches
+  synonyms: DB4 cell
+  labelset_name: author_cell_type
+  n_cells: 2117
+current_cl_id: CL:4033031
+current_cl_term: diffuse bipolar 4 cell
+class:
+- mis-mapping
+source_tags:
+- CAS
+evidence: mismapping; split from '075_optic-nerve_db4a-db4b', which incorrectly bundled
+  two distinct clusters together.
+feedback_filed: 'no'
+created: '2026-11-27'
