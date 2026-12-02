@@ -1,0 +1,18 @@
+# From data/findings/055_kidney_vsmc-ren-vsmc-ren.yaml. Old class [mis-mapping] -> problem.
+# The accepted term (CL:0000648) and "done" stay in decisions.jsonl.
+work_item_id: 055_kidney_vsmc-ren-vsmc-ren
+population_id: pop-055
+kind: mapping_fix
+found_by: triage
+problem: [mis-mapping]
+evidence: CAP's own ontologyAssessment proposed CL:1001066 kidney arteriole SMC, also
+  wrong; CAP's own synonyms field says 'granular cell'; CL:0000648 synonyms are JG
+  cell/juxtaglomerular cell/renin secreting cell, matching the renin-secretion definition
+source_tags: [OLS]
+created: '2026-11-27'
+cap_feedback:
+  datasets: ['3565']
+  proposed_term_ids: [CL:0000648]
+  feedback_date: '2026-11-19'
+  filed_by: Maria Keays
+  outcome: not_yet  # CAP still shows CL:0000359

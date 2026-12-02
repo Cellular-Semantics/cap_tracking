@@ -1,0 +1,7 @@
+atlas_id: kidney
+atlas_name: Human kidney cell atlas
+cap_versions:
+- project_id: '1073'
+  dataset_ids: ['3565']
+  project_version: '2.0'
+  publication_date: '2026-07-09'

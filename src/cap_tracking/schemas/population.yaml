@@ -1,0 +1,249 @@
+id: https://w3id.org/cellular-semantics/cap-tracking/population
+name: population
+title: Population
+description: >-
+  The locator layer docs/tracking_spec.md section 7 proposes: which CAP
+  label, or several the authors treat as one, across every dataset and
+  version it appears in. Kept separate from what work is being done about
+  it -- see work_item.yaml for that, and docs/tracking_spec.md section 7
+  for why the split matters (CAP has no identifier that survives
+  republication; a population's key never changes even when its locators
+  do).
+
+  CAP's facts are stored at the level CAP stores them: per label, per
+  dataset (PopulationLabel). Nothing is stored once per population that
+  CAP holds per label -- a population-level view (its markers, its
+  current term) is computed when read, and a disagreement between its
+  labels shows up there instead of one value silently overwriting another.
+
+  Prototype schema: not yet wired into findings_store.py, cap_sync.py or
+  the dashboard, and no migration of data/findings/*.yaml has been run
+  against it. Q12 (docs/population_schema_open_questions.md) is settled
+  -- option 2, one population per distinct label by default, bundling
+  only as an explicit, reasoned exception (see Population.bundle_reason).
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  cap_tracking: https://w3id.org/cellular-semantics/cap-tracking/
+default_prefix: cap_tracking
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Atlas:
+    tree_root: true
+    description: >-
+      One HCA atlas. A short, meaningful-only-as-an-id key that never
+      changes; anything readable about it (display name, CAP ids) is
+      generated and lives alongside the key, never inside it.
+    slots:
+      - atlas_id
+      - atlas_name
+      - cap_versions
+  CapVersion:
+    description: One published version of an atlas on CAP (A4).
+    slots:
+      - project_id
+      - dataset_ids
+      - project_version
+      - publication_date
+    slot_usage:
+      project_id:
+        required: true
+  Population:
+    tree_root: true
+    description: >-
+      One distinct CAP cluster, by default -- one population per distinct
+      label_name (Q12, option 2). Bundling several label_names into one
+      population is the deliberate exception, not the default, and must
+      carry bundle_reason saying why (checked in code, not here, the same
+      way Decision's conditionally-required fields are). Holds only what
+      is ours: its key, its atlas, which labels it covers, and why they
+      are bundled. Everything CAP says about those labels is on each
+      PopulationLabel. Carries no decisions and no work of its own -- see
+      work_item.yaml's WorkItem, which references a population by
+      population_id.
+    slots:
+      - population_id
+      - atlas_id
+      - labels
+      - bundle_reason
+      - last_synced
+  PopulationLabel:
+    description: >-
+      One CAP label, in one dataset and version, and everything CAP says
+      about it there. Several entries with the same label_name are the
+      same population seen in several datasets (A3, e.g. retina
+      1153/1154/1156) -- always fine, no bundle_reason needed. Several
+      entries with *different* label_name mean this population bundles
+      more than one label on purpose (section 7 point 3, e.g. VSMC_REN /
+      VSMC_REN+); that's the exception Q12 requires a reason for -- see
+      Population.bundle_reason. A label known only by name (not yet looked
+      up on CAP) has just label_name, plus whatever the curator who raised
+      it supplied, until sync replaces that with CAP's own.
+    slots:
+      - project_id
+      - dataset_id
+      - labelset_name
+      - label_id
+      - label_name
+      - current_cl_id
+      - current_cl_term
+      - cells
+      - evidence_markers
+      - canonical_markers
+      - author_rationale
+      - author_synonyms
+      - ontology_assessment
+      - feedback
+  Feedback:
+    description: >-
+      One piece of CAP community feedback on one label in one dataset, as
+      sync finds it on CAP: anyone's comment, ours or not. What our own
+      team filed, and whether CAP acted on it, is the work item's
+      CapFeedbackOutput (work_item.yaml), which points back at these by
+      author, date and dataset.
+    slots:
+      - fb_type
+      - fb_date
+      - fb_author
+      - fb_to_term_ids
+      - fb_comment
+
+slots:
+  atlas_id:
+    description: Short id set once, e.g. gut. Carries no meaning read back out of it (issue #17).
+    pattern: "^[a-z0-9-]+$"
+    required: true
+  atlas_name:
+    description: Display name, generated from CAP's own project title.
+    required: true
+  cap_versions:
+    description: Every published version of this atlas seen so far, newest last.
+    range: CapVersion
+    multivalued: true
+    inlined_as_list: true
+  project_id:
+    description: >-
+      CAP project id. Required on a CapVersion; optional on a
+      PopulationLabel, because some populations are known only by label
+      name until someone looks them up on CAP (docs/tracking_spec.md
+      section 7 point 4, e.g. the reproductive atlas curators' list).
+  dataset_ids:
+    description: Every dataset id of this atlas version that carries any of its populations' labels.
+    multivalued: true
+    required: true
+  dataset_id:
+    description: CAP dataset id for one label, where known. One id, never a joined list.
+    pattern: "^\\d+$"
+  labelset_name:
+    description: The CAP labelset this label belongs to, e.g. author_cell_type.
+  label_id:
+    description: CAP's own id for this label, where known.
+  project_version:
+    description: CAP's own version number for this atlas snapshot.
+  publication_date:
+    description: This dataset's publication date on CAP.
+  population_id:
+    description: >-
+      Local id, set once, meaningless -- carries no atlas/label slug the
+      way today's row_id does. Dossiers and drafts are named after a
+      work_item_id (work_item.yaml), not this id.
+    pattern: "^[a-z0-9-]+$"
+    required: true
+  labels:
+    description: One entry per dataset and version this population's label(s) appear in.
+    range: PopulationLabel
+    multivalued: true
+    inlined_as_list: true
+    minimum_cardinality: 1
+    required: true
+  label_name:
+    description: The label as CAP (or the curator who raised it) names it, e.g. VSMC_REN.
+    required: true
+  bundle_reason:
+    description: >-
+      Why this population bundles more than one distinct label_name under
+      one id, e.g. "same underlying population, split only by a labelset
+      technicality." Required when labels spans more than one label_name
+      (checked in code, not here); absent for the common one-label_name
+      case. Resolved per docs/population_schema_open_questions.md Q12,
+      option 2 -- bundling is the deliberate exception, not the default.
+  current_cl_id:
+    description: The CL term id CAP currently shows for this label in this dataset.
+  current_cl_term:
+    description: The CL term name that goes with current_cl_id.
+  cells:
+    description: >-
+      Cells carrying this label, in this one dataset and version,
+      generated from CAP. Per dataset because the same label's count
+      differs between datasets (10 of today's findings), and can move
+      between syncs with no version bump (CAP reprocessing a dataset in
+      place) -- a per-dataset count is what lets a sync notice that and
+      flag it.
+    range: integer
+  evidence_markers:
+    description: >-
+      CAP's broader marker gene list for this label -- the genes this
+      dataset's own analysis found to support it, distinct from
+      canonical_markers. Kept separate: a marker review
+      (docs/tracking_spec.md section H) checks each of these against this
+      dataset's own DE/detection evidence and the literature, which is a
+      different question from whether a gene is on CAP's canonical
+      shortlist.
+    multivalued: true
+  canonical_markers:
+    description: >-
+      CAP's canonical (shortlist) markers for this label -- the
+      established, curated reference markers for this cell type, distinct
+      from evidence_markers. Never merge the two: a gene can be canonical
+      without this dataset's own evidence supporting it here, or vice
+      versa, and that mismatch is itself a finding a marker review
+      surfaces (docs/tracking_spec.md H3).
+    multivalued: true
+  author_rationale:
+    description: CAP's rationale text for this label.
+  author_synonyms:
+    description: CAP's synonyms for this label.
+  ontology_assessment:
+    description: >-
+      CAP's own ontologyAssessment field for this label, where its
+      curators wrote a note to the ontology (e.g. a proposed parent or
+      synonym term, with DOIs).
+  last_synced:
+    description: The day this population's labels were last refreshed from CAP.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  feedback:
+    description: >-
+      Every community feedback entry CAP shows on this label in this
+      dataset, one per comment, oldest first. Kept per dataset because
+      CAP files feedback per dataset: the same comment on two datasets
+      is two entries.
+    range: Feedback
+    multivalued: true
+    inlined_as_list: true
+  fb_type:
+    description: As CAP records it.
+    range: FeedbackType
+  fb_date:
+    description: When the feedback was posted.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  fb_author:
+    description: Who posted it, as CAP's own display name.
+  fb_to_term_ids:
+    description: CL term(s) the feedback proposes, where it's a refine, split or merge.
+    multivalued: true
+  fb_comment:
+    description: The feedback's own comment text, if any.
+
+enums:
+  FeedbackType:
+    description: The kind of CAP community feedback entry.
+    permissible_values:
+      agree:
+      idk:
+      refine:
+      split:
+      merge:
+      disagree:

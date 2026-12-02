@@ -1,0 +1,14 @@
+# From data/findings/080_human-reproductive-system-cell-atlas_stromal-cell-of-endometrial-functionalis.yaml.
+# Known by name only: the curators' term list gave no CAP project, dataset or
+# label id, so the label has no locators. Its current term and markers came
+# from the curators' list, not from CAP; once someone looks the label up on
+# CAP, sync replaces them with CAP's own. The old file's rationale ("12
+# annotations share CL:0002255 ...") was the curators' reasoning, not CAP's,
+# so it moved to the work item's found_note.
+population_id: pop-080
+atlas_id: reproductive-system
+labels:
+- label_name: stromal cell of endometrial functionalis
+  current_cl_id: CL:0002255
+  current_cl_term: stromal cell of endometrium
+  evidence_markers: [PDGFRA, DCN, GATA2, HOXD10, HOXA11, F13A1, TUNAR, MMP11]

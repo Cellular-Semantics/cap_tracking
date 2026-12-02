@@ -1,0 +1,247 @@
+id: https://w3id.org/cellular-semantics/cap-tracking/work-item
+name: work_item
+title: WorkItem
+description: >-
+  One kind of work on one population (docs/tracking_spec.md section 2):
+  a mapping fix, a new-term request, a marker review, or a reference
+  link. Several work items can exist on the same population at once
+  (section 2's own example: a marker review turning up mapping fixes on
+  the same labels). Cached facts are refreshed in place by sync; what was
+  decided still lives in decisions.jsonl, keyed by work_item_id in place
+  of today's row_id.
+
+  Prototype schema: not yet wired into findings_store.py, cap_sync.py,
+  decisions.jsonl or the dashboard, and no migration of
+  data/findings/*.yaml has been run against it. Q11 (docs/
+  population_schema_open_questions.md) is settled -- the "full split"
+  option, reflected in Problem/WorkItemStatus below. Deliberately has no
+  schema for the marker_review kind's own output (see WorkKind below) --
+  that's tracked today only as prose reports on a separate branch, and
+  hasn't gone through this design pass yet.
+license: MIT
+prefixes:
+  linkml: https://w3id.org/linkml/
+  cap_tracking: https://w3id.org/cellular-semantics/cap-tracking/
+default_prefix: cap_tracking
+default_range: string
+imports:
+  - linkml:types
+  - population
+  - evidence_verdict
+
+classes:
+  WorkItem:
+    tree_root: true
+    description: One kind of work on one population.
+    slots:
+      - work_item_id
+      - population_id
+      - kind
+      - found_by
+      - found_note
+      - problem
+      - status
+      - proposed_cl_id
+      - proposed_cl_term
+      - evidence_level
+      - evidence
+      - source_tags
+      - created
+      - last_synced
+      - cap_feedback
+      - new_term_request
+      - reference_link
+  CapFeedbackOutput:
+    description: >-
+      The mapping_fix kind's output (section 8, D1-D3): the feedback our
+      team filed on CAP for this work item, and whether CAP applied it
+      (D3 -- not recorded anywhere today). The comment itself, word for
+      word, is one of the population's PopulationLabel.feedback entries
+      (population.yaml); filed_by, feedback_date and datasets identify
+      which.
+    slots:
+      - datasets
+      - proposed_term_ids
+      - feedback_date
+      - filed_by
+      - outcome
+  NewTermRequestOutput:
+    description: >-
+      The new_term kind's output (section 8, E1-E3): the filed CL issue
+      and its lifecycle, through to the release that first carries the
+      term (E3 -- not recorded today; distinct from the issue merely
+      closing).
+    slots:
+      - issue_url
+      - github_issue_state
+      - closing_pr
+      - new_cl_id
+      - cl_release
+  ReferenceLinkOutput:
+    description: >-
+      The reference_link kind's output (section 8, I1-I4): a confirmed
+      exact match from a CL term to a CAP label, proposed as a
+      cap_links.tsv row in the CL repo (CL PR #3877). Not recorded
+      anywhere in this repo today.
+    slots:
+      - cl_term_id
+      - cap_label_url
+      - accepted
+      - pr_url
+      - released
+      - withdrawn_reason
+
+slots:
+  work_item_id:
+    description: >-
+      Same id a dossier and drafts are named after, e.g.
+      011_optic-nerve_fibro-sclera. Replaces today's row_id in name only
+      -- carries no meaning read back out of it as atlas/label identity
+      (docs/tracking_spec.md section 7; issue #17).
+    pattern: "^\\d{3}_[a-z0-9-]+_[a-z0-9-]+$"
+    required: true
+  population_id:
+    description: Which population this work item is about.
+    required: true
+  kind:
+    description: What kind of work this is (docs/tracking_spec.md section 2).
+    range: WorkKind
+    required: true
+  found_by:
+    description: >-
+      Where this work item came from. Distinct from problem (what is
+      wrong) -- today's single class field conflated the two
+      (docs/tracking_spec.md section 8).
+    range: FoundBy
+  found_note:
+    description: Free text on where it came from, beyond found_by's closed set (A2).
+  problem:
+    description: >-
+      What is wrong with the mapping. The Problem list is defined once, in
+      evidence_verdict.yaml, and shared with dossier verdicts, so a
+      work item and its dossier can't use different words for the same
+      thing. Status-shaped values (finished, rejected, blocked) live in
+      status instead (docs/population_schema_open_questions.md Q11).
+    range: Problem
+    multivalued: true
+  status:
+    description: >-
+      Where this work item stands -- blocked, rejected, needing more
+      work, etc. Distinct from problem (what's wrong with the mapping)
+      and from a Decision's own action log: this is the current state,
+      decisions are the history of how it got there. Resolved per
+      docs/population_schema_open_questions.md Q11 (full split).
+    range: WorkItemStatus
+  proposed_cl_id:
+    description: The proposed CL term id, from the latest accepted verdict or decision.
+  proposed_cl_term:
+    description: The CL term name that goes with proposed_cl_id.
+  evidence_level:
+    description: How far up the investigation ladder this work item has gone.
+    range: Step
+  evidence:
+    description: Evidence and reasoning supporting the proposal, or a pointer to the dossier that holds it.
+  source_tags:
+    description: Where this work item came from, e.g. curator-request, cas-export.
+    multivalued: true
+  created:
+    description: The day this work item was first recorded.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+    required: true
+  last_synced:
+    description: The day this work item's cached facts were last refreshed from CAP, GitHub or OLS4.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  cap_feedback:
+    description: The feedback filed on CAP, for a mapping_fix work item.
+    range: CapFeedbackOutput
+    inlined: true
+  new_term_request:
+    description: The CL new-term request, for a new_term work item.
+    range: NewTermRequestOutput
+    inlined: true
+  reference_link:
+    description: The proposed CL-to-CAP link, for a reference_link work item.
+    range: ReferenceLinkOutput
+    inlined: true
+  filed_by:
+    description: Who on our team posted the feedback, as CAP shows their name.
+  datasets:
+    description: Which of the population's datasets the feedback was filed on.
+    multivalued: true
+  proposed_term_ids:
+    description: The CL term(s) this work item's CAP feedback proposed.
+    multivalued: true
+  feedback_date:
+    description: When the feedback was posted.
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  outcome:
+    description: Whether CAP's current mapping now matches what this feedback proposed.
+    range: FeedbackOutcome
+  issue_url:
+    description: The CL issue URL, once a curator has posted it.
+  github_issue_state:
+    description: GitHub's own state for this issue, cached from gh_sync.
+    range: GithubIssueState
+  closing_pr:
+    description: The PR that closed the issue, cached from gh_sync. A plain URL.
+  new_cl_id:
+    description: The new CL term id, once the issue is closed and the term exists.
+  cl_release:
+    description: The first CL release this term appears in (E3), from OLS4.
+  cl_term_id:
+    description: The CL term this reference link is for.
+  cap_label_url:
+    description: The CAP label this link points at.
+  accepted:
+    description: Whether a curator accepted this link as an exact match.
+    range: boolean
+  pr_url:
+    description: The CL repo PR that carries this link's cap_links.tsv row.
+  released:
+    description: Whether that PR has been released in CL.
+    range: boolean
+  withdrawn_reason:
+    description: Why this link was withdrawn, if a later check found the match wasn't exact (I4).
+
+enums:
+  WorkKind:
+    description: >-
+      The four kinds of work docs/tracking_spec.md section 2 names.
+      marker_review has no output schema yet -- see this file's own
+      description for why.
+    permissible_values:
+      mapping_fix:
+      new_term:
+      marker_review:
+      reference_link:
+  FoundBy:
+    description: Where a work item was found. Distinct from problem (what is wrong).
+    permissible_values:
+      triage:
+      marker_review:
+      cap_feedback:
+      curators_term_list:
+      paper:
+      by_hand:
+  WorkItemStatus:
+    description: >-
+      Where a work item currently stands, split out of the old
+      FindingClass enum because these five values describe a status or a
+      decision outcome, not a problem with the mapping (Q11, full split).
+    permissible_values:
+      needs-resolution-before-mapping:
+      unresolved:
+      interim-mapping-available:
+      new-term-proposal-needs-work:
+      new-term-rejected:
+  FeedbackOutcome:
+    description: Whether CAP applied what was proposed, as of the last check.
+    permissible_values:
+      applied:
+      not_yet:
+      partially_applied:
+  GithubIssueState:
+    description: GitHub's own issue state. Left unset until an issue exists to check.
+    permissible_values:
+      open:
+      closed:
