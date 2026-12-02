@@ -185,7 +185,10 @@ class Decision(ConfiguredBaseModel):
     who: str = Field(default=..., description="""A person's name, or agent:<skill> for an agent-proposed decision a person accepted.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     action: DecisionAction = Field(default=..., description="""What kind of decision this is.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     route: Optional[ActionRoute] = Field(default=None, description="""Required when action is set_route (a rule on Decision).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
-    proposed_cl_id: Optional[str] = Field(default=None, description="""Required when action is accept_proposal or override (rules on Decision).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
+    proposed_cl_id: Optional[str] = Field(default=None, description="""Required when action is accept_proposal or override (rules on Decision).""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'claim'},
+                         'cl_label_slot': {'tag': 'cl_label_slot',
+                                           'value': 'proposed_cl_term'}},
+         'domain_of': ['Decision']} })
     proposed_cl_term: Optional[str] = Field(default=None, description="""The CL term name that goes with proposed_cl_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     priority: Optional[Priority] = Field(default=None, description="""Required when action is set_priority (a rule on Decision).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     issue_url: Optional[str] = Field(default=None, description="""Required when action is file_ntr (a rule on Decision). The GitHub issue URL, once a curator has posted it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })

@@ -158,3 +158,17 @@ NEEDS_GITHUB_ISSUE = (
     'github_issue',  # ActionRoute
     'both',  # ActionRoute
 )
+
+
+# Slots holding CL term ids: slot -> (how strictly to check, slot with the term's name).
+# From each slot's cl_check / cl_label_slot annotations; levels:
+#   claim: something we assert: the term must exist, not be obsolete, and its name must match OLS4
+#   cap_copy: copied from CAP: a missing or obsolete term is reported, never blocked (it may be the finding)
+#   pending: a term we expect to exist soon: missing is reported, not blocked (e.g. not yet in a CL release)
+CL_ID_SLOTS = {
+    'cl_term_id': ('claim', None),
+    'current_cl_id': ('cap_copy', 'current_cl_term'),
+    'fb_to_term_ids': ('cap_copy', None),
+    'new_cl_id': ('pending', None),
+    'proposed_cl_id': ('claim', 'proposed_cl_term'),
+}

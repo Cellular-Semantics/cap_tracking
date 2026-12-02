@@ -99,6 +99,9 @@ slots:
     required: true
   current_cl_id:
     description: The CL term id CAP currently shows for this label.
+    annotations:
+      cl_check: cap_copy
+      cl_label_slot: current_cl_term
   current_cl_term:
     description: The CL term name that goes with current_cl_id.
   class:
@@ -140,6 +143,8 @@ slots:
   fb_to_term_ids:
     description: CL term(s) the feedback proposes, where it's a refine/split/merge.
     multivalued: true
+    annotations:
+      cl_check: cap_copy
   fb_comment:
     description: The feedback's own comment text, if any.
   dataset_name:

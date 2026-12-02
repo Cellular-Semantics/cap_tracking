@@ -70,6 +70,9 @@ slots:
     range: ActionRoute
   proposed_cl_id:
     description: Required when action is accept_proposal or override (rules on Decision).
+    annotations:
+      cl_check: claim
+      cl_label_slot: proposed_cl_term
   proposed_cl_term:
     description: The CL term name that goes with proposed_cl_id.
   priority:

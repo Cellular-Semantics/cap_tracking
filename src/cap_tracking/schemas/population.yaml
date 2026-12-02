@@ -176,6 +176,9 @@ slots:
       option 2 -- bundling is the deliberate exception, not the default.
   current_cl_id:
     description: The CL term id CAP currently shows for this label in this dataset.
+    annotations:
+      cl_check: cap_copy
+      cl_label_slot: current_cl_term
   current_cl_term:
     description: The CL term name that goes with current_cl_id.
   cells:
@@ -238,6 +241,8 @@ slots:
   fb_to_term_ids:
     description: CL term(s) the feedback proposes, where it's a refine, split or merge.
     multivalued: true
+    annotations:
+      cl_check: cap_copy
   fb_comment:
     description: The feedback's own comment text, if any.
 

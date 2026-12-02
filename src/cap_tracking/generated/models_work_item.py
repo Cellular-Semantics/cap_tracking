@@ -342,7 +342,10 @@ class PopulationLabel(ConfiguredBaseModel):
     labelset_name: Optional[str] = Field(default=None, description="""The CAP labelset this label belongs to, e.g. author_cell_type.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PopulationLabel']} })
     label_id: Optional[str] = Field(default=None, description="""CAP's own id for this label, where known.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PopulationLabel']} })
     label_name: str = Field(default=..., description="""The label as CAP (or the curator who raised it) names it, e.g. VSMC_REN.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PopulationLabel']} })
-    current_cl_id: Optional[str] = Field(default=None, description="""The CL term id CAP currently shows for this label in this dataset.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PopulationLabel']} })
+    current_cl_id: Optional[str] = Field(default=None, description="""The CL term id CAP currently shows for this label in this dataset.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'cap_copy'},
+                         'cl_label_slot': {'tag': 'cl_label_slot',
+                                           'value': 'current_cl_term'}},
+         'domain_of': ['PopulationLabel']} })
     current_cl_term: Optional[str] = Field(default=None, description="""The CL term name that goes with current_cl_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PopulationLabel']} })
     cells: Optional[int] = Field(default=None, description="""Cells carrying this label, in this one dataset and version, generated from CAP. Per dataset because the same label's count differs between datasets (10 of today's findings), and can move between syncs with no version bump (CAP reprocessing a dataset in place) -- a per-dataset count is what lets a sync notice that and flag it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PopulationLabel']} })
     evidence_markers: Optional[list[str]] = Field(default=None, description="""CAP's broader marker gene list for this label -- the genes this dataset's own analysis found to support it, distinct from canonical_markers. Kept separate: a marker review (docs/tracking_spec.md section H) checks each of these against this dataset's own DE/detection evidence and the literature, which is a different question from whether a gene is on CAP's canonical shortlist.""", json_schema_extra = { "linkml_meta": {'domain_of': ['PopulationLabel']} })
@@ -375,7 +378,8 @@ class Feedback(ConfiguredBaseModel):
     fb_type: Optional[FeedbackType] = Field(default=None, description="""As CAP records it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Feedback']} })
     fb_date: Optional[str] = Field(default=None, description="""When the feedback was posted.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Feedback']} })
     fb_author: Optional[str] = Field(default=None, description="""Who posted it, as CAP's own display name.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Feedback']} })
-    fb_to_term_ids: Optional[list[str]] = Field(default=None, description="""CL term(s) the feedback proposes, where it's a refine, split or merge.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Feedback']} })
+    fb_to_term_ids: Optional[list[str]] = Field(default=None, description="""CL term(s) the feedback proposes, where it's a refine, split or merge.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'cap_copy'}},
+         'domain_of': ['Feedback']} })
     fb_comment: Optional[str] = Field(default=None, description="""The feedback's own comment text, if any.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Feedback']} })
 
     @field_validator('fb_date')
@@ -441,7 +445,10 @@ class WorkItem(ConfiguredBaseModel):
     found_note: Optional[str] = Field(default=None, description="""Free text on where it came from, beyond found_by's closed set (A2).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     problem: Optional[list[Problem]] = Field(default=None, description="""What is wrong with the mapping. The Problem list is defined once, in evidence_verdict.yaml, and shared with dossier verdicts, so a work item and its dossier can't use different words for the same thing. Status-shaped values (finished, rejected, blocked) live in status instead (docs/population_schema_open_questions.md Q11).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     status: Optional[WorkItemStatus] = Field(default=None, description="""Where this work item stands -- blocked, rejected, needing more work, etc. Distinct from problem (what's wrong with the mapping) and from a Decision's own action log: this is the current state, decisions are the history of how it got there. Resolved per docs/population_schema_open_questions.md Q11 (full split).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
-    proposed_cl_id: Optional[str] = Field(default=None, description="""The proposed CL term id, from the latest accepted verdict or decision.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
+    proposed_cl_id: Optional[str] = Field(default=None, description="""The proposed CL term id, from the latest accepted verdict or decision.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'claim'},
+                         'cl_label_slot': {'tag': 'cl_label_slot',
+                                           'value': 'proposed_cl_term'}},
+         'domain_of': ['WorkItem']} })
     proposed_cl_term: Optional[str] = Field(default=None, description="""The CL term name that goes with proposed_cl_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     evidence_level: Optional[Step] = Field(default=None, description="""How far up the investigation ladder this work item has gone.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     evidence: Optional[str] = Field(default=None, description="""Evidence and reasoning supporting the proposal, or a pointer to the dossier that holds it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
@@ -527,7 +534,8 @@ class NewTermRequestOutput(ConfiguredBaseModel):
     issue_url: Optional[str] = Field(default=None, description="""The CL issue URL, once a curator has posted it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
     github_issue_state: Optional[GithubIssueState] = Field(default=None, description="""GitHub's own state for this issue, cached from gh_sync.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
     closing_pr: Optional[str] = Field(default=None, description="""The PR that closed the issue, cached from gh_sync. A plain URL.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
-    new_cl_id: Optional[str] = Field(default=None, description="""The new CL term id, once the issue is closed and the term exists.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
+    new_cl_id: Optional[str] = Field(default=None, description="""The new CL term id, once the issue is closed and the term exists.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'pending'}},
+         'domain_of': ['NewTermRequestOutput']} })
     cl_release: Optional[str] = Field(default=None, description="""The first CL release this term appears in (E3), from OLS4.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
 
 
@@ -537,7 +545,8 @@ class ReferenceLinkOutput(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/cellular-semantics/cap-tracking/work-item'})
 
-    cl_term_id: Optional[str] = Field(default=None, description="""The CL term this reference link is for.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReferenceLinkOutput']} })
+    cl_term_id: Optional[str] = Field(default=None, description="""The CL term this reference link is for.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'claim'}},
+         'domain_of': ['ReferenceLinkOutput']} })
     cap_label_url: Optional[str] = Field(default=None, description="""The CAP label this link points at.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReferenceLinkOutput']} })
     accepted: Optional[bool] = Field(default=None, description="""Whether a curator accepted this link as an exact match.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReferenceLinkOutput']} })
     pr_url: Optional[str] = Field(default=None, description="""The CL repo PR that carries this link's cap_links.tsv row.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ReferenceLinkOutput']} })

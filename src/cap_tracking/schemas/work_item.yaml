@@ -134,6 +134,9 @@ slots:
     range: WorkItemStatus
   proposed_cl_id:
     description: The proposed CL term id, from the latest accepted verdict or decision.
+    annotations:
+      cl_check: claim
+      cl_label_slot: proposed_cl_term
   proposed_cl_term:
     description: The CL term name that goes with proposed_cl_id.
   evidence_level:
@@ -186,10 +189,14 @@ slots:
     description: The PR that closed the issue, cached from gh_sync. A plain URL.
   new_cl_id:
     description: The new CL term id, once the issue is closed and the term exists.
+    annotations:
+      cl_check: pending
   cl_release:
     description: The first CL release this term appears in (E3), from OLS4.
   cl_term_id:
     description: The CL term this reference link is for.
+    annotations:
+      cl_check: claim
   cap_label_url:
     description: The CAP label this link points at.
   accepted:
