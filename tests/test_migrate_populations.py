@@ -283,3 +283,13 @@ def test_ontology_assessment_comes_from_cap_and_name_only_labels_are_listed(tmp_
     assert written(tmp_path, "populations")["pop-039"]["labels"][0]["ontology_assessment"] == "Exact match"
     assert ("pop-080", "stromal cell of endometrial functionalis") in report.not_looked_up
     assert "Not yet looked up on CAP" in report.render()
+
+
+def test_caps_unknown_placeholder_is_stored_as_empty(tmp_path):
+    cap = FakeCap({("1154", "211298"): {"name": "DB5", "canonical_marker_genes": ["unknown"],
+                                         "synonyms": "unknown", "count": 7}})
+    migrate_populations.migrate(FINDINGS_DIR, DECISIONS, tmp_path, cap=cap)
+    label = written(tmp_path, "populations")["pop-039"]["labels"][0]
+    assert label["canonical_markers"] == ["MYO16"]      # old value kept, not replaced by a placeholder
+    assert label["author_synonyms"] == "DB5 cell"
+    assert label["cells"] == 7

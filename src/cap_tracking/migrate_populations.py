@@ -114,6 +114,7 @@ HOLD_ROUTES = {
     "blocked": "route is blocked: a person decides what the work is before it becomes a work item",
     "skip": "route is skip: may not need a work item at all",
 }
+PLACEHOLDER = "unknown"
 SEVERAL_LABELS = re.compile(r"\b\d+\b[^)]*\blabels\b", re.IGNORECASE)
 
 # CAP's own label field -> PopulationLabel slot, for the live comparison.
@@ -240,9 +241,15 @@ def apply_cap(pop_id: str, label: dict, cap, report: Report) -> None:
         report.name_mismatches.append((pop_id, label["dataset_id"], label["label_id"], fmt(*ours), fmt(*theirs)))
         return
     for cap_key, slot in CAP_FIELDS.items():
-        if cap_key not in facts or facts[cap_key] in (None, "", []):
+        new = facts.get(cap_key)
+        # CAP writes the literal "unknown" where an author left a field blank;
+        # that is no value, so store nothing (decided 2026-12-02).
+        if isinstance(new, list):
+            new = [v for v in new if str(v).strip().lower() != PLACEHOLDER]
+        elif isinstance(new, str) and new.strip().lower() == PLACEHOLDER:
+            new = None
+        if new in (None, "", []):
             continue
-        new = facts[cap_key]
         if slot == "author_synonyms" and isinstance(new, list):
             new = ", ".join(new)
         if slot in ("evidence_markers", "canonical_markers"):
