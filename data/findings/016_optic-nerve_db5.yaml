@@ -7,6 +7,13 @@ cap_links:
   label_id: '990206'
   labelset_name: author_cell_type
   n_cells: 2075
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033085
+    fb_comment: Suggest changing ontololgy mapping to 'diffuse bipolar 5 cell'
 current_cl_id: CL:0004215
 current_cl_term: type 5a cone bipolar cell
 class:
@@ -17,3 +24,4 @@ evidence: label's own rationale says 'Mapped to mouse BC5C' (a type it says it i
   not); mapped to mouse type though primate term exists
 feedback_filed: 'no'
 created: '2026-11-27'
+last_synced: '2026-12-02'
