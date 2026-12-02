@@ -19,7 +19,7 @@ Problems block (the hook exits 2 and the agent must fix them). Warnings are
 shown but don't block. If OLS4 can't be reached, that's a warning: work
 carries on, and CI checks again later.
 
-Used by .claude/hooks/check_dossier.py; written so pre-commit and CI can
+Used by .claude/hooks/check_written_file.py; written so pre-commit and CI can
 call the same functions.
 """
 

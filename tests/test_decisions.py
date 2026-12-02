@@ -157,7 +157,7 @@ def test_a_json_array_line_is_rejected():
 
 
 def test_hook_checks_only_the_last_line_and_ignores_other_files(tmp_path):
-    hook = Path(__file__).parent.parent / ".claude" / "hooks" / "check_dossier.py"
+    hook = Path(__file__).parent.parent / ".claude" / "hooks" / "check_written_file.py"
     path = tmp_path / "data" / "decisions.jsonl"
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps(GOOD) + "\n")

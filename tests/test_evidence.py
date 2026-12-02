@@ -167,7 +167,7 @@ def test_committed_dossiers_pass():
 
 
 def test_hook_blocks_a_broken_dossier_and_ignores_other_files(tmp_path):
-    hook = Path(__file__).parent.parent / ".claude" / "hooks" / "check_dossier.py"
+    hook = Path(__file__).parent.parent / ".claude" / "hooks" / "check_written_file.py"
     dossier = tmp_path / "reports" / "gut" / "evidence" / "x_1.md"
     dossier.parent.mkdir(parents=True)
 

@@ -91,7 +91,7 @@ def test_a_verdict_data_path_must_exist(tmp_path):
 
 
 def test_the_hook_blocks_a_made_up_id_in_a_new_term_draft(tmp_path):
-    # End to end through .claude/hooks/check_dossier.py, with OLS4 answered from a primed cache.
+    # End to end through .claude/hooks/check_written_file.py, with OLS4 answered from a primed cache.
     draft_dir = REPO / "reports" / "_hooktest" / "cl_term_requests"
     draft_dir.mkdir(parents=True, exist_ok=True)
     draft = draft_dir / "draft.md"
@@ -101,7 +101,7 @@ def test_the_hook_blocks_a_made_up_id_in_a_new_term_draft(tmp_path):
         ols = verify.Ols(fetch=lambda c: TERMS.get(c, verify.Term(c, exists=False)))
         ols.term("CL:7777777")
         draft.write_text("Parent: CL:7777777\n")
-        p = subprocess.run([sys.executable, str(REPO / ".claude/hooks/check_dossier.py")],
+        p = subprocess.run([sys.executable, str(REPO / ".claude/hooks/check_written_file.py")],
                            input=json.dumps({"tool_input": {"file_path": str(draft)}}),
                            capture_output=True, text=True, cwd=REPO)
         assert p.returncode == 2 and "CL:7777777 is not a CL term" in p.stderr

@@ -197,7 +197,7 @@ def test_render_round_trips_through_write_and_parse(tmp_path):
 
 
 def test_hook_blocks_a_broken_finding_and_ignores_other_files(tmp_path):
-    hook = Path(__file__).parent.parent / ".claude" / "hooks" / "check_dossier.py"
+    hook = Path(__file__).parent.parent / ".claude" / "hooks" / "check_written_file.py"
     path, _ = findings.write(GOOD, tmp_path / "data" / "findings")
 
     def run(p: Path) -> subprocess.CompletedProcess:
