@@ -33,7 +33,7 @@ source_tags:
 - CAS
 - CL
 evidence: label is the term's acronym
-feedback_filed: partial
-feedback_scope: filed on dataset 1242 only, not 1241
+feedback_filed: 'yes'
+feedback_scope: filed on datasets 3582 and 3583 (2026-12-02)
 created: '2026-11-27'
 last_synced: '2026-12-02'

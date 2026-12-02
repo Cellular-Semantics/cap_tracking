@@ -34,6 +34,7 @@ current_cl_term: endothelial cell
 class:
 - under-specific
 evidence: CL:4033098/4033099 inner/outer wall available if clusters separate
-feedback_filed: 'no'
+feedback_filed: 'yes'
+feedback_scope: filed on datasets 3578 and 3581 (2026-12-02)
 created: '2026-11-27'
 last_synced: '2026-12-02'
