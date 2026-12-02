@@ -26,6 +26,7 @@ from pathlib import Path
 import yaml
 
 from cap_tracking import decisions, findings
+from cap_tracking.slugify import slug
 
 # Where every old field goes: "Class.slot" in population.yaml/work_item.yaml,
 # a list for more than one place, or None for a field deliberately dropped.
@@ -108,11 +109,16 @@ ATLAS_IDS = {
     "Human Reproductive System Cell Atlas": "reproductive-system",
 }
 
-ROUTE_KIND = {"cap_comment": "mapping_fix", "github_issue": "new_term"}
-HOLD_ROUTES = {
-    "both": "route is both: needs two work items (a mapping fix and a new term); a person splits it",
-    "blocked": "route is blocked: a person decides what the work is before it becomes a work item",
-    "skip": "route is skip: may not need a work item at all",
+# Route -> the kind(s) of work item. Decided 2026-12-02: `both` becomes two
+# work items on the same population (the mapping fix keeps the old id, the
+# new term gets "-new-term"); `blocked` is a mapping fix whose status says
+# what it waits on; `skip` is kept as a record, its status saying why.
+ROUTES = {"cap_comment", "github_issue", "both", "blocked", "skip"}
+
+# Labels whose id is right but whose name the spreadsheet changed, confirmed
+# by a person to be CAP's label: (dataset_id, label_id) -> CAP's name.
+CONFIRMED_CAP_NAMES = {
+    ("1375", "297793"): "club cells",  # spreadsheet added "(level_1)"; confirmed 2026-12-02
 }
 PLACEHOLDER = "unknown"
 SEVERAL_LABELS = re.compile(r"\b\d+\b[^)]*\blabels\b", re.IGNORECASE)
@@ -144,12 +150,28 @@ class Report:
     not_looked_up: list[tuple] = field(default_factory=list)
     written: dict[str, int] = field(default_factory=dict)
     found_by_from_tags: list[str] = field(default_factory=list)
+    # old row_id -> the work item ids made from it
+    items_from: dict[str, list[str]] = field(default_factory=dict)
+    # (population_id, dataset_id, label_id, why): an old version dropped because the current one is there
+    dropped_old: list[tuple] = field(default_factory=list)
+    # (population_id, dataset_id, label_id, old name, CAP's name): confirmed renames
+    renamed: list[tuple] = field(default_factory=list)
 
     def render(self) -> str:
         out = ["# Population migration report", ""]
         out.append("Written: " + ", ".join(f"{n} {k}" for k, n in self.written.items()))
         out += ["", f"## Held back for a person ({len(self.held_back)})", ""]
         out += [f"- `{rid}`: " + "; ".join(why) for rid, why in sorted(self.held_back.items())]
+        split = {rid: ids for rid, ids in self.items_from.items() if len(ids) > 1}
+        out += ["", f"## Rows that became more than one work item ({len(split)})", "",
+                "A bundle gives one population per CAP label; route `both` gives a mapping fix and a new term.",
+                "The old row's decisions apply to each.", ""]
+        out += [f"- `{rid}` -> " + ", ".join(f"`{i}`" for i in ids) for rid, ids in sorted(split.items())]
+        out += ["", f"## Old dataset versions dropped ({len(self.dropped_old)})", "",
+                "The same label is on the current version, so the old link was removed.", ""]
+        out += [f"- `{p}` dataset {d}, label {lab}: {why}" for p, d, lab, why in self.dropped_old]
+        out += ["", f"## Label names taken from CAP ({len(self.renamed)})", ""]
+        out += [f"- `{p}` dataset {d}, label {lab}: {old!r} -> {new!r}" for p, d, lab, old, new in self.renamed]
         out += ["", f"## Decisions whose finding no longer exists ({len(self.orphan_decisions)})", ""]
         out += [f"- `{rid}`" for rid in self.orphan_decisions]
         out += ["", f"## Label id points at a different label on CAP ({len(self.name_mismatches)})", "",
@@ -192,14 +214,9 @@ def latest_routes(decisions_path: Path) -> dict[str, str]:
 def hold_reasons(f: dict, route: str) -> list[str]:
     names = _dedupe(link["label_name"] for link in f["cap_links"])
     why = []
-    if len(names) > 1:
-        why.append(f"bundle of {len(names)} labels ({', '.join(names)}): one population each, "
-                   "or one with a bundle_reason -- a person decides")
     if any(SEVERAL_LABELS.search(n) for n in names):
         why.append("several labels in one name: needs splitting into real CAP labels first")
-    if route in HOLD_ROUTES:
-        why.append(HOLD_ROUTES[route])
-    if route not in ROUTE_KIND and route not in HOLD_ROUTES:
+    if route not in ROUTES:
         why.append(f"no usable route ({route!r}) to say what kind of work this is")
     return why
 
@@ -223,23 +240,32 @@ def to_label(f: dict, link: dict) -> dict:
     return label
 
 
-def apply_cap(pop_id: str, label: dict, cap, report: Report) -> None:
-    """Replace the old copy with CAP's facts for this label, noting every change."""
+def apply_cap(pop_id: str, label: dict, cap, report: Report) -> str:
+    """Replace the old copy with CAP's facts for this label, noting every change.
+
+    Returns "read", "no_ids", "not_current" (the dataset is an old or unclear
+    version) or "not_read" (anything else).
+    """
     if not (label.get("dataset_id") and label.get("label_id")):
         report.not_looked_up.append((pop_id, label["label_name"]))
-        return
-    facts = cap.label(label["dataset_id"], label["label_id"])
+        return "no_ids"
+    key = (label["dataset_id"], label["label_id"])
+    facts = cap.label(*key)
     if facts is None:
-        why = getattr(cap, "why_not", lambda d, lab: "CAP had nothing for this label")(label["dataset_id"], label["label_id"])
-        report.not_read.append((pop_id, label["dataset_id"], label["label_id"], why))
-        return
+        why = getattr(cap, "why_not", lambda d, lab: "CAP had nothing for this label")(*key)
+        current = getattr(cap, "is_current", lambda d: True)(label["dataset_id"])
+        return ("not_current", why) if not current else (report.not_read.append((pop_id, *key, why)) or "not_read")
     # The id must still mean the label we think it does, or CAP's facts are about something else.
     ours = (label.get("labelset_name"), label["label_name"])
     theirs = (facts.get("labelset_name"), facts.get("name"))
     if (theirs[1] and theirs[1] != ours[1]) or (theirs[0] and ours[0] and theirs[0] != ours[0]):
-        fmt = lambda ls, nm: f"{ls}/{nm}" if ls else nm
-        report.name_mismatches.append((pop_id, label["dataset_id"], label["label_id"], fmt(*ours), fmt(*theirs)))
-        return
+        if theirs[1] and CONFIRMED_CAP_NAMES.get(key) == theirs[1] and not (theirs[0] and ours[0] and theirs[0] != ours[0]):
+            report.renamed.append((pop_id, *key, ours[1], theirs[1]))
+            label["label_name"] = theirs[1]
+        else:
+            fmt = lambda ls, nm: f"{ls}/{nm}" if ls else nm
+            report.name_mismatches.append((pop_id, *key, fmt(*ours), fmt(*theirs)))
+            return "not_read"
     for cap_key, slot in CAP_FIELDS.items():
         new = facts.get(cap_key)
         # CAP writes the literal "unknown" where an author left a field blank;
@@ -257,29 +283,72 @@ def apply_cap(pop_id: str, label: dict, cap, report: Report) -> None:
         if label.get(slot) != new:
             report.mismatches.append((pop_id, slot, label.get(slot), new, label["dataset_id"], label["label_id"]))
             label[slot] = new
+    return "read"
 
 
-def to_work_item(rid: str, f: dict, route: str, report: Report) -> dict:
-    item = {"work_item_id": rid, "population_id": f"pop-{rid[:3]}", "kind": ROUTE_KIND[route]}
+def drop_old_versions(pop_id: str, labels: list[dict], status: list, report: Report) -> list[dict]:
+    """Drop a label on an old dataset version when the same label (labelset and
+    name) was read from a current one; otherwise keep it and report it unread."""
+    current = {(lb.get("labelset_name"), lb["label_name"]) for lb, s in zip(labels, status) if s == "read"}
+    kept = []
+    for lb, s in zip(labels, status):
+        if isinstance(s, tuple):  # ("not_current", why)
+            if (lb.get("labelset_name"), lb["label_name"]) in current:
+                report.dropped_old.append((pop_id, lb["dataset_id"], lb["label_id"], s[1]))
+                continue
+            report.not_read.append((pop_id, lb["dataset_id"], lb["label_id"], s[1]))
+        kept.append(lb)
+    return kept
+
+
+def _unique_slugs(names: list[str]) -> dict[str, str]:
+    """A distinct slug per label name; "+" is spelled out so VSMC_REN and VSMC_REN+ differ."""
+    out: dict[str, str] = {}
+    for name in names:
+        s = base = slug(name.replace("+", " plus"))
+        n = 2
+        while s in out.values():
+            s, n = f"{base}-{n}", n + 1
+        out[name] = s
+    return out
+
+
+def _is_new_term(value: str) -> bool:
+    return value.startswith("new-term")
+
+
+def work_items(base_id: str, pop_id: str, f: dict, route: str) -> list[dict]:
+    """The work item(s) for one population. Route `both` splits the old row's
+    problems and statuses: anything about a new term goes to the new-term item."""
     mapped = [pair for c in f.get("class", []) for pair in CLASS_MAP[c]]
-    found_by = _dedupe(v for s, v in mapped if s == "found_by")
-    if not found_by:
-        found_by = _dedupe(SOURCE_FOUND_BY[t] for t in f.get("source_tags", []) if t in SOURCE_FOUND_BY)
+    if route == "both":
+        parts = [(base_id, "mapping_fix", lambda v: not _is_new_term(v)),
+                 (f"{base_id}-new-term", "new_term", _is_new_term)]
+    elif route == "skip":
+        kind = "new_term" if any(_is_new_term(v) for s, v in mapped if s == "status") else "mapping_fix"
+        parts = [(base_id, kind, lambda v: True)]
+    else:
+        parts = [(base_id, "new_term" if route == "github_issue" else "mapping_fix", lambda v: True)]
+
+    found_by = _dedupe(v for s, v in mapped if s == "found_by") or \
+        _dedupe(SOURCE_FOUND_BY[t] for t in f.get("source_tags", []) if t in SOURCE_FOUND_BY)
+    out = []
+    for item_id, kind, keep in parts:
+        item = {"work_item_id": item_id, "population_id": pop_id, "kind": kind}
         if found_by:
-            report.found_by_from_tags.append(rid)
-    if found_by:
-        item["found_by"] = found_by[0]
-    if problems := _dedupe(v for s, v in mapped if s == "problem"):
-        item["problem"] = problems
-    if statuses := _dedupe(v for s, v in mapped if s == "status"):
-        item["status"] = statuses[0]
-    for key in ("evidence_level", "evidence", "source_tags", "created", "last_synced"):
-        if f.get(key):
-            item[key] = f[key]
-    ntr = {k: f[k] for k in ("github_issue_state", "closing_pr") if f.get(k)}
-    if ntr:
-        item["new_term_request"] = ntr
-    return item
+            item["found_by"] = found_by[0]
+        if problems := _dedupe(v for s, v in mapped if s == "problem" and keep(v)):
+            item["problem"] = problems
+        if statuses := _dedupe(v for s, v in mapped if s == "status" and keep(v)):
+            item["status"] = statuses[0]
+        for key in ("evidence_level", "evidence", "source_tags", "created", "last_synced"):
+            if f.get(key):
+                item[key] = f[key]
+        ntr = {k: f[k] for k in ("github_issue_state", "closing_pr") if f.get(k)}
+        if ntr and kind == "new_term":
+            item["new_term_request"] = ntr
+        out.append(item)
+    return out
 
 
 def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -> Report:
@@ -299,31 +368,49 @@ def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -
             report.held_back[rid] = [f"atlas {f['atlas']!r} has no atlas_id in ATLAS_IDS"]
             continue
         atlas_id = ATLAS_IDS[f["atlas"]]
-        pop_id = f"pop-{rid[:3]}"
-
-        labels = [to_label(f, link) for link in f["cap_links"]]
-        if cap is not None:
-            for label in labels:
-                apply_cap(pop_id, label, cap, report)
-        pop = {"population_id": pop_id, "atlas_id": atlas_id, "labels": labels}
-        if f.get("last_synced"):
-            pop["last_synced"] = f["last_synced"]
-        pops[pop_id] = pop
-        items[rid] = to_work_item(rid, f, routes[rid], report)
-
-        atlas = atlases.setdefault(atlas_id, {"atlas_id": atlas_id, "atlas_name": f.get("project_name") or f["atlas"],
-                                              "_versions": {}})
-        projects = {link["project_id"] for link in f["cap_links"] if link.get("project_id")}
+        # One population per distinct CAP label (decided 2026-12-02): a row
+        # that bundled several is split, each part named after its label.
+        groups: dict[str, list[dict]] = {}
         for link in f["cap_links"]:
-            if link.get("project_id") and link.get("dataset_id"):
-                v = atlas["_versions"].setdefault(link["project_id"], {"project_id": link["project_id"], "dataset_ids": []})
-                if link["dataset_id"] not in v["dataset_ids"]:
-                    v["dataset_ids"].append(link["dataset_id"])
-                # A finding's version and date are only safe to use when all its links share one project.
-                if len(projects) == 1:
-                    for key in ("project_version", "publication_date"):
-                        if f.get(key):
-                            v.setdefault(key, f[key])
+            groups.setdefault(link["label_name"], []).append(link)
+        report.items_from[rid] = []
+        if not any(p == "found_by" for c in f.get("class", []) for p, _ in CLASS_MAP[c]) \
+                and any(t in SOURCE_FOUND_BY for t in f.get("source_tags", [])):
+            report.found_by_from_tags.append(rid)
+
+        slugs = _unique_slugs(list(groups))
+        for name, links in groups.items():
+            if len(groups) == 1:
+                pop_id, base_id = f"pop-{rid[:3]}", rid
+            else:
+                pop_id = f"pop-{rid[:3]}-{slugs[name]}"
+                base_id = f"{rid[:3]}_{rid.split('_')[1]}_{slugs[name]}"
+            labels = [to_label(f, link) for link in links]
+            if cap is not None:
+                status = [apply_cap(pop_id, label, cap, report) for label in labels]
+                labels = drop_old_versions(pop_id, labels, status, report)
+            pop = {"population_id": pop_id, "atlas_id": atlas_id, "labels": labels}
+            if f.get("last_synced"):
+                pop["last_synced"] = f["last_synced"]
+            pops[pop_id] = pop
+            for item in work_items(base_id, pop_id, f, routes[rid]):
+                items[item["work_item_id"]] = item
+                report.items_from[rid].append(item["work_item_id"])
+
+            atlas = atlases.setdefault(atlas_id, {"atlas_id": atlas_id,
+                                                  "atlas_name": f.get("project_name") or f["atlas"], "_versions": {}})
+            projects = {link["project_id"] for link in f["cap_links"] if link.get("project_id")}
+            for label in labels:
+                if label.get("project_id") and label.get("dataset_id"):
+                    v = atlas["_versions"].setdefault(label["project_id"],
+                                                      {"project_id": label["project_id"], "dataset_ids": []})
+                    if label["dataset_id"] not in v["dataset_ids"]:
+                        v["dataset_ids"].append(label["dataset_id"])
+                    # A finding's version and date are only safe when all its links share one project.
+                    if len(projects) == 1:
+                        for key in ("project_version", "publication_date"):
+                            if f.get(key):
+                                v.setdefault(key, f[key])
 
     for atlas in atlases.values():
         versions = atlas.pop("_versions")
@@ -365,6 +452,9 @@ class LiveCap:
                 return {**lab, "labelset_name": labelset}
         self._why[(dataset_id, label_id)] = "label id not in the current dataset"
         return None
+
+    def is_current(self, dataset_id: str) -> bool:
+        return self._cap.resolve(None, dataset_id).get("status") == "current"
 
     def why_not(self, dataset_id: str, label_id: str) -> str:
         return self._why.get((dataset_id, label_id), "CAP had nothing for this label")

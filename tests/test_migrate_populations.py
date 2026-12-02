@@ -37,21 +37,12 @@ ALLOWED_DROPS = {
     "Finding.dataset_name": "generated from CAP by dataset id, not stored",
 }
 
-# Rows needing a person, and why. From the real data as of 2026-12-01.
+# Rows needing a person, and why. Decided 2026-12-02: bundles split into one
+# population per CAP label, and routes both/blocked/skip become work items,
+# so only rows whose "label" stands for several CAP labels are held back.
 HELD_BACK = {
-    "022_ocular-surface_epi-pmc-epi-tdc-pmc": ["bundle", "both"],
-    "023_ocular-surface_limbus-epi-limbus-epi-c1-c2": ["bundle"],
-    "055_kidney_vsmc-ren-vsmc-ren": ["bundle"],
-    "075_optic-nerve_db4a-db4b": ["bundle"],
     "031_rpe-choroid_11-fibroblast-labels-pi16-rationale-temp": ["several labels in one name"],
-    "049_retina_hac-10-labels-gabaergic-glycinergic-amac": ["several labels in one name", "blocked"],
-    "056_kidney_norn-cells": ["both"],
-    "070_gut_mid-villus-enterocytes": ["both"],
-    "071_gut_secretory-progenitors": ["both"],
-    "014_optic-nerve_fibro-x": ["blocked"],
-    "025_ocular-surface_unknown-epithelium": ["blocked"],
-    "026_ocular-surface_fetal-epi-lsc-lpc": ["blocked"],
-    "074_gut_contractile-pericytes": ["skip"],
+    "049_retina_hac-10-labels-gabaergic-glycinergic-amac": ["several labels in one name"],
 }
 
 # Decisions whose finding was retired by the DB4a/DB4b and ON-SAC/OFF-SAC split.
@@ -123,13 +114,48 @@ def test_judgment_rows_are_held_back_with_reasons(run):
     assert not set(HELD_BACK) & set(written(out, "work_items"))
 
 
-def test_every_other_row_becomes_one_population_and_one_work_item(run):
+def test_every_other_row_becomes_work_items_on_its_populations(run):
     report, out, *_ = run
     expected = set(findings.find_findings(FINDINGS_DIR)) - set(HELD_BACK)
     items, pops = written(out, "work_items"), written(out, "populations")
-    assert set(items) == expected
+    assert set(report.items_from) == expected
+    assert set(items) == {i for ids in report.items_from.values() for i in ids}
     assert {i["population_id"] for i in items.values()} == set(pops)
-    assert all(i["population_id"] == f"pop-{rid[:3]}" for rid, i in items.items())
+    assert all(i["population_id"].startswith(f"pop-{i['work_item_id'][:3]}") for i in items.values())
+    # A row that wasn't split keeps its id and its pop-{number}.
+    assert items["039_retina_db5"]["population_id"] == "pop-039"
+
+
+def test_a_bundle_becomes_one_population_per_cap_label(run):
+    report, out, *_ = run
+    pops = written(out, "populations")
+    for rid, names in {"055_kidney_vsmc-ren-vsmc-ren": ["VSMC_REN", "VSMC_REN+"],
+                       "075_optic-nerve_db4a-db4b": ["DB4a", "DB4b"]}.items():
+        made = [written(out, "work_items")[i]["population_id"] for i in report.items_from[rid]]
+        assert [{lb["label_name"] for lb in pops[p]["labels"]} for p in made] == [{n} for n in names]
+        assert all("bundle_reason" not in pops[p] for p in made)
+
+
+def test_route_both_gives_a_mapping_fix_and_a_new_term_on_one_population(run):
+    report, out, *_ = run
+    items = written(out, "work_items")
+    ids = report.items_from["056_kidney_norn-cells"]
+    assert ids == ["056_kidney_norn-cells", "056_kidney_norn-cells-new-term"]
+    fix, new = (items[i] for i in ids)
+    assert fix["population_id"] == new["population_id"] == "pop-056"
+    assert (fix["kind"], fix["problem"]) == ("mapping_fix", ["mis-mapping"])
+    assert (new["kind"], new["problem"]) == ("new_term", ["new-term-needed"])
+    assert "new_term_request" in new and "new_term_request" not in fix
+
+
+def test_blocked_and_skip_rows_are_kept_with_a_status(run):
+    _, out, *_ = run
+    items = written(out, "work_items")
+    assert (items["014_optic-nerve_fibro-x"]["kind"], items["014_optic-nerve_fibro-x"]["status"]) == \
+        ("mapping_fix", "unresolved")
+    assert items["025_ocular-surface_unknown-epithelium"]["status"] == "needs-resolution-before-mapping"
+    assert (items["074_gut_contractile-pericytes"]["kind"], items["074_gut_contractile-pericytes"]["status"]) == \
+        ("new_term", "new-term-rejected")
 
 
 def test_orphan_decisions_are_reported(run):
@@ -163,16 +189,22 @@ def test_references_resolve(run):
 
 def test_every_decision_points_at_something(run):
     report, out, *_ = run
-    known = set(written(out, "work_items")) | set(HELD_BACK) | ORPHAN_DECISIONS
+    known = set(report.items_from) | set(HELD_BACK) | ORPHAN_DECISIONS
     assert {d.row_id for d in decisions.read_all(DECISIONS)} <= known
 
 
 # ---- values carried, not just fields ----
 
+def labels_from(report, out, rid) -> list[dict]:
+    """The labels of every population made from one old row, in order."""
+    items, pops = written(out, "work_items"), written(out, "populations")
+    pop_ids = list(dict.fromkeys(items[i]["population_id"] for i in report.items_from[rid]))
+    return [lb for p in pop_ids for lb in pops[p]["labels"]]
+
+
 def test_no_labels_or_comments_go_missing(run):
-    _, out, *_ = run
-    items = written(out, "work_items")
-    old_links = [link for rid in items for link in old(rid)["cap_links"]]
+    report, out, *_ = run
+    old_links = [link for rid in report.items_from for link in old(rid)["cap_links"]]
     new_labels = [label for p in written(out, "populations").values() for label in p["labels"]]
     assert len(new_labels) == len(old_links)
     assert sum(len(lb.get("feedback", [])) for lb in new_labels) == \
@@ -184,11 +216,10 @@ def gene_list(text) -> list[str]:
 
 
 def test_every_label_keeps_its_own_cap_facts(run):
-    _, out, *_ = run
-    pops = written(out, "populations")
-    for rid in written(out, "work_items"):
-        labels = pops[f"pop-{rid[:3]}"]["labels"]
-        for link, label in zip(old(rid)["cap_links"], labels, strict=True):
+    report, out, *_ = run
+    for rid in report.items_from:
+        links = sorted(old(rid)["cap_links"], key=lambda lk: [lk2["label_name"] for lk2 in old(rid)["cap_links"]].index(lk["label_name"]))
+        for link, label in zip(links, labels_from(report, out, rid), strict=True):
             assert label["label_name"] == link["label_name"], rid
             for old_key, new_key in (("n_cells", "cells"), ("rationale", "author_rationale"),
                                      ("synonyms", "author_synonyms"), ("ontology_assessment", "ontology_assessment")):
@@ -293,3 +324,28 @@ def test_caps_unknown_placeholder_is_stored_as_empty(tmp_path):
     assert label["canonical_markers"] == ["MYO16"]      # old value kept, not replaced by a placeholder
     assert label["author_synonyms"] == "DB5 cell"
     assert label["cells"] == 7
+
+
+class FakeCapWithVersions(FakeCap):
+    def __init__(self, overrides, old_datasets):
+        super().__init__(overrides)
+        self.old = old_datasets
+
+    def is_current(self, dataset_id):
+        return dataset_id not in self.old
+
+
+def test_an_old_version_is_dropped_when_the_current_one_is_there(tmp_path):
+    cap = FakeCapWithVersions({("3548", "952103"): {"name": "Colonocyte Progenitors", "count": 13609}}, {"3397"})
+    report = migrate_populations.migrate(FINDINGS_DIR, DECISIONS, tmp_path, cap=cap)
+    labels = written(tmp_path, "populations")["pop-066"]["labels"]
+    assert [lb["dataset_id"] for lb in labels] == ["3548"]
+    assert ("pop-066", "3397", "895176") in {d[:3] for d in report.dropped_old}
+
+
+def test_a_confirmed_rename_takes_caps_name(tmp_path):
+    cap = FakeCap({("1375", "297793"): {"name": "club cells", "labelset_name": "level_1"}})
+    report = migrate_populations.migrate(FINDINGS_DIR, DECISIONS, tmp_path, cap=cap)
+    [label] = written(tmp_path, "populations")["pop-051"]["labels"]
+    assert label["label_name"] == "club cells"
+    assert report.name_mismatches == [] and len(report.renamed) == 1
