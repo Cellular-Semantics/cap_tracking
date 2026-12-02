@@ -7,12 +7,26 @@ cap_links:
   label_id: '986400'
   labelset_name: author_cell_type
   n_cells: 21599
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4030000
+    fb_comment: Suggest changing ontology mapping to 'uveal melanocyte'
 - label_name: Uveal_Melanocyte
   project_id: '1078'
   dataset_id: '3583'
   label_id: '986991'
   labelset_name: author_cell_type
   n_cells: 69821
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4030000
+    fb_comment: Suggest changing ontology mapping to 'uveal melanocyte'
 current_cl_id: CL:0000148
 current_cl_term: melanocyte
 class:
@@ -20,6 +34,7 @@ class:
 source_tags:
 - CAS
 - CL
-feedback_filed: partial
-feedback_scope: filed on dataset 1242 only
+feedback_filed: 'yes'
+feedback_scope: filed on datasets 3582 and 3583 (2026-12-02)
 created: '2026-11-27'
+last_synced: '2026-12-02'
