@@ -34,7 +34,7 @@ class:
 source_tags:
 - CAS
 - CL
-feedback_filed: 'yes'
-feedback_scope: filed on datasets 3582 and 3583 (2026-12-02)
+feedback_filed: partial
+feedback_scope: filed on dataset 1242 only
 created: '2026-11-27'
 last_synced: '2026-12-02'
