@@ -11,6 +11,13 @@ cap_links:
   synonyms: DB4 cell
   labelset_name: author_cell_type
   n_cells: 2117
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033095
+    fb_comment: Suggest changing ontology mapping to 'diffuse bipolar 4a cell'
 current_cl_id: CL:4033031
 current_cl_term: diffuse bipolar 4 cell
 class:
@@ -21,3 +28,4 @@ evidence: mismapping; split from '075_optic-nerve_db4a-db4b', which incorrectly 
   two distinct clusters together.
 feedback_filed: 'no'
 created: '2026-11-27'
+last_synced: '2026-12-02'
