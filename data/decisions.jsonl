@@ -155,3 +155,6 @@
 {"row_id": "115_retina_on-sac", "date": "2026-12-01", "who": "Courtney", "action": "set_route", "route": "github_issue", "reason": "Same route as the finding this was split from."}
 {"row_id": "116_retina_off-sac", "date": "2026-12-01", "who": "Courtney", "action": "add_finding", "reason": "Split out of the bundled retina finding so OFF-SAC is tracked as its own new-term request (OFF starburst amacrine cell), not merged with its sibling label."}
 {"row_id": "116_retina_off-sac", "date": "2026-12-01", "who": "Courtney", "action": "set_route", "route": "github_issue", "reason": "Same route as the finding this was split from."}
+{"row_id": "001_trabecular-meshwork_beama", "date": "2026-12-02", "who": "Maria Keays", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}
+{"row_id": "002_trabecular-meshwork_beamb", "date": "2026-12-02", "who": "Maria Keays", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}
+{"row_id": "003_trabecular-meshwork_jct", "date": "2026-12-02", "who": "Maria Keays", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}

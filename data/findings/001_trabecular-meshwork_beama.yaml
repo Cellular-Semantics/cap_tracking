@@ -6,11 +6,25 @@ cap_links:
   dataset_id: '3582'
   label_id: '986389'
   labelset_name: author_cell_type
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:7770003
+    fb_comment: Suggest changing ontology mapping to 'beam A cell'
 - label_name: BeamA
   project_id: '1078'
   dataset_id: '3583'
   label_id: '986981'
   labelset_name: author_cell_type
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:7770003
+    fb_comment: Suggest updating the ontology mapping to 'beam A cell'
 current_cl_id: CL:0000057
 current_cl_term: fibroblast
 class:
@@ -22,3 +36,4 @@ evidence: BMP5, FABP4, EDN3; CL def specifies FABP4 in humans
 feedback_filed: partial
 feedback_scope: filed on dataset 1242 (scRNA) only, not 1241 (snRNA)
 created: '2026-11-27'
+last_synced: '2026-12-02'
