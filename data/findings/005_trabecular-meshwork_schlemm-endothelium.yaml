@@ -6,11 +6,27 @@ cap_links:
   dataset_id: '3582'
   label_id: '986395'
   labelset_name: author_cell_type
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033097
+    fb_comment: Suggest changing ontology mapping to 'Schlemm's canal endothelial
+      cell'
 - label_name: Schlemm_Endothelium
   project_id: '1078'
   dataset_id: '3583'
   label_id: '986986'
   labelset_name: author_cell_type
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033097
+    fb_comment: Suggest changing ontology mapping to 'Schlemm's canal endothelial
+      cell'
 current_cl_id: CL:0000115
 current_cl_term: endothelial cell
 class:
@@ -22,3 +38,4 @@ evidence: feedback also adds marker PROX1
 feedback_filed: partial
 feedback_scope: filed on dataset 1242 only, not 1241
 created: '2026-11-27'
+last_synced: '2026-12-02'

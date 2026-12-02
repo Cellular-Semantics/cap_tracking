@@ -7,12 +7,28 @@ cap_links:
   label_id: '985663'
   labelset_name: author_cell_type
   n_cells: 868
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033097
+    fb_comment: Suggest changing ontology mapping to 'Schlemm's canal endothelial
+      cell'
 - label_name: Schlemm Endothelium
   project_id: '1077'
   dataset_id: '3581'
   label_id: '986080'
   labelset_name: author_cell_type
   n_cells: 251
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033097
+    fb_comment: Suggest changing ontology mapping to 'Schlemm's canal endothelial
+      cell'
 current_cl_id: CL:0000115
 current_cl_term: endothelial cell
 class:
@@ -20,3 +36,4 @@ class:
 evidence: CL:4033098/4033099 inner/outer wall available if clusters separate
 feedback_filed: 'no'
 created: '2026-11-27'
+last_synced: '2026-12-02'
