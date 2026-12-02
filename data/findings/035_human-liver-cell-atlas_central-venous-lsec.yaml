@@ -6,6 +6,14 @@ cap_links:
   dataset_id: '3442'
   label_id: '900700'
   labelset_name: author_cell_type
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0019022
+    fb_comment: Suggest changing ontology mapping to 'endothelial cell of pericentral
+      hepatic sinusoid'. This fits the markers annotated.
 current_cl_id: CL:1000413
 current_cl_term: endothelial cell of artery
 class:
@@ -17,3 +25,4 @@ source_tags:
 evidence: CD14, LYVE1, FCGR2B, STAB1 (LYVE1/STAB1 are canonical pericentral LSEC pair)
 feedback_filed: 'no'
 created: '2026-11-27'
+last_synced: '2026-12-02'
