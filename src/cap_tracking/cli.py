@@ -18,6 +18,7 @@ from cap_tracking import (
     generate,
     gh_sync,
     import_findings,
+    migrate_populations,
     ntr_preview,
     ntr_render,
     schema,
@@ -558,6 +559,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--outstanding-only", action="store_true")
     p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser(
+        "migrate-populations",
+        help="Dry run: convert data/findings/ into atlases/populations/work_items in OUT_DIR (never data/), with a report.",
+    )
+    p.add_argument("out_dir", type=Path)
+    p.add_argument("--live", action="store_true",
+                   help="Replace the old copy with CAP's current facts (current datasets only) and report differences.")
+    p.set_defaults(func=lambda args: migrate_populations.run(args.out_dir, live=args.live))
 
     p = sub.add_parser(
         "generate",

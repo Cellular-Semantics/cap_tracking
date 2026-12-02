@@ -1,0 +1,354 @@
+"""One-time migration: data/findings/*.yaml -> atlases/, populations/, work_items/.
+
+Reads the old finding files and the decisions log; writes the new files
+into a folder you name, never into data/. Spec: tests/test_migrate_populations.py.
+
+- Each old finding becomes one Population (pop-{row number}) and one
+  WorkItem (the old row_id, since dossiers and drafts are named after it).
+- CAP facts go on each PopulationLabel, per label and per dataset.
+- Decisions (route, accepted term, done, issue URL) stay in decisions.jsonl.
+  They're read here only to pick each work item's kind and to hold back rows.
+- Rows that need a person's judgment are held back and reported, not
+  guessed: bundles of several labels, a label name that stands for several
+  labels, and routes `both` (two work items), `blocked` and `skip`.
+- With a CAP reader (cap=), CAP's current facts replace the old copy, and
+  every difference is reported. Only datasets cap-current-dataset says are
+  current are read; anything else is reported, never switched silently.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+from cap_tracking import decisions, findings
+
+# Where every old field goes: "Class.slot" in population.yaml/work_item.yaml,
+# a list for more than one place, or None for a field deliberately dropped.
+FIELD_MAP: dict[str, str | list[str] | None] = {
+    "Finding.row_id": ["WorkItem.work_item_id", "Population.population_id"],
+    "Finding.atlas": "Population.atlas_id",
+    "Finding.cap_links": "Population.labels",
+    "Finding.current_cl_id": "PopulationLabel.current_cl_id",
+    "Finding.current_cl_term": "PopulationLabel.current_cl_term",
+    "Finding.class": ["WorkItem.problem", "WorkItem.status", "WorkItem.found_by"],
+    "Finding.evidence_level": "WorkItem.evidence_level",
+    "Finding.dataset_name": None,
+    "Finding.project_name": "Atlas.atlas_name",
+    "Finding.project_version": "CapVersion.project_version",
+    "Finding.publication_date": "CapVersion.publication_date",
+    "Finding.source_tags": ["WorkItem.source_tags", "WorkItem.found_by"],
+    "Finding.evidence": "WorkItem.evidence",
+    "Finding.feedback_filed": None,
+    "Finding.feedback_scope": None,
+    "Finding.github_issue_state": "NewTermRequestOutput.github_issue_state",
+    "Finding.closing_pr": "NewTermRequestOutput.closing_pr",
+    "Finding.created": "WorkItem.created",
+    "Finding.last_synced": ["Population.last_synced", "WorkItem.last_synced"],
+    "CapLink.project_id": ["PopulationLabel.project_id", "CapVersion.project_id"],
+    "CapLink.dataset_id": ["PopulationLabel.dataset_id", "CapVersion.dataset_ids"],
+    "CapLink.labelset_name": "PopulationLabel.labelset_name",
+    "CapLink.label_id": "PopulationLabel.label_id",
+    "CapLink.label_name": "PopulationLabel.label_name",
+    "CapLink.markers": "PopulationLabel.evidence_markers",
+    "CapLink.canonical_markers": "PopulationLabel.canonical_markers",
+    "CapLink.rationale": "PopulationLabel.author_rationale",
+    "CapLink.synonyms": "PopulationLabel.author_synonyms",
+    "CapLink.ontology_assessment": "PopulationLabel.ontology_assessment",
+    "CapLink.n_cells": "PopulationLabel.cells",
+    "CapLink.feedback": "PopulationLabel.feedback",
+    "Feedback.fb_type": "Feedback.fb_type",
+    "Feedback.fb_date": "Feedback.fb_date",
+    "Feedback.fb_author": "Feedback.fb_author",
+    "Feedback.fb_to_term_ids": "Feedback.fb_to_term_ids",
+    "Feedback.fb_comment": "Feedback.fb_comment",
+}
+
+# Old FindingClass value -> (WorkItem slot, value) pairs. The Q11 full split
+# (docs/population_schema_open_questions.md): origins go to found_by,
+# problems to problem, states of the work to status.
+CLASS_MAP: dict[str, list[tuple[str, str]]] = {
+    "new-term-requested-by-curators": [("found_by", "curators_term_list"), ("problem", "new-term-needed")],
+    "new-term-found-here": [("problem", "new-term-needed")],
+    "under-specific": [("problem", "under-specific")],
+    "mis-mapping": [("problem", "mis-mapping")],
+    "annotation-defect": [("problem", "annotation-defect")],
+    "needs-disambiguation": [("problem", "needs-disambiguation")],
+    "new-term-needed": [("problem", "new-term-needed")],
+    "internal-inconsistency": [("problem", "internal-inconsistency")],
+    "correct-mapping-but-annotation-defect": [("problem", "correct-mapping-but-annotation-defect")],
+    "needs-resolution-before-mapping": [("status", "needs-resolution-before-mapping")],
+    "unresolved": [("status", "unresolved")],
+    "interim-mapping-available": [("status", "interim-mapping-available")],
+    "new-term-proposal-needs-work": [("status", "new-term-proposal-needs-work")],
+    "new-term-rejected": [("status", "new-term-rejected")],
+}
+
+# When the class doesn't say where a finding came from, its source tags do:
+# the curators' new-term list, or the cheap signals triage uses.
+SOURCE_FOUND_BY = {"cl_new_term_candidates.tsv": "curators_term_list",
+                   "CAS": "triage", "OLS": "triage", "CL": "triage", "OBS": "triage"}
+
+# Old atlas display name -> atlas_id (short, never changes).
+ATLAS_IDS = {
+    "Retina": "retina",
+    "Optic nerve": "optic-nerve",
+    "Ocular surface": "ocular-surface",
+    "Trabecular meshwork": "trabecular-meshwork",
+    "RPE & choroid": "rpe-choroid",
+    "Gut": "gut",
+    "Kidney": "kidney",
+    "Human liver cell atlas": "liver",
+    "HEOCA lung organoid": "heoca-lung-organoid",
+    "HLCA core": "hlca-core",
+    "Human Reproductive System Cell Atlas": "reproductive-system",
+}
+
+ROUTE_KIND = {"cap_comment": "mapping_fix", "github_issue": "new_term"}
+HOLD_ROUTES = {
+    "both": "route is both: needs two work items (a mapping fix and a new term); a person splits it",
+    "blocked": "route is blocked: a person decides what the work is before it becomes a work item",
+    "skip": "route is skip: may not need a work item at all",
+}
+SEVERAL_LABELS = re.compile(r"\b\d+\b[^)]*\blabels\b", re.IGNORECASE)
+
+# CAP's own label field -> PopulationLabel slot, for the live comparison.
+CAP_FIELDS = {
+    "ontology_term_id": "current_cl_id",
+    "ontology_term": "current_cl_term",
+    "marker_genes": "evidence_markers",
+    "canonical_marker_genes": "canonical_markers",
+    "count": "cells",
+    "rationale": "author_rationale",
+    "synonyms": "author_synonyms",
+}
+
+
+@dataclass
+class Report:
+    held_back: dict[str, list[str]] = field(default_factory=dict)
+    orphan_decisions: list[str] = field(default_factory=list)
+    # (population_id, slot, old value, CAP's value, dataset_id, label_id)
+    mismatches: list[tuple] = field(default_factory=list)
+    # (population_id, dataset_id, label_id, why CAP wasn't read)
+    not_read: list[tuple] = field(default_factory=list)
+    written: dict[str, int] = field(default_factory=dict)
+    found_by_from_tags: list[str] = field(default_factory=list)
+
+    def render(self) -> str:
+        out = ["# Population migration report", ""]
+        out.append("Written: " + ", ".join(f"{n} {k}" for k, n in self.written.items()))
+        out += ["", f"## Held back for a person ({len(self.held_back)})", ""]
+        out += [f"- `{rid}`: " + "; ".join(why) for rid, why in sorted(self.held_back.items())]
+        out += ["", f"## Decisions whose finding no longer exists ({len(self.orphan_decisions)})", ""]
+        out += [f"- `{rid}`" for rid in self.orphan_decisions]
+        out += ["", f"## CAP differs from the old copy ({len(self.mismatches)})", "",
+                "CAP's value was written. Check any that look wrong.", ""]
+        out += [f"- `{p}` {slot} (dataset {d}, label {lab}): {old!r} -> {new!r}"
+                for p, slot, old, new, d, lab in self.mismatches]
+        out += ["", f"## CAP not read ({len(self.not_read)})", "",
+                "The old copy was kept. A superseded or unclear dataset needs a person to choose the version.", ""]
+        out += [f"- `{p}` dataset {d}, label {lab}: {why}" for p, d, lab, why in self.not_read]
+        out += ["", f"## found_by worked out from source tags ({len(self.found_by_from_tags)})", ""]
+        out += [f"- `{rid}`" for rid in self.found_by_from_tags]
+        return "\n".join(out) + "\n"
+
+
+def _genes(text) -> list[str]:
+    return [g.strip() for g in str(text or "").split(",") if g.strip()]
+
+
+def _dedupe(values):
+    return list(dict.fromkeys(values))
+
+
+def latest_routes(decisions_path: Path) -> dict[str, str]:
+    route = {}
+    for d in decisions.read_all(decisions_path):
+        if d.action == "set_route":
+            route[d.row_id] = d.get("route")
+    return route
+
+
+def hold_reasons(f: dict, route: str) -> list[str]:
+    names = _dedupe(link["label_name"] for link in f["cap_links"])
+    why = []
+    if len(names) > 1:
+        why.append(f"bundle of {len(names)} labels ({', '.join(names)}): one population each, "
+                   "or one with a bundle_reason -- a person decides")
+    if any(SEVERAL_LABELS.search(n) for n in names):
+        why.append("several labels in one name: needs splitting into real CAP labels first")
+    if route in HOLD_ROUTES:
+        why.append(HOLD_ROUTES[route])
+    if route not in ROUTE_KIND and route not in HOLD_ROUTES:
+        why.append(f"no usable route ({route!r}) to say what kind of work this is")
+    return why
+
+
+def to_label(f: dict, link: dict) -> dict:
+    label = {k: link[k] for k in ("project_id", "dataset_id", "labelset_name", "label_id", "label_name") if link.get(k)}
+    for old, new in (("current_cl_id", "current_cl_id"), ("current_cl_term", "current_cl_term")):
+        if f.get(old):
+            label[new] = f[old]
+    if link.get("n_cells") is not None:
+        label["cells"] = link["n_cells"]
+    for old, new in (("markers", "evidence_markers"), ("canonical_markers", "canonical_markers")):
+        if _genes(link.get(old)):
+            label[new] = _genes(link[old])
+    for old, new in (("rationale", "author_rationale"), ("synonyms", "author_synonyms"),
+                     ("ontology_assessment", "ontology_assessment")):
+        if link.get(old):
+            label[new] = link[old]
+    if link.get("feedback"):
+        label["feedback"] = [dict(fb) for fb in link["feedback"]]
+    return label
+
+
+def apply_cap(pop_id: str, label: dict, cap, report: Report) -> None:
+    """Replace the old copy with CAP's facts for this label, noting every change."""
+    if not (label.get("dataset_id") and label.get("label_id")):
+        return
+    facts = cap.label(label["dataset_id"], label["label_id"])
+    if facts is None:
+        why = getattr(cap, "why_not", lambda d, lab: "CAP had nothing for this label")(label["dataset_id"], label["label_id"])
+        report.not_read.append((pop_id, label["dataset_id"], label["label_id"], why))
+        return
+    for cap_key, slot in CAP_FIELDS.items():
+        if cap_key not in facts or facts[cap_key] in (None, "", []):
+            continue
+        new = facts[cap_key]
+        if slot == "author_synonyms" and isinstance(new, list):
+            new = ", ".join(new)
+        if slot in ("evidence_markers", "canonical_markers"):
+            new = list(new)
+        if label.get(slot) != new:
+            report.mismatches.append((pop_id, slot, label.get(slot), new, label["dataset_id"], label["label_id"]))
+            label[slot] = new
+
+
+def to_work_item(rid: str, f: dict, route: str, report: Report) -> dict:
+    item = {"work_item_id": rid, "population_id": f"pop-{rid[:3]}", "kind": ROUTE_KIND[route]}
+    mapped = [pair for c in f.get("class", []) for pair in CLASS_MAP[c]]
+    found_by = _dedupe(v for s, v in mapped if s == "found_by")
+    if not found_by:
+        found_by = _dedupe(SOURCE_FOUND_BY[t] for t in f.get("source_tags", []) if t in SOURCE_FOUND_BY)
+        if found_by:
+            report.found_by_from_tags.append(rid)
+    if found_by:
+        item["found_by"] = found_by[0]
+    if problems := _dedupe(v for s, v in mapped if s == "problem"):
+        item["problem"] = problems
+    if statuses := _dedupe(v for s, v in mapped if s == "status"):
+        item["status"] = statuses[0]
+    for key in ("evidence_level", "evidence", "source_tags", "created", "last_synced"):
+        if f.get(key):
+            item[key] = f[key]
+    ntr = {k: f[k] for k in ("github_issue_state", "closing_pr") if f.get(k)}
+    if ntr:
+        item["new_term_request"] = ntr
+    return item
+
+
+def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -> Report:
+    report = Report()
+    routes = latest_routes(decisions_path)
+    found = findings.find_findings(findings_dir)
+    atlases: dict[str, dict] = {}
+    pops: dict[str, dict] = {}
+    items: dict[str, dict] = {}
+
+    for rid, path in found.items():
+        f = findings.parse(path.read_text()).fields
+        if why := hold_reasons(f, routes.get(rid, "")):
+            report.held_back[rid] = why
+            continue
+        if f["atlas"] not in ATLAS_IDS:
+            report.held_back[rid] = [f"atlas {f['atlas']!r} has no atlas_id in ATLAS_IDS"]
+            continue
+        atlas_id = ATLAS_IDS[f["atlas"]]
+        pop_id = f"pop-{rid[:3]}"
+
+        labels = [to_label(f, link) for link in f["cap_links"]]
+        if cap is not None:
+            for label in labels:
+                apply_cap(pop_id, label, cap, report)
+        pop = {"population_id": pop_id, "atlas_id": atlas_id, "labels": labels}
+        if f.get("last_synced"):
+            pop["last_synced"] = f["last_synced"]
+        pops[pop_id] = pop
+        items[rid] = to_work_item(rid, f, routes[rid], report)
+
+        atlas = atlases.setdefault(atlas_id, {"atlas_id": atlas_id, "atlas_name": f.get("project_name") or f["atlas"],
+                                              "_versions": {}})
+        projects = {link["project_id"] for link in f["cap_links"] if link.get("project_id")}
+        for link in f["cap_links"]:
+            if link.get("project_id") and link.get("dataset_id"):
+                v = atlas["_versions"].setdefault(link["project_id"], {"project_id": link["project_id"], "dataset_ids": []})
+                if link["dataset_id"] not in v["dataset_ids"]:
+                    v["dataset_ids"].append(link["dataset_id"])
+                # A finding's version and date are only safe to use when all its links share one project.
+                if len(projects) == 1:
+                    for key in ("project_version", "publication_date"):
+                        if f.get(key):
+                            v.setdefault(key, f[key])
+
+    for atlas in atlases.values():
+        versions = atlas.pop("_versions")
+        if versions:
+            atlas["cap_versions"] = [{**v, "dataset_ids": sorted(v["dataset_ids"], key=int)}
+                                     for _, v in sorted(versions.items(), key=lambda kv: int(kv[0]))]
+
+    report.orphan_decisions = sorted({d.row_id for d in decisions.read_all(decisions_path)} - set(found))
+
+    for kind, records in (("atlases", atlases), ("populations", pops), ("work_items", items)):
+        folder = out_dir / kind
+        folder.mkdir(parents=True, exist_ok=True)
+        for name, data in records.items():
+            (folder / f"{name}.yaml").write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100))
+        report.written[kind] = len(records)
+    return report
+
+
+class LiveCap:
+    """CAP's current facts per label, read only from datasets cap-current-dataset
+    says are current. Anything else returns None, with the reason kept for
+    the report: the user picks the version, the migration never switches."""
+
+    def __init__(self):
+        from cap_tracking import cap_sync
+
+        self._cap = cap_sync.Cap(cap_sync.load_resolver())
+        self._why: dict[tuple[str, str], str] = {}
+
+    def label(self, dataset_id: str, label_id: str) -> dict | None:
+        r = self._cap.resolve(None, dataset_id)
+        if r.get("status") != "current":
+            extra = f" (now project {r.get('current_project')}, dataset {r.get('current_dataset')})" \
+                if r.get("status") == "superseded" else ""
+            self._why[(dataset_id, label_id)] = f"dataset is {r.get('status')}{extra}: {r.get('note', '')}".rstrip(": ")
+            return None
+        for lab in self._cap.snapshot(dataset_id)["labels"].values():
+            if str(lab.get("id")) == str(label_id):
+                return lab
+        self._why[(dataset_id, label_id)] = "label id not in the current dataset"
+        return None
+
+    def why_not(self, dataset_id: str, label_id: str) -> str:
+        return self._why.get((dataset_id, label_id), "CAP had nothing for this label")
+
+
+def run(out_dir: Path, live: bool, findings_dir: Path = Path("data/findings"),
+        decisions_path: Path = Path("data/decisions.jsonl")) -> int:
+    out_dir = out_dir.resolve()
+    if Path("data").resolve() in (out_dir, *out_dir.parents):
+        print("ERROR: write the migration outside data/ -- this is a dry run for review.", file=sys.stderr)
+        return 1
+    report = migrate(findings_dir, decisions_path, out_dir, cap=LiveCap() if live else None)
+    (out_dir / "report.md").write_text(report.render())
+    print(report.render())
+    print(f"Wrote {out_dir}/ and {out_dir / 'report.md'}")
+    return 0

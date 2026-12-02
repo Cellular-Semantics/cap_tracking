@@ -45,6 +45,11 @@ export-xlsx OUT="data/findings_tracker.xlsx":
 import-findings:
     uv run python -m cap_tracking import-findings
 
+# Dry run of the move to Population/WorkItem files: writes OUT (never data/)
+# plus OUT/report.md of held-back rows and differences. --live reads CAP.
+migrate-populations OUT="reports/population_migration" *ARGS:
+    uv run python -m cap_tracking migrate-populations {{OUT}} {{ARGS}}
+
 # Read-only: list every finding, or print one row's assembled current state
 # (data/findings/{row_id}.yaml combined with its decisions.jsonl history).
 findings ROW_ID="":
