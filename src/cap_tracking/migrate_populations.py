@@ -120,6 +120,51 @@ ROUTES = {"cap_comment", "github_issue", "both", "blocked", "skip"}
 CONFIRMED_CAP_NAMES = {
     ("1375", "297793"): "club cells",  # spreadsheet added "(level_1)"; confirmed 2026-12-02
 }
+# Rows whose "label" stood for a group of CAP labels, replaced by the real
+# labels, looked up on CAP and confirmed by a person on 2026-12-02. Labels
+# that already have their own row (HAC72 is 048, Fibroblasts IL6+ is 030) are
+# left out. `route` overrides the row's own route; `no_work_item` labels get
+# a population but no work item.
+EXPANSIONS = {
+    # Ten HAC* labels share one ontologyAssessment proposing "GABAergic
+    # Glycinergic amacrine cell"; retina dataset 1155 (current, v4.0).
+    "049_retina_hac-10-labels-gabaergic-glycinergic-amac": {
+        "route": "github_issue",
+        "no_work_item": set(),
+        "links": [
+            {"label_name": "HAC2", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212722"},
+            {"label_name": "HAC17", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212733"},
+            {"label_name": "HAC50", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212771"},
+            {"label_name": "HAC65", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212795"},
+            {"label_name": "HAC74", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212779"},
+            {"label_name": "HAC80", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212800"},
+            {"label_name": "HAC90", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212808"},
+            {"label_name": "HAC91", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212802"},
+            {"label_name": "HAC95", "project_id": "544", "dataset_id": "1155", "labelset_name": "author_cell_type", "label_id": "212805"},
+        ],
+    },
+    # Eleven fibroblast labels share the rationale "This Fibroblasts PI16+
+    # sub-class is annotated by markers PDGFRA, X". Project 1058 was
+    # superseded; these are its current copy, project 1091 dataset 3632. Only
+    # PI16+'s rationale is right, so it has nothing to fix.
+    "031_rpe-choroid_11-fibroblast-labels-pi16-rationale-temp": {
+        "route": None,
+        "no_work_item": {"Fibroblasts PI16+"},
+        "links": [
+            {"label_name": "Fibroblasts PI16+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993678"},
+            {"label_name": "Fibroblasts APOD+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993681"},
+            {"label_name": "Fibroblasts C3+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993691"},
+            {"label_name": "Fibroblasts FGF7+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993677"},
+            {"label_name": "Fibroblasts LPL+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993682"},
+            {"label_name": "Fibroblasts MEDAG+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993679"},
+            {"label_name": "Fibroblasts SOX6+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993687"},
+            {"label_name": "Fibroblasts TRDN+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993683"},
+            {"label_name": "Fibroblasts WDR45B+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993685"},
+            {"label_name": "Fibroblasts ZMAT4+", "project_id": "1091", "dataset_id": "3632", "labelset_name": "author_cell_type", "label_id": "993684"},
+        ],
+    },
+}
+
 PLACEHOLDER = "unknown"
 SEVERAL_LABELS = re.compile(r"\b\d+\b[^)]*\blabels\b", re.IGNORECASE)
 
@@ -361,7 +406,14 @@ def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -
 
     for rid, path in found.items():
         f = findings.parse(path.read_text()).fields
-        if why := hold_reasons(f, routes.get(rid, "")):
+        route = routes.get(rid, "")
+        if rid in EXPANSIONS:
+            exp = EXPANSIONS[rid]
+            # The old version and date belong to the old project, so they don't carry over.
+            f = {k: v for k, v in f.items() if k not in ("project_version", "publication_date")}
+            f["cap_links"] = [dict(link) for link in exp["links"]]
+            route = exp["route"] or route
+        if why := hold_reasons(f, route):
             report.held_back[rid] = why
             continue
         if f["atlas"] not in ATLAS_IDS:
@@ -393,7 +445,9 @@ def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -
             if f.get("last_synced"):
                 pop["last_synced"] = f["last_synced"]
             pops[pop_id] = pop
-            for item in work_items(base_id, pop_id, f, routes[rid]):
+            if name in EXPANSIONS.get(rid, {}).get("no_work_item", ()):
+                continue
+            for item in work_items(base_id, pop_id, f, route):
                 items[item["work_item_id"]] = item
                 report.items_from[rid].append(item["work_item_id"])
 

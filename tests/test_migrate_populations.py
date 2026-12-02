@@ -40,10 +40,9 @@ ALLOWED_DROPS = {
 # Rows needing a person, and why. Decided 2026-12-02: bundles split into one
 # population per CAP label, and routes both/blocked/skip become work items,
 # so only rows whose "label" stands for several CAP labels are held back.
-HELD_BACK = {
-    "031_rpe-choroid_11-fibroblast-labels-pi16-rationale-temp": ["several labels in one name"],
-    "049_retina_hac-10-labels-gabaergic-glycinergic-amac": ["several labels in one name"],
-}
+# 031 and 049 stood for groups of labels; since 2026-12-02 they are expanded
+# from migrate_populations.EXPANSIONS, so nothing is held back.
+HELD_BACK: dict[str, list[str]] = {}
 
 # Decisions whose finding was retired by the DB4a/DB4b and ON-SAC/OFF-SAC split.
 ORPHAN_DECISIONS = {"045_retina_on-sac-off-sac", "046_retina_db4a-db4b"}
@@ -120,7 +119,8 @@ def test_every_other_row_becomes_work_items_on_its_populations(run):
     items, pops = written(out, "work_items"), written(out, "populations")
     assert set(report.items_from) == expected
     assert set(items) == {i for ids in report.items_from.values() for i in ids}
-    assert {i["population_id"] for i in items.values()} == set(pops)
+    no_work = {f"pop-031-{s}" for s in ("fibroblasts-pi16-plus",)}
+    assert {i["population_id"] for i in items.values()} | no_work == set(pops)
     assert all(i["population_id"].startswith(f"pop-{i['work_item_id'][:3]}") for i in items.values())
     # A row that wasn't split keeps its id and its pop-{number}.
     assert items["039_retina_db5"]["population_id"] == "pop-039"
@@ -195,6 +195,11 @@ def test_every_decision_points_at_something(run):
 
 # ---- values carried, not just fields ----
 
+def old_links_of(rid) -> list[dict]:
+    exp = migrate_populations.EXPANSIONS.get(rid)
+    return exp["links"] if exp else old(rid)["cap_links"]
+
+
 def labels_from(report, out, rid) -> list[dict]:
     """The labels of every population made from one old row, in order."""
     items, pops = written(out, "work_items"), written(out, "populations")
@@ -204,7 +209,7 @@ def labels_from(report, out, rid) -> list[dict]:
 
 def test_no_labels_or_comments_go_missing(run):
     report, out, *_ = run
-    old_links = [link for rid in report.items_from for link in old(rid)["cap_links"]]
+    old_links = [link for rid in report.items_from for link in old_links_of(rid)]
     new_labels = [label for p in written(out, "populations").values() for label in p["labels"]]
     assert len(new_labels) == len(old_links)
     assert sum(len(lb.get("feedback", [])) for lb in new_labels) == \
@@ -218,6 +223,8 @@ def gene_list(text) -> list[str]:
 def test_every_label_keeps_its_own_cap_facts(run):
     report, out, *_ = run
     for rid in report.items_from:
+        if rid in migrate_populations.EXPANSIONS:
+            continue
         links = sorted(old(rid)["cap_links"], key=lambda lk: [lk2["label_name"] for lk2 in old(rid)["cap_links"]].index(lk["label_name"]))
         for link, label in zip(links, labels_from(report, out, rid), strict=True):
             assert label["label_name"] == link["label_name"], rid
@@ -349,3 +356,16 @@ def test_a_confirmed_rename_takes_caps_name(tmp_path):
     [label] = written(tmp_path, "populations")["pop-051"]["labels"]
     assert label["label_name"] == "club cells"
     assert report.name_mismatches == [] and len(report.renamed) == 1
+
+
+def test_group_rows_are_expanded_into_their_real_cap_labels(run):
+    report, out, *_ = run
+    items, pops = written(out, "work_items"), written(out, "populations")
+    hac = [items[i] for i in report.items_from["049_retina_hac-10-labels-gabaergic-glycinergic-amac"]]
+    assert len(hac) == 9
+    assert all(i["kind"] == "new_term" and i["status"] == "new-term-proposal-needs-work" for i in hac)
+    assert "HAC72" not in {lb["label_name"] for i in hac for lb in pops[i["population_id"]]["labels"]}
+    fib = [items[i] for i in report.items_from["031_rpe-choroid_11-fibroblast-labels-pi16-rationale-temp"]]
+    assert len(fib) == 9 and all(i["problem"] == ["annotation-defect"] for i in fib)
+    assert "pop-031-fibroblasts-pi16-plus" in pops
+    assert {lb["dataset_id"] for p in pops if p.startswith("pop-031") for lb in pops[p]["labels"]} == {"3632"}
