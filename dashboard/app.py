@@ -11,6 +11,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent))
 
 from queue_data import build  # noqa: E402
+from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES  # noqa: E402
 
 st.set_page_config(page_title="CAP Findings Tracker", layout="wide")
 
@@ -200,8 +201,8 @@ def render_action_plan(row_id, r, cap_links):
 
     cap_done = r["comment_status"] == "done"
     ntr_done = r["github_issue_status"] not in ("not_started", "drafted")
-    needs_cap = route in ("cap_comment", "both") and not cap_done
-    needs_ntr = route in ("github_issue", "both") and not ntr_done
+    needs_cap = route in CAP_ROUTES and not cap_done
+    needs_ntr = route in GITHUB_ROUTES and not ntr_done
 
     if not needs_cap and not needs_ntr:
         st.success("Already done.")
@@ -295,7 +296,7 @@ STATUS_META = {
     "waiting": {"label": "Waiting", "desc": QUAD_META["waiting"]["desc"]},
     "done": {"label": "Done", "desc": QUAD_META["done"]["desc"]},
 }
-ISSUE_TYPE_ROUTES = {"CAP issue": ("cap_comment", "both"), "CL issue": ("github_issue", "both")}
+ISSUE_TYPE_ROUTES = {"CAP issue": CAP_ROUTES, "CL issue": GITHUB_ROUTES}
 
 tab_todo, tab_progress = st.tabs(["To do", "Progress"])
 

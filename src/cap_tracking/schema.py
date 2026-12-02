@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from cap_tracking.generated import vocab
+
 FIELDNAMES = [
     "row_id",
     "atlas",
@@ -41,15 +43,21 @@ FIELDNAMES = [
     "closing_pr",
 ]
 
+# Allowed values come from the LinkML schemas via generated/vocab.py; edit the
+# schema and run `just generate`, never these lines.
+
 # GitHub's own issue state, distinct from our github_issue_status lifecycle.
-GITHUB_ISSUE_STATE = {"", "open", "closed"}
+# "" because the xlsx leaves it blank until an issue exists.
+GITHUB_ISSUE_STATE = {"", *vocab.GITHUB_ISSUE_STATE}
 
-ACTION_ROUTES = {"cap_comment", "skip", "github_issue", "blocked", "both"}
+ACTION_ROUTES = set(vocab.ACTION_ROUTE)
 
+# xlsx-only lifecycle columns, with no schema of their own: in the yaml store
+# these are worked out from decisions. They go when the xlsx is retired.
 GITHUB_ISSUE_STATUS = {"", "not_started", "drafted", "filed"}
 COMMENT_STATUS = {"", "not_started", "drafted", "done"}
 
 # action_route values that require a GitHub NTR issue
-GITHUB_ROUTES = {"github_issue", "both"}
+GITHUB_ROUTES = set(vocab.NEEDS_GITHUB_ISSUE)
 # action_route values that require a manual CAP-website edit
-CAP_ROUTES = {"cap_comment", "both"}
+CAP_ROUTES = set(vocab.NEEDS_CAP_EDIT)

@@ -95,13 +95,15 @@ check none is obsolete.
 
 ## Step 3: Classify against the current mapping
 
+<!-- BEGIN GENERATED subset=mapping_check_class header="Class|When" -->
 | Class | When |
 |---|---|
-| `correct-mapping` | The best term is the current term, or the current term is as specific as the row's evidence justifies |
 | `under-specific` | The best term sits under the current term (`subsumed_by` includes it) |
 | `mis-mapping` | The best term is on a different branch from the current term; or the current term is obsolete; or it is more specific in the wrong direction (e.g. a lymph-node *medulla ceiling* term for a medullary sinus label) |
 | `new-term-needed` | No existing term fits better than the current one, and the semantic search was run |
+| `correct-mapping` | The best term is the current term, or the current term is as specific as the row's evidence justifies |
 | `unresolved` | Two passes found nothing new and two candidates can't be separated; name them |
+<!-- END GENERATED -->
 
 Tell a mis-mapping from a granularity gap explicitly. A mature peripheral
 T cell mapped to `thymocyte` is a mis-mapping. A gut fibroblast mapped to

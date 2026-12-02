@@ -15,6 +15,7 @@ from cap_tracking import (
     evidence,
     findings,
     findings_store,
+    generate,
     gh_sync,
     import_findings,
     ntr_preview,
@@ -23,6 +24,7 @@ from cap_tracking import (
     triage,
     xlsx_store,
 )
+from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 from cap_tracking.status import StatusReport, build_status_report, format_report
 
@@ -551,11 +553,18 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("status", help="Audit report: every row in exactly one bucket.")
     p.add_argument(
         "--route",
-        choices=["all", "cap_comment", "skip", "github_issue", "blocked", "both"],
+        choices=["all", *vocab.ACTION_ROUTE],
         default="all",
     )
     p.add_argument("--outstanding-only", action="store_true")
     p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser(
+        "generate",
+        help="Rebuild everything derived from the LinkML schemas (models, JSON Schema, vocab, skill tables).",
+    )
+    p.add_argument("--check", action="store_true", help="Write nothing; fail if anything generated is out of date.")
+    p.set_defaults(func=lambda args: generate.run(check=args.check))
 
     return parser
 

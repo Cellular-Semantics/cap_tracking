@@ -9,11 +9,14 @@ import yaml
 
 from cap_tracking import decisions as dec_mod
 from cap_tracking import findings, findings_store
+from cap_tracking.generated import vocab
+from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 
 REPO = Path(__file__).resolve().parent.parent
 LAST_SYNC_DATE = "2026-11-27"
-ACTIONABLE_FB = {"refine", "split", "merge", "disagree"}
-COMPARABLE = {"correct-mapping", "under-specific", "mis-mapping", "new-term-needed", "unresolved"}
+# From the schemas (generated/vocab.py), never retyped here.
+ACTIONABLE_FB = set(vocab.ACTIONABLE_FEEDBACK)
+COMPARABLE = set(vocab.MAPPING_CHECK_CLASS)
 
 # Feedback from someone we can't identify as one of these needs a team
 # curator's own review before it's trusted -- it never silently lets a
@@ -178,9 +181,9 @@ def build():
                 reason = "Route is skip -- no action needed."
             else:
                 parts = []
-                if route in ("cap_comment", "both") and cap_part_done:
+                if route in CAP_ROUTES and cap_part_done:
                     parts.append("Feedback sent on CAP.")
-                if route in ("github_issue", "both") and issue_part_done:
+                if route in GITHUB_ROUTES and issue_part_done:
                     parts.append("CL NTR completed and merged.")
                 reason = " ".join(parts)
             # Any feedback reaching here is necessarily from a team member --
@@ -213,7 +216,7 @@ def build():
         if rid in seen:
             continue
         r = rows[rid]
-        if r["action_route"] in ("github_issue", "both") and r["github_issue_status"] == "filed" and r["github_issue_state"] == "open":
+        if r["action_route"] in GITHUB_ROUTES and r["github_issue_status"] == "filed" and r["github_issue_state"] == "open":
             add(waiting, rid, "Waiting: CL issue open, not yet merged",
                 "Filed. Nothing to do until the CL maintainers act, beyond an occasional check.",
                 f"Issue open: {r['github_ticket']}", "from GitHub")
@@ -235,8 +238,8 @@ def build():
         route = r["action_route"]
         cap_part_done = r["comment_status"] == "done"
         issue_part_done = r["github_issue_status"] == "done"
-        needs_cap = route in ("cap_comment", "both") and not cap_part_done
-        needs_ntr = route in ("github_issue", "both") and r["github_issue_status"] in ("not_started", "drafted")
+        needs_cap = route in CAP_ROUTES and not cap_part_done
+        needs_ntr = route in GITHUB_ROUTES and r["github_issue_status"] in ("not_started", "drafted")
 
         if needs_cap:
             if route == "both" and issue_part_done:
@@ -302,7 +305,7 @@ def build():
         return bool(r["proposed_cl_id"] or r["proposed_cl_term"])
 
     def cap_sub_stage(r):
-        if r["action_route"] not in ("cap_comment", "both"):
+        if r["action_route"] not in CAP_ROUTES:
             return None
         if r["comment_status"] == "done":
             if r["proposed_cl_id"] and r["current_cl_id"] == r["proposed_cl_id"]:
@@ -311,7 +314,7 @@ def build():
         return "investigated" if has_proposal(r) else "found"
 
     def ntr_sub_stage(r):
-        if r["action_route"] not in ("github_issue", "both"):
+        if r["action_route"] not in GITHUB_ROUTES:
             return None
         if r["github_issue_status"] == "done":
             return "fix_landed"
@@ -339,7 +342,7 @@ def build():
         bucket[stage_by_row[rid]] += 1
 
     addressed_count = sum(1 for s in stage_by_row.values() if s in ADDRESSED_STAGES)
-    ntr_merged_count = sum(1 for rid in row_ids if rows[rid]["action_route"] in ("github_issue", "both")
+    ntr_merged_count = sum(1 for rid in row_ids if rows[rid]["action_route"] in GITHUB_ROUTES
                             and rows[rid]["github_issue_status"] == "done")
     atlases_started = sum(1 for atlas, counts_ in progress_by_atlas.items()
                            if sum(counts_[s] for s in STAGE_ORDER if s != "found") > 0)
@@ -360,7 +363,7 @@ def build():
         for c in (rows[r]["class"].split("; ") if rows[r]["class"] else []):
             if c:
                 class_counts[c] += 1
-    ntr_rows = [r for r in row_ids if rows[r]["action_route"] in ("github_issue", "both")]
+    ntr_rows = [r for r in row_ids if rows[r]["action_route"] in GITHUB_ROUTES]
 
     def ntr_stage(r):
         rr = rows[r]

@@ -30,6 +30,10 @@ default_range: string
 imports:
   - linkml:types
 
+subsets:
+  actionable_feedback:
+    description: CAP feedback types that ask for a change, so a curator must review them.
+
 classes:
   Atlas:
     tree_root: true
@@ -244,6 +248,14 @@ enums:
       agree:
       idk:
       refine:
+        description: Proposes field-level changes, e.g. a new ontology term.
+        in_subset: [actionable_feedback]
       split:
+        description: Proposes splitting the label into daughter labels.
+        in_subset: [actionable_feedback]
       merge:
+        description: Proposes merging the label with another.
+        in_subset: [actionable_feedback]
       disagree:
+        description: Disagrees with the label or its mapping.
+        in_subset: [actionable_feedback]

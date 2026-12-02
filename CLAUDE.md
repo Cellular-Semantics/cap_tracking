@@ -66,6 +66,19 @@ that it exists, is not obsolete, and sits where you think it does.
 - Never post to GitHub or edit CAP. Draft; a curator posts or edits by hand and
   records it (`mark-ntr-filed`, `mark-cap-done`).
 
+## Schemas come first
+
+- The LinkML schemas in `src/cap_tracking/schemas/` are the only place a
+  field, an allowed value or a rule is defined.
+- Everything in `src/cap_tracking/generated/`, and every
+  `<!-- BEGIN GENERATED -->` block in a skill or doc, is built from them by
+  `just generate`. Never edit those by hand, and never retype a list of
+  allowed values in code or a skill: import it from
+  `cap_tracking.generated.vocab`, or add a subset to the schema and a
+  generated block to the skill.
+- After changing a schema, run `just generate`. The pre-commit hook
+  (`just install-hooks`, once per clone), the tests and CI all fail on drift.
+
 ## Other work in this repo
 
 The HMBA ASTA query tracker (`data/HMBA_ASTA_query_tracker.xlsx`,

@@ -36,6 +36,7 @@ from datetime import date
 from pathlib import Path
 
 from cap_tracking import decisions, findings, findings_store, gh_sync
+from cap_tracking.schema import CAP_ROUTES
 
 REPO = Path(__file__).resolve().parents[2]
 RESOLVER = REPO / ".claude" / "skills" / "cap-current-dataset" / "scripts" / "resolve_dataset.py"
@@ -262,7 +263,7 @@ def sync_finding(cap: Cap, row_id: str, findings_dir: Path = Path("data/findings
         resolved = [c for c in checked if c.get("cap_term") and not c.get("note")]
         applied = [c for c in resolved if c["cap_term"] == proposed]
         if resolved and len(applied) == len(resolved):
-            if row["action_route"] in ("cap_comment", "both") and row["comment_status"] != "done":
+            if row["action_route"] in CAP_ROUTES and row["comment_status"] != "done":
                 proposals.append({"row_id": row_id, "date": date.today().isoformat(), "who": "agent:cap_sync",
                                   "action": "mark_cap_done",
                                   "reason": f"CAP now maps every linked label to {proposed}"})

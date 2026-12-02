@@ -14,6 +14,13 @@ default_range: string
 imports:
   - linkml:types
 
+subsets:
+  mapping_check_class:
+    description: >-
+      The classes the mapping-check skill (step 2) may give a row. Their
+      descriptions are the skill's own classification table, generated into
+      .claude/skills/mapping-check/SKILL.md by `just generate`.
+
 classes:
   Verdict:
     tree_root: true
@@ -115,16 +122,29 @@ enums:
       status or a decision outcome are in WorkItemStatus instead.
     permissible_values:
       under-specific:
+        description: The best term sits under the current term (`subsumed_by` includes it)
+        in_subset: [mapping_check_class]
       mis-mapping:
+        description: >-
+          The best term is on a different branch from the current term; or the
+          current term is obsolete; or it is more specific in the wrong direction
+          (e.g. a lymph-node *medulla ceiling* term for a medullary sinus label)
+        in_subset: [mapping_check_class]
       annotation-defect:
       needs-disambiguation:
       new-term-needed:
+        description: No existing term fits better than the current one, and the semantic search was run
+        in_subset: [mapping_check_class]
       internal-inconsistency:
       correct-mapping-but-annotation-defect:
   VerdictOutcome:
     description: A step's verdict when it doesn't name a Problem.
     permissible_values:
       correct-mapping:
-        description: Nothing wrong -- the current term is the best one the evidence justifies.
+        description: >-
+          The best term is the current term, or the current term is as specific
+          as the row's evidence justifies
+        in_subset: [mapping_check_class]
       unresolved:
-        description: The step couldn't decide; a person or a later step has to.
+        description: Two passes found nothing new and two candidates can't be separated; name them
+        in_subset: [mapping_check_class]

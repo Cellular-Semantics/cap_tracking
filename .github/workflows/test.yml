@@ -19,6 +19,10 @@ jobs:
       - name: Install
         run: uv sync --locked
 
+      # Models, JSON Schema, vocab.py and skill tables must match the schemas.
+      - name: Check generated files
+        run: uv run python -m cap_tracking generate --check
+
       - name: Tests
         run: uv run pytest -q
 

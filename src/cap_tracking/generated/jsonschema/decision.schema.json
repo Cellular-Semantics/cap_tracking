@@ -1,0 +1,419 @@
+{
+    "$defs": {
+        "ActionRoute": {
+            "description": "Same five values as today's action_route column.",
+            "enum": [
+                "cap_comment",
+                "skip",
+                "github_issue",
+                "blocked",
+                "both"
+            ],
+            "title": "ActionRoute",
+            "type": "string"
+        },
+        "Decision": {
+            "additionalProperties": false,
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "action": {
+                                "const": "set_route"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "route": {}
+                        },
+                        "required": [
+                            "route"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "action": {
+                                "const": "accept_proposal"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "proposed_cl_id": {}
+                        },
+                        "required": [
+                            "proposed_cl_id"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "action": {
+                                "const": "override"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "proposed_cl_id": {}
+                        },
+                        "required": [
+                            "proposed_cl_id"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "action": {
+                                "const": "set_priority"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "priority": {}
+                        },
+                        "required": [
+                            "priority"
+                        ]
+                    }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "action": {
+                                "const": "file_ntr"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "issue_url": {}
+                        },
+                        "required": [
+                            "issue_url"
+                        ]
+                    }
+                }
+            ],
+            "description": "One decision about one finding.",
+            "properties": {
+                "action": {
+                    "$ref": "#/$defs/DecisionAction",
+                    "description": "What kind of decision this is."
+                },
+                "date": {
+                    "description": "The day the decision was made.",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": "string"
+                },
+                "dossier_ref": {
+                    "description": "A path and section into the finding's dossier, when the decision follows from one.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "issue_url": {
+                    "description": "Required when action is file_ntr (a rule on Decision). The GitHub issue URL, once a curator has posted it.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "priority": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/Priority"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Required when action is set_priority (a rule on Decision)."
+                },
+                "proposed_cl_id": {
+                    "description": "Required when action is accept_proposal or override (rules on Decision).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "proposed_cl_term": {
+                    "description": "The CL term name that goes with proposed_cl_id.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "reason": {
+                    "description": "Why. Required on every decision, whatever the action.",
+                    "type": "string"
+                },
+                "route": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ActionRoute"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Required when action is set_route (a rule on Decision)."
+                },
+                "row_id": {
+                    "description": "Which finding this decision is about.",
+                    "type": "string"
+                },
+                "who": {
+                    "description": "A person's name, or agent:<skill> for an agent-proposed decision a person accepted.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "row_id",
+                "date",
+                "who",
+                "action",
+                "reason"
+            ],
+            "title": "Decision",
+            "type": "object"
+        },
+        "DecisionAction": {
+            "description": "The kinds of decision a row can carry.",
+            "enum": [
+                "add_finding",
+                "set_route",
+                "accept_proposal",
+                "reject_proposal",
+                "override",
+                "set_priority",
+                "file_ntr",
+                "mark_cap_done"
+            ],
+            "title": "DecisionAction",
+            "type": "string"
+        },
+        "Priority": {
+            "description": "Low, medium or high.",
+            "enum": [
+                "low",
+                "med",
+                "high"
+            ],
+            "title": "Priority",
+            "type": "string"
+        }
+    },
+    "$id": "https://w3id.org/cellular-semantics/cap-tracking/decision",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "allOf": [
+        {
+            "if": {
+                "properties": {
+                    "action": {
+                        "const": "set_route"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "route": {}
+                },
+                "required": [
+                    "route"
+                ]
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "action": {
+                        "const": "accept_proposal"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "proposed_cl_id": {}
+                },
+                "required": [
+                    "proposed_cl_id"
+                ]
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "action": {
+                        "const": "override"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "proposed_cl_id": {}
+                },
+                "required": [
+                    "proposed_cl_id"
+                ]
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "action": {
+                        "const": "set_priority"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "priority": {}
+                },
+                "required": [
+                    "priority"
+                ]
+            }
+        },
+        {
+            "if": {
+                "properties": {
+                    "action": {
+                        "const": "file_ntr"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "issue_url": {}
+                },
+                "required": [
+                    "issue_url"
+                ]
+            }
+        }
+    ],
+    "description": "One decision about one finding.",
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "action": {
+            "$ref": "#/$defs/DecisionAction",
+            "description": "What kind of decision this is."
+        },
+        "date": {
+            "description": "The day the decision was made.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+        },
+        "dossier_ref": {
+            "description": "A path and section into the finding's dossier, when the decision follows from one.",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "issue_url": {
+            "description": "Required when action is file_ntr (a rule on Decision). The GitHub issue URL, once a curator has posted it.",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "priority": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/Priority"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "Required when action is set_priority (a rule on Decision)."
+        },
+        "proposed_cl_id": {
+            "description": "Required when action is accept_proposal or override (rules on Decision).",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "proposed_cl_term": {
+            "description": "The CL term name that goes with proposed_cl_id.",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "reason": {
+            "description": "Why. Required on every decision, whatever the action.",
+            "type": "string"
+        },
+        "route": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/ActionRoute"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "Required when action is set_route (a rule on Decision)."
+        },
+        "row_id": {
+            "description": "Which finding this decision is about.",
+            "type": "string"
+        },
+        "who": {
+            "description": "A person's name, or agent:<skill> for an agent-proposed decision a person accepted.",
+            "type": "string"
+        }
+    },
+    "required": [
+        "row_id",
+        "date",
+        "who",
+        "action",
+        "reason"
+    ],
+    "title": "decision",
+    "type": "object",
+    "version": null
+}

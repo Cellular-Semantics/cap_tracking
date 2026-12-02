@@ -73,6 +73,19 @@ evidence *ARGS:
 triage-labels *ARGS:
     uv run python -m cap_tracking triage-labels {{ARGS}}
 
+# Schema-derived files: Pydantic models, JSON Schema, vocab.py and the
+# generated tables in skill files. Run after any change to src/cap_tracking/schemas/.
+generate:
+    uv run python -m cap_tracking generate
+
+# Fail if anything generated is out of date (the pre-commit hook and CI run this).
+generate-check:
+    uv run python -m cap_tracking generate --check
+
+# One-off per clone: use the repo's git hooks (.githooks/), e.g. the drift check before each commit.
+install-hooks:
+    git config core.hooksPath .githooks
+
 # Audit
 status:
     uv run python -m cap_tracking status

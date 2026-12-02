@@ -20,16 +20,20 @@ from pathlib import Path
 
 SCHEMA = Path(__file__).parent / "schemas" / "decision.yaml"
 
-# Which slot each action requires beyond the schema's own required list.
-# Checked here, not in the schema: LinkML's conditional-required slots are
-# awkward, and this mirrors how evidence.py hand-checks `date` beyond its regex.
-REQUIRES = {
-    "set_route": ("route",),
-    "accept_proposal": ("proposed_cl_id",),
-    "override": ("proposed_cl_id",),
-    "set_priority": ("priority",),
-    "file_ntr": ("issue_url",),
-}
+
+@cache
+def requires() -> dict[str, tuple[str, ...]]:
+    """Which slots each action requires, read from the rules on Decision in
+    decision.yaml. The validator already enforces them; this is only so the
+    error can say which action made the slot required."""
+    from linkml_runtime.utils.schemaview import SchemaView
+
+    out: dict[str, tuple[str, ...]] = {}
+    for rule in SchemaView(str(SCHEMA)).get_class("Decision").rules:
+        action = rule.preconditions.slot_conditions["action"].equals_string
+        needed = tuple(n for n, c in rule.postconditions.slot_conditions.items() if c.required)
+        out[action] = out.get(action, ()) + needed
+    return out
 
 
 @dataclass
@@ -60,9 +64,16 @@ def _validator():
 
 
 def validate(fields: dict) -> list[str]:
-    """Every schema problem with this decision, plus the per-action slot it needs that the schema can't enforce."""
-    problems = [r.message for r in _validator().validate(fields, "Decision").results]
-    for slot in REQUIRES.get(fields.get("action", ""), ()):
+    """Every schema problem with this decision.
+
+    A slot required by one of the schema's per-action rules gets a message
+    naming the action, in place of the validator's bare "is a required
+    property"; an empty value counts as missing.
+    """
+    needed = requires().get(fields.get("action", ""), ())
+    generic = {f"{slot!r} is a required property in /" for slot in needed}
+    problems = [r.message for r in _validator().validate(fields, "Decision").results if r.message not in generic]
+    for slot in needed:
         if not fields.get(slot):
             problems.append(f"{slot!r} is required when action is {fields.get('action')!r}")
     return problems
