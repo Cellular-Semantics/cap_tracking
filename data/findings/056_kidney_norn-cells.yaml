@@ -11,6 +11,13 @@ cap_links:
   ontology_assessment: https://doi.org/10.1038/s41591-023-02314-7, https://doi.org/10.1016/j.kint.2020.04.040,
   labelset_name: fine_annotation
   n_cells: 77
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0020120
+    fb_comment: Suggest changing ontology mapping to 'norn cell'
 - label_name: Norn_cells
   project_id: '1073'
   dataset_id: '3564'
@@ -21,6 +28,13 @@ cap_links:
   ontology_assessment: https://doi.org/10.1038/s41591-023-02314-7, https://doi.org/10.1016/j.kint.2020.04.040,
   labelset_name: fine_annotation
   n_cells: 226
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0020120
+    fb_comment: Suggest changing ontology mapping to 'Norn cell'
 current_cl_id: CL:0000057
 current_cl_term: fibroblast
 class:
@@ -40,3 +54,4 @@ feedback_filed: 'no'
 github_issue_state: closed
 closing_pr: https://github.com/obophenotype/cell-ontology/pull/3752
 created: '2026-11-27'
+last_synced: '2026-12-02'
