@@ -24,7 +24,7 @@ cap_links:
 current_cl_id: CL:4033031
 current_cl_term: diffuse bipolar 4 cell
 class:
-- new-term-found-here
+- mis-mapping
 dataset_name: snRNA-seq of human retina - bipolar cell subset, snRNA-seq of human
   retina - all cells
 project_name: Single cell atlas of the human retina
@@ -32,7 +32,7 @@ project_version: '4.0'
 publication_date: '2024-12-04'
 source_tags:
 - OLS
-evidence: genuine gap. Split from '046_retina_db4a-db4b', which incorrectly bundled
+evidence: mismapping. Split from '046_retina_db4a-db4b', which incorrectly bundled
   two distinct CAP clusters into one finding; data/findings.tsv's original export
   (F016-F019) always had these as separate entries.
 feedback_filed: 'no'
