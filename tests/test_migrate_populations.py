@@ -267,3 +267,19 @@ def test_cap_facts_replace_the_old_copy_and_differences_are_reported(tmp_path):
     pop = written(tmp_path, "populations")["pop-039"]
     assert pop["labels"][0]["cells"] == 52000
     assert ("pop-039", "cells") in {(m[0], m[1]) for m in report.mismatches}
+
+
+def test_a_label_id_that_now_names_another_label_is_reported_not_applied(tmp_path):
+    cap = FakeCap({("1154", "211298"): {"name": "DB6", "labelset_name": "author_cell_type", "count": 1}})
+    report = migrate_populations.migrate(FINDINGS_DIR, DECISIONS, tmp_path, cap=cap)
+    assert [(m[0], m[3], m[4]) for m in report.name_mismatches] == \
+        [("pop-039", "author_cell_type/DB5", "author_cell_type/DB6")]
+    assert written(tmp_path, "populations")["pop-039"]["labels"][0]["cells"] == 52358
+
+
+def test_ontology_assessment_comes_from_cap_and_name_only_labels_are_listed(tmp_path):
+    cap = FakeCap({("1154", "211298"): {"name": "DB5", "ontology_assessment": "Exact match"}})
+    report = migrate_populations.migrate(FINDINGS_DIR, DECISIONS, tmp_path, cap=cap)
+    assert written(tmp_path, "populations")["pop-039"]["labels"][0]["ontology_assessment"] == "Exact match"
+    assert ("pop-080", "stromal cell of endometrial functionalis") in report.not_looked_up
+    assert "Not yet looked up on CAP" in report.render()

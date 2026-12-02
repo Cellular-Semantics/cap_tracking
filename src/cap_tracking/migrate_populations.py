@@ -125,6 +125,7 @@ CAP_FIELDS = {
     "count": "cells",
     "rationale": "author_rationale",
     "synonyms": "author_synonyms",
+    "ontology_assessment": "ontology_assessment",
 }
 
 
@@ -136,6 +137,10 @@ class Report:
     mismatches: list[tuple] = field(default_factory=list)
     # (population_id, dataset_id, label_id, why CAP wasn't read)
     not_read: list[tuple] = field(default_factory=list)
+    # (population_id, dataset_id, label_id, what we call it, what CAP calls it)
+    name_mismatches: list[tuple] = field(default_factory=list)
+    # (population_id, label_name): no CAP ids, so nothing could be read
+    not_looked_up: list[tuple] = field(default_factory=list)
     written: dict[str, int] = field(default_factory=dict)
     found_by_from_tags: list[str] = field(default_factory=list)
 
@@ -146,6 +151,15 @@ class Report:
         out += [f"- `{rid}`: " + "; ".join(why) for rid, why in sorted(self.held_back.items())]
         out += ["", f"## Decisions whose finding no longer exists ({len(self.orphan_decisions)})", ""]
         out += [f"- `{rid}`" for rid in self.orphan_decisions]
+        out += ["", f"## Label id points at a different label on CAP ({len(self.name_mismatches)})", "",
+                "The old file's label id and label name disagree with CAP. CAP's facts were NOT applied to these;",
+                "a person checks which label the row really means.", ""]
+        out += [f"- `{p}` dataset {d}, label {lab}: we call it {ours!r}, CAP calls it {theirs!r}"
+                for p, d, lab, ours, theirs in self.name_mismatches]
+        out += ["", f"## Not yet looked up on CAP ({len(self.not_looked_up)})", "",
+                "Known by name only, so every fact on these still comes from the old spreadsheet.",
+                "Looking them up is the accept step's job.", ""]
+        out += [f"- `{p}` {name!r}" for p, name in self.not_looked_up]
         out += ["", f"## CAP differs from the old copy ({len(self.mismatches)})", "",
                 "CAP's value was written. Check any that look wrong.", ""]
         out += [f"- `{p}` {slot} (dataset {d}, label {lab}): {old!r} -> {new!r}"
@@ -211,11 +225,19 @@ def to_label(f: dict, link: dict) -> dict:
 def apply_cap(pop_id: str, label: dict, cap, report: Report) -> None:
     """Replace the old copy with CAP's facts for this label, noting every change."""
     if not (label.get("dataset_id") and label.get("label_id")):
+        report.not_looked_up.append((pop_id, label["label_name"]))
         return
     facts = cap.label(label["dataset_id"], label["label_id"])
     if facts is None:
         why = getattr(cap, "why_not", lambda d, lab: "CAP had nothing for this label")(label["dataset_id"], label["label_id"])
         report.not_read.append((pop_id, label["dataset_id"], label["label_id"], why))
+        return
+    # The id must still mean the label we think it does, or CAP's facts are about something else.
+    ours = (label.get("labelset_name"), label["label_name"])
+    theirs = (facts.get("labelset_name"), facts.get("name"))
+    if (theirs[1] and theirs[1] != ours[1]) or (theirs[0] and ours[0] and theirs[0] != ours[0]):
+        fmt = lambda ls, nm: f"{ls}/{nm}" if ls else nm
+        report.name_mismatches.append((pop_id, label["dataset_id"], label["label_id"], fmt(*ours), fmt(*theirs)))
         return
     for cap_key, slot in CAP_FIELDS.items():
         if cap_key not in facts or facts[cap_key] in (None, "", []):
@@ -331,9 +353,9 @@ class LiveCap:
                 if r.get("status") == "superseded" else ""
             self._why[(dataset_id, label_id)] = f"dataset is {r.get('status')}{extra}: {r.get('note', '')}".rstrip(": ")
             return None
-        for lab in self._cap.snapshot(dataset_id)["labels"].values():
+        for (labelset, _), lab in self._cap.snapshot(dataset_id)["labels"].items():
             if str(lab.get("id")) == str(label_id):
-                return lab
+                return {**lab, "labelset_name": labelset}
         self._why[(dataset_id, label_id)] = "label id not in the current dataset"
         return None
 
