@@ -82,10 +82,37 @@ and the dashboard shows what's next.
 
 ## Safety checks you don't need to run
 
-Checks run automatically on every edit Claude makes, every commit and every
-pull request. They stop a made-up or mistyped CL term, a broken record, or
-a change to a past decision. If one blocks you, it says what to fix. See
-"Hooks and checks" in the README.
+Claude can sound sure about something that isn't true, for example a CL
+term id written from memory. Two **anti-hallucination hooks** check every
+fact that can be looked up before it reaches the tracker. You don't run
+them; they run by themselves.
+
+1. **The edit hook** runs every time Claude writes or changes a file. If
+   the file holds something false, Claude is stopped straight away and
+   told what to fix.
+2. **The commit hook** runs every time anyone, person or Claude, saves
+   work to git. It catches the same problems in files edited by hand.
+   (Turn it on once per copy of the repo with `just install-hooks`.)
+
+Both check the same things:
+- **Every CL term id** (`CL:nnnnnnn`) is looked up in OLS4, which has the
+  newest Cell Ontology. A made-up or mistyped id is stopped.
+- **A term we propose** must not be obsolete, and its name must be the
+  real one: "CL:0000057 smooth muscle cell" is stopped, because that id is
+  "fibroblast".
+- **A term copied from CAP** that CL has since renamed or made obsolete is
+  only a warning, not a block: CAP being out of date can be the very
+  problem we're recording.
+- **A dossier** that points to its raw data must point to a file that exists.
+- **Every record** must be well formed, and **past decisions** can't be
+  changed or deleted.
+
+The same checks run again on every pull request, and every Monday a scan
+re-checks every CL term against the newest release. If OLS4 is down, the
+checks warn rather than block, so work isn't held up.
+
+What they can't do: they check facts, not judgement. Whether a term really
+fits a label is still for the mapping check and for you.
 
 ## If something looks wrong
 
