@@ -12,9 +12,10 @@ and the dashboard shows what's next.
 
 ## What's in the tracker
 
-- A **work item** is one piece of work on one CAP label: either a **CAP
-  edit** (fix the mapping on CAP by hand) or a **new term** (request one
-  from the Cell Ontology).
+- A **work item** is one piece of work on one CAP label: a **CAP edit**
+  (fix the mapping on CAP by hand), a **new term** (request one from the
+  Cell Ontology), or a **CL change** (ask CL to fix existing terms, such as
+  where they sit in the hierarchy).
 - A **population** holds what CAP says about the label: its current term,
   markers, cell counts and community feedback.
 - A **decision** records who did or decided what, when and why. Decisions
@@ -52,6 +53,7 @@ and the dashboard shows what's next.
 9. **Record it.**
    - `just mark-cap-done 118 "Your name"`
    - `just mark-ntr-filed 125 <issue link> "Your name"`
+   - A CL change: `just add-cl-change 055_kidney_vsmc-ren <issue link> --who "Your name" --reason "..."`
 
 ## What happens by itself
 

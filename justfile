@@ -20,6 +20,11 @@ preview-ntr NTR_FILE:
 mark-ntr-filed ROW_ID ISSUE_URL WHO PR_URL="":
     uv run python -m cap_tracking mark-ntr-filed {{ROW_ID}} {{ISSUE_URL}} {{PR_URL}} --who "{{WHO}}"
 
+# A CL issue (filed by hand) that changes existing terms a population needed:
+#   just add-cl-change 055_kidney_vsmc-ren <issue link> [<PR link>] --who Courtney --reason "..."
+add-cl-change *ARGS:
+    uv run python -m cap_tracking add-cl-change {{ARGS}}
+
 # CAP manual-edit pipeline (cap_comment / both rows)
 gen-cap-note ROW_ID:
     uv run python -m cap_tracking gen-cap-note {{ROW_ID}}

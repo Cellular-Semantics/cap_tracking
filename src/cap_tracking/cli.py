@@ -9,6 +9,8 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+import yaml
+
 from cap_tracking import (
     accept,
     cap_note,
@@ -100,6 +102,60 @@ def cmd_mark_ntr_filed(args: argparse.Namespace) -> int:
         if problems:
             print(f"WARNING: work item not updated: {problems}", file=sys.stderr)
     print(f"Decision recorded: {args.row_id} file_ntr by {who}")
+    return 0
+
+
+def cmd_add_cl_change(args: argparse.Namespace) -> int:
+    """A cl_change work item for a CL issue already filed by hand: a change to
+    existing CL terms that a work item's population needed. The new item sits
+    on the same population, takes the id <work item>-cl-change, and the
+    filing is recorded as a file_ntr decision."""
+    issue_url, pr_url = args.issue_url.strip(), (args.pr_url or "").strip()
+    if not ntr_preview.ISSUE_URL_RE.match(issue_url):
+        print(f"ERROR: {issue_url!r} is not a CL issue URL "
+              "(https://github.com/obophenotype/cell-ontology/issues/N).", file=sys.stderr)
+        return 1
+    if pr_url and not ntr_preview.PR_URL_RE.match(pr_url):
+        print(f"ERROR: {pr_url!r} is not a CL PR URL "
+              "(https://github.com/obophenotype/cell-ontology/pull/N).", file=sys.stderr)
+        return 1
+    who = _who(args)
+    reason = (args.reason or "").strip()
+    if who is None:
+        return 1
+    if not reason:
+        print("ERROR: --reason is required: say what the CL issue changes and why this population needed it.",
+              file=sys.stderr)
+        return 1
+    if args.work_item_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.work_item_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    new_id = f"{args.work_item_id}-cl-change"
+    if new_id in findings_store.work_item_ids():
+        print(f"ERROR: {new_id} already exists.", file=sys.stderr)
+        return 1
+    base = yaml.safe_load(records.path_for("work_item", args.work_item_id).read_text())
+    today = date.today().isoformat()
+    item = {
+        "work_item_id": new_id, "population_id": base["population_id"], "kind": "cl_change",
+        "found_by": "by_hand", "found_note": reason, "source_tags": [], "created": today,
+        "new_term_request": {"issue_url": issue_url, **({"closing_pr": pr_url} if pr_url else {})},
+    }
+    try:
+        records.write("work_item", item)
+    except (ValueError, FileExistsError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    problems = findings_store.append_decision({
+        "row_id": new_id, "date": today, "who": who, "action": "file_ntr", "issue_url": issue_url,
+        "reason": reason + (f" PR {pr_url}." if pr_url else ""),
+    })
+    if problems:
+        print(f"ERROR: work item written but decision not recorded: {problems}", file=sys.stderr)
+        return 1
+    print(f"Work item added: {new_id} (cl_change, population {base['population_id']})")
+    print(f"Decision recorded: {new_id} file_ntr by {who}")
+    print(f"Next: just sync-tickets {new_id}")
     return 0
 
 
@@ -387,6 +443,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Your name (required): recorded with the file_ntr decision in data/decisions.jsonl.",
     )
     p.set_defaults(func=cmd_mark_ntr_filed)
+
+    p = sub.add_parser(
+        "add-cl-change",
+        help="Record a CL issue (filed by hand) that changes existing CL terms, as a cl_change work item "
+             "on the same population as WORK_ITEM_ID.",
+    )
+    p.add_argument("work_item_id", help="the work item whose population needed the change")
+    p.add_argument("issue_url")
+    p.add_argument("pr_url", nargs="?", default="", help="the CL PR that closed it, if any")
+    p.add_argument("--who", default=None, help="your name (required)")
+    p.add_argument("--reason", default=None, help="what the issue changes and why (required)")
+    p.set_defaults(func=cmd_add_cl_change)
 
     p = sub.add_parser("gen-cap-note", help="Draft a CAP edit note for a cap_comment/both row.")
     p.add_argument("row_id")

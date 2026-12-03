@@ -35,7 +35,7 @@ _MAPPING_ACTIONS = ("accept_proposal", "override", "reject_proposal")
 
 # What a work item's kind means for the route column, when no set_route
 # decision says otherwise.
-KIND_ROUTE = {"mapping_fix": "cap_comment", "new_term": "github_issue"}
+KIND_ROUTE = {"mapping_fix": "cap_comment", "new_term": "github_issue", "cl_change": "github_issue"}
 
 
 def _latest(decs: list[decisions.Decision], action: str, key: str) -> str:

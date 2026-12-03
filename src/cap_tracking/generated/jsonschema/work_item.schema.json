@@ -230,7 +230,7 @@
         },
         "NewTermRequestOutput": {
             "additionalProperties": false,
-            "description": "The new_term kind's output (section 8, E1-E3): the filed CL issue and its lifecycle, through to the release that first carries the term (E3 -- not recorded today; distinct from the issue merely closing).",
+            "description": "The new_term and cl_change kinds' output (section 8, E1-E3): the filed CL issue and its lifecycle, through to the release that first carries the term (E3 -- not recorded today; distinct from the issue merely closing).",
             "properties": {
                 "cl_release": {
                     "description": "The first CL release this term appears in (E3), from OLS4.",
@@ -706,7 +706,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "The CL new-term request, for a new_term work item."
+                    "description": "The CL issue, for a new_term work item (a new-term request) or a cl_change work item (a change to existing terms)."
                 },
                 "population_id": {
                     "description": "Which population this work item is about.",
@@ -796,10 +796,11 @@
             "type": "string"
         },
         "WorkKind": {
-            "description": "The four kinds of work docs/tracking_spec.md section 2 names. marker_review has no output schema yet -- see this file's own description for why.",
+            "description": "The four kinds of work docs/tracking_spec.md section 2 names, plus cl_change. marker_review has no output schema yet -- see this file's own description for why.",
             "enum": [
                 "mapping_fix",
                 "new_term",
+                "cl_change",
                 "marker_review",
                 "reference_link"
             ],
@@ -897,7 +898,7 @@
                     "type": "null"
                 }
             ],
-            "description": "The CL new-term request, for a new_term work item."
+            "description": "The CL issue, for a new_term work item (a new-term request) or a cl_change work item (a change to existing terms)."
         },
         "population_id": {
             "description": "Which population this work item is about.",

@@ -203,10 +203,14 @@ class VerdictOutcome(str, Enum):
 
 class WorkKind(str, Enum):
     """
-    The four kinds of work docs/tracking_spec.md section 2 names. marker_review has no output schema yet -- see this file's own description for why.
+    The four kinds of work docs/tracking_spec.md section 2 names, plus cl_change. marker_review has no output schema yet -- see this file's own description for why.
     """
     mapping_fix = "mapping_fix"
     new_term = "new_term"
+    cl_change = "cl_change"
+    """
+    A change to existing CL terms (a definition, a label, or where terms sit in the hierarchy), requested as a CL issue. Its output is new_term_request, like a new term's, without new_cl_id.
+    """
     marker_review = "marker_review"
     reference_link = "reference_link"
 
@@ -456,7 +460,7 @@ class WorkItem(ConfiguredBaseModel):
     created: str = Field(default=..., description="""The day this work item was first recorded.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     last_synced: Optional[str] = Field(default=None, description="""The day this work item's cached facts were last refreshed from CAP, GitHub or OLS4.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Population', 'WorkItem']} })
     cap_feedback: Optional[CapFeedbackOutput] = Field(default=None, description="""The feedback filed on CAP, for a mapping_fix work item.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
-    new_term_request: Optional[NewTermRequestOutput] = Field(default=None, description="""The CL new-term request, for a new_term work item.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
+    new_term_request: Optional[NewTermRequestOutput] = Field(default=None, description="""The CL issue, for a new_term work item (a new-term request) or a cl_change work item (a change to existing terms).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     reference_link: Optional[ReferenceLinkOutput] = Field(default=None, description="""The proposed CL-to-CAP link, for a reference_link work item.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
 
     @field_validator('work_item_id')
@@ -540,7 +544,7 @@ class CapFeedbackOutput(ConfiguredBaseModel):
 
 class NewTermRequestOutput(ConfiguredBaseModel):
     """
-    The new_term kind's output (section 8, E1-E3): the filed CL issue and its lifecycle, through to the release that first carries the term (E3 -- not recorded today; distinct from the issue merely closing).
+    The new_term and cl_change kinds' output (section 8, E1-E3): the filed CL issue and its lifecycle, through to the release that first carries the term (E3 -- not recorded today; distinct from the issue merely closing).
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/cellular-semantics/cap-tracking/work-item'})
 

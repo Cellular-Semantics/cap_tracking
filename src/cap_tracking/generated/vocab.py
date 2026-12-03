@@ -79,6 +79,7 @@ FEEDBACK_TYPE = (
 WORK_KIND = (
     'mapping_fix',
     'new_term',
+    'cl_change',
     'marker_review',
     'reference_link',
 )

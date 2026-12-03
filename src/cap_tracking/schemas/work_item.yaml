@@ -66,7 +66,7 @@ classes:
       - outcome
   NewTermRequestOutput:
     description: >-
-      The new_term kind's output (section 8, E1-E3): the filed CL issue
+      The new_term and cl_change kinds' output (section 8, E1-E3): the filed CL issue
       and its lifecycle, through to the release that first carries the
       term (E3 -- not recorded today; distinct from the issue merely
       closing).
@@ -166,7 +166,9 @@ slots:
     range: CapFeedbackOutput
     inlined: true
   new_term_request:
-    description: The CL new-term request, for a new_term work item.
+    description: >-
+      The CL issue, for a new_term work item (a new-term request) or a
+      cl_change work item (a change to existing terms).
     range: NewTermRequestOutput
     inlined: true
   reference_link:
@@ -220,12 +222,17 @@ slots:
 enums:
   WorkKind:
     description: >-
-      The four kinds of work docs/tracking_spec.md section 2 names.
-      marker_review has no output schema yet -- see this file's own
-      description for why.
+      The four kinds of work docs/tracking_spec.md section 2 names, plus
+      cl_change. marker_review has no output schema yet -- see this file's
+      own description for why.
     permissible_values:
       mapping_fix:
       new_term:
+      cl_change:
+        description: >-
+          A change to existing CL terms (a definition, a label, or where
+          terms sit in the hierarchy), requested as a CL issue. Its output
+          is new_term_request, like a new term's, without new_cl_id.
       marker_review:
       reference_link:
   FoundBy:

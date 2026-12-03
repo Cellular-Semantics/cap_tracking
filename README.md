@@ -103,7 +103,9 @@ Each **work item** is one piece of work on one population of CAP labels:
 - a **mapping fix**: a manual edit on the CAP website (no API exists for
   this, so a curator does it by hand), or
 - a **new term**: a New Term Request (NTR) issue filed against
-  [obophenotype/cell-ontology](https://github.com/obophenotype/cell-ontology).
+  [obophenotype/cell-ontology](https://github.com/obophenotype/cell-ontology), or
+- a **CL change**: an issue asking CL to change existing terms (a
+  definition, a name, or where terms sit in the hierarchy).
 
 One population can have several work items (e.g. a CAP edit now and a new
 term later). The records:
@@ -144,8 +146,8 @@ the `uv run` form directly.
   drafts and dossiers named after it never go stale. A work item that
   carries on an old tracker row under a new id lists it in `continues`;
   that row's decisions and dossier still apply.
-- **Route**: `cap_comment` for a mapping fix, `github_issue` for a new term,
-  unless a decision sets `blocked` or `skip`.
+- **Route**: `cap_comment` for a mapping fix, `github_issue` for a new term
+  or a CL change, unless a decision sets `blocked` or `skip`.
 - **Status** (CAP edit or NTR) is worked out, never typed: drafted once a
   draft exists, done or filed once a decision records it, merged once
   GitHub says the issue is closed.
@@ -162,6 +164,13 @@ just preview-ntr PATH      # prints paste-ready title/body, no network call
 #   (label: "new term request") →
 just mark-ntr-filed ROW_ID ISSUE_URL WHO [PR_URL]
                            # records a file_ntr decision; issue + PR on the work item
+```
+
+A CL change issue, filed by hand, is recorded the same way but as its own
+work item, on the population that needed it:
+
+```sh
+just add-cl-change WORK_ITEM_ID ISSUE_URL [PR_URL] --who NAME --reason "..."
 ```
 
 This repo never posts to GitHub; there is no command that creates issues or
