@@ -1,0 +1,8 @@
+population_id: pop-082
+atlas_id: reproductive-system
+labels:
+- label_name: rete ovarii epithelial cell
+  current_cl_id: CL:1100001
+  current_cl_term: secretory epithelial cell
+  author_rationale: No CL term contains rete ovarii. A distinct Wolffian-derived epithelial structure
+    of the fetal ovary.

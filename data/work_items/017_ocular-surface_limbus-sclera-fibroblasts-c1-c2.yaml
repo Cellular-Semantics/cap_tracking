@@ -1,0 +1,11 @@
+work_item_id: 017_ocular-surface_limbus-sclera-fibroblasts-c1-c2
+population_id: pop-017
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+- needs-disambiguation
+evidence: label pools limbus and sclera compartments
+source_tags:
+- CAS
+created: '2026-11-27'

@@ -1,0 +1,32 @@
+population_id: pop-055-vsmc-ren
+atlas_id: kidney
+labels:
+- project_id: '1073'
+  dataset_id: '3565'
+  labelset_name: coarse_annotation
+  label_id: '982137'
+  label_name: VSMC_REN
+  current_cl_id: CL:0000359
+  current_cl_term: vascular associated smooth muscle cell
+  cells: 184
+  evidence_markers:
+  - REN
+  canonical_markers:
+  - ACTA2
+  - MYH11
+  - TAGLN
+  - CNN1
+  - PDGFRB
+  author_rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell categories.
+  author_synonyms: granular cell
+  ontology_assessment: 'Parent term - CL:0000359, Synonym term: CL:1001066, DOIs: https://doi.org/10.1152/ajpregu.00428.2014,
+    https://doi.org/10.1016/j.kint.2017.04.014, https://doi.org/10.1016/S1534-5807(04)00134-0'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-19'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000648
+    fb_comment: Suggestion for ontology mapping. There is also "renin secreting kidney vascular associated
+      smooth muscle cell" (CL:0019004) which may be more appropriate?
+last_synced: '2026-12-02'

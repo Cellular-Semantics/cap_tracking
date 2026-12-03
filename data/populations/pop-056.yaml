@@ -1,0 +1,36 @@
+population_id: pop-056
+atlas_id: kidney
+labels:
+- project_id: '1073'
+  dataset_id: '3565'
+  labelset_name: fine_annotation
+  label_id: '982329'
+  label_name: Norn_cells
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  cells: 77
+  canonical_markers:
+  - NOX4
+  - CXCL14
+  - TCF21
+  - MFAP5
+  author_rationale: Annotation with CXCL14, TCF21, MFAP5
+  ontology_assessment: 'Parent term - CL:0000057, Synonym term - CL:4052030, DOIs: https://doi.org/10.1038/s41591-023-02314-7,
+    https://doi.org/10.1016/j.kint.2020.04.040,'
+- project_id: '1073'
+  dataset_id: '3564'
+  labelset_name: fine_annotation
+  label_id: '976815'
+  label_name: Norn_cells
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  cells: 226
+  canonical_markers:
+  - CXCL14
+  - TCF21
+  - PI16
+  - MFAP5
+  author_rationale: Annotation with CXCL14, TCF21, PI16, MFAP5
+  ontology_assessment: 'Parent term - CL:0000057, Synonym term - CL:4052030, DOIs: https://doi.org/10.1038/s41591-023-02314-7,
+    https://doi.org/10.1016/j.kint.2020.04.040,'
+last_synced: '2026-12-02'

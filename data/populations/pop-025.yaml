@@ -1,0 +1,27 @@
+population_id: pop-025
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985655'
+  label_name: Unknown Epithelium
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - KRT12
+  - DENND2C
+  - KRT5
+  - CLDN1
+  - EZR
+  - CLDN4
+  - TACSTD2
+  - MT-CO1
+  - PERP
+  - DSP
+  cells: 29133
+  author_rationale: 22.8% conjunctival epithelium+17.1% corneal epithelium+23.5% limbal stem/progenitor
+    cells from Lako fetal dataset; majorclass annotated by KRT5; not sure whether we should keep this
+    cluster since it has relatively-lower nCount_RNA and nFeature_RNA
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-02'

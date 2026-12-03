@@ -1,0 +1,19 @@
+work_item_id: 078_human-reproductive-system-cell-atlas_glandular-epithelial-cell-of-endometrial
+population_id: pop-078
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (8): L4:Epi_EndoGlandFun_Prof; L4:Epi_EndoGlandFun_Prof_Cyc; L4:Epi_EndoGlandFun_emSec;
+  L4:Epi_EndoGlandFun_lProf; L4:Epi_EndoGlandFun_lSec; L4:Epi_EndoGlandFun_mSec; L4:Epi_EndoGlandFun_Menstr;
+  L3:Endometrial functionalis glandular epithelia | Current mappings: - ; CL:0009084 glandular epithelial
+  cell of endometrium (broad match; ungraded) | Location evidence: Epi_EndoGlandFun_Prof [Organ_part=Endometrium:0.97
+  Whole_Uterus:0.03] || Epi_EndoGlandFun_Prof_Cyc [Organ_part=Endometrium:0.99 Whole_Uterus:0.01] || Epi_EndoGlandFun_emSec
+  [Organ_part=Endometrium:1.00 Whole_Uterus:0.00] || Epi_EndoGlandFun_lProf [Tissue_ROI=Superficial_Endometrium:0.71
+  Endometrium:0.29] || Epi_EndoGlandFun_lSec [Organ_part=Endometrium:1.00 Whole_Uterus:0.00] || Epi_EndoGlandFun_mSec
+  [Organ_part=Endometrium:0.97 Whole_Uterus:0.03] || Epi_EndoGlandFun_Menstr [Organ_part=Mentrual fluid:0.97
+  Endometrium:0.03] || Endometrial functionalis glandular epithelia [Organ_part=Endometrium:0.94 Mentrual
+  fluid:0.04]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

@@ -1,0 +1,70 @@
+population_id: pop-041
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1153'
+  labelset_name: author_cell_type
+  label_id: '210053'
+  label_name: MG_ON
+  current_cl_id: CL:4023188
+  current_cl_term: midget ganglion cell of retina
+  cells: 151685
+  evidence_markers:
+  - ACSL1
+  - CRNDE
+  - EBF2
+  - ENTPD3
+  - EOMES
+  - KANK4
+  - LINC01697
+  - LRRC52-AS1
+  - SLIT3
+  - SPATC1
+  - ZNF536
+  canonical_markers:
+  - TPBG
+  author_rationale: 88.0%MG-ON of the Sanes dataset; 99.8%MG_ON of the Shekhar dataset; 57.6%MG_ON+38.5%Unassigned
+    of the macaque dataset; 75.6%21_Tbr1_S2+20.4%Unassigned of the mouse dataset; Known markers are curated
+    from human, macaque, and mouse markers.
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033046
+    fb_comment: Suggest updating the closest ontology term to "ON midget ganglion cell" (http://purl.obolibrary.org/obo/CL_4033046)
+      instead of "midget ganglion cell of retina"
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713550'
+  label_name: MG_ON
+  current_cl_id: CL:4023188
+  current_cl_term: midget ganglion cell of retina
+  cells: 151685
+  evidence_markers:
+  - ACSL1
+  - CRNDE
+  - EBF2
+  - ENTPD3
+  - EOMES
+  - KANK4
+  - LINC01697
+  - LRRC52-AS1
+  - SLIT3
+  - SPATC1
+  - ZNF536
+  canonical_markers:
+  - TPBG
+  author_rationale: 88.0%MG-ON of the Sanes dataset; 99.8%MG_ON of the Shekhar dataset; 57.6%MG_ON+38.5%Unassigned
+    of the macaque dataset; 75.6%21_Tbr1_S2+20.4%Unassigned of the mouse dataset; Known markers are curated
+    from human, macaque, and mouse markers.
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033046
+    fb_comment: Suggest updating closest ontology term to "ON midget ganglion cell" (http://purl.obolibrary.org/obo/CL_4033046)
+      instead of "midget ganglion cell of retina".
+last_synced: '2026-12-02'

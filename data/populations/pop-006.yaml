@@ -1,0 +1,36 @@
+population_id: pop-006
+atlas_id: trabecular-meshwork
+labels:
+- project_id: '1078'
+  dataset_id: '3582'
+  labelset_name: author_cell_type
+  label_id: '986400'
+  label_name: Uveal_Melanocyte
+  current_cl_id: CL:0000148
+  current_cl_term: melanocyte
+  cells: 21599
+  evidence_markers:
+  - MET
+  - ERBB4
+  - NRG3
+  canonical_markers:
+  - MET
+  author_rationale: This Uveal_Melanocyte sub-class is annotated by the marker MET.
+  author_synonyms: melanophore
+- project_id: '1078'
+  dataset_id: '3583'
+  labelset_name: author_cell_type
+  label_id: '986991'
+  label_name: Uveal_Melanocyte
+  current_cl_id: CL:0000148
+  current_cl_term: melanocyte
+  cells: 69821
+  evidence_markers:
+  - MET
+  - ERBB4
+  - NRG3
+  canonical_markers:
+  - MET
+  author_rationale: This Uveal_Melanocyte sub-class is annotated by the marker MET.
+  author_synonyms: melanophore
+last_synced: '2026-12-02'

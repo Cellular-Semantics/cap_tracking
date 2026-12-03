@@ -1,0 +1,11 @@
+work_item_id: 044_retina_iprgc
+population_id: pop-044
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+evidence: canonicalMarkerGenes is OPN4 (melanopsin gene, which defines CL's term)
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'

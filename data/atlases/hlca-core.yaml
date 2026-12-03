@@ -1,0 +1,8 @@
+atlas_id: hlca-core
+atlas_name: The integrated Human Lung Cell Atlas
+cap_versions:
+- project_id: '684'
+  dataset_ids:
+  - '1780'
+  project_version: '1.0'
+  publication_date: '2025-07-25'

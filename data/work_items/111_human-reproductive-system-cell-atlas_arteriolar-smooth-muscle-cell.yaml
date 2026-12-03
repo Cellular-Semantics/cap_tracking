@@ -1,0 +1,12 @@
+work_item_id: 111_human-reproductive-system-cell-atlas_arteriolar-smooth-muscle-cell
+population_id: pop-111
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (1): L4:Mesen_vSMCs_medArt | Current mappings: CL:0000359 vascular associated
+  smooth muscle cell (broad match) | Location evidence: Mesen_vSMCs_medArt [Organ_part=Ovarian Cortex:0.37
+  Cortex:0.18]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

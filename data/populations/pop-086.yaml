@@ -1,0 +1,10 @@
+population_id: pop-086
+atlas_id: reproductive-system
+labels:
+- label_name: mesonephric duct stromal fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PLAC1
+  - HTR2B
+  author_rationale: No CL term for mesonephric duct mesenchyme. PLAC1/HTR2B.

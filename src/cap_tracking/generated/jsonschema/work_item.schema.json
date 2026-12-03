@@ -633,6 +633,17 @@
                     ],
                     "description": "The feedback filed on CAP, for a mapping_fix work item."
                 },
+                "continues": {
+                    "description": "Old tracker row ids this work item carries on, when it has a different id (a row split into one work item per CAP label, or a route-both row's new-term half). Their decisions in decisions.jsonl and their evidence dossier apply to this work item too.",
+                    "items": {
+                        "pattern": "^\\d{3}_[a-z0-9-]+_[a-z0-9-]+$",
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "created": {
                     "description": "The day this work item was first recorded.",
                     "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
@@ -812,6 +823,17 @@
                 }
             ],
             "description": "The feedback filed on CAP, for a mapping_fix work item."
+        },
+        "continues": {
+            "description": "Old tracker row ids this work item carries on, when it has a different id (a row split into one work item per CAP label, or a route-both row's new-term half). Their decisions in decisions.jsonl and their evidence dossier apply to this work item too.",
+            "items": {
+                "pattern": "^\\d{3}_[a-z0-9-]+_[a-z0-9-]+$",
+                "type": "string"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
         },
         "created": {
             "description": "The day this work item was first recorded.",

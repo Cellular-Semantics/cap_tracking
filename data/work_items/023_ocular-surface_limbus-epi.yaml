@@ -1,0 +1,12 @@
+work_item_id: 023_ocular-surface_limbus-epi
+population_id: pop-023-limbus-epi
+kind: mapping_fix
+found_by: triage
+continues:
+- 023_ocular-surface_limbus-epi-limbus-epi-c1-c2
+problem:
+- under-specific
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

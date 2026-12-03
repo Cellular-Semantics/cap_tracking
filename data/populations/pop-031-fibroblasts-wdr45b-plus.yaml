@@ -1,0 +1,18 @@
+population_id: pop-031-fibroblasts-wdr45b-plus
+atlas_id: rpe-choroid
+labels:
+- project_id: '1091'
+  dataset_id: '3632'
+  labelset_name: author_cell_type
+  label_id: '993685'
+  label_name: Fibroblasts WDR45B+
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PDGFRA
+  - WDR45B
+  canonical_markers:
+  - PDGFRA
+  - WDR45B
+  cells: 13454
+  author_rationale: This Fibroblasts PI16+ sub-class is annotated by markers PDGFRA, WDR45B

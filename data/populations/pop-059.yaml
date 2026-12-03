@@ -1,0 +1,17 @@
+population_id: pop-059
+atlas_id: hlca-core
+labels:
+- project_id: '684'
+  dataset_id: '1780'
+  labelset_name: ann_finest_level
+  label_id: '560777'
+  label_name: Smooth muscle FAM83D+
+  current_cl_id: CL:0000192
+  current_cl_term: smooth muscle cell
+  cells: 335
+  evidence_markers:
+  - MYH11
+  - FAM83D
+  author_synonyms: non-striated muscle cell, myocytes, smooth muscle, smooth muscle fiber, SMCs
+  author_rationale: NA
+last_synced: '2026-12-02'

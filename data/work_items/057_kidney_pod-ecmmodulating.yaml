@@ -1,0 +1,12 @@
+work_item_id: 057_kidney_pod-ecmmodulating
+population_id: pop-057
+kind: mapping_fix
+found_by: triage
+problem:
+- correct-mapping-but-annotation-defect
+evidence: discriminating markers given as AIF1 (myeloid/microglial marker, reads as macrophage doublet
+  contamination), SPOCK2; 'ECM modulating' is a state asserted with no ECM gene in the panel
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'

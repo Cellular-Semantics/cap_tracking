@@ -1,0 +1,11 @@
+work_item_id: 006_trabecular-meshwork_uveal-melanocyte
+population_id: pop-006
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+source_tags:
+- CAS
+- CL
+created: '2026-11-27'
+last_synced: '2026-12-02'

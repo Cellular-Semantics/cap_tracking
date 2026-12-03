@@ -1,0 +1,13 @@
+work_item_id: 099_human-reproductive-system-cell-atlas_corpus-spongiosum-fibroblast
+population_id: pop-099
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Mesen_CorpusSpongiosumFib_Fetal; L3:Corpus spongiosum fibroblast | Current
+  mappings: - ; CL:0000057 fibroblast (broad match; ungraded) | Location evidence: Mesen_CorpusSpongiosumFib_Fetal
+  [Organ_part=lower tract:0.37 Whole_tract:0.23] || Corpus spongiosum fibroblast [Organ_part=lower tract:0.37
+  Whole_tract:0.23]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

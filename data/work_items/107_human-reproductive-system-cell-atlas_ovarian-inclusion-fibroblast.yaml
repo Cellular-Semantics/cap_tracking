@@ -1,0 +1,11 @@
+work_item_id: 107_human-reproductive-system-cell-atlas_ovarian-inclusion-fibroblast
+population_id: pop-107
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (1): L3:Mesen_OvarianInclFibs | Current mappings: CL:0000057 fibroblast (broad
+  match) | Location evidence: Mesen_OvarianInclFibs [Organ_part=Whole_Ovary:0.43 Cortex:0.39]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

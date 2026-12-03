@@ -1,0 +1,12 @@
+work_item_id: 114_retina_db4b
+population_id: pop-114
+kind: new_term
+found_by: triage
+problem:
+- new-term-needed
+evidence: genuine gap. Split from '046_retina_db4a-db4b', which incorrectly bundled two distinct CAP clusters
+  into one finding; data/findings.tsv's original export (F016-F019) always had these as separate entries.
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'

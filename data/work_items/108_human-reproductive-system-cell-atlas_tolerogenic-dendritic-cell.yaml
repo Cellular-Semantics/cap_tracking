@@ -1,0 +1,11 @@
+work_item_id: 108_human-reproductive-system-cell-atlas_tolerogenic-dendritic-cell
+population_id: pop-108
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (1): L4:Immune_tolDC | Current mappings: CL:0000451 dendritic cell (broad match)
+  | Location evidence: Immune_tolDC [Organ_part=Endometrium:0.70 Fallopian Tube Fimbria:0.11]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

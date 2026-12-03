@@ -1,0 +1,11 @@
+work_item_id: 088_human-reproductive-system-cell-atlas_urogenital-sinus-smooth-muscle-cell
+population_id: pop-088
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (1): L3:Mesen_UGSSMCs | Current mappings: CL:0000192 smooth muscle cell (broad
+  match) | Location evidence: Mesen_UGSSMCs [Organ_part=uterus, cervix, vagina:0.50 lower tract:0.24]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

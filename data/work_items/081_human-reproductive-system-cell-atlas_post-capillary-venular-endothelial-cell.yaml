@@ -1,0 +1,14 @@
+work_item_id: 081_human-reproductive-system-cell-atlas_post-capillary-venular-endothelial-cell
+population_id: pop-081
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (4): L4:Endo_ven_pcv; L4:Endo_ven_apcv; L4:Endo_ven_tpcv; L3:Post-capillary venous
+  endothelial | Current mappings: CL:1000414 endothelial cell of venule (broad match) | Location evidence:
+  Endo_ven_pcv [Organ_part=Whole_Uterus:0.26 Endometrium:0.17] || Endo_ven_apcv [Organ_part=Whole_Uterus:0.31
+  Fallopian Tube Fimbria:0.17] || Endo_ven_tpcv [Organ_part=Myometrium:0.22 Whole_Uterus:0.20] || Post-capillary
+  venous endothelial [Organ_part=Whole_Uterus:0.24 Myometrium:0.16]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

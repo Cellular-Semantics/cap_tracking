@@ -1,0 +1,12 @@
+work_item_id: 022_ocular-surface_epi-pmc-new-term
+population_id: pop-022-epi-pmc
+kind: new_term
+found_by: triage
+continues:
+- 022_ocular-surface_epi-pmc-epi-tdc-pmc
+problem:
+- new-term-needed
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

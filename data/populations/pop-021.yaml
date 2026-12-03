@@ -1,0 +1,50 @@
+population_id: pop-021
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985643'
+  label_name: Epi-TDC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - ADIRF
+  - KRT12
+  - S100A4
+  - PERP
+  - ERICH5
+  - ELF3
+  - DAPL1
+  - UPK3BL1
+  - UPK1B
+  - FXYD3
+  cells: 72541
+  author_rationale: majorclass annotated by KRT5; from Epi-PMC, Epi-TDC/PMC, to Epi-TDC, KRT3 and KRT12
+    expression increase; 11.8% conjunctival basal epithelium+98.7% corneal basal epithelium+99.1% corneal
+    superficial epithelium+99.5% corneal suprabasal epithelial cells+99.5% limbal superficial epithelium+94.7%
+    limbal suprabasal epithelial cells from Lako adult dataset; 26.1% Conj+88.5% TDC from Chen dataset
+  author_synonyms: epitheliocyte
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986059'
+  label_name: Epi-TDC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - WNK2
+  - MYH14
+  - ELF3
+  - FA2H
+  - IKZF2
+  - SLCO3A1
+  - CACNA1D
+  - FOXN3
+  - FOXP2
+  - KRT3
+  cells: 50366
+  author_rationale: 63.4% K_Epi-Superficial+90.1% K_Epi-Wing+21.7% Limbal_Epi-Wing from Sanes datasets;
+    majorclass annotated by PAX6; from Epi-TAC, Epi-PMC, Epi-TDC/PMC, to Epi-TDC, KRT3 expression increases
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-02'

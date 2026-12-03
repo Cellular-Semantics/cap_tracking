@@ -1,0 +1,7 @@
+population_id: pop-088
+atlas_id: reproductive-system
+labels:
+- label_name: urogenital sinus smooth muscle cell
+  current_cl_id: CL:0000192
+  current_cl_term: smooth muscle cell
+  author_rationale: Currently the bare smooth muscle cell term; no urogenital sinus term exists.

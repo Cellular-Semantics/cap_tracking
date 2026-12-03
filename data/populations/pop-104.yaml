@@ -1,0 +1,10 @@
+population_id: pop-104
+atlas_id: reproductive-system
+labels:
+- label_name: preputial squamous epithelial cell
+  current_cl_id: CL:0000076
+  current_cl_term: squamous epithelial cell
+  evidence_markers:
+  - KRT14
+  - WNT3
+  author_rationale: Currently the bare squamous epithelial cell term. KRT14/WNT3.

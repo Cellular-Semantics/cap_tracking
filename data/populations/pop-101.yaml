@@ -1,0 +1,10 @@
+population_id: pop-101
+atlas_id: reproductive-system
+labels:
+- label_name: preputial fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - SIX1
+  - SHOX2
+  author_rationale: No CL term contains prepuce. SIX1/SHOX2.

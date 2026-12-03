@@ -443,6 +443,7 @@ class WorkItem(ConfiguredBaseModel):
     kind: WorkKind = Field(default=..., description="""What kind of work this is (docs/tracking_spec.md section 2).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     found_by: Optional[FoundBy] = Field(default=None, description="""Where this work item came from. Distinct from problem (what is wrong) -- today's single class field conflated the two (docs/tracking_spec.md section 8).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     found_note: Optional[str] = Field(default=None, description="""Free text on where it came from, beyond found_by's closed set (A2).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
+    continues: Optional[list[str]] = Field(default=None, description="""Old tracker row ids this work item carries on, when it has a different id (a row split into one work item per CAP label, or a route-both row's new-term half). Their decisions in decisions.jsonl and their evidence dossier apply to this work item too.""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     problem: Optional[list[Problem]] = Field(default=None, description="""What is wrong with the mapping. The Problem list is defined once, in evidence_verdict.yaml, and shared with dossier verdicts, so a work item and its dossier can't use different words for the same thing. Status-shaped values (finished, rejected, blocked) live in status instead (docs/population_schema_open_questions.md Q11).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     status: Optional[WorkItemStatus] = Field(default=None, description="""Where this work item stands -- blocked, rejected, needing more work, etc. Distinct from problem (what's wrong with the mapping) and from a Decision's own action log: this is the current state, decisions are the history of how it got there. Resolved per docs/population_schema_open_questions.md Q11 (full split).""", json_schema_extra = { "linkml_meta": {'domain_of': ['WorkItem']} })
     proposed_cl_id: Optional[str] = Field(default=None, description="""The proposed CL term id, from the latest accepted verdict or decision.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'claim'},
@@ -469,6 +470,19 @@ class WorkItem(ConfiguredBaseModel):
                     raise ValueError(err_msg)
         elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid work_item_id format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+    @field_validator('continues')
+    def pattern_continues(cls, v):
+        pattern=re.compile(r"^\d{3}_[a-z0-9-]+_[a-z0-9-]+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid continues format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid continues format: {v}"
             raise ValueError(err_msg)
         return v
 

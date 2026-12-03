@@ -1,0 +1,12 @@
+work_item_id: 027_ocular-surface_fetal-endothelium-and-endothelial-progen
+population_id: pop-027
+kind: mapping_fix
+found_by: triage
+problem:
+- annotation-defect
+evidence: TPM1, TPM2, MYL9, TAGLN, SORBS1 are mural/myofibroblast markers, not endothelial; rationale
+  admits 'unsure majorclass'
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

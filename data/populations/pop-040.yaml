@@ -1,0 +1,72 @@
+population_id: pop-040
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1153'
+  labelset_name: author_cell_type
+  label_id: '210054'
+  label_name: MG_OFF
+  current_cl_id: CL:4023188
+  current_cl_term: midget ganglion cell of retina
+  cells: 200402
+  evidence_markers:
+  - ADAMTSL3
+  - GRB14
+  - LIFR
+  - MAML2
+  - MYLIP
+  - NLGN1
+  - PYGL
+  - SORCS1
+  - SOX6
+  - SVEP1
+  canonical_markers:
+  - TBR1
+  author_rationale: 97.0%MG-OFF of the Sanes dataset; 99.3%MG_OFF of the Shekhar dataset; 76.3%MG_OFF+23.7%Unassigned
+    of the macaque dataset; 80.8%17_Tbr1_S1+14.8%Unassigned of the mouse dataset; Known markers are curated
+    from human, macaque, and mouse markers.
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-09-28'
+    fb_author: Courtney Townend
+    fb_to_term_ids:
+    - CL:4033047
+    fb_comment: Refined CL term to OFF midget ganglion cell.
+  - fb_type: disagree
+    fb_date: '2025-01-28'
+    fb_author: Aleix Puig-Barbe
+    fb_to_term_ids: []
+    fb_comment: The cluster can be annotated to a more specific CL term 'OFF midget ganglion cell' CL:4033047
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713551'
+  label_name: MG_OFF
+  current_cl_id: CL:4023188
+  current_cl_term: midget ganglion cell of retina
+  cells: 200402
+  evidence_markers:
+  - ADAMTSL3
+  - GRB14
+  - LIFR
+  - MAML2
+  - MYLIP
+  - NLGN1
+  - PYGL
+  - SORCS1
+  - SOX6
+  - SVEP1
+  canonical_markers:
+  - TBR1
+  author_rationale: 97.0%MG-OFF of the Sanes dataset; 99.3%MG_OFF of the Shekhar dataset; 76.3%MG_OFF+23.7%Unassigned
+    of the macaque dataset; 80.8%17_Tbr1_S1+14.8%Unassigned of the mouse dataset; Known markers are curated
+    from human, macaque, and mouse markers.
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033047
+    fb_comment: Suggest updating closest ontology term to "OFF midget ganglion cell" (http://purl.obolibrary.org/obo/CL_4033047)
+      instead of "midget ganglion cell of retina".
+last_synced: '2026-12-02'

@@ -1,0 +1,11 @@
+work_item_id: 109_human-reproductive-system-cell-atlas_pericyte-smooth-muscle-intermediate-cell
+population_id: pop-109
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (1): L4:Mesen_Pericyte_SMCsIntr | Current mappings: CL:0000669 pericyte (broad
+  match) | Location evidence: Mesen_Pericyte_SMCsIntr [Organ_part=Whole_Uterus:0.42 Endometrium:0.14]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

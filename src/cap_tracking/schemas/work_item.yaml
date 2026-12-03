@@ -39,6 +39,7 @@ classes:
       - kind
       - found_by
       - found_note
+      - continues
       - problem
       - status
       - proposed_cl_id
@@ -115,6 +116,14 @@ slots:
     range: FoundBy
   found_note:
     description: Free text on where it came from, beyond found_by's closed set (A2).
+  continues:
+    description: >-
+      Old tracker row ids this work item carries on, when it has a different
+      id (a row split into one work item per CAP label, or a route-both row's
+      new-term half). Their decisions in decisions.jsonl and their evidence
+      dossier apply to this work item too.
+    multivalued: true
+    pattern: "^\\d{3}_[a-z0-9-]+_[a-z0-9-]+$"
   problem:
     description: >-
       What is wrong with the mapping. The Problem list is defined once, in

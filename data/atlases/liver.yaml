@@ -1,0 +1,6 @@
+atlas_id: liver
+atlas_name: Human liver cell atlas
+cap_versions:
+- project_id: '1045'
+  dataset_ids:
+  - '3442'

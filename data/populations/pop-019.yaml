@@ -1,0 +1,52 @@
+population_id: pop-019
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985663'
+  label_name: Schlemm Endothelium
+  current_cl_id: CL:0000115
+  current_cl_term: endothelial cell
+  cells: 868
+  evidence_markers:
+  - FLT1
+  - TCF4
+  - MEF2C
+  - ARL15
+  - AKAP12
+  - LRMDA
+  - ARHGAP26
+  - SLC2A3
+  - A2M
+  - PTPRB
+  author_rationale: 19.7% lymphatic vessels from Lako fetal dataset; majorclass annotated by PECAM1, celltype
+    annotated by PLAT, FN1
+  author_synonyms: endotheliocyte
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986080'
+  label_name: Schlemm Endothelium
+  current_cl_id: CL:0000115
+  current_cl_term: endothelial cell
+  cells: 251
+  evidence_markers:
+  - LINC02147
+  - LDB2
+  - ELMO1
+  - KALRN
+  - PECAM1
+  - SHANK3
+  - CALCRL
+  - DOCK4
+  - PTPRB
+  - STOX2
+  canonical_markers:
+  - PECAM1
+  - FN1
+  - PLAT
+  author_rationale: 93.6% Schlemm_Endo from Sanes datasets; majorclass annotated by PECAM1, celltype annotated
+    by FN1, PLAT
+  author_synonyms: endotheliocyte
+last_synced: '2026-12-02'

@@ -1,0 +1,18 @@
+population_id: pop-078
+atlas_id: reproductive-system
+labels:
+- label_name: glandular epithelial cell of endometrial functionalis
+  current_cl_id: CL:0009084
+  current_cl_term: glandular epithelial cell of endometrium
+  evidence_markers:
+  - SOX9
+  - MMP7
+  - TRH
+  - IHH
+  - MKI67
+  - SPP1
+  - S100P
+  - SCGB2A2
+  author_rationale: CL has no basalis/functionalis distinction, which is why 14 annotations collapse onto
+    CL:0009084. The functionalis/basalis split is the primary anatomical axis of endometrial epithelium
+    and is shed and regenerated each cycle.

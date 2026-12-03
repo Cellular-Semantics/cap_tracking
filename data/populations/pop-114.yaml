@@ -1,0 +1,32 @@
+population_id: pop-114
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1154'
+  labelset_name: author_cell_type
+  label_id: '211305'
+  label_name: DB4b
+  current_cl_id: CL:4033031
+  current_cl_term: diffuse bipolar 4 cell
+  evidence_markers:
+  - NOS1AP
+  canonical_markers:
+  - PRSS12
+  author_rationale: Mapped to mouse BC5D, macaque DB4. Known markers are curated from macaque markers.
+  author_synonyms: DB4b cell
+  cells: 4553
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713436'
+  label_name: DB4b
+  current_cl_id: CL:4033031
+  current_cl_term: diffuse bipolar 4 cell
+  evidence_markers:
+  - NOS1AP
+  canonical_markers:
+  - PRSS12
+  author_rationale: Mapped to mouse BC5D, macaque DB4. Known markers are curated from macaque markers.
+  author_synonyms: DB4b cell
+  cells: 4553
+last_synced: '2026-12-02'

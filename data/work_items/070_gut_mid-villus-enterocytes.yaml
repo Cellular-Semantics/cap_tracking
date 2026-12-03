@@ -1,0 +1,9 @@
+work_item_id: 070_gut_mid-villus-enterocytes
+population_id: pop-070
+kind: mapping_fix
+found_by: curators_term_list
+status: interim-mapping-available
+evidence: no mid-villus/zonation term exists, but a strictly-more-specific term than enterocyte is usable
+  today without asserting zonation
+created: '2026-11-27'
+last_synced: '2026-12-02'

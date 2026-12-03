@@ -1,0 +1,17 @@
+population_id: pop-080
+atlas_id: reproductive-system
+labels:
+- label_name: stromal cell of endometrial functionalis
+  current_cl_id: CL:0002255
+  current_cl_term: stromal cell of endometrium
+  evidence_markers:
+  - PDGFRA
+  - DCN
+  - GATA2
+  - HOXD10
+  - HOXA11
+  - F13A1
+  - TUNAR
+  - MMP11
+  author_rationale: 12 annotations share CL:0002255 because functionalis stroma has no term.
+last_synced: '2026-12-02'

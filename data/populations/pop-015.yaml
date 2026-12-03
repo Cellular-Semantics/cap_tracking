@@ -1,0 +1,20 @@
+population_id: pop-015
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990277'
+  label_name: Melanocyte
+  current_cl_id: CL:0000148
+  current_cl_term: melanocyte
+  evidence_markers:
+  - PMEL
+  - PAX3
+  canonical_markers:
+  - PMEL
+  - PAX3
+  cells: 8286
+  author_rationale: Annotated by the markers PMEL and PAX3
+  author_synonyms: melanophore
+last_synced: '2026-12-02'

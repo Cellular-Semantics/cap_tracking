@@ -1,0 +1,12 @@
+population_id: pop-108
+atlas_id: reproductive-system
+labels:
+- label_name: tolerogenic dendritic cell
+  current_cl_id: CL:0000451
+  current_cl_term: dendritic cell
+  evidence_markers:
+  - PRDM16
+  - RORC
+  - IDO1
+  - FLT3
+  author_rationale: Currently the bare dendritic cell term; no tolerogenic DC term exists in CL. PRDM16/RORC/IDO1/FLT3.

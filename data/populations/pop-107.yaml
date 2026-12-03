@@ -1,0 +1,14 @@
+population_id: pop-107
+atlas_id: reproductive-system
+labels:
+- label_name: ovarian inclusion fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PDGFRA
+  - DCN
+  - GATA2
+  - HOXA10
+  - HOXD10
+  author_rationale: No CL term for the stroma of ovarian inclusion cysts; currently the bare fibroblast
+    term.

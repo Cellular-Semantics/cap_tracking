@@ -1,0 +1,7 @@
+population_id: pop-023-limbus-epi-c1-c2
+atlas_id: ocular-surface
+labels:
+- label_name: Limbus_Epi-C1/C2
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+last_synced: '2026-12-02'

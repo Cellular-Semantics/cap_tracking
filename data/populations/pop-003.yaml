@@ -1,0 +1,46 @@
+population_id: pop-003
+atlas_id: trabecular-meshwork
+labels:
+- project_id: '1078'
+  dataset_id: '3582'
+  labelset_name: author_cell_type
+  label_id: '986388'
+  label_name: JCT
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:7770002
+    fb_comment: Suggest changing ontology mapping to 'juxtacanalicular tissue cell'
+  evidence_markers:
+  - CHI3L1
+  - ANGPTL7
+  canonical_markers:
+  - CHI3L1
+  cells: 12773
+  author_rationale: This JCT sub-class is annotated by the marker CHI3L1.
+- project_id: '1078'
+  dataset_id: '3583'
+  labelset_name: author_cell_type
+  label_id: '986979'
+  label_name: JCT
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:7770002
+    fb_comment: Suggest changing ontology mapping to 'juxtacanalicular tissue cell'
+  evidence_markers:
+  - CHI3L1
+  - ANGPTL7
+  canonical_markers:
+  - CHI3L1
+  cells: 23671
+  author_rationale: This JCT sub-class is annotated by the marker CHI3L1.
+last_synced: '2026-12-02'

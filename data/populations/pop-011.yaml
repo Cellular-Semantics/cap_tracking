@@ -1,0 +1,17 @@
+population_id: pop-011
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990269'
+  label_name: Fibro_sclera
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - NOX4
+  - BICC1
+  cells: 15056
+  author_rationale: A fibroblast sub cluster that expresses NOX4
+  author_synonyms: sclera fibroblast cell
+last_synced: '2026-12-02'

@@ -1,0 +1,12 @@
+work_item_id: 036_human-liver-cell-atlas_hepatic-artery
+population_id: pop-036
+kind: mapping_fix
+found_by: triage
+problem:
+- mis-mapping
+evidence: SYT1, FBLN5, SEMA3G
+source_tags:
+- OBS
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

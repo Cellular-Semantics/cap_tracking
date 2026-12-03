@@ -1,0 +1,22 @@
+population_id: pop-036
+atlas_id: liver
+labels:
+- project_id: '1045'
+  dataset_id: '3442'
+  labelset_name: author_cell_type
+  label_id: '900707'
+  label_name: Hepatic Artery
+  current_cl_id: CL:0002544
+  current_cl_term: aortic endothelial cell
+  cells: 23642
+  evidence_markers:
+  - SYT1
+  - FBLN5
+  - SEMA3G
+  canonical_markers:
+  - SYT1
+  - FBLN5
+  - SEMA3G
+  author_rationale: Annotated based on the listed marker genes.
+  author_synonyms: MaVEC (macrovascular endothelial cells)
+last_synced: '2026-12-02'

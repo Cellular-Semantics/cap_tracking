@@ -1,0 +1,18 @@
+population_id: pop-007
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990271'
+  label_name: Fibro_dura
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - SLC47A1
+  - THSD4
+  - BICC1
+  cells: 26885
+  author_rationale: A fibroblast sub cluster that expresses SLC47A1 and THSD4
+  author_synonyms: dura fibroblast cell
+last_synced: '2026-12-02'

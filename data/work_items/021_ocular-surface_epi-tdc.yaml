@@ -1,0 +1,11 @@
+work_item_id: 021_ocular-surface_epi-tdc
+population_id: pop-021
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+evidence: KRT12, rising KRT3
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

@@ -1,0 +1,18 @@
+population_id: pop-031-fibroblasts-c3-plus
+atlas_id: rpe-choroid
+labels:
+- project_id: '1091'
+  dataset_id: '3632'
+  labelset_name: author_cell_type
+  label_id: '993691'
+  label_name: Fibroblasts C3+
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PDGFRA
+  - C3
+  canonical_markers:
+  - PDGFRA
+  - C3
+  cells: 2067
+  author_rationale: This Fibroblasts PI16+ sub-class is annotated by markers PDGFRA, C3

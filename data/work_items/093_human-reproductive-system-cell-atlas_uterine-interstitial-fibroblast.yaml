@@ -1,0 +1,13 @@
+work_item_id: 093_human-reproductive-system-cell-atlas_uterine-interstitial-fibroblast
+population_id: pop-093
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Mesen_UterusFibs_Fetal; L3:Uterine interstitial fibroblast | Current mappings:
+  - ; CL:0000057 fibroblast (broad match; ungraded) | Location evidence: Mesen_UterusFibs_Fetal [Organ_part=Fallopian
+  Tube:0.28 uterus, cervix, vagina:0.25] || Uterine interstitial fibroblast [Organ_part=Fallopian Tube:0.28
+  uterus, cervix, vagina:0.25]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

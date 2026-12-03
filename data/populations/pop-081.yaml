@@ -1,0 +1,16 @@
+population_id: pop-081
+atlas_id: reproductive-system
+labels:
+- label_name: post-capillary venular endothelial cell
+  current_cl_id: CL:1000414
+  current_cl_term: endothelial cell of venule
+  evidence_markers:
+  - ACKR1
+  - SELP
+  - TNFRSF1A
+  - SELE
+  - ICAM1
+  - AQP1
+  - PLVAP
+  author_rationale: Four annotations sit on CL:1000414 because CL has no post-capillary venule endothelium
+    term. ACKR1/SELP/TNFRSF1A; the activated state adds SELE/ICAM1.

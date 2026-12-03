@@ -1,0 +1,18 @@
+population_id: pop-031-fibroblasts-trdn-plus
+atlas_id: rpe-choroid
+labels:
+- project_id: '1091'
+  dataset_id: '3632'
+  labelset_name: author_cell_type
+  label_id: '993683'
+  label_name: Fibroblasts TRDN+
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PDGFRA
+  - TRDN
+  canonical_markers:
+  - PDGFRA
+  - TRDN
+  cells: 39156
+  author_rationale: This Fibroblasts PI16+ sub-class is annotated by markers PDGFRA, TRDN

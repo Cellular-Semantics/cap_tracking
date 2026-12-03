@@ -1,0 +1,10 @@
+population_id: pop-085
+atlas_id: reproductive-system
+labels:
+- label_name: paramesonephric (Mullerian) duct epithelial cell
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - WNT7A
+  - SOX17
+  author_rationale: Currently the bare epithelial cell term; no CL term for Mullerian duct epithelium.

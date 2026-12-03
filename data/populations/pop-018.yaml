@@ -1,0 +1,28 @@
+population_id: pop-018
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986077'
+  label_name: Uveal/TM Fibroblasts
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - TRPM1
+  - AFF3
+  - PMEL
+  - TYR
+  - PAX3
+  - STK32A
+  - BCL2
+  - ABCB5
+  - SGCD
+  - DLC1
+  canonical_markers:
+  - DCN
+  - BMP5
+  - EYA1
+  cells: 859
+  author_rationale: 40% FibroX+93.8% Uveal_Fibro from Sanes datasets; majorclass annotated by DCN
+last_synced: '2026-12-02'

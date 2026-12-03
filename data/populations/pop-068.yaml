@@ -1,0 +1,28 @@
+population_id: pop-068
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952106'
+  label_name: Mid Crypt Colonocytes
+  current_cl_id: CL:1000347
+  current_cl_term: colonocyte
+  cells: 5431
+  evidence_markers:
+  - CEACAM5
+  - LEFTY1
+  - ADH1C
+  - SPINK5
+  - AQP8
+  canonical_markers:
+  - CEACAM5
+  - LEFTY1
+  - ADH1C
+  author_rationale: Colonocytes partway up the crypt, these display CEACAM5, CA2 and AQP8 alongside PIGR,
+    MUC1 and MUC4. They are placed clearly in the middle of the colonocyte maturation trajectory.
+  author_synonyms: colonocytes mid crypt
+  ontology_assessment: GCA supports an intermediate between early and late absorptive colonocytes and
+    enterocytes, based on coexpression of early and late markers and middling positioning on the continuum
+    of epithelia
+last_synced: '2026-12-02'

@@ -1,0 +1,12 @@
+work_item_id: 067_gut_crypt-top-colonocytes
+population_id: pop-067
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: no late/crypt-top term exists
+created: '2026-11-27'
+last_synced: '2026-12-02'
+new_term_request:
+  github_issue_state: closed
+  closing_pr: https://github.com/obophenotype/cell-ontology/pull/3777

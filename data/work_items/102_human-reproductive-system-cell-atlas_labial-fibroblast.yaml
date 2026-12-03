@@ -1,0 +1,13 @@
+work_item_id: 102_human-reproductive-system-cell-atlas_labial-fibroblast
+population_id: pop-102
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Mesen_LabiaFib_Fetal; L3:Labial fibroblast | Current mappings: - ; CL:0000057
+  fibroblast (broad match; ungraded) | Location evidence: Mesen_LabiaFib_Fetal [Organ_part=uterus, cervix,
+  vagina:0.94 external genitalia:0.05] || Labial fibroblast [Organ_part=uterus, cervix, vagina:0.94 external
+  genitalia:0.05]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

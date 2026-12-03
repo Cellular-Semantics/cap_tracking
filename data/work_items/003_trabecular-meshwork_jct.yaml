@@ -1,0 +1,12 @@
+work_item_id: 003_trabecular-meshwork_jct
+population_id: pop-003
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+evidence: label is the term's acronym
+source_tags:
+- CAS
+- CL
+created: '2026-11-27'
+last_synced: '2026-12-02'

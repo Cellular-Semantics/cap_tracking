@@ -1,0 +1,8 @@
+work_item_id: 019_ocular-surface_schlemm-endothelium
+population_id: pop-019
+kind: mapping_fix
+problem:
+- under-specific
+evidence: CL:4033098/4033099 inner/outer wall available if clusters separate
+created: '2026-11-27'
+last_synced: '2026-12-02'

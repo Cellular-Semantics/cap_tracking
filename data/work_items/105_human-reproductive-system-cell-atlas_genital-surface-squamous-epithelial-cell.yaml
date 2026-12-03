@@ -1,0 +1,13 @@
+work_item_id: 105_human-reproductive-system-cell-atlas_genital-surface-squamous-epithelial-cell
+population_id: pop-105
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Epi_GenitalSurf_Fetal; L3:Genital surface squamous epithelial | Current
+  mappings: - ; CL:0000076 squamous epithelial cell (broad match; ungraded) | Location evidence: Epi_GenitalSurf_Fetal
+  [Organ_part=uterus, cervix, vagina:0.49 external genitalia:0.29] || Genital surface squamous epithelial
+  [Organ_part=uterus, cervix, vagina:0.49 external genitalia:0.29]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

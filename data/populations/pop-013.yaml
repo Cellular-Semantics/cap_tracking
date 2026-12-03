@@ -1,0 +1,18 @@
+population_id: pop-013
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990273'
+  label_name: Fibro_perivascular
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - MGP
+  - APOD
+  - BICC1
+  cells: 3598
+  author_rationale: A fibroblast sub cluster that expresses MGP and APOD
+  author_synonyms: perivascular fibroblast cell
+last_synced: '2026-12-02'

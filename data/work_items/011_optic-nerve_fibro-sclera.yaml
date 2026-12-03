@@ -1,0 +1,11 @@
+work_item_id: 011_optic-nerve_fibro-sclera
+population_id: pop-011
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+evidence: NOX4, BICC1
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

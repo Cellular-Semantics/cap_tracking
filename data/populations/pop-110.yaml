@@ -1,0 +1,16 @@
+population_id: pop-110
+atlas_id: reproductive-system
+labels:
+- label_name: endometrial pericyte-stromal-like cell
+  current_cl_id: CL:0000669
+  current_cl_term: pericyte
+  evidence_markers:
+  - MMP11
+  - ANO4
+  - RORB
+  - DIO2
+  - MMP1
+  - MMP10
+  - STC1
+  - MMP3
+  author_rationale: Currently mapped to pericyte. MMP11/ANO4/RORB/DIO2.

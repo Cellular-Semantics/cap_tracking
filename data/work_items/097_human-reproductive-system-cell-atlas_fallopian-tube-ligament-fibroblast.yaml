@@ -1,0 +1,13 @@
+work_item_id: 097_human-reproductive-system-cell-atlas_fallopian-tube-ligament-fibroblast
+population_id: pop-097
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Mesen_FallopianLig_Fetal; L3:Fallopian tube ligament fibroblast | Current
+  mappings: - ; CL:0000057 fibroblast (broad match; ungraded) | Location evidence: Mesen_FallopianLig_Fetal
+  [Organ_part=Fallopian Tube:0.59 Gonad_and_extragonadal:0.21] || Fallopian tube ligament fibroblast [Organ_part=Fallopian
+  Tube:0.59 Gonad_and_extragonadal:0.21]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

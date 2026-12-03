@@ -1,0 +1,13 @@
+work_item_id: 038_human-liver-cell-atlas_cycling
+population_id: pop-038
+kind: mapping_fix
+found_by: triage
+problem:
+- mis-mapping
+evidence: TOP2A, MKI67 only; recurs on endothelia(3440), hepatocyte(3441), all cells(3442), lymphocyte(3443)
+  datasets
+source_tags:
+- OBS
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

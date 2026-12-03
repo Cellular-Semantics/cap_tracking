@@ -1,0 +1,13 @@
+population_id: pop-087
+atlas_id: reproductive-system
+labels:
+- label_name: urogenital sinus fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - GAP43
+  - TNC
+  - FOXF1
+  - FENDRR
+  author_rationale: No CL term contains urogenital sinus. Upper (GAP43/TNC) and lower (FOXF1/FENDRR) populations
+    are distinguished in the atlas.

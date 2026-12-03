@@ -1,0 +1,34 @@
+population_id: pop-005
+atlas_id: trabecular-meshwork
+labels:
+- project_id: '1078'
+  dataset_id: '3582'
+  labelset_name: author_cell_type
+  label_id: '986395'
+  label_name: Schlemm_Endothelium
+  current_cl_id: CL:0000115
+  current_cl_term: endothelial cell
+  evidence_markers:
+  - FN1
+  - PLAT
+  canonical_markers:
+  - FN1
+  cells: 626
+  author_rationale: This Schlemm Endotheliumsub-class is annotated by the marker FN1.
+  author_synonyms: endotheliocyte
+- project_id: '1078'
+  dataset_id: '3583'
+  labelset_name: author_cell_type
+  label_id: '986986'
+  label_name: Schlemm_Endothelium
+  current_cl_id: CL:0000115
+  current_cl_term: endothelial cell
+  evidence_markers:
+  - FN1
+  - PLAT
+  canonical_markers:
+  - FN1
+  cells: 635
+  author_rationale: This Schlemm Endotheliumsub-class is annotated by the marker FN1.
+  author_synonyms: endotheliocyte
+last_synced: '2026-12-02'

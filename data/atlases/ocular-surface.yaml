@@ -1,0 +1,7 @@
+atlas_id: ocular-surface
+atlas_name: Ocular surface
+cap_versions:
+- project_id: '1077'
+  dataset_ids:
+  - '3578'
+  - '3581'

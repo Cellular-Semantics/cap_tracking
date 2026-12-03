@@ -1,0 +1,19 @@
+population_id: pop-038
+atlas_id: liver
+labels:
+- project_id: '1045'
+  dataset_id: '3442'
+  labelset_name: author_cell_type
+  label_id: '900708'
+  label_name: Cycling
+  current_cl_id: CL:4033069
+  current_cl_term: cycling T cell
+  cells: 5342
+  evidence_markers:
+  - TOP2A
+  - MKI67
+  canonical_markers:
+  - TOP2A
+  - MKI67
+  author_rationale: Annotated based on the listed marker genes.
+last_synced: '2026-12-02'

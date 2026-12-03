@@ -1,0 +1,10 @@
+population_id: pop-100
+atlas_id: reproductive-system
+labels:
+- label_name: glans fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - SP9
+  - DLX5
+  author_rationale: No CL term. SP9/DLX5.

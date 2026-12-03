@@ -396,7 +396,26 @@ def work_items(base_id: str, pop_id: str, f: dict, route: str) -> list[dict]:
     return out
 
 
-def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -> Report:
+def merge_atlas(existing: dict, new: dict) -> dict:
+    """An atlas already in data/ (e.g. made by `accept`) plus what the
+    migration found: its name kept, every project's datasets combined."""
+    out = dict(existing)
+    versions = {v["project_id"]: dict(v, dataset_ids=list(v.get("dataset_ids", [])))
+                for v in existing.get("cap_versions", [])}
+    for v in new.get("cap_versions", []):
+        cur = versions.setdefault(v["project_id"], {"project_id": v["project_id"], "dataset_ids": []})
+        for d in v.get("dataset_ids", []):
+            if d not in cur["dataset_ids"]:
+                cur["dataset_ids"].append(d)
+        for key in ("project_version", "publication_date"):
+            if v.get(key):
+                cur.setdefault(key, v[key])
+    out["cap_versions"] = [dict(v, dataset_ids=sorted(v["dataset_ids"], key=int))
+                           for _, v in sorted(versions.items(), key=lambda kv: int(kv[0]))]
+    return out
+
+
+def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None, into_data: bool = False) -> Report:
     report = Report()
     routes = latest_routes(decisions_path)
     found = findings.find_findings(findings_dir)
@@ -448,6 +467,9 @@ def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -
             if name in EXPANSIONS.get(rid, {}).get("no_work_item", ()):
                 continue
             for item in work_items(base_id, pop_id, f, route):
+                if item["work_item_id"] != rid:
+                    # A new id carries on the old row: its decisions and dossier apply.
+                    item["continues"] = [rid]
                 items[item["work_item_id"]] = item
                 report.items_from[rid].append(item["work_item_id"])
 
@@ -476,12 +498,30 @@ def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -
     accepted = {p.stem for p in (Path(findings_dir).parent / "work_items").glob("*.yaml")}
     report.orphan_decisions = sorted({d.row_id for d in decisions.read_all(decisions_path)} - set(found) - accepted)
 
-    for kind, records in (("atlases", atlases), ("populations", pops), ("work_items", items)):
+    from cap_tracking import records as rec
+
+    if into_data:
+        # Check everything before writing anything: no id may already exist
+        # (except an atlas, which is merged), and every record must validate.
+        clashes = [str(rec.path_for(k, i, out_dir)) for k, group in (("population", pops), ("work_item", items))
+                   for i in group if rec.path_for(k, i, out_dir).exists()]
+        if clashes:
+            raise FileExistsError("would overwrite existing records: " + ", ".join(clashes))
+        existing_atlases = rec.load_all("atlas", out_dir)
+        atlases = {a: merge_atlas(existing_atlases[a], data) if a in existing_atlases else data
+                   for a, data in atlases.items()}
+        bad = [f"{k} {i}: {p}" for k, group in (("atlas", atlases), ("population", pops), ("work_item", items))
+               for i, data in group.items() for p in rec.validate(k, data)]
+        if bad:
+            raise ValueError("records would not be valid: " + "; ".join(bad[:10]))
+
+    for kind, folder_kind, group in (("atlases", "atlas", atlases), ("populations", "population", pops),
+                                     ("work_items", "work_item", items)):
         folder = out_dir / kind
         folder.mkdir(parents=True, exist_ok=True)
-        for name, data in records.items():
-            (folder / f"{name}.yaml").write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=100))
-        report.written[kind] = len(records)
+        for name, data in group.items():
+            (folder / f"{name}.yaml").write_text(rec.render(folder_kind, data))
+        report.written[kind] = len(group)
     return report
 
 
@@ -517,13 +557,27 @@ class LiveCap:
 
 
 def run(out_dir: Path, live: bool, findings_dir: Path = Path("data/findings"),
-        decisions_path: Path = Path("data/decisions.jsonl")) -> int:
-    out_dir = out_dir.resolve()
-    if Path("data").resolve() in (out_dir, *out_dir.parents):
-        print("ERROR: write the migration outside data/ -- this is a dry run for review.", file=sys.stderr)
+        decisions_path: Path = Path("data/decisions.jsonl"), into_data: bool = False) -> int:
+    if into_data:
+        # The real move (step 8): straight into data/, CAP facts required.
+        if not live:
+            print("ERROR: --into-data needs --live: the records must carry CAP's own facts.", file=sys.stderr)
+            return 1
+        out_dir = Path(findings_dir).parent
+        report_dir = Path("reports/population_migration")
+    else:
+        out_dir = out_dir.resolve()
+        if Path("data").resolve() in (out_dir, *out_dir.parents):
+            print("ERROR: a dry run writes outside data/; use --into-data for the real move.", file=sys.stderr)
+            return 1
+        report_dir = out_dir
+    try:
+        report = migrate(findings_dir, decisions_path, out_dir, cap=LiveCap() if live else None, into_data=into_data)
+    except (FileExistsError, ValueError) as e:
+        print(f"ERROR: nothing written: {e}", file=sys.stderr)
         return 1
-    report = migrate(findings_dir, decisions_path, out_dir, cap=LiveCap() if live else None)
-    (out_dir / "report.md").write_text(report.render())
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / "report.md").write_text(report.render())
     print(report.render())
-    print(f"Wrote {out_dir}/ and {out_dir / 'report.md'}")
+    print(f"Wrote {out_dir}/ and {report_dir / 'report.md'}")
     return 0

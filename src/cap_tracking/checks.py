@@ -212,7 +212,8 @@ def check_references(decisions_path: Path = DECISIONS, findings_dir: Path = FIND
     items = records.load_all("work_item", data_dir)
     pops = records.load_all("population", data_dir)
     atlases = records.load_all("atlas", data_dir)
-    known = {p.stem for p in (REPO / findings_dir).glob("*.yaml")} | set(items) | set(RETIRED_FINDINGS)
+    continued = {old for item in items.values() for old in (item or {}).get("continues", [])}
+    known = {p.stem for p in (REPO / findings_dir).glob("*.yaml")} | set(items) | continued | set(RETIRED_FINDINGS)
     for d in decisions.read_all(REPO / decisions_path):
         if d.row_id and d.row_id not in known:
             res.problems.append(f"{decisions_path}:{d.line}: decision for {d.row_id!r}, which has no finding")

@@ -1,0 +1,14 @@
+population_id: pop-092
+atlas_id: reproductive-system
+labels:
+- label_name: fallopian tube stromal cell
+  current_cl_id: CL:0000499
+  current_cl_term: stromal cell
+  evidence_markers:
+  - PDGFRA
+  - DCN
+  - HOXA7
+  - GATA2
+  - ITGBL1
+  - CD36
+  author_rationale: No CL term for fallopian tube stroma; currently the bare stromal cell term. PDGFRA/DCN/HOXA7/GATA2.

@@ -1,0 +1,18 @@
+population_id: pop-031-fibroblasts-pi16-plus
+atlas_id: rpe-choroid
+labels:
+- project_id: '1091'
+  dataset_id: '3632'
+  labelset_name: author_cell_type
+  label_id: '993678'
+  label_name: Fibroblasts PI16+
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PDGFRA
+  - PI16
+  canonical_markers:
+  - PDGFRA
+  - PI16
+  cells: 57994
+  author_rationale: This Fibroblasts PI16+ sub-class is annotated by markers PDGFRA, PI16

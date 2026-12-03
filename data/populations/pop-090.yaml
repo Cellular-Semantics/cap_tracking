@@ -1,0 +1,12 @@
+population_id: pop-090
+atlas_id: reproductive-system
+labels:
+- label_name: cervical stromal cell
+  current_cl_id: CL:0000499
+  current_cl_term: stromal cell
+  evidence_markers:
+  - PDGFRA
+  - DCN
+  - HOXA13
+  - GATA2
+  author_rationale: No CL term for cervical stroma; currently the bare stromal cell term. PDGFRA/DCN/HOXA13/GATA2.

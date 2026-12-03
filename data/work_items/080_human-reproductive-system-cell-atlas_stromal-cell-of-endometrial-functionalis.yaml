@@ -1,0 +1,20 @@
+work_item_id: 080_human-reproductive-system-cell-atlas_stromal-cell-of-endometrial-functionalis
+population_id: pop-080
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (5): L3:Endometrial functionalis stroma; L4:Mesen_EndoStromalFib_Prolif; L4:Mesen_EndoStromalFib_eSec;
+  L4:Mesen_EndoStromalFib_mSec; L4:Mesen_EndoStromalFib_lSec | Current mappings: - ; CL:0002255 stromal
+  cell of endometrium (broad match; ungraded) | Location evidence: Endometrial functionalis stroma [Organ_part=Endometrium:0.91
+  Mentrual fluid:0.05] || Mesen_EndoStromalFib_Prolif [Organ_part=Endometrium:0.92 Whole_Uterus:0.07]
+  || Mesen_EndoStromalFib_eSec [Organ_part=Endometrium:1.00 Whole_Uterus:0.00] || Mesen_EndoStromalFib_mSec
+  [Organ_part=Endometrium:0.99 Whole_Uterus:0.01] || Mesen_EndoStromalFib_lSec [Organ_part=Endometrium:0.99
+  Whole_Uterus:0.00]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'
+last_synced: '2026-12-02'
+new_term_request:
+  github_issue_state: closed
+  closing_pr: https://github.com/obophenotype/cell-ontology/pull/3834

@@ -1,0 +1,25 @@
+population_id: pop-027
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985666'
+  label_name: Fetal Endothelium and Endothelial Progenitors
+  current_cl_id: CL:0011026
+  current_cl_term: progenitor cell
+  evidence_markers:
+  - PLCB4
+  - PCDH7
+  - TPM1
+  - TPM2
+  - PDE3A
+  - FBN2
+  - MYL9
+  - CASC15
+  - SORBS1
+  - TAGLN
+  cells: 7313
+  author_rationale: mainly from chen_fetal and lako fetal datasets; 41.8% corneal endothelium+23.7% endothelial
+    progenitors+99.8% fibroblastic corneal endothelial cells from Lako fetal dataset; unsure majorclass
+last_synced: '2026-12-02'
