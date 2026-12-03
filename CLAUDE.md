@@ -82,6 +82,13 @@ that it exists, is not obsolete, and sits where you think it does.
   data paths, decisions append-only). The edit hook, pre-commit and CI run
   the same checks (`cap_tracking.checks`), so a pass here means a pass there.
 
+## Developing this repo
+
+How the schemas, generated code, checks, hooks and CI fit together, and
+the rules for changing them:
+
+@docs/development.md
+
 ## Other work in this repo
 
 The HMBA ASTA query tracker (`data/HMBA_ASTA_query_tracker.xlsx`,

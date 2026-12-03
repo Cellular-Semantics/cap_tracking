@@ -80,6 +80,9 @@ Needs [`uv`](https://docs.astral.sh/uv/), `git` and Claude Code.
 
    See [Literature search (ASTA)](#literature-search-asta) for getting a key.
 
+3. **If you'll change code, schemas or checks**, run `just install-hooks` once
+   and read [docs/development.md](docs/development.md).
+
 ## The tracker
 
 Each finding needs exactly one of:
