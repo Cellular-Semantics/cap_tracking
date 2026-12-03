@@ -1,0 +1,15 @@
+work_item_id: 122_gut_migdc
+population_id: pop-122
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-11-18_hgca.candidates.tsv T013: Exact-name term under the current CL:0000451
+  dendritic cell. Listed in hacking''s notes; not in the tracker.'
+problem:
+- under-specific
+proposed_cl_id: CL:4047054
+proposed_cl_term: migratory dendritic cell
+evidence: 'triage signals: curator-says-no-term has-assessment mapped-to-category name-matches-other-term:under-current'
+source_tags:
+- triage
+created: '2026-12-03'
+last_synced: '2026-12-03'

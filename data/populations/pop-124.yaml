@@ -1,0 +1,19 @@
+population_id: pop-124
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952164'
+  label_name: Homeostatic Macrophages
+  current_cl_id: CL:0000864
+  current_cl_term: tissue-resident macrophage
+  evidence_markers:
+  - FOLR2
+  canonical_markers:
+  - FOLR2
+  cells: 5613
+  author_rationale: These are the subset of tissue resident macrophages that have high FOLR2 expression
+    separating them from other spatially well defined subsets.
+  author_synonyms: FOLR2+ tissue resident macrophage
+last_synced: '2026-12-03'

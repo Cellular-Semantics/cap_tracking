@@ -1,0 +1,16 @@
+work_item_id: 121_gut_tuft-progenitors
+population_id: pop-121
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-11-18_hgca.candidates.tsv T012: Mapped to its category, CL:0002204 tuft
+  cell. CL now has CL:0019047 immature intestinal tuft cell, which may fit (found by search, not by name).
+  hacking''s proposed interim CL:0019032 is now ''mature intestinal tuft cell'' and no longer fits.'
+problem:
+- under-specific
+proposed_cl_id: CL:0019047
+proposed_cl_term: immature intestinal tuft cell
+evidence: 'triage signals: curator-says-no-term has-assessment mapped-to-category'
+source_tags:
+- triage
+created: '2026-12-03'
+last_synced: '2026-12-03'

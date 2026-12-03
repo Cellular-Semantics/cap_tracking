@@ -1,0 +1,13 @@
+work_item_id: 119_gut_gamma-delta-t-cells
+population_id: pop-119
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-11-18_hgca.candidates.tsv T010: The cell term (CL:0000798 gamma-delta
+  T cell) is right, but the category is CL:0000893 thymocyte, a thymic precursor, for mature gut cells.'
+problem:
+- mis-mapping
+evidence: 'triage signals: has-assessment'
+source_tags:
+- triage
+created: '2026-12-03'
+last_synced: '2026-12-03'

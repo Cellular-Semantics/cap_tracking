@@ -1,0 +1,21 @@
+population_id: pop-127
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952167'
+  label_name: Tolerogenic cDC2
+  current_cl_id: CL:0002465
+  current_cl_term: CD11b-positive dendritic cell
+  evidence_markers:
+  - PRDM16
+  canonical_markers:
+  - PRDM16
+  - RORC
+  cells: 316
+  author_rationale: There is a subcluster of cDC2s that display PRDM16 and RORC, evidence that they could
+    be antigen presenting cells responsible for induction of gut tolerance to food/gut antigens
+  author_synonyms: RORgt+ cDC2s
+  ontology_assessment: See DOIs for evidence in support of this cDC2 subset
+last_synced: '2026-12-03'

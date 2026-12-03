@@ -1,0 +1,25 @@
+population_id: pop-123
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952141'
+  label_name: CD4 tTreg
+  current_cl_id: CL:0000815
+  current_cl_term: regulatory T cell
+  evidence_markers:
+  - IKZF2
+  - GATA3
+  - FOXP3
+  canonical_markers:
+  - IKZF2
+  - GATA3
+  - FOXP3
+  cells: 10587
+  author_rationale: Thymus-derived Treg. FOXP3 positive with high Helios (IKZF2) and GATA3. Helios high
+    is what tells them apart from the peripherally induced pTreg.
+  author_synonyms: tTreg, thymus derived Treg, natural Treg, nTreg
+  ontology_assessment: tTreg and pTreg are Treg subsets separated by Helios (IKZF2) - are these present
+    across tissues to warrant a CO label?
+last_synced: '2026-12-03'

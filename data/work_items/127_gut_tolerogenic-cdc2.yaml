@@ -1,0 +1,13 @@
+work_item_id: 127_gut_tolerogenic-cdc2
+population_id: pop-127
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-11-18_hgca.candidates.tsv T019: Curators say no term exists (RORgt+ tolerogenic
+  cDC2); ontologyAssessment requests one.'
+problem:
+- new-term-needed
+evidence: 'triage signals: curator-says-no-term has-assessment mapped-to-category'
+source_tags:
+- triage
+created: '2026-12-03'
+last_synced: '2026-12-03'

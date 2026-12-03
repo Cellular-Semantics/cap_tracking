@@ -1,0 +1,6 @@
+atlas_id: gut
+atlas_name: Human Gut Cell Atlas (HGCA) v1
+cap_versions:
+- project_id: '1070'
+  dataset_ids:
+  - '3548'

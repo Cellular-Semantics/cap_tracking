@@ -1,0 +1,27 @@
+population_id: pop-126
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952159'
+  label_name: Follicle Associated Resident Macrophages
+  current_cl_id: CL:0000864
+  current_cl_term: tissue-resident macrophage
+  evidence_markers:
+  - PLA2G2D
+  - PTGDS
+  - MMP9
+  canonical_markers:
+  - PLA2G2D
+  - PTGDS
+  - MMP9
+  cells: 902
+  author_rationale: Tissue resident by complement, SELELNOP expression, but show high expression of PTGDS
+    and PLA2G2D; these have been shown to be enriched in analyzed isolated gut lymphoid structures.
+  author_synonyms: PLA2G2D+ tissue resident macrophages; PLA2G2D macrophages
+  ontology_assessment: This is a tissue resident macrophage within or next to a lymphoid follicle and
+    participates in maintenance of the lymphoid niche. In human intestine and spleen, follicle-associated
+    macrophage populations are characterized by lipid-regulatory programs including PLA2G2D and PTGDS,
+    with MMP9 observed in corresponding human splenic populations.
+last_synced: '2026-12-03'
