@@ -32,13 +32,8 @@ and the dashboard shows what's next.
 
 4. **Sweep an atlas.** *"Triage the kidney atlas."* Claude checks every
    label using cheap evidence and writes a list of candidates: a TSV file
-   in the reports folder, `reports/triage/<date>_<atlas>.candidates.tsv`
-   (e.g. `reports/triage/2026-11-18_hgca.candidates.tsv`). Each row is one
-   label, with an id (`T001`, `T002`, …), its current and proposed CL term,
-   what kind of problem it looks like, how urgent, and a short note on why.
-   Labels already tracked or ruled out are listed too, so you can see they
-   were checked. Nothing is added to the tracker yet. Open the file in
-   Excel or any spreadsheet program to read it.
+   in the reports folder, `reports/triage/<date>_<atlas>.candidates.tsv`.
+   Nothing is added to the tracker yet.
 5. **Choose what to work on.** Read the list, then *"accept T009 and T011"*.
    Claude shows what it would add; confirm with your name and a reason.
    Each candidate becomes a work item, with CAP's facts pulled live.

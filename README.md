@@ -58,15 +58,7 @@ The day-to-day workflow, in short:
 > current, and the dashboard shows what's next.
 
 You mostly ask Claude in plain words ("triage the kidney atlas", "accept
-T009", "draft the CAP comment for 118"); it runs the right command.
-
-Sweeping an atlas ("triage the kidney atlas") produces a **list of
-candidates**: a TSV file in the reports folder,
-`reports/triage/<date>_<atlas>.candidates.tsv` (for example
-`reports/triage/2026-11-18_hgca.candidates.tsv`). Each row is one label,
-with an id (`T001`, …), its current and proposed CL term, the kind of
-problem, how urgent, and why. Nothing enters the tracker until a curator
-accepts a candidate by its id. The
+T009", "draft the CAP comment for 118"); it runs the right command. The
 step-by-step version, including how to read the dashboard, is the
 [curator guide](docs/curator_guide.md). The dashboard shows the same guide
 in its "Curator guide" panel.
@@ -202,9 +194,7 @@ just triage-labels <CAP dataset URL> ...   # label table with cheap signals
 Writes `reports/triage/raw/<date>_<ids>.labels.tsv` (gitignored). CAP's CAS
 JSON is cached under `reports/triage/raw/cas/`; a re-run uses the cache and
 prints its date, and `--refresh` downloads it again. The
-`triage` skill judges it into the list of candidates,
-`reports/triage/<date>_<atlas>.candidates.tsv` (tab-separated, committed):
-one row per label judged, dismissed and already-tracked ones included.
+`triage` skill judges it into `reports/triage/<date>_<atlas>.candidates.tsv`.
 Neither writes the tracker. A curator then accepts the candidates worth
 working on:
 
