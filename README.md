@@ -49,6 +49,20 @@ dashboard over them, a live work queue plus a progress view, is in
 [`dashboard/`](dashboard/README.md). How it all fits together, and how to
 change it, is in [`docs/development.md`](docs/development.md).
 
+## For curators
+
+The day-to-day workflow, in short:
+
+> **Pull → health check → triage → accept → mapping check → draft → do it by
+> hand on CAP or GitHub → record it.** A daily sync keeps everything
+> current, and the dashboard shows what's next.
+
+You mostly ask Claude in plain words ("triage the kidney atlas", "accept
+T009", "draft the CAP comment for 118"); it runs the right command. The
+step-by-step version, including how to read the dashboard, is the
+[curator guide](docs/curator_guide.md). The dashboard shows the same guide
+in its "Curator guide" panel.
+
 ## Setup
 
 Needs [`uv`](https://docs.astral.sh/uv/), `git` and Claude Code.
@@ -210,6 +224,46 @@ just sync-cap              # refresh populations from CAP; propose decisions
 just status-outstanding    # only what's still actionable
 just sync-tickets [ROW_ID] # refresh filed issues' real GitHub state + closing PR
 ```
+
+## Hooks and checks
+
+A **hook** is a small script that runs by itself at a set moment, so a
+mistake is caught when it's made, not weeks later. They exist mainly to
+stop invented or out-of-date facts (a CL term id from memory, a wrong term
+name, a broken record) from reaching the tracker. All of them run the same
+checks (`src/cap_tracking/checks.py`), so a pass in one place means a pass
+in the next.
+
+| When | What runs | What it checks | If it fails |
+|---|---|---|---|
+| Claude edits or writes a file | Claude Code hook, `.claude/hooks/check_written_file.py` (set in `.claude/settings.json`) | The file just written: its format against the schema, and its facts (below) | Claude is blocked and told what to fix |
+| Anyone commits | Git pre-commit hook, `.githooks/pre-commit` | Generated files are up to date with the schemas; staged files' format and facts; `decisions.jsonl` was only added to | The commit stops, with the reason |
+| A pull request is opened | CI, `.github/workflows/test.yml` | Every test; every record's format; the facts in files the PR changed; decisions only added to | The PR shows a failed check and notes on the files |
+| Every Monday | `.github/workflows/cl-scan.yml` | Every CL term in the repo against the newest CL release | Nothing fails: it reports renamed or obsolete terms |
+
+**The fact checks** look up every `CL:nnnnnnn` in OLS4, which carries the
+newest CL release:
+- a term we propose must exist, must not be obsolete, and must be written
+  with its current name;
+- any CL id in a dossier or draft must exist;
+- a term copied from CAP that CL has since renamed or made obsolete is
+  only a warning, since that can be the problem being recorded;
+- a dossier verdict's `data:` path must exist.
+
+If OLS4 can't be reached, the checks warn and carry on rather than block
+work. Answers are cached for 7 days.
+
+**Turning the commit hook on.** Git hooks don't travel with a clone, so run
+this once per clone:
+
+```sh
+just install-hooks
+```
+
+The Claude Code hook needs nothing: it's on for everyone who opens the repo
+in Claude Code. Run every check yourself at any time with `just check`
+(add `--no-facts` to skip the OLS4 lookups). How to add a check is in
+[`docs/development.md`](docs/development.md).
 
 ## Claude Code skills (`.claude/skills/`)
 

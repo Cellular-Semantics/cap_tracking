@@ -309,6 +309,10 @@ with tab_todo:
     st.caption(f"Tracker &middot; live read &nbsp;&middot;&nbsp; CAP sync &middot; scan of {data['last_sync_date']} "
                "&nbsp;&middot;&nbsp; Dossiers &middot; 4 rows, PR #13", unsafe_allow_html=True)
 
+    with st.expander("Curator guide: how to use this, step by step", icon=":material/menu_book:"):
+        # The same file the README links to, so the guide exists once.
+        st.markdown((Path(__file__).resolve().parent.parent / "docs" / "curator_guide.md").read_text())
+
     with st.expander("How this tracker works and how it's updated", icon=":material/info:"):
         st.markdown(
             "This page reads the real tracker files live -- `data/work_items/` and `data/populations/` (cached facts: "
@@ -316,10 +320,12 @@ with tab_todo:
             "(an append-only log of who decided what, and why). It's not a snapshot: reload the page "
             "and it reflects whatever's currently on disk.\n"
             "\n"
-            "**How the cached facts get updated** -- someone runs `just sync-cap`. That checks CAP and "
-            "GitHub live and writes straight back to the finding's file: a superseded dataset link, a "
-            "new piece of community feedback, an NTR that's since been merged. It isn't automatic or "
-            "continuous; nothing changes until that command is run.\n"
+            "**How the cached facts get updated** -- `just sync-cap` checks CAP and GitHub live and "
+            "writes straight back to the populations and work items: a superseded dataset link, a "
+            "new piece of community feedback, a changed cell count, an NTR that's since been merged. "
+            "It runs every morning at 8am once the work is merged into `main`, and anyone can run it "
+            "by hand. Anything that needs a person becomes a proposal (`review-proposals`), never a "
+            "decision on its own.\n"
             "\n"
             "**How decisions get recorded** -- a curator runs a CLI command for the real action they "
             "took: `mark-cap-done` once a CAP edit is posted, `mark-ntr-filed` once an NTR is filed, "
