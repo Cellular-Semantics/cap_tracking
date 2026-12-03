@@ -43,6 +43,7 @@ VERDICT_OUTCOME = (
 
 DECISION_ACTION = (
     'add_finding',
+    'accept_candidate',
     'set_route',
     'accept_proposal',
     'reject_proposal',

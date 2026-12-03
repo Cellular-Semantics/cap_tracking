@@ -74,6 +74,13 @@ gen-evidence ROW_ID:
 evidence *ARGS:
     uv run python -m cap_tracking evidence {{ARGS}}
 
+# Accept triage candidates: each becomes a population and a work item, with
+# CAP's facts pulled live. Without --yes it only shows what it would write.
+#   just accept reports/triage/2026-11-18_hgca.candidates.tsv T009 T011
+#   just accept reports/triage/2026-11-18_hgca.candidates.tsv T009 --yes --who Courtney --reason "..."
+accept *ARGS:
+    uv run python -m cap_tracking accept {{ARGS}}
+
 # Triage (step 1): labels of CAP datasets with cheap signals. Never touches the tracker.
 triage-labels *ARGS:
     uv run python -m cap_tracking triage-labels {{ARGS}}

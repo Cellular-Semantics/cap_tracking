@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 from cap_tracking import (
+    accept,
     cap_note,
     cap_sync,
     checks,
@@ -17,6 +18,7 @@ from cap_tracking import (
     findings,
     findings_store,
     generate,
+    records,
     gh_sync,
     import_findings,
     migrate_populations,
@@ -344,7 +346,7 @@ def cmd_triage_labels(args: argparse.Namespace) -> int:
         for w in triage.ontology_pass(rows):
             print(f"  oq warning: {w}", file=sys.stderr)
     triage.add_signals(rows)
-    triage.mark_tracked(rows, xlsx_store.load_rows())
+    triage.mark_tracked(rows, xlsx_store.load_rows() + records.tracked_labels())
 
     out = args.out or Path("reports/triage/raw") / (
         f"{date.today().isoformat()}_" + "_".join(r for r in dict.fromkeys(x["dataset_id"] for x in rows)) + ".labels.tsv"
@@ -569,6 +571,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--live", action="store_true",
                    help="Replace the old copy with CAP's current facts (current datasets only) and report differences.")
     p.set_defaults(func=lambda args: migrate_populations.run(args.out_dir, live=args.live))
+
+    p = sub.add_parser(
+        "accept",
+        help="Accept triage candidates: each becomes a population and a work item, with CAP facts pulled live.",
+    )
+    p.add_argument("candidates_file", type=Path, help="reports/triage/<date>_<atlas>.candidates.tsv")
+    p.add_argument("ids", nargs="+", help="candidate ids, e.g. T009 T011")
+    p.add_argument("--who", default="", help="the curator accepting them")
+    p.add_argument("--reason", default="", help="why they're worth working on")
+    p.add_argument("--atlas-id", help="only for a project not yet in any atlas")
+    p.add_argument("--yes", action="store_true", help="write; without it, show what would be written")
+    p.set_defaults(func=lambda a: accept.run(a.candidates_file, a.ids, a.who, a.reason, yes=a.yes, atlas_id=a.atlas_id))
 
     p = sub.add_parser(
         "check",

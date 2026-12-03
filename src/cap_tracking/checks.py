@@ -91,6 +91,10 @@ def kind(path: Path) -> str | None:
     parts = path.parts
     if path.suffix == ".md" and len(parts) >= 3 and parts[0] == "reports" and path.parent.name in FACT_DIRS:
         return "dossier" if path.parent.name == "evidence" else "draft"
+    from cap_tracking import records
+
+    if (rk := records.kind_of(path)) is not None:
+        return rk
     if path.suffix == ".yaml" and path.parent == FINDINGS:
         return "finding"
     if path == DECISIONS:
@@ -157,8 +161,12 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
             f"{rel}:{d.line}: {p}" for d in decisions.read_all(full) if d.line >= decisions_from for p in d.problems]
     elif k == "schema_derived":
         res.extend(check_generated())
+    elif k in ("atlas", "population", "work_item"):
+        from cap_tracking import records
 
-    if facts and k in ("dossier", "draft", "finding", "data_yaml"):
+        res.problems += [f"{rel}: {p}" for p in records.check_file(full, k)]
+
+    if facts and k in ("dossier", "draft", "finding", "data_yaml", "atlas", "population", "work_item"):
         res.extend(verify.check_file(full, ols))
     elif facts and k == "decisions":
         lines = full.read_text().splitlines()
@@ -194,14 +202,26 @@ def check_generated() -> verify.Result:
 
 
 def check_references(decisions_path: Path = DECISIONS, findings_dir: Path = FINDINGS) -> verify.Result:
-    """Every decision points at a finding that exists, or one deliberately retired."""
-    from cap_tracking import decisions
+    """Every decision points at a finding or work item that exists (or one
+    deliberately retired); every work item's population and every
+    population's atlas exist."""
+    from cap_tracking import decisions, records
 
     res = verify.Result()
-    known = {p.stem for p in (REPO / findings_dir).glob("*.yaml")} | set(RETIRED_FINDINGS)
+    data_dir = REPO / "data"
+    items = records.load_all("work_item", data_dir)
+    pops = records.load_all("population", data_dir)
+    atlases = records.load_all("atlas", data_dir)
+    known = {p.stem for p in (REPO / findings_dir).glob("*.yaml")} | set(items) | set(RETIRED_FINDINGS)
     for d in decisions.read_all(REPO / decisions_path):
         if d.row_id and d.row_id not in known:
             res.problems.append(f"{decisions_path}:{d.line}: decision for {d.row_id!r}, which has no finding")
+    for wid, item in items.items():
+        if (item or {}).get("population_id") not in pops:
+            res.problems.append(f"data/work_items/{wid}.yaml: population {(item or {}).get('population_id')!r} doesn't exist")
+    for pid, pop in pops.items():
+        if (pop or {}).get("atlas_id") not in atlases:
+            res.problems.append(f"data/populations/{pid}.yaml: atlas {(pop or {}).get('atlas_id')!r} doesn't exist")
     return res
 
 

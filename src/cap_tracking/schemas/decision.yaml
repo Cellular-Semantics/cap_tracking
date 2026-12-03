@@ -92,6 +92,10 @@ enums:
     permissible_values:
       add_finding:
         description: A new finding was added by hand, not from import or sync.
+      accept_candidate:
+        description: >-
+          A curator accepted a triage candidate: it became a population and a
+          work item (`just accept`). row_id is the new work item's id.
       set_route:
         description: The route (cap_comment, github_issue, both, skip, blocked) was set or changed.
       accept_proposal:

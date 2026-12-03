@@ -138,8 +138,16 @@ work item records (`docs/tracking_spec.md` section 7; decisions in
    outside `data/`, with a report. Every person-made decision it applies is
    a named constant in the module, with its date (`CONFIRMED_CAP_NAMES`,
    `EXPANSIONS`, `ROUTES`).
-3. Next: the accept command (a triage candidate becomes a population and a
-   work item), then the dashboard and `sync-cap` reading the new files.
-4. Last: write the migration into `data/` for real; retire the spreadsheet
+3. Done: `just accept CANDIDATES_FILE ID... [--yes --who --reason]`. A
+   triage candidate becomes `data/populations/` + `data/work_items/` (+
+   `data/atlases/`), with CAP's facts pulled live and an `accept_candidate`
+   decision. It refuses anything already tracked, dismissed, on a stale
+   dataset, missing on CAP, or proposing a term OLS4 rejects. Triage now
+   counts accepted work items as tracked.
+4. Next: the dashboard and `sync-cap` reading the new files. Until then,
+   accepted work items are checked by hooks and CI but not shown on the
+   dashboard.
+5. Last: write the migration into `data/` for real (merging with any atlas
+   files `accept` has already created); retire the spreadsheet
    and `data/findings/`. A split row's old dossier must be linked from its
    new work items (e.g. `055_kidney_vsmc-ren-vsmc-ren.md`).

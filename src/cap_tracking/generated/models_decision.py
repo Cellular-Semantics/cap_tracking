@@ -102,6 +102,10 @@ class DecisionAction(str, Enum):
     """
     A new finding was added by hand, not from import or sync.
     """
+    accept_candidate = "accept_candidate"
+    """
+    A curator accepted a triage candidate: it became a population and a work item (`just accept`). row_id is the new work item's id.
+    """
     set_route = "set_route"
     """
     The route (cap_comment, github_issue, both, skip, blocked) was set or changed.

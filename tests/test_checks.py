@@ -15,7 +15,9 @@ def test_files_are_sorted_by_where_they_live():
     assert k(Path("data/findings/039_retina_db5.yaml")) == "finding"
     assert k(Path("data/decisions.jsonl")) == "decisions"
     assert k(Path("src/cap_tracking/schemas/population.yaml")) == "schema_derived"
-    assert k(Path("data/populations/pop-039.yaml")) == "data_yaml"
+    assert k(Path("data/populations/pop-039.yaml")) == "population"
+    assert k(Path("data/work_items/039_retina_db5.yaml")) == "work_item"
+    assert k(Path("data/atlases/retina.yaml")) == "atlas"
     assert k(Path("reports/cap_sync/2026-12-02.md")) is None
     assert k(Path("README.md")) is None
 

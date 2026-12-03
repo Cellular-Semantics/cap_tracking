@@ -204,6 +204,7 @@
             "description": "The kinds of decision a row can carry.",
             "enum": [
                 "add_finding",
+                "accept_candidate",
                 "set_route",
                 "accept_proposal",
                 "reject_proposal",
