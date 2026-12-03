@@ -86,3 +86,17 @@ def test_a_merge_may_interleave_both_logs_but_not_lose_a_line():
         assert bad.problems and "MERGE_HEAD" in bad.problems[0]
     finally:
         checks.base_text = orig
+
+
+def test_a_wrong_name_blocks_a_persons_decision_but_only_warns_on_a_migrated_one(tmp_path):
+    ols = verify.Ols(cache=tmp_path / "c.json",
+                     fetch=lambda c: verify.Term(c, True, "juxtaglomerular granular cell"))
+    log = tmp_path / "data" / "decisions.jsonl"
+    log.parent.mkdir()
+    wrong = {"row_id": "055_kidney_vsmc-ren", "date": "2026-11-27", "action": "accept_proposal",
+             "proposed_cl_id": "CL:0000648", "proposed_cl_term": "kidney granular cell", "reason": "r"}
+    log.write_text(json.dumps({**wrong, "who": checks.MIGRATION_WHO}) + "\n" + json.dumps({**wrong, "who": "Courtney"}) + "\n")
+    res = checks.check_file(log, ols, decisions_from=1)
+    assert [p for p in res.problems if "line 2" in p and "kidney granular cell" in p]
+    assert not [p for p in res.problems if "line 1" in p]
+    assert [w for w in res.warnings if "line 1" in w and "old spreadsheet" in w]

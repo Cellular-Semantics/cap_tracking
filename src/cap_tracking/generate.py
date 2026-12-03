@@ -22,6 +22,7 @@ the pre-commit hook, the test suite and CI all run it.
 
 from __future__ import annotations
 
+import contextlib
 import re
 import sys
 from dataclasses import dataclass, field
@@ -166,7 +167,12 @@ def render_vocab(enums, subsets, subset_desc, cl_slots=None) -> str:
 def render_models(schema_file: str) -> str:
     from linkml.generators.pydanticgen import PydanticGenerator
 
-    return f"# {HEADER}\n" + PydanticGenerator(str(SCHEMAS / schema_file)).serialize()
+    # Generate from the repo-relative path: the models record their source
+    # file, and an absolute path differs on every machine (and fails CI's
+    # drift check).
+    with contextlib.chdir(REPO):
+        out = PydanticGenerator(str((SCHEMAS / schema_file).relative_to(REPO))).serialize()
+    return f"# {HEADER}\n" + out
 
 
 def render_json_schema(schema_file: str, top_class: str) -> str:

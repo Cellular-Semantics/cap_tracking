@@ -26,6 +26,9 @@ from cap_tracking import verify
 
 REPO = Path(__file__).resolve().parents[2]
 DECISIONS = Path("data/decisions.jsonl")
+# The `who` of decisions the 2026-12-03 migration copied from the retired
+# spreadsheet. Their CL-id fact checks warn rather than block (check_file).
+MIGRATION_WHO = "migration"
 
 # Decisions whose finding was deliberately retired. Their history stays in
 # the append-only log; nothing else may point at a finding that isn't there.
@@ -169,9 +172,18 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
         for n, text in enumerate(lines, 1):
             if n >= start and text.strip():
                 try:
-                    res.extend(verify.check_record(json.loads(text), ols, f"{rel} line {n}"))
+                    record = json.loads(text)
                 except ValueError:
-                    pass  # the format check reports it
+                    continue  # the format check reports it
+                found = verify.check_record(record, ols, f"{rel} line {n}")
+                if record.get("who") == MIGRATION_WHO:
+                    # Copied from the retired spreadsheet, not claimed by anyone
+                    # now, and never editable: report, don't block. A person
+                    # corrects it by appending a new decision.
+                    found.warnings += [f"{p} (copied from the old spreadsheet by the migration)"
+                                       for p in found.problems]
+                    found.problems = []
+                res.extend(found)
     return res
 
 

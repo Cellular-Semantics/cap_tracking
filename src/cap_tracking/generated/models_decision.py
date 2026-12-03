@@ -81,7 +81,7 @@ linkml_meta = LinkMLMeta({'default_prefix': 'cap_tracking',
                                    'prefix_reference': 'https://w3id.org/cellular-semantics/cap-tracking/'},
                   'linkml': {'prefix_prefix': 'linkml',
                              'prefix_reference': 'https://w3id.org/linkml/'}},
-     'source_file': '/Users/ct31/Documents/GitHub/cap_tracking/src/cap_tracking/schemas/decision.yaml',
+     'source_file': 'src/cap_tracking/schemas/decision.yaml',
      'subsets': {'needs_cap_edit': {'description': 'Routes that need a curator to '
                                                    'edit the mapping on CAP by '
                                                    'hand.',
