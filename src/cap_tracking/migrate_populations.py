@@ -472,7 +472,9 @@ def migrate(findings_dir: Path, decisions_path: Path, out_dir: Path, cap=None) -
             atlas["cap_versions"] = [{**v, "dataset_ids": sorted(v["dataset_ids"], key=int)}
                                      for _, v in sorted(versions.items(), key=lambda kv: int(kv[0]))]
 
-    report.orphan_decisions = sorted({d.row_id for d in decisions.read_all(decisions_path)} - set(found))
+    # Work items already in data/ (e.g. accepted from triage) aren't orphans.
+    accepted = {p.stem for p in (Path(findings_dir).parent / "work_items").glob("*.yaml")}
+    report.orphan_decisions = sorted({d.row_id for d in decisions.read_all(decisions_path)} - set(found) - accepted)
 
     for kind, records in (("atlases", atlases), ("populations", pops), ("work_items", items)):
         folder = out_dir / kind

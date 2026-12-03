@@ -193,3 +193,45 @@ def test_all_rows_covers_every_finding_on_disk(tmp_path):
     findings.write(KIDNEY, fd)
     findings.write(SINGLE, fd)
     assert sorted(r["row_id"] for r in findings_store.all_rows(fd, dp, rd)) == sorted([KIDNEY["row_id"], SINGLE["row_id"]])
+
+
+# ---- work items (the new format) read through the same adapter ----
+
+def test_a_work_item_reads_as_a_normal_row(tmp_path):
+    import shutil
+
+    from cap_tracking import records
+
+    repo = Path(__file__).parents[1]
+    data = tmp_path / "data"
+    (data / "findings").mkdir(parents=True)
+    shutil.copy(repo / "data" / "decisions.jsonl", data / "decisions.jsonl")
+    records.write("atlas", {"atlas_id": "gut", "atlas_name": "Human Gut Cell Atlas (HGCA) v1",
+                            "cap_versions": [{"project_id": "1070", "dataset_ids": ["3548"]}]}, data)
+    records.write("population", {"population_id": "pop-200", "atlas_id": "gut", "labels": [
+        {"project_id": "1070", "dataset_id": "3548", "labelset_name": "hgca_celltype_v1", "label_id": "952110",
+         "label_name": "Tuft Cells", "current_cl_id": "CL:0002204", "current_cl_term": "tuft cell", "cells": 2993,
+         "evidence_markers": ["POU2F3", "TRPM5"], "author_rationale": "r",
+         "feedback": [{"fb_type": "refine", "fb_date": "2026-11-20", "fb_author": "Maria Keays"}]}]}, data)
+    records.write("work_item", {"work_item_id": "200_gut_tuft-cells", "population_id": "pop-200",
+                                "kind": "mapping_fix", "found_by": "triage", "problem": ["under-specific"],
+                                "proposed_cl_id": "CL:0019046", "proposed_cl_term": "intestinal tuft cell",
+                                "created": "2026-12-03"}, data)
+
+    assert "200_gut_tuft-cells" in findings_store.known_ids(data / "findings")
+    row = findings_store.get_row("200_gut_tuft-cells", data / "findings", data / "decisions.jsonl", tmp_path / "reports")
+    assert set(schema.FIELDNAMES) <= set(row)  # plus last_synced, as for old findings
+    assert (row["atlas"], row["label"], row["action_route"]) == ("Gut", "Tuft Cells", "cap_comment")
+    assert (row["proposed_cl_id"], row["class"], row["markers"], row["n_cells"]) == \
+        ("CL:0019046", "under-specific", "POU2F3, TRPM5", "2993")
+    assert row["cap_url"] == "https://celltype.info/project/1070/dataset/3548/label/952110"
+    [link] = findings_store.cap_links("200_gut_tuft-cells", data / "findings")
+    assert link["feedback"][0]["fb_author"] == "Maria Keays" and link["rationale"] == "r"
+
+
+def test_the_real_store_reads_old_findings_and_work_items_together():
+    ids = findings_store.known_ids()
+    assert "039_retina_db5" in ids and "118_gut_tuft-cells" in ids
+    rows = findings_store.all_rows()
+    assert len(rows) == len(ids)
+    assert {r["atlas"] for r in rows if r["row_id"].startswith(("117_", "066_"))} == {"Gut"}

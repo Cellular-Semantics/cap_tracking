@@ -311,7 +311,8 @@ with tab_todo:
 
     with st.expander("How this tracker works and how it's updated", icon=":material/info:"):
         st.markdown(
-            "This page reads the real tracker files live -- `data/findings/*.yaml` (cached facts: "
+            "This page reads the real tracker files live -- `data/findings/*.yaml` and, for work "
+            "accepted from triage, `data/work_items/` + `data/populations/` (cached facts: "
             "CAP mapping, markers, community feedback, GitHub issue state) and `data/decisions.jsonl` "
             "(an append-only log of who decided what, and why). It's not a snapshot: reload the page "
             "and it reflects whatever's currently on disk.\n"
@@ -482,4 +483,4 @@ with tab_progress:
     top_classes = dict(list(data["class_counts"].items())[:8])
     st.bar_chart(top_classes, horizontal=True)
 
-st.caption("Read-only, live read of `data/findings/*.yaml` + `data/decisions.jsonl`. Nothing here writes back to the repo.")
+st.caption("Read-only, live read of `data/findings/`, `data/work_items/`, `data/populations/` + `data/decisions.jsonl`. Nothing here writes back to the repo.")

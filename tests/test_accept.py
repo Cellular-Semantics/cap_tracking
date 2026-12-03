@@ -84,11 +84,16 @@ def run(tmp_path, data_dir, rows, ids, cap=None, yes=True):
                       data_dir=data_dir, today=TODAY)
 
 
+def next_number(data_dir):
+    return max(records.used_numbers(data_dir)) + 1
+
+
 def test_a_new_candidate_becomes_a_population_and_a_work_item(tmp_path, data_dir, capsys):
+    n = next_number(data_dir)
     assert run(tmp_path, data_dir, [candidate()], ["T009"]) == 0
     [pop] = records.load_all("population", data_dir).values()
     [item] = records.load_all("work_item", data_dir).values()
-    assert pop["population_id"] == "pop-117" and item["work_item_id"] == "117_gut_tuft-cells"
+    assert pop["population_id"] == f"pop-{n}" and item["work_item_id"] == f"{n}_gut_tuft-cells"
     [label] = pop["labels"]
     assert (label["label_id"], label["cells"], label["evidence_markers"]) == ("952150", 2993, ["POU2F3", "TRPM5"])
     assert "canonical_markers" not in label and "author_synonyms" not in label  # CAP's "unknown" dropped
@@ -98,8 +103,9 @@ def test_a_new_candidate_becomes_a_population_and_a_work_item(tmp_path, data_dir
     assert "c.tsv T009" in item["found_note"]
     atlas = records.load_all("atlas", data_dir)["gut"]
     assert {"project_id": "1070", "dataset_ids": ["3548"]} in atlas["cap_versions"]
-    [d] = [d for d in decisions.read_all(data_dir / "decisions.jsonl") if d.action == "accept_candidate"]
-    assert (d.row_id, d.get("who"), d.get("proposed_cl_id")) == ("117_gut_tuft-cells", "Courtney", "CL:0019046")
+    [d] = [d for d in decisions.read_all(data_dir / "decisions.jsonl")
+           if d.action == "accept_candidate" and d.row_id == f"{n}_gut_tuft-cells"]
+    assert (d.row_id, d.get("who"), d.get("proposed_cl_id")) == (f"{n}_gut_tuft-cells", "Courtney", "CL:0019046")
 
 
 def test_without_yes_nothing_is_written(tmp_path, data_dir, capsys):
@@ -145,10 +151,11 @@ def test_new_term_candidates_become_new_term_work_items_and_numbers_increase(tmp
                           ("hgca_celltype_v1", "CD4 pTreg"): {"id": 952160, "name": "CD4 pTreg",
                                                                "ontology_term_id": "CL:0000815"}})
     rows = [candidate(), candidate(id="T016", label="CD4 pTreg", class_="new-term-needed", proposed_id="", proposed_term="")]
+    n = next_number(data_dir)
     assert run(tmp_path, data_dir, rows, ["T009", "T016"], cap=cap) == 0
     items = records.load_all("work_item", data_dir)
-    assert items["118_gut_cd4-ptreg"]["kind"] == "new_term"
-    assert set(items) == {"117_gut_tuft-cells", "118_gut_cd4-ptreg"}
+    assert items[f"{n + 1}_gut_cd4-ptreg"]["kind"] == "new_term"
+    assert set(items) == {f"{n}_gut_tuft-cells", f"{n + 1}_gut_cd4-ptreg"}
 
 
 def test_accepted_records_pass_the_repo_checks(tmp_path, data_dir):

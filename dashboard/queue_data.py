@@ -5,10 +5,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-import yaml
-
 from cap_tracking import decisions as dec_mod
-from cap_tracking import findings, findings_store
+from cap_tracking import findings_store
 from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 
@@ -65,11 +63,13 @@ def _issue_tags(route):
 
 
 def build():
-    row_ids = sorted(findings.find_findings(REPO / "data" / "findings"))
-    rows = {r: findings_store.get_row(r, findings_dir=REPO / "data" / "findings",
+    # Old findings and new work items alike (findings_store reads both).
+    findings_dir = REPO / "data" / "findings"
+    row_ids = findings_store.known_ids(findings_dir)
+    rows = {r: findings_store.get_row(r, findings_dir=findings_dir,
                                        decisions_path=REPO / "data" / "decisions.jsonl",
                                        reports_dir=REPO / "reports") for r in row_ids}
-    raw = {r: yaml.safe_load((REPO / "data" / "findings" / f"{r}.yaml").read_text()) for r in row_ids}
+    raw = {r: {"cap_links": findings_store.cap_links(r, findings_dir)} for r in row_ids}
     decisions_all = dec_mod.read_all(REPO / "data" / "decisions.jsonl")
     by_row = defaultdict(list)
     for d in decisions_all:

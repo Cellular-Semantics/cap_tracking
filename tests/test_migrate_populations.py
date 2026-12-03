@@ -55,9 +55,10 @@ def fingerprint(paths) -> dict[str, str]:
 @pytest.fixture(scope="module")
 def run(tmp_path_factory):
     out = tmp_path_factory.mktemp("migrated")
-    before = fingerprint([*FINDINGS_DIR.glob("*.yaml"), DECISIONS])
+    data_files = lambda: [*FINDINGS_DIR.parent.glob("*/*.yaml"), DECISIONS]
+    before = fingerprint(data_files())
     report = migrate_populations.migrate(FINDINGS_DIR, DECISIONS, out, cap=None)
-    after = fingerprint([*FINDINGS_DIR.glob("*.yaml"), DECISIONS])
+    after = fingerprint(data_files())
     return report, out, before, after
 
 
@@ -189,7 +190,8 @@ def test_references_resolve(run):
 
 def test_every_decision_points_at_something(run):
     report, out, *_ = run
-    known = set(report.items_from) | set(HELD_BACK) | ORPHAN_DECISIONS
+    accepted = {p.stem for p in (FINDINGS_DIR.parent / "work_items").glob("*.yaml")}
+    known = set(report.items_from) | set(HELD_BACK) | ORPHAN_DECISIONS | accepted
     assert {d.row_id for d in decisions.read_all(DECISIONS)} <= known
 
 
@@ -277,10 +279,9 @@ def test_cell_counts_stay_per_dataset_when_they_differ(run):
 
 def test_data_is_only_read(run):
     _, out, before, after = run
+    # Every file under data/ (findings, atlases, populations, work items) and
+    # the decisions log is byte-for-byte unchanged, and nothing new appears.
     assert before == after
-    assert not (FINDINGS_DIR.parent / "atlases").exists()
-    assert not (FINDINGS_DIR.parent / "populations").exists()
-    assert not (FINDINGS_DIR.parent / "work_items").exists()
 
 
 # ---- with CAP: CAP's facts win, and disagreements are reported ----

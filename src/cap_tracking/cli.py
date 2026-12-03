@@ -194,13 +194,13 @@ def cmd_import_findings(args: argparse.Namespace) -> int:
 def cmd_findings(args: argparse.Namespace) -> int:
     # Read-only: the new store, combined the same way findings_store.get_row()
     # combines it for cap_note.py etc. Nothing here writes anything.
-    row_ids = sorted(findings.find_findings())
+    row_ids = findings_store.known_ids()
     if not row_ids:
         print("No findings yet. Run `just import-findings` first.", file=sys.stderr)
         return 1
     if args.row_id:
         if args.row_id not in row_ids:
-            print(f"ERROR: no finding for {args.row_id!r} under data/findings/.", file=sys.stderr)
+            print(f"ERROR: no finding or work item {args.row_id!r} under data/.", file=sys.stderr)
             return 1
         row = findings_store.get_row(args.row_id)
         for key in schema.FIELDNAMES:
