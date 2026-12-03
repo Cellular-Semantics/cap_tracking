@@ -62,7 +62,8 @@ and the dashboard shows what's next.
   decides for you. When, say, CAP now shows your proposed term, it
   *suggests* marking the edit done. (This runs once the work is merged
   into `main`.)
-- **Review its suggestions.** *"Review the sync proposals"*, then accept the
+- **Review its suggestions.** The morning sync saves them in the repo
+  (`reports/cap_sync/`), so pull first. *"Review the sync proposals"*, then accept the
   ones that are right.
 - **Every Monday** a scan reports any CL term in the tracker that CL has
   renamed or made obsolete.

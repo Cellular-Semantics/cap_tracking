@@ -52,3 +52,11 @@ def test_it_refuses_a_second_time(tmp_path, monkeypatch):
     make(tmp_path, monkeypatch)
     assert run("055_kidney_vsmc-ren", ISSUE, "--who", "C", "--reason", "r") == 0
     assert run("055_kidney_vsmc-ren", ISSUE, "--who", "C", "--reason", "r") == 1
+
+
+def test_a_decision_that_fails_validation_leaves_nothing_behind(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    monkeypatch.setattr(cli.decisions, "validate", lambda fields: ["a schema rule says no"])
+    assert run("055_kidney_vsmc-ren", ISSUE, "--who", "C", "--reason", "r") == 1
+    assert "055_kidney_vsmc-ren-cl-change" not in findings_store.work_item_ids(data)
+    assert (data / "decisions.jsonl").read_text() == ""

@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from cap_tracking import decisions as dec_mod
+from cap_tracking import evidence
 from cap_tracking import findings_store
 from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
@@ -29,23 +30,22 @@ def is_team_member(author):
     return any(a == name or a.startswith(name + " ") for name in TEAM_NAMES)
 
 
+def verdict_summary(text: str) -> dict | None:
+    """The dossier's latest verdict (dossiers grow; the last one is current)."""
+    parsed = evidence.parse_dossier(text).verdicts
+    if not parsed:
+        return None
+    v = parsed[-1]
+    return {"class": v.get("class").strip(), "headline": v.get("verdict").split(";")[0].strip(),
+            "confidence": v.get("confidence").strip()}
+
+
 def _dossier_verdicts():
     out = {}
     for p in (REPO / "reports").glob("*/evidence/*.md"):
-        text = p.read_text()
-        m = re.search(r"```verdict\n(.*?)\n```", text, re.S)
-        if not m:
-            continue
-        block = m.group(1)
-        cm = re.search(r"^class:\s*(.+)$", block, re.M)
-        vm = re.search(r"^verdict:\s*(.+?);", block, re.M)
-        conf = re.search(r"^confidence:\s*(.+)$", block, re.M)
-        out[p.stem] = {
-            "class": cm.group(1).strip() if cm else "",
-            "headline": vm.group(1).strip() if vm else (block.splitlines()[0] if block else ""),
-            "confidence": conf.group(1).strip() if conf else "",
-            "path": str(p.relative_to(REPO)),
-        }
+        summary = verdict_summary(p.read_text())
+        if summary:
+            out[p.stem] = {**summary, "path": str(p.relative_to(REPO))}
     return out
 
 
@@ -76,7 +76,9 @@ def build():
         by_old[d.row_id].append(d.fields)
     by_row = {r: [d for i in continued[r] for d in by_old.get(i, [])] for r in row_ids}
     dossiers = _dossier_verdicts()
-    dossier_verdict = {r: dossiers[i] for r in row_ids for i in continued[r] if i in dossiers}
+    # The work item's own dossier first, then those of the rows it continues.
+    dossier_verdict = {r: next(dossiers[i] for i in continued[r] if i in dossiers)
+                       for r in row_ids if any(i in dossiers for i in continued[r])}
 
     needs_you, waiting, done, agent_next = [], [], [], []
     seen = set()

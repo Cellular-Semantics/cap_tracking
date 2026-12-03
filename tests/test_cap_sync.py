@@ -2,6 +2,7 @@
 return canned data in the real shapes resolve_dataset.py produces, so the
 refresh, proposal and flag logic is checked without touching CAP."""
 
+import json
 from pathlib import Path
 
 import yaml
@@ -154,3 +155,13 @@ def test_report_counts_and_proposals_file(tmp_path):
     assert "1 populations checked" in report and "mark_cap_done" in report
     path = cap_sync.write_proposals(results, tmp_path / "out")
     assert '"action": "mark_cap_done"' in path.read_text()
+
+
+def test_a_second_sync_the_same_day_keeps_the_earlier_proposals(tmp_path):
+    def results(*rows):
+        return {r: {"proposals": [{"row_id": r, "action": "mark_cap_done", "reason": f"run for {r}"}]} for r in rows}
+    out = tmp_path / "out"
+    cap_sync.write_proposals(results("001_a_b", "002_a_c"), out)
+    path = cap_sync.write_proposals(results("002_a_c"), out)
+    lines = [json.loads(line) for line in path.read_text().splitlines()]
+    assert sorted(p["row_id"] for p in lines) == ["001_a_b", "002_a_c"]

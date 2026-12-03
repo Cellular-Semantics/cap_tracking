@@ -58,7 +58,7 @@ lives, then runs:
 | Where | Files | Blocks on |
 |---|---|---|
 | Claude Code edit hook | the file just edited (decisions: last line) | problems; warnings shown |
-| pre-commit | staged files | problems |
+| pre-commit | staged files (a file with unstaged edits too is stopped: stage or stash them) | problems |
 | CI, every PR | format: everything; facts: files the PR changed | problems |
 | `cl-scan.yml`, Mondays | every CL id in the repo | nothing; report only |
 

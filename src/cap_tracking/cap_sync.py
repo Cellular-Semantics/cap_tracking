@@ -323,12 +323,21 @@ def run(ids: list[str] | None = None, data_dir: Path = Path("data"),
 
 
 def write_proposals(results: dict[str, dict], out_dir: Path = Path("reports/cap_sync")) -> Path:
+    """Add this run's proposals to the day's file. A second sync the same day
+    (say of one row) must not wipe the earlier ones before anyone reviews
+    them: a proposal for the same row and action replaces the older one."""
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{date.today().isoformat()}_proposals.jsonl"
-    all_proposals = [p for r in results.values() for p in r["proposals"]]
-    with path.open("w") as fh:
-        for p in all_proposals:
-            fh.write(json.dumps(p) + "\n")
+    merged: dict[tuple[str, str], dict] = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            if line.strip():
+                p = json.loads(line)
+                merged[(p["row_id"], p["action"])] = p
+    for r in results.values():
+        for p in r["proposals"]:
+            merged[(p["row_id"], p["action"])] = p
+    path.write_text("".join(json.dumps(p) + "\n" for p in merged.values()))
     return path
 
 

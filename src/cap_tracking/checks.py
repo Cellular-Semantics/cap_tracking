@@ -321,6 +321,20 @@ def staged_files() -> list[Path]:
     return [Path(f) for f in files if kind(Path(f))]
 
 
+def partly_staged(paths: list[Path]) -> verify.Result:
+    """The checks read files from disk. For a commit that is only right when
+    each staged file on disk is exactly what is staged, so a file with
+    unstaged edits as well is stopped rather than checked against the wrong
+    content."""
+    res = verify.Result()
+    unstaged = set(git("diff", "--name-only").splitlines())
+    for p in paths:
+        if p.as_posix() in unstaged:
+            res.problems.append(f"{p}: has unstaged changes as well as staged ones, so the checks can't tell "
+                                "what is being committed. Stage them (git add) or stash them, then commit again.")
+    return res
+
+
 def run_checks(paths: list[Path], facts: bool = True, since: str | None = None,
                whole_repo: bool = True, ols: verify.Ols | None = None) -> Report:
     """Check these files. With `since`, decisions.jsonl must be append-only
@@ -354,6 +368,8 @@ def main(args) -> int:
     else:
         paths, since = [_rel(Path(p)) for p in args.paths], None
     report = run_checks(paths, facts=not args.no_facts, since=since, whole_repo=not args.paths)
+    if args.staged:
+        report.add("staged files", partly_staged(paths))
     print(report.github_annotations() if args.github else report.text())
     if args.github:
         print(f"{report.checked} files checked: {report.n_problems} problems, {report.n_warnings} warnings.")

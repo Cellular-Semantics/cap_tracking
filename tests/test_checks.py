@@ -100,3 +100,9 @@ def test_a_wrong_name_blocks_a_persons_decision_but_only_warns_on_a_migrated_one
     assert [p for p in res.problems if "line 2" in p and "kidney granular cell" in p]
     assert not [p for p in res.problems if "line 1" in p]
     assert [w for w in res.warnings if "line 1" in w and "old spreadsheet" in w]
+
+
+def test_a_staged_file_with_unstaged_edits_too_is_stopped(monkeypatch):
+    monkeypatch.setattr(checks, "git", lambda *a: "data/decisions.jsonl\nREADME.md\n" if a == ("diff", "--name-only") else "")
+    res = checks.partly_staged([Path("data/decisions.jsonl"), Path("data/work_items/039_retina_db5.yaml")])
+    assert len(res.problems) == 1 and "data/decisions.jsonl" in res.problems[0] and "unstaged" in res.problems[0]

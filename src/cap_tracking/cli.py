@@ -16,6 +16,7 @@ from cap_tracking import (
     cap_note,
     cap_sync,
     checks,
+    decisions,
     evidence,
     findings_store,
     generate,
@@ -141,15 +142,20 @@ def cmd_add_cl_change(args: argparse.Namespace) -> int:
         "found_by": "by_hand", "found_note": reason, "source_tags": [], "created": today,
         "new_term_request": {"issue_url": issue_url, **({"closing_pr": pr_url} if pr_url else {})},
     }
+    decision = {"row_id": new_id, "date": today, "who": who, "action": "file_ntr", "issue_url": issue_url,
+                "reason": reason + (f" PR {pr_url}." if pr_url else "")}
+    # Check both before writing either, so a failure never leaves a work item
+    # with no decision behind it.
+    problems = records.validate("work_item", item) + decisions.validate(decision)
+    if problems:
+        print(f"ERROR: nothing written: {'; '.join(problems)}", file=sys.stderr)
+        return 1
     try:
         records.write("work_item", item)
     except (ValueError, FileExistsError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
-    problems = findings_store.append_decision({
-        "row_id": new_id, "date": today, "who": who, "action": "file_ntr", "issue_url": issue_url,
-        "reason": reason + (f" PR {pr_url}." if pr_url else ""),
-    })
+    problems = findings_store.append_decision(decision)
     if problems:
         print(f"ERROR: work item written but decision not recorded: {problems}", file=sys.stderr)
         return 1

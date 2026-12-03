@@ -29,17 +29,26 @@ jobs:
       - name: Install
         run: uv sync --locked --no-dev
 
-      - name: Run sync-cap across every finding
-        run: uv run python -m cap_tracking sync-cap
+      # gh (used to read each filed CL issue's state) won't run in Actions
+      # without a token. The workflow's own read token is enough: the CL repo
+      # is public.
+      - name: Run sync-cap across every work item
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run python -m cap_tracking sync-cap
+          cat "reports/cap_sync/$(date -u +%F).md" >> "$GITHUB_STEP_SUMMARY" || true
 
-      - name: Commit refreshed populations and work items
+      # The day's report and proposals are committed, so a curator sees them
+      # after a pull (`just review-proposals`); nothing is decided here.
+      - name: Commit refreshed records and the day's proposals
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/populations/ data/work_items/
+          git add data/populations/ data/work_items/ reports/cap_sync/
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else
-            git commit -m "sync-cap: scheduled refresh of cached CAP/GitHub facts"
+            git commit -m "sync-cap: scheduled refresh of cached CAP/GitHub facts, and the day's proposals"
             git push
           fi

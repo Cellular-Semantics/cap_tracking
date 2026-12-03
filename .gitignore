@@ -10,7 +10,6 @@ hca_ontology_findings.csv
 sbx-policy-rebalance.sh
 ~$*
 reports/*/raw/
-reports/cap_sync/
 reports/population_migration/
 .cache/
 
