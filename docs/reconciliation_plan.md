@@ -103,7 +103,7 @@ One skill per step, not one "deep review" skill. Each skill:
 | Skill | Builds on | Notes |
 |---|---|---|
 | `triage` | `cap-tools`, `cap-client` | Cheap checks: obsolete terms; mapping to a parent when a specific child exists; label wording vs the term's ancestors (possible wrong branch); retired gene symbols; `ontologyAssessment` entries that are already NTRs; corrections already in CAP feedback; datasets missing from the OLS report. Priority from cells affected × error severity × effort. |
-| `mapping-check` | `onto-mapping` (atlas-skills) | Adds the CAP-specific classification (correct / under-specific / wrong branch / stale / no term). Records "annotation taken at face value" so a later step can overturn it. |
+| `mapping-check` | `onto-mapping` (atlas-skills), OLS4 MCP | Adds the CAP-specific classification (correct / under-specific / wrong branch / stale / no term). Records "annotation taken at face value" so a later step can overturn it. `onto-mapping` covers lexical and graph queries; the OLS4 MCP adds semantic (embedding) search, which finds terms named differently from the label. If the MCP isn't loaded, skip that and say so in the dossier. |
 | `annotation-check` | `cap-tools`, `remote-h5ad-obs` | Context, then expression. Kept as one skill because the comparator check needs the obs context. |
 | `literature-check` | `paper-access`, ASTA | Quotes cached as JATS. |
 
@@ -160,9 +160,10 @@ back to raw GraphQL or another method.
 ## 4. Steps
 
 Ordered so that everything not affecting xlsx management comes before the
-first pause.
+first pause. Steps 2 and 3 only read the tracker, so they can run alongside
+Courtney's work on it (branch `9-automated-review-of-cap-feedback-to-update-tracker`).
 
-### Step 0: Plugin cleanup and README (no xlsx impact)
+### Step 0: Plugin cleanup and README (no xlsx impact) — done, #10
 
 1. `plugins.toml`: upgrade `cap-tools` to 0.4.1; add `remote-h5ad-obs` (0.3.3),
    `onto-mapping` (0.5.0), `paper-access` (0.3.2). Run `cs-plugin generate`.
@@ -174,14 +175,14 @@ first pause.
    `CAP_reports_hacking` path, run `cs-plugin sync`, restart, and confirm the
    skills load.
 5. `README.md`: the goals text from §2, and a new setup section:
-   - install cs-plugin (from git until it is on PyPI:
-     `uv tool install "git+https://github.com/ubyndr/cs-plugin#subdirectory=packages/cs-plugin"`);
-   - `cs-plugin sync`, then restart Claude Code;
+   - cs-plugin is a dev dependency (pinned to its release tag in
+     `pyproject.toml`, since it is not on PyPI yet), so setup is
+     `uv run cs-plugin sync`, then restart Claude Code;
    - re-run `cs-plugin sync` after moving or renaming the repo;
    - `ASTA_API_KEY` setup (as now);
    - which domains a sandbox (`sbx`) must allow (as now, plus OLS4).
 
-### Step 1: `CLAUDE.md` (no xlsx impact; HMBA part needs Courtney)
+### Step 1: `CLAUDE.md` (no xlsx impact; HMBA part needs Courtney) — done, #11
 
 1. Rewrite `CLAUDE.md` around the tracker: goals, the ladder, "check the CAP
    link is current before any pull", and where outputs go. Short, with the
@@ -206,7 +207,9 @@ first pause.
    `fetch_cap_feedback`, `sync_finding_datasets`, `verify_cap_json`) into a
    `packages/` directory in `cap_tracking`, or upstream into `cap-client`
    (**⏸ decide with the cap_skills maintainers**). Feedback probably moves to
-   the `cap-feedback` skill in `cap-tools` 0.4.x instead.
+   the `cap-feedback` skill in `cap-tools` 0.4.x instead. **Agree with
+   Courtney** how triage's "already in CAP feedback" check uses her automated
+   feedback review (branch 9), so it isn't built twice.
 2. Write the `triage` skill. Output: a candidates file in the
    `annotation-findings` format under `reports/triage/`, **not** written into
    the tracker yet.
@@ -268,8 +271,13 @@ already has a deep review, so the result can be compared.
 
 Once the step skills have been used on real rows, decide with the cap_skills /
 atlas-skills maintainers which move upstream, and then pin them in
-`plugins.toml`. Also: publish cs-plugin to PyPI (owner: ubyndr) so the setup is
-just `uvx cs-plugin sync`.
+`plugins.toml`. Also:
+
+- publish cs-plugin to PyPI (owner: ubyndr), so the git source in
+  `pyproject.toml` can become an ordinary version pin;
+- add semantic (embedding) search to `onto-query` upstream, so
+  `mapping-check` no longer needs the OLS4 MCP and every step works through
+  pinned CLIs.
 
 ### Step 6: Retire `cap-report-hacking_too`
 
