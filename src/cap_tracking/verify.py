@@ -53,6 +53,8 @@ class Term:
     obsolete: bool = False
     synonyms: list[str] = field(default_factory=list)
     replaced_by: str = ""
+    # In CL's development version (GitHub master) but not yet in a release.
+    unreleased: bool = False
 
 
 @dataclass
@@ -83,7 +85,11 @@ class Ols:
     def term(self, curie: str) -> Term:
         hit = self._cache.get(curie)
         if hit and time.time() - hit["at"] < CACHE_DAYS * 86400:
-            return Term(**hit["term"])
+            cached = Term(**hit["term"])
+            # A cached "not found" may since have appeared in CL's development version.
+            if not cached.exists and self._fetch is _fetch_ols:
+                return cl_master_term(curie) or cached
+            return cached
         term = self._fetch(curie)
         self._cache[curie] = {"at": time.time(), "term": term.__dict__}
         try:
@@ -94,7 +100,43 @@ class Ols:
         return term
 
 
+CL_MASTER = "https://raw.githubusercontent.com/obophenotype/cell-ontology/master/src/ontology/cl-edit.owl"
+CL_MASTER_CACHE = REPO / ".cache" / "cl-edit.owl"
+CL_MASTER_HOURS = 24
+
+
+def cl_master_term(curie: str, cache: Path = CL_MASTER_CACHE, fetch=None) -> Term | None:
+    """A term from CL's development version (cl-edit.owl on GitHub master),
+    for ids OLS4 doesn't have yet because they aren't released. The file is
+    cached for a day. None if it isn't there either, or can't be fetched."""
+    try:
+        fresh = cache.exists() and time.time() - cache.stat().st_mtime < CL_MASTER_HOURS * 3600
+        if not fresh:
+            text = fetch() if fetch else urllib.request.urlopen(CL_MASTER, timeout=60).read().decode()
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_text(text)
+        text = cache.read_text()
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return None
+    iri = "obo:" + curie.replace(":", "_")
+    if f"Declaration(Class({iri}))" not in text:
+        return None
+    label = re.search(rf'AnnotationAssertion\(rdfs:label {re.escape(iri)} "([^"]*)"', text)
+    syns = re.findall(rf'AnnotationAssertion\((?:[^ ]+ )?oboInOwl:has\w*Synonym {re.escape(iri)} "([^"]*)"', text)
+    obsolete = f"AnnotationAssertion(owl:deprecated {iri} \"true\"^^xsd:boolean)" in text
+    return Term(curie, exists=True, label=label.group(1) if label else "", obsolete=obsolete,
+                synonyms=syns, unreleased=True)
+
+
 def _fetch_ols(curie: str, tries: int = 2) -> Term:
+    """OLS4's record of a CL term; if OLS4 has none, CL's development version."""
+    term = _fetch_ols_only(curie, tries)
+    if not term.exists:
+        return cl_master_term(curie) or term
+    return term
+
+
+def _fetch_ols_only(curie: str, tries: int = 2) -> Term:
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(OLS.format(urllib.parse.quote(curie)), timeout=20) as r:
@@ -136,12 +178,15 @@ def check_term(ols: Ols, curie: str, level: str, name: str | None, where: str) -
         return res
     blocking = level == "claim"
     if not t.exists:
-        msg = f"{where}: {curie} is not a CL term in OLS4"
+        msg = f"{where}: {curie} is not a CL term, in OLS4 or in CL's development version"
         if level == "claim" or level == "free_text":
             res.problems.append(msg + ". Look it up with OLS4; never write a CL id from memory.")
         else:
             res.warnings.append(msg + (" (expected if it isn't in a CL release yet)" if level == "pending" else ""))
         return res
+    if t.unreleased:
+        res.warnings.append(f"{where}: {curie} ({t.label}) is in CL's development version but not yet "
+                            "released, so OLS4 doesn't have it yet")
     if t.obsolete:
         msg = f"{where}: {curie} ({t.label}) is obsolete in CL" + (f"; replaced by {t.replaced_by}" if t.replaced_by else "")
         (res.problems if blocking else res.warnings).append(msg)
@@ -197,6 +242,15 @@ def check_markdown(text: str, ols: Ols, where: str, verdict_terms: list[tuple[in
     return res
 
 
+def _gitignored(ref: str, repo: Path) -> bool:
+    import subprocess
+
+    try:
+        return subprocess.run(["git", "check-ignore", "-q", "--no-index", ref], cwd=repo).returncode == 0
+    except OSError:
+        return False
+
+
 def check_evidence_paths(verdicts, path: Path, repo: Path = REPO) -> Result:
     """A verdict's `data:` should name raw outputs that exist, or say "none"."""
     res = Result()
@@ -205,7 +259,13 @@ def check_evidence_paths(verdicts, path: Path, repo: Path = REPO) -> Result:
         if not data or data.lower().startswith("none"):
             continue
         for ref in re.findall(r"(reports/[^\s,;)`'\"]+)", data):
-            if not (repo / ref).exists():
+            if (repo / ref).exists():
+                continue
+            if _gitignored(ref, repo):
+                # Raw outputs are never in git, so on any other copy they're absent by design.
+                res.warnings.append(f"{path} line {v.line}: verdict data names {ref}; raw outputs aren't kept "
+                                    "in git, so it can't be confirmed on this copy")
+            else:
                 res.problems.append(f"{path} line {v.line}: verdict data names {ref}, which doesn't exist")
     return res
 

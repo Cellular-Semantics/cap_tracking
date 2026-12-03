@@ -98,6 +98,14 @@ def _drafted(path_for, ids: list[str], atlas: str, reports_dir: Path) -> bool:
     return any(path_for({"row_id": i, "atlas": atlas}, reports_dir).exists() for i in ids)
 
 
+def _feedback_scope(fb: dict) -> str:
+    if not fb:
+        return ""
+    terms = f" proposing {', '.join(fb['proposed_term_ids'])}" if fb.get("proposed_term_ids") else ""
+    return (f"Filed by {fb.get('filed_by', '?')} on {fb.get('feedback_date', '?')}, dataset(s) "
+            f"{', '.join(fb.get('datasets', []))}{terms}")
+
+
 def work_item_ids(data_dir: Path = DATA) -> list[str]:
     return sorted(p.stem for p in records.folder("work_item", data_dir).glob("*.yaml"))
 
@@ -191,6 +199,10 @@ def get_row(row_id: str, data_dir: Path = DATA, decisions_path: Path | None = No
         "publication_date": version.get("publication_date", ""),
         "source_tags": "; ".join(item.get("source_tags", [])),
         "notes": item.get("found_note", ""),
+        # Our team's own CAP feedback for this work item (cap_feedback), so it
+        # isn't shown as unreviewed outside feedback.
+        "feedback_filed": "yes" if item.get("cap_feedback") else "",
+        "feedback_scope": _feedback_scope(item.get("cap_feedback") or {}),
         "github_ticket": github_ticket,
         "github_issue_state": github_issue_state,
         "closing_pr": ntr.get("closing_pr", ""),

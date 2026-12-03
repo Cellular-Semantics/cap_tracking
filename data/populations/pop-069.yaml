@@ -26,4 +26,36 @@ labels:
   author_synonyms: absorptive progenitor, absorptive TA
   ontology_assessment: No specific CL term for enterocyte progenitors - we separate these from early enterocytes
     to provide more resolution on epithelial subtypes
-last_synced: '2026-12-02'
+- project_id: '1070'
+  dataset_id: '3546'
+  labelset_name: hgca_celltype_v1
+  label_id: '951563'
+  label_name: Enterocyte Progenitors
+  current_cl_id: CL:4047019
+  current_cl_term: early enterocyte
+  evidence_markers:
+  - OLFM4
+  - ADH1C
+  - REG1A
+  - LCN2
+  canonical_markers:
+  - OLFM4
+  - ADH1C
+  - REG1A
+  cells: 12589
+  author_rationale: These sit between the TA compartment and early enterocytes, with OLFM4, ADH1C, REG1A
+    and LCN2 still up alongside a bit of leftover proliferation like PCNA and HELLS, and a lot of them
+    are ribosomal-high which makes them hard to pull cleanly apart from cycling TA and early enterocytes
+    so we annotate them as absorptive progenitors where the absorptive markers were coming up but maturation
+    hadn't really kicked in yet.
+  author_synonyms: absorptive progenitor, absorptive TA
+  ontology_assessment: No specific CL term for enterocyte progenitors - we separate these from early enterocytes
+    to provide more resolution on epithelial subtypes
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0019037
+    fb_comment: updating ontology mapping to new term
+last_synced: '2026-12-03'

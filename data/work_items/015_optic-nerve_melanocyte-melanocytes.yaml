@@ -3,5 +3,8 @@ population_id: pop-015
 kind: mapping_fix
 problem:
 - under-specific
+evidence: '99% of cells from optic disc samples, tracking fenestrated (choroidal) capillaries: melanocytes
+  from peripapillary choroid (see dossier). Deferred until CL:0019054 choroidal melanocyte (CL master)
+  is released.'
 created: '2026-11-27'
 last_synced: '2026-12-02'

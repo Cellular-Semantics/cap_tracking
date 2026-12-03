@@ -68,3 +68,21 @@ def test_annotations_point_github_at_the_file():
 def test_format_checks_pass_on_the_whole_repo():
     report = checks.run_checks(checks.all_files(), facts=False)
     assert report.problems == {}, report.text()
+
+
+def test_a_merge_may_interleave_both_logs_but_not_lose_a_line():
+    head = HEAD_DECISIONS.splitlines()
+    theirs = ['{"row_id": "t1"}', '{"row_id": "t2"}']
+    import subprocess
+    orig = checks.base_text
+    try:
+        checks.base_text = lambda path, ref: "\n".join(head) + "\n" if ref == "HEAD" else \
+            "\n".join(head[:150] + theirs) + "\n"
+        merged = head[:150] + theirs + head[150:]
+        ok, first = checks.check_merge_append_only(new_text="\n".join(merged) + "\n")
+        assert ok.problems == [] and first == 151
+        lost = head[:150] + theirs[:1] + head[150:]
+        bad, _ = checks.check_merge_append_only(new_text="\n".join(lost) + "\n")
+        assert bad.problems and "MERGE_HEAD" in bad.problems[0]
+    finally:
+        checks.base_text = orig

@@ -248,7 +248,10 @@ newest CL release:
 - any CL id in a dossier or draft must exist;
 - a term copied from CAP that CL has since renamed or made obsolete is
   only a warning, since that can be the problem being recorded;
-- a dossier verdict's `data:` path must exist.
+- a term not yet in a CL release is looked up in CL's development version
+  on GitHub instead; if it's there, that's a warning, not a block;
+- a dossier verdict's `data:` path must exist (raw outputs, which git never
+  keeps, only get a warning).
 
 If OLS4 can't be reached, the checks warn and carry on rather than block
 work. Answers are cached for 7 days.

@@ -25,4 +25,35 @@ labels:
   ontology_assessment: GCA supports an intermediate between early and late absorptive colonocytes and
     enterocytes, based on coexpression of early and late markers and middling positioning on the continuum
     of epithelia
-last_synced: '2026-12-02'
+- project_id: '1070'
+  dataset_id: '3546'
+  labelset_name: hgca_celltype_v1
+  label_id: '951560'
+  label_name: Mid Crypt Colonocytes
+  current_cl_id: CL:1000347
+  current_cl_term: colonocyte
+  evidence_markers:
+  - CEACAM5
+  - LEFTY1
+  - ADH1C
+  - SPINK5
+  - AQP8
+  canonical_markers:
+  - CEACAM5
+  - LEFTY1
+  - ADH1C
+  cells: 5431
+  author_rationale: Colonocytes partway up the crypt, these display CEACAM5, CA2 and AQP8 alongside PIGR,
+    MUC1 and MUC4. They are placed clearly in the middle of the colonocyte maturation trajectory.
+  author_synonyms: colonocytes mid crypt
+  ontology_assessment: GCA supports an intermediate between early and late absorptive colonocytes and
+    enterocytes, based on coexpression of early and late markers and middling positioning on the continuum
+    of epithelia
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0019042
+    fb_comment: updating ontology mapping to new term
+last_synced: '2026-12-03'

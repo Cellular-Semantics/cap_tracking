@@ -58,7 +58,8 @@ def test_a_pending_new_term_only_warns(tmp_path):
 
 def test_a_made_up_id_in_dossier_text_blocks(tmp_path):
     r = verify.check_markdown("Mapped to CL:0000057; see also CL:1234567.", fake_ols(tmp_path), "d.md")
-    assert r.problems == ["d.md: CL:1234567 is not a CL term in OLS4. Look it up with OLS4; never write a CL id from memory."]
+    assert r.problems == ["d.md: CL:1234567 is not a CL term, in OLS4 or in CL's development version. "
+                          "Look it up with OLS4; never write a CL id from memory."]
 
 
 def test_a_verdict_term_must_carry_the_current_name(tmp_path):
@@ -113,3 +114,20 @@ def test_the_hook_blocks_a_made_up_id_in_a_new_term_draft(tmp_path):
             cache.unlink(missing_ok=True)
         else:
             cache.write_text(before)
+
+
+def test_a_term_not_yet_released_warns_but_its_name_is_still_checked(tmp_path):
+    unreleased = verify.Term("CL:0019054", True, "choroidal melanocyte", unreleased=True)
+    ols = verify.Ols(cache=tmp_path / "c.json", fetch=lambda c: unreleased)
+    ok = verify.check_record({"proposed_cl_id": "CL:0019054", "proposed_cl_term": "choroidal melanocyte"}, ols, "x")
+    assert ok.problems == [] and "not yet released" in ok.warnings[0]
+    bad = verify.check_record({"proposed_cl_id": "CL:0019054", "proposed_cl_term": "uveal melanocyte"}, ols, "x")
+    assert bad.problems and "names it 'choroidal melanocyte'" in bad.problems[0]
+
+
+def test_cl_master_lookup_reads_the_development_file(tmp_path):
+    owl = ('Declaration(Class(obo:CL_0019054))\n'
+           'AnnotationAssertion(rdfs:label obo:CL_0019054 "choroidal melanocyte"@en)\n')
+    t = verify.cl_master_term("CL:0019054", cache=tmp_path / "cl.owl", fetch=lambda: owl)
+    assert (t.exists, t.unreleased, t.label) == (True, True, "choroidal melanocyte")
+    assert verify.cl_master_term("CL:9999999", cache=tmp_path / "cl.owl") is None

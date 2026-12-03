@@ -130,3 +130,11 @@ def test_the_real_store_reads_every_work_item():
     rows = findings_store.all_rows()
     assert len(rows) == len(ids) and all(r["atlas"] for r in rows)
     assert {r["atlas"] for r in rows if r["row_id"].startswith(("117_", "066_"))} == {"Gut"}
+
+
+def test_our_own_cap_feedback_marks_feedback_as_filed(tmp_path):
+    data = make(tmp_path, cap_feedback={"datasets": ["3565"], "feedback_date": "2026-11-19",
+                                        "filed_by": "Maria Keays", "proposed_term_ids": ["CL:0000648"]})
+    r = row(data, tmp_path)
+    assert r["feedback_filed"] == "yes"
+    assert r["feedback_scope"] == "Filed by Maria Keays on 2026-11-19, dataset(s) 3565 proposing CL:0000648"

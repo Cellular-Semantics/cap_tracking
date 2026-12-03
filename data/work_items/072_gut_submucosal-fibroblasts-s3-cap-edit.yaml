@@ -1,0 +1,17 @@
+work_item_id: 072_gut_submucosal-fibroblasts-s3-cap-edit
+population_id: pop-072
+kind: mapping_fix
+found_by: curators_term_list
+found_note: The CAP mapping fix that followed this row's closed CL new-term request (Maria Keays set route
+  both, 2026-12-03).
+continues:
+- 072_gut_submucosal-fibroblasts-s3
+source_tags: []
+created: '2026-12-03'
+cap_feedback:
+  datasets:
+  - '3548'
+  feedback_date: '2026-11-18'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:0020123

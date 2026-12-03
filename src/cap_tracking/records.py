@@ -154,7 +154,7 @@ def tracked_labels(data_dir: Path = DATA) -> list[dict]:
     return out
 
 
-def update(kind: str, record_id: str, data_dir: Path = DATA, **fields) -> list[str]:
+def update(kind: str, record_id: str, data_dir: Path = DATA, /, **fields) -> list[str]:
     """Change cached facts on one record (what a sync or a filing writes),
     validated before anything is written. A dict value (an output record
     such as new_term_request) is merged into the existing one, not replaced.

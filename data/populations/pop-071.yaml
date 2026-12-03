@@ -35,4 +35,38 @@ labels:
     fb_to_term_ids:
     - CL:0009012
     fb_comment: Interim mapping to closer CL term whilst NTR is being processed.
-last_synced: '2026-12-02'
+- project_id: '1070'
+  dataset_id: '3546'
+  labelset_name: hgca_celltype_v1
+  label_id: '951565'
+  label_name: Secretory Progenitors
+  current_cl_id: CL:1100001
+  current_cl_term: secretory epithelial cell
+  evidence_markers:
+  - ATOH1
+  - TFF3
+  - CLCA1
+  - HEPACAM2
+  - ANXA13
+  - PHLDA2
+  - KLK1
+  canonical_markers:
+  - ATOH1
+  - TFF3
+  - CLCA1
+  cells: 4875
+  author_rationale: Epithelial secretory lineage progenitors clearly separate from early absorptive lineages
+    in the gut cell atlas. These appear to be on their way to goblet, paneth, or EEC fates, with treffoils
+    (TFF3), KLK1, CLCA1, and clear proliferative markers. Overlaps with TA and goblet cells so could be
+    clearer.
+  author_synonyms: secretory TA, secretory progenitor
+  ontology_assessment: GCA supports an intermediate between TA/ISCs and mature, subtype differentiated
+    secretory lineage cells like EEC progenitors or early goblet cells.
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0019044
+    fb_comment: updating ontology mapping to new term
+last_synced: '2026-12-03'

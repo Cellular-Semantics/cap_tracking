@@ -7,3 +7,10 @@ evidence: no mid-villus/zonation term exists, but a strictly-more-specific term 
   today without asserting zonation
 created: '2026-11-27'
 last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '3546'
+  feedback_date: '2026-11-18'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:0019041

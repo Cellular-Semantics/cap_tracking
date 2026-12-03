@@ -256,6 +256,41 @@ def check_append_only(ref: str, new_text: str | None = None, path: Path = DECISI
     return res, len(old_lines) + 1
 
 
+def merging() -> bool:
+    """Is a merge being committed (git has a MERGE_HEAD)?"""
+    try:
+        git("rev-parse", "-q", "--verify", "MERGE_HEAD")
+        return True
+    except subprocess.CalledProcessError:
+        return False
+
+
+def check_merge_append_only(refs: tuple[str, ...] = ("HEAD", "MERGE_HEAD"), new_text: str | None = None,
+                            path: Path = DECISIONS) -> tuple[verify.Result, int]:
+    """For a merge of two append-only logs: every line from each side must still
+    be there, unchanged and in the same order (the two sides' new lines may
+    interleave, nothing may be lost or altered). Returns the result and the
+    first line that differs from the first ref, for fact checks."""
+    res = verify.Result()
+    new_lines = (new_text if new_text is not None else (REPO / path).read_text()).splitlines()
+    first_new = len(new_lines) + 1
+    for i, ref in enumerate(refs):
+        old = base_text(path, ref)
+        if old is None:
+            continue
+        old_lines, j = old.splitlines(), 0
+        for line in new_lines:
+            if j < len(old_lines) and line == old_lines[j]:
+                j += 1
+        if j < len(old_lines):
+            res.problems.append(f"{path}: line {j + 1} of {ref}'s log is missing or changed after the merge; "
+                                "a merge must keep every decision from both sides")
+        if i == 0:
+            same = next((n for n, (a, b) in enumerate(zip(old_lines, new_lines)) if a != b), min(len(old_lines), len(new_lines)))
+            first_new = same + 1
+    return res, first_new
+
+
 def all_files() -> list[Path]:
     """Every tracked or new tracker file this checks."""
     files = git("ls-files", "--cached", "--others", "--exclude-standard").splitlines()
@@ -281,7 +316,10 @@ def run_checks(paths: list[Path], facts: bool = True, since: str | None = None,
     report = Report()
     ols = ols or verify.Ols()
     decisions_from = None
-    if since and DECISIONS in paths:
+    if since == "HEAD" and DECISIONS in paths and merging():
+        res, decisions_from = check_merge_append_only()
+        report.add(str(DECISIONS), res)
+    elif since and DECISIONS in paths:
         res, decisions_from = check_append_only(since)
         report.add(str(DECISIONS), res)
     elif DECISIONS in paths:

@@ -6,3 +6,11 @@ problem:
 evidence: CL:4033098/4033099 inner/outer wall available if clusters separate
 created: '2026-11-27'
 last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '3578'
+  - '3581'
+  feedback_date: '2026-12-02'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:4033097

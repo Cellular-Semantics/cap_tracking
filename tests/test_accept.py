@@ -103,7 +103,7 @@ def test_a_new_candidate_becomes_a_population_and_a_work_item(tmp_path, data_dir
     assert (item["proposed_cl_id"], item["proposed_cl_term"]) == ("CL:0019046", "intestinal tuft cell")
     assert "c.tsv T009" in item["found_note"]
     atlas = records.load_all("atlas", data_dir)["gut"]
-    assert {"project_id": "1070", "dataset_ids": ["3548"]} in atlas["cap_versions"]
+    assert any(v["project_id"] == "1070" and "3548" in v["dataset_ids"] for v in atlas["cap_versions"])
     [d] = [d for d in decisions.read_all(data_dir / "decisions.jsonl")
            if d.action == "accept_candidate" and d.row_id == f"{n}_gut_example-cells"]
     assert (d.row_id, d.get("who"), d.get("proposed_cl_id")) == (f"{n}_gut_example-cells", "Courtney", "CL:0019046")

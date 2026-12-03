@@ -1,12 +1,20 @@
 work_item_id: 113_retina_db4a
 population_id: pop-113
-kind: new_term
+kind: mapping_fix
 found_by: triage
 problem:
-- new-term-needed
-evidence: genuine gap. Split from '046_retina_db4a-db4b', which incorrectly bundled two distinct CAP clusters
+- mis-mapping
+evidence: mismapping. Split from '046_retina_db4a-db4b', which incorrectly bundled two distinct CAP clusters
   into one finding; data/findings.tsv's original export (F016-F019) always had these as separate entries.
 source_tags:
 - OLS
 created: '2026-11-27'
 last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '1154'
+  - '1156'
+  feedback_date: '2026-12-02'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:4033095
