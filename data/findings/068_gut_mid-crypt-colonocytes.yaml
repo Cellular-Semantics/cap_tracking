@@ -49,6 +49,10 @@ project_version: '5.0'
 publication_date: '2026-08-14'
 evidence: intermediate population exists in data, no CL term
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 3546 label 951560 (hgca_celltype_v1): Maria Keays
+  refine 2026-11-18 to CL:0019042. Also covers, with no feedback of its own: dataset
+  3548 label 952106 (hgca_celltype_v1) (team decision 2026-12-03: feedback on one
+  dataset per project covers the same label in the project''s other datasets).'
 github_issue_state: closed
 closing_pr: https://github.com/obophenotype/cell-ontology/pull/3779
 created: '2026-11-27'

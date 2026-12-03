@@ -34,6 +34,8 @@ source_tags:
 - CL
 evidence: BMP5, FABP4, EDN3; CL def specifies FABP4 in humans
 feedback_filed: partial
-feedback_scope: filed on dataset 1242 (scRNA) only, not 1241 (snRNA)
+feedback_scope: 'Filed on dataset 3582 label 986389 (author_cell_type): Maria Keays
+  refine 2026-12-02 to CL:7770003 | dataset 3583 label 986981 (author_cell_type):
+  Maria Keays refine 2026-12-02 to CL:7770003.'
 created: '2026-11-27'
 last_synced: '2026-12-02'

@@ -14,6 +14,15 @@ cap_links:
     - CL:0019022
     fb_comment: Suggest changing ontology mapping to 'endothelial cell of pericentral
       hepatic sinusoid'. This fits the markers annotated.
+- label_name: Central Venous LSEC
+  project_id: '1045'
+  dataset_id: '3440'
+  label_id: '900637'
+  markers: CD14, LYVE1, FCGR2B, STAB1
+  canonical_markers: CD14, LYVE1, FCGR2B, STAB1
+  rationale: Annotated based on the listed marker genes.
+  labelset_name: author_cell_type
+  n_cells: 22202
 current_cl_id: CL:1000413
 current_cl_term: endothelial cell of artery
 class:
@@ -24,5 +33,9 @@ source_tags:
 - CL
 evidence: CD14, LYVE1, FCGR2B, STAB1 (LYVE1/STAB1 are canonical pericentral LSEC pair)
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 3442 label 900700 (author_cell_type): Maria Keays
+  refine 2026-12-02 to CL:0019022. Also covers, with no feedback of its own: dataset
+  3440 label 900637 (author_cell_type) (team decision 2026-12-03: feedback on one
+  dataset per project covers the same label in the project''s other datasets).'
 created: '2026-11-27'
-last_synced: '2026-12-02'
+last_synced: '2026-12-03'

@@ -51,6 +51,9 @@ evidence: CAP proposed CL:4052030 adventitial fibroblast, which is wrong (vascul
   cell, not the EPO-producing peritubular interstitial cell); CL has no Norn cell
   term
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 3565 label 982329 (fine_annotation): Maria Keays
+  refine 2026-12-02 to CL:0020120 | dataset 3564 label 976815 (fine_annotation): Maria
+  Keays refine 2026-12-02 to CL:0020120.'
 github_issue_state: closed
 closing_pr: https://github.com/obophenotype/cell-ontology/pull/3752
 created: '2026-11-27'

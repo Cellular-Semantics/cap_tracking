@@ -56,4 +56,7 @@ source_tags:
 - OLS
 evidence: canonicalMarkerGenes is OPN4 (melanopsin gene, which defines CL's term)
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 1153 label 210059 (author_cell_type): Maria Keays
+  refine 2026-11-05 to CL:0020014 | dataset 1156 label 713553 (author_cell_type):
+  Maria Keays refine 2026-11-05 to CL:0020014.'
 created: '2026-11-27'

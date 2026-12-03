@@ -33,6 +33,8 @@ source_tags:
 - CAS
 - CL
 feedback_filed: partial
-feedback_scope: filed on dataset 1242 only, not 1241
+feedback_scope: 'Filed on dataset 3582 label 986390 (author_cell_type): Maria Keays
+  refine 2026-12-02 to CL:7770006 | dataset 3583 label 986980 (author_cell_type):
+  Maria Keays refine 2026-12-02 to CL:7770006.'
 created: '2026-11-27'
 last_synced: '2026-12-02'

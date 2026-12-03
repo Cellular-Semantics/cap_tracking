@@ -29,9 +29,9 @@ cap_links:
     fb_comment: updating ontology mapping to new term
   n_cells: 5204
 - label_name: Submucosal Fibroblasts (S3)
-  project_id: '1030'
-  dataset_id: '3401'
-  label_id: '895983'
+  project_id: '1070'
+  dataset_id: '3545'
+  label_id: '951359'
   markers: GREM1, C7, OLFM4, PTGS2, THY1, SEMA3A, GLI1
   canonical_markers: RSPO3, GREM1, PDGFRA
   rationale: Submucosal S3 fibroblasts occupy deeper layers and crypt base regions
@@ -47,18 +47,24 @@ cap_links:
     (submucosa) gut fibroblasts, and fits with existing S2a/S2b labels. It is supported
     by HGCA subclustering
   labelset_name: hgca_celltype_v1
+  n_cells: 5204
 current_cl_id: CL:0000057
 current_cl_term: fibroblast
 class:
 - new-term-requested-by-curators
 dataset_name: Human Gut Cell Atlas (HGCA) v1 - All Cells, Human Gut Cell Atlas (HGCA)
-  v1 - Stromal Lineage
+  v1 - Stroma
 project_name: Integrated Human Gut Cell Atlas
-project_version: '4.0'
+project_version: '5.0'
 publication_date: '2026-08-14'
 evidence: CL has subepithelial, subserosal, lamina propria, crypt-bottom, crypt-top,
   fibroblastic reticular -- no submucosal
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 3548 label 952178 (hgca_celltype_v1): Maria Keays
+  refine 2026-11-18 to CL:0020123. Also covers, with no feedback of its own: dataset
+  3545 label 951359 (hgca_celltype_v1) (team decision 2026-12-03: feedback on one
+  dataset per project covers the same label in the project''s other datasets).'
 github_issue_state: closed
 closing_pr: https://github.com/obophenotype/cell-ontology/pull/3815
 created: '2026-11-27'
+last_synced: '2026-12-03'

@@ -35,6 +35,16 @@ cap_links:
     fb_to_term_ids:
     - CL:4033096
     fb_comment: Suggest changing ontology mapping to 'diffuse bipolar 4b cell'
+- label_name: DB4b
+  project_id: '544'
+  dataset_id: '1157'
+  label_id: '214694'
+  markers: PRSS12
+  canonical_markers: PRSS12
+  rationale: DB4b is a DB4 type, and it is annotated by PRSS12.
+  synonyms: DB4 cell
+  labelset_name: author_cell_type
+  n_cells: 699
 current_cl_id: CL:4033031
 current_cl_term: diffuse bipolar 4 cell
 class:
@@ -50,5 +60,10 @@ evidence: mismapping. Split from '046_retina_db4a-db4b', which incorrectly bundl
   two distinct CAP clusters into one finding; data/findings.tsv's original export
   (F016-F019) always had these as separate entries.
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 1154 label 211305 (author_cell_type): Maria Keays
+  refine 2026-12-02 to CL:4033096 | dataset 1156 label 713436 (author_cell_type):
+  Maria Keays refine 2026-12-02 to CL:4033096. Also covers, with no feedback of its
+  own: dataset 1157 label 214694 (author_cell_type) (team decision 2026-12-03: feedback
+  on one dataset per project covers the same label in the project''s other datasets).'
 created: '2026-11-27'
-last_synced: '2026-12-02'
+last_synced: '2026-12-03'

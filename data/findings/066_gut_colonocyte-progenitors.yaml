@@ -47,6 +47,10 @@ project_version: '5.0'
 publication_date: '2026-08-14'
 evidence: CL has only CL:1000347, CL:4047018 (early), CL:4047052 (BEST4+)
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 3546 label 951557 (hgca_celltype_v1): Maria Keays
+  refine 2026-11-18 to CL:0019039. Also covers, with no feedback of its own: dataset
+  3548 label 952103 (hgca_celltype_v1) (team decision 2026-12-03: feedback on one
+  dataset per project covers the same label in the project''s other datasets).'
 github_issue_state: closed
 created: '2026-11-27'
 last_synced: '2026-12-03'

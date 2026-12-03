@@ -35,5 +35,8 @@ class:
 - under-specific
 evidence: CL:4033098/4033099 inner/outer wall available if clusters separate
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 3578 label 985663 (author_cell_type): Maria Keays
+  refine 2026-12-02 to CL:4033097 | dataset 3581 label 986080 (author_cell_type):
+  Maria Keays refine 2026-12-02 to CL:4033097.'
 created: '2026-11-27'
 last_synced: '2026-12-02'

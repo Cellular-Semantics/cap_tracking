@@ -27,5 +27,7 @@ source_tags:
 evidence: mismapping; split from '075_optic-nerve_db4a-db4b', which incorrectly bundled
   two distinct clusters together.
 feedback_filed: 'no'
+feedback_scope: 'Filed on dataset 3591 label 990211 (author_cell_type): Maria Keays
+  refine 2026-12-02 to CL:4033096.'
 created: '2026-11-27'
 last_synced: '2026-12-02'
