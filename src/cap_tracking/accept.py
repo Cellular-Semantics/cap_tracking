@@ -8,7 +8,7 @@ worth working on:
 
 For each candidate this:
 1. Refuses anything already tracked (triage's `tracked` / `tracked-needs-update`,
-   or a work item or old finding with the same label) or `dismissed`, and
+   or a work item with the same label) or `dismissed`, and
    says which row it is.
 2. Checks every dataset is the current version on CAP (cap-current-dataset).
    A superseded or unclear dataset stops it: the curator picks the version.
@@ -32,9 +32,9 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from cap_tracking import decisions, findings, records, verify
+from cap_tracking import decisions, records, verify
 from cap_tracking.generated import vocab
-from cap_tracking.migrate_populations import ATLAS_IDS, CAP_FIELDS, PLACEHOLDER
+from cap_tracking.records import CAP_FIELDS, PLACEHOLDER
 from cap_tracking.slugify import slug
 
 REFUSE_STATUS = {
@@ -95,33 +95,21 @@ def label_from_cap(project: str, dataset: str, labelset: str, lab: dict, feedbac
 
 
 def atlas_for(project_id: str, data_dir: Path) -> str | None:
-    """The atlas_id a CAP project belongs to: from data/atlases/, else from an
-    old finding in the same project."""
+    """The atlas_id a CAP project belongs to, from data/atlases/."""
     for aid, atlas in records.load_all("atlas", data_dir).items():
         if any(v.get("project_id") == project_id for v in atlas.get("cap_versions", [])):
             return aid
-    for p in (data_dir / "findings").glob("*.yaml"):
-        f = findings.parse(p.read_text()).fields
-        if any(link.get("project_id") == project_id for link in f.get("cap_links", [])):
-            return ATLAS_IDS.get(f.get("atlas"))
     return None
 
 
 def already_tracked(project_id: str, labelset: str, name: str, label_ids: set[str], data_dir: Path) -> list[str]:
-    """Work items or old findings that already cover this label."""
+    """Work items that already cover this label."""
     hits = []
     pops = records.load_all("population", data_dir)
     for wid, item in records.load_all("work_item", data_dir).items():
         for lb in pops.get(item.get("population_id"), {}).get("labels", []):
             if lb.get("label_id") in label_ids or (lb.get("label_name") == name and lb.get("labelset_name") == labelset):
                 hits.append(wid)
-                break
-    for p in sorted((data_dir / "findings").glob("*.yaml")):
-        f = findings.parse(p.read_text()).fields
-        for link in f.get("cap_links", []):
-            if link.get("label_id") in label_ids or (
-                    link.get("label_name") == name and link.get("project_id") in (project_id, None)):
-                hits.append(p.stem)
                 break
     return hits
 

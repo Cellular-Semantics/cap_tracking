@@ -1,5 +1,9 @@
 # How a finding moves through cap_tracking: a walkthrough
 
+> **Superseded on 2026-12-03.** The spreadsheet and `data/findings/` described here are retired;
+> the tracker is now work items, populations and atlases under `data/`. See
+> [`docs/development.md`](development.md) and the README. Kept as design history.
+
 For anyone new to the repo. It follows four real tracker rows through the
 whole process, from first spotting a problem to the fix on CAP or in the Cell
 Ontology (CL).

@@ -6,8 +6,8 @@ One entry point for all four places checks run, so they can't drift apart:
 - CI (.github/workflows/test.yml), on what a pull request changes;
 - the weekly CL scan (.github/workflows/cl-scan.yml), on everything.
 
-Format: is the file well formed against its schema (findings, decisions,
-dossiers, everything generated from the schemas)? Facts: is what it says
+Format: is the file well formed against its schema (work items,
+populations, atlases, decisions, dossiers, everything generated from the schemas)? Facts: is what it says
 real (cap_tracking.verify: CL ids in OLS4, verdict data paths)? Plus two
 whole-repo checks: every decision points at a finding, and decisions.jsonl
 only ever grows (append-only).
@@ -26,7 +26,6 @@ from cap_tracking import verify
 
 REPO = Path(__file__).resolve().parents[2]
 DECISIONS = Path("data/decisions.jsonl")
-FINDINGS = Path("data/findings")
 
 # Decisions whose finding was deliberately retired. Their history stays in
 # the append-only log; nothing else may point at a finding that isn't there.
@@ -95,8 +94,6 @@ def kind(path: Path) -> str | None:
 
     if (rk := records.kind_of(path)) is not None:
         return rk
-    if path.suffix == ".yaml" and path.parent == FINDINGS:
-        return "finding"
     if path == DECISIONS:
         return "decisions"
     if parts[:2] == ("src", "cap_tracking") and (
@@ -143,7 +140,7 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
     line on (new lines); None checks every line's format and the last
     line's facts, the way the edit hook does.
     """
-    from cap_tracking import decisions, evidence, findings
+    from cap_tracking import decisions, evidence
 
     rel, full = _rel(path), _full(path)
     res = verify.Result()
@@ -154,8 +151,6 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
 
     if k == "dossier":
         res.problems += [f"{rel}: {p}" for p in evidence.parse_dossier(full.read_text()).problem_lines()]
-    elif k == "finding":
-        res.problems += [f"{rel}: {p}" for p in findings.parse(full.read_text()).problems]
     elif k == "decisions":
         res.problems += decisions.check_file(full) if decisions_from is None else [
             f"{rel}:{d.line}: {p}" for d in decisions.read_all(full) if d.line >= decisions_from for p in d.problems]
@@ -166,7 +161,7 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
 
         res.problems += [f"{rel}: {p}" for p in records.check_file(full, k)]
 
-    if facts and k in ("dossier", "draft", "finding", "data_yaml", "atlas", "population", "work_item"):
+    if facts and k in ("dossier", "draft", "data_yaml", "atlas", "population", "work_item"):
         res.extend(verify.check_file(full, ols))
     elif facts and k == "decisions":
         lines = full.read_text().splitlines()
@@ -201,10 +196,10 @@ def check_generated() -> verify.Result:
     return _generated_result
 
 
-def check_references(decisions_path: Path = DECISIONS, findings_dir: Path = FINDINGS) -> verify.Result:
-    """Every decision points at a finding or work item that exists (or one
-    deliberately retired); every work item's population and every
-    population's atlas exist."""
+def check_references(decisions_path: Path = DECISIONS) -> verify.Result:
+    """Every decision points at a work item that exists, an old row id one
+    carries on (`continues`), or a row deliberately retired; every work
+    item's population and every population's atlas exist."""
     from cap_tracking import decisions, records
 
     res = verify.Result()
@@ -213,10 +208,10 @@ def check_references(decisions_path: Path = DECISIONS, findings_dir: Path = FIND
     pops = records.load_all("population", data_dir)
     atlases = records.load_all("atlas", data_dir)
     continued = {old for item in items.values() for old in (item or {}).get("continues", [])}
-    known = {p.stem for p in (REPO / findings_dir).glob("*.yaml")} | set(items) | continued | set(RETIRED_FINDINGS)
+    known = set(items) | continued | set(RETIRED_FINDINGS)
     for d in decisions.read_all(REPO / decisions_path):
         if d.row_id and d.row_id not in known:
-            res.problems.append(f"{decisions_path}:{d.line}: decision for {d.row_id!r}, which has no finding")
+            res.problems.append(f"{decisions_path}:{d.line}: decision for {d.row_id!r}, which is no work item")
     for wid, item in items.items():
         if (item or {}).get("population_id") not in pops:
             res.problems.append(f"data/work_items/{wid}.yaml: population {(item or {}).get('population_id')!r} doesn't exist")

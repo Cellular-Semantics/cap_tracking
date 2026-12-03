@@ -18,6 +18,36 @@ REPO = Path(__file__).resolve().parents[2]
 SCHEMAS = Path(__file__).parent / "schemas"
 DATA = Path("data")
 
+# atlas_id -> the short name rows, the dashboard and reports/<slug>/ folders
+# use (kept from the old tracker so existing drafts and dossiers are found).
+ATLAS_SHORT_NAMES = {
+    "retina": "Retina",
+    "optic-nerve": "Optic nerve",
+    "ocular-surface": "Ocular surface",
+    "trabecular-meshwork": "Trabecular meshwork",
+    "rpe-choroid": "RPE & choroid",
+    "gut": "Gut",
+    "kidney": "Kidney",
+    "liver": "Human liver cell atlas",
+    "heoca-lung-organoid": "HEOCA lung organoid",
+    "hlca-core": "HLCA core",
+    "reproductive-system": "Human Reproductive System Cell Atlas",
+}
+
+# CAP's own label field -> PopulationLabel slot: what `accept` and `sync-cap` take from CAP.
+CAP_FIELDS = {
+    "ontology_term_id": "current_cl_id",
+    "ontology_term": "current_cl_term",
+    "marker_genes": "evidence_markers",
+    "canonical_marker_genes": "canonical_markers",
+    "count": "cells",
+    "rationale": "author_rationale",
+    "synonyms": "author_synonyms",
+    "ontology_assessment": "ontology_assessment",
+}
+# CAP writes this literal where an author left a field blank; it is no value.
+PLACEHOLDER = "unknown"
+
 # kind -> (folder under data/, schema file, class, id slot)
 KINDS = {
     "atlas": ("atlases", "population.yaml", "Atlas", "atlas_id"),
@@ -103,12 +133,11 @@ def load_all(kind: str, data_dir: Path = DATA) -> dict[str, dict]:
 
 
 def used_numbers(data_dir: Path = DATA, decisions_path: Path | None = None) -> set[int]:
-    """Every row number already taken, by an old finding, a work item, a
-    population or any decision (retired rows included), so none is reused."""
+    """Every row number already taken, by a work item, a population or any
+    decision (retired rows included), so none is reused."""
     from cap_tracking import decisions
 
-    ids = [p.stem for p in (data_dir / "findings").glob("*.yaml")]
-    ids += [p.stem for p in folder("work_item", data_dir).glob("*.yaml")]
+    ids = [p.stem for p in folder("work_item", data_dir).glob("*.yaml")]
     ids += [p.stem.removeprefix("pop-") for p in folder("population", data_dir).glob("*.yaml")]
     ids += [d.row_id for d in decisions.read_all(decisions_path or data_dir / "decisions.jsonl")]
     return {int(m.group(1)) for i in ids if (m := re.match(r"(\d{3})", i or ""))}
@@ -123,3 +152,24 @@ def tracked_labels(data_dir: Path = DATA) -> list[dict]:
         labels = pops.get(item.get("population_id"), {}).get("labels", [])
         out.append({"row_id": wid, "label": " / ".join(dict.fromkeys(lb["label_name"] for lb in labels))})
     return out
+
+
+def update(kind: str, record_id: str, data_dir: Path = DATA, **fields) -> list[str]:
+    """Change cached facts on one record (what a sync or a filing writes),
+    validated before anything is written. A dict value (an output record
+    such as new_term_request) is merged into the existing one, not replaced.
+    Returns problems; writes nothing if there are any."""
+    path = path_for(kind, record_id, data_dir)
+    if not path.exists():
+        return [f"no {kind} {record_id!r}"]
+    data = yaml.safe_load(path.read_text())
+    for key, value in fields.items():
+        if isinstance(value, dict) and isinstance(data.get(key), dict):
+            data[key] = {**data[key], **value}
+        else:
+            data[key] = value
+    problems = validate(kind, data)
+    if problems:
+        return problems
+    path.write_text(render(kind, data))
+    return []

@@ -29,11 +29,13 @@ schemas/*.yaml ──just generate──▶ generated/vocab.py         (allowed 
 
 | Path | What |
 |---|---|
-| `src/cap_tracking/schemas/` | LinkML schemas. `population.yaml` and `work_item.yaml` are the new model; `finding.yaml` is the old one, kept until the move finishes; `decision.yaml`, `evidence_verdict.yaml` (dossier verdicts and the shared `Problem` list). `examples/` are hand-converted records, validated by a test. |
+| `src/cap_tracking/schemas/` | LinkML schemas: `population.yaml` (atlases, populations), `work_item.yaml`, `decision.yaml`, `evidence_verdict.yaml` (dossier verdicts and the shared `Problem` list). `examples/` are hand-converted records, validated by a test. |
 | `src/cap_tracking/generate.py` | Builds everything in `generated/` and the skill blocks; `--check` fails on drift. |
 | `src/cap_tracking/verify.py` | Fact checks (anti-hallucination): CL ids in OLS4, verdict data paths. |
 | `src/cap_tracking/checks.py` | The one entry point for every check, used by all four places below. |
-| `src/cap_tracking/migrate_populations.py` | The one-time move from `data/findings/` to atlases, populations and work items (dry run only so far). |
+| `src/cap_tracking/records.py` | Reads, validates and writes work items, populations and atlases. |
+| `src/cap_tracking/findings_store.py` | A work item joined with its population, atlas and decisions, as one row (what the dashboard and CLI read). |
+| `src/cap_tracking/accept.py`, `cap_sync.py` | New work items from triage; refreshing records from CAP and GitHub. |
 | `.claude/hooks/check_written_file.py` | Runs `checks` on each file Claude edits. |
 | `.githooks/pre-commit` | Runs `generate --check` and `checks` on staged files. |
 | `.github/workflows/` | `test.yml` (every PR), `cl-scan.yml` (weekly CL scan), `sync-cap.yml` (daily CAP sync). |
@@ -127,27 +129,21 @@ Enable the pre-commit hook once per clone: `just install-hooks`.
   CAP (`FakeCap` in `tests/test_migrate_populations.py`), and leave the real
   files byte-for-byte unchanged.
 
-## The move to Population and WorkItem (in progress)
+## How the tracker got here
 
-Replacing the spreadsheet and `data/findings/` with atlas, population and
-work item records (`docs/tracking_spec.md` section 7; decisions in
-`docs/population_schema_open_questions.md`). State on 2026-12-03:
+Until 2026-12-03 the tracker was a spreadsheet, then one YAML file per
+finding (`data/findings/`). Both are retired: the spreadsheet's last copy
+is in `data/archive/`, and nothing reads it. The move followed
+`docs/tracking_spec.md` section 7 (decisions in
+`docs/population_schema_open_questions.md`):
 
-1. Done: schemas, examples, generation and drift checks.
-2. Done: `just migrate-populations OUT [--live]`, a dry run into a folder
-   outside `data/`, with a report. Every person-made decision it applies is
-   a named constant in the module, with its date (`CONFIRMED_CAP_NAMES`,
-   `EXPANSIONS`, `ROUTES`).
-3. Done: `just accept CANDIDATES_FILE ID... [--yes --who --reason]`. A
-   triage candidate becomes `data/populations/` + `data/work_items/` (+
-   `data/atlases/`), with CAP's facts pulled live and an `accept_candidate`
-   decision. It refuses anything already tracked, dismissed, on a stale
-   dataset, missing on CAP, or proposing a term OLS4 rejects. Triage now
-   counts accepted work items as tracked.
-4. Next: the dashboard and `sync-cap` reading the new files. Until then,
-   accepted work items are checked by hooks and CI but not shown on the
-   dashboard.
-5. Last: write the migration into `data/` for real (merging with any atlas
-   files `accept` has already created); retire the spreadsheet
-   and `data/findings/`. A split row's old dossier must be linked from its
-   new work items (e.g. `055_kidney_vsmc-ren-vsmc-ren.md`).
+- The one-time migration (`migrate_populations.py`, in git history at
+  commit `0221f9e`) read the old findings, pulled every label's facts live
+  from CAP, applied the person-made decisions from the reviewed dry runs,
+  and wrote today's records.
+- Where an old row became a work item with a new id (a bundle split into
+  one population per CAP label, or a route-`both` row split into a mapping
+  fix and a new term), the work item lists the old id in `continues`. Its
+  decisions in `decisions.jsonl` and its evidence dossier (e.g.
+  `055_kidney_vsmc-ren-vsmc-ren.md`) apply to the new work item.
+- A guard test fails if any code mentions the old spreadsheet again.

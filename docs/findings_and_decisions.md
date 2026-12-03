@@ -1,5 +1,9 @@
 # Findings and decisions
 
+> **Superseded on 2026-12-03.** The spreadsheet and `data/findings/` described here are retired;
+> the tracker is now work items, populations and atlases under `data/`. See
+> [`docs/development.md`](development.md) and the README. Kept as design history.
+
 **Status: draft for review.** This describes two new kinds of file that, once
 built, hold the data `data/findings_tracker.xlsx` holds today: a **finding**
 per CAP label under investigation, and a shared, append-only log of

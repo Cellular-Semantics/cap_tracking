@@ -6,7 +6,7 @@ fenced ```verdict block of YAML, checked against the LinkML schema in
 schemas/evidence_verdict.yaml. The verdict blocks and the section headings are
 the only parts read here; the prose is for people.
 
-Read-only with respect to the tracker: nothing here writes the xlsx.
+Read-only with respect to the tracker: nothing here writes data/.
 """
 
 from __future__ import annotations

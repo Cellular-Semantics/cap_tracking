@@ -33,7 +33,7 @@ SCHEMAS = PKG / "schemas"
 OUT = PKG / "generated"
 
 # Schema files with their own enums, in a fixed order so output is stable.
-SCHEMA_FILES = ["evidence_verdict.yaml", "decision.yaml", "population.yaml", "work_item.yaml", "finding.yaml"]
+SCHEMA_FILES = ["evidence_verdict.yaml", "decision.yaml", "population.yaml", "work_item.yaml"]
 
 # (output name, schema file): one Pydantic module per schema a program loads.
 # work_item.yaml imports population and evidence_verdict, so its module has
@@ -96,9 +96,8 @@ def _views():
 def collect(views=None) -> tuple[dict[str, list[Value]], dict[str, list[Value]], dict[str, str]]:
     """(enums, subsets, subset descriptions), each enum defined once across all schema files.
 
-    An enum with the same name in two files (e.g. FeedbackType in finding.yaml
-    and population.yaml, while finding.yaml is retired) must list the same
-    values; if not, that is drift between schemas and generation stops.
+    An enum with the same name in two files must list the same values; if
+    not, that is drift between schemas and generation stops.
     """
     views = views or _views()
     enums: dict[str, list[Value]] = {}

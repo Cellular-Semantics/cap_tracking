@@ -16,10 +16,9 @@ description: >-
   current term) is computed when read, and a disagreement between its
   labels shows up there instead of one value silently overwriting another.
 
-  Prototype schema: not yet wired into findings_store.py, cap_sync.py or
-  the dashboard, and no migration of data/findings/*.yaml has been run
-  against it. Q12 (docs/population_schema_open_questions.md) is settled
-  -- option 2, one population per distinct label by default, bundling
+  One file per population in data/populations/, one per atlas in
+  data/atlases/ (the tracker's records since the 2026-12-03 migration).
+  Q12 (docs/population_schema_open_questions.md) is settled -- option 2, one population per distinct label by default, bundling
   only as an explicit, reasoned exception (see Population.bundle_reason).
 license: MIT
 prefixes:

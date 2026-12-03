@@ -303,7 +303,7 @@ tab_todo, tab_progress = st.tabs(["To do", "Progress"])
 with tab_todo:
     st.title("CAP tracking dashboard")
     st.caption(
-        "The 96 findings in `findings_tracker.xlsx`, sorted by what has to happen next and who has to do "
+        "Every work item in `data/work_items/`, sorted by what has to happen next and who has to do "
         "it. Nothing here was typed for this view: each row's next step is worked out live from the store."
     )
     st.caption(f"Tracker &middot; live read &nbsp;&middot;&nbsp; CAP sync &middot; scan of {data['last_sync_date']} "
@@ -311,8 +311,7 @@ with tab_todo:
 
     with st.expander("How this tracker works and how it's updated", icon=":material/info:"):
         st.markdown(
-            "This page reads the real tracker files live -- `data/findings/*.yaml` and, for work "
-            "accepted from triage, `data/work_items/` + `data/populations/` (cached facts: "
+            "This page reads the real tracker files live -- `data/work_items/` and `data/populations/` (cached facts: "
             "CAP mapping, markers, community feedback, GitHub issue state) and `data/decisions.jsonl` "
             "(an append-only log of who decided what, and why). It's not a snapshot: reload the page "
             "and it reflects whatever's currently on disk.\n"
@@ -483,4 +482,4 @@ with tab_progress:
     top_classes = dict(list(data["class_counts"].items())[:8])
     st.bar_chart(top_classes, horizontal=True)
 
-st.caption("Read-only, live read of `data/findings/`, `data/work_items/`, `data/populations/` + `data/decisions.jsonl`. Nothing here writes back to the repo.")
+st.caption("Read-only, live read of `data/work_items/`, `data/populations/`, `data/atlases/` + `data/decisions.jsonl`. Nothing here writes back to the repo.")

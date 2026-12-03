@@ -75,13 +75,12 @@ linkml_meta = LinkMLMeta({'default_prefix': 'cap_tracking',
                     "the same population at once (section 2's own example: a "
                     'marker review turning up mapping fixes on the same labels). '
                     'Cached facts are refreshed in place by sync; what was decided '
-                    'still lives in decisions.jsonl, keyed by work_item_id in '
-                    "place of today's row_id.\n"
-                    'Prototype schema: not yet wired into findings_store.py, '
-                    'cap_sync.py, decisions.jsonl or the dashboard, and no '
-                    'migration of data/findings/*.yaml has been run against it. '
-                    'Q11 (docs/ population_schema_open_questions.md) is settled -- '
-                    'the "full split" option, reflected in Problem/WorkItemStatus '
+                    'lives in decisions.jsonl, keyed by work_item_id (or by an old '
+                    'row id the work item `continues`).\n'
+                    "One file per work item in data/work_items/ (the tracker's "
+                    'records since the 2026-12-03 migration). Q11 '
+                    '(docs/population_schema_open_questions.md) is settled -- the '
+                    '"full split" option, reflected in Problem/WorkItemStatus '
                     'below. Deliberately has no schema for the marker_review '
                     "kind's own output (see WorkKind below) -- that's tracked "
                     "today only as prose reports on a separate branch, and hasn't "

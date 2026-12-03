@@ -55,14 +55,19 @@ that it exists, is not obsolete, and sits where you think it does.
   `cs-plugin sync` and restart. Don't fall back to raw GraphQL or scraping.
 - Raw outputs go under `reports/{atlas}/raw/{row_id}/` (gitignored).
 
-## The findings tracker
+## The tracker
 
-- `data/findings_tracker.xlsx` is the source of truth. Change it only through
-  the CLI (`uv run python -m cap_tracking ...` or `just ...`), never with
-  pandas or a hand-rolled openpyxl script.
-- People also edit it in Excel. Don't overwrite or "tidy" values you didn't
-  set. How the sheet is managed is under discussion with the team (Pause 1
-  in the plan), so don't add columns or change its structure.
+- The tracker is the records under `data/`: work items (`data/work_items/`,
+  what we're doing), populations (`data/populations/`, what CAP says, per
+  label and dataset), atlases (`data/atlases/`), and the append-only
+  decisions log (`data/decisions.jsonl`, who decided what and why). There
+  is no spreadsheet: `data/archive/findings_tracker.xlsx` is a retired,
+  read-only copy; nothing reads it.
+- Change records only through the CLI (`just ...`): `accept` adds work
+  items, `sync-cap` and `sync-tickets` refresh cached facts, and
+  `mark-cap-done`, `mark-ntr-filed` and `review-proposals` record decisions.
+  Never edit `data/` by hand or with an ad hoc script, and never edit or
+  delete a line of `decisions.jsonl`.
 - Never post to GitHub or edit CAP. Draft; a curator posts or edits by hand and
   records it (`mark-ntr-filed`, `mark-cap-done`).
 

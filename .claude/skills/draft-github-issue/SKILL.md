@@ -5,10 +5,10 @@ description: Draft a Cell Ontology (CL) New Term Request from a cap_tracking row
 
 # draft-github-issue
 
-Turns one row of `data/findings_tracker.xlsx` into a posting-ready Cell
+Turns one work item (`just findings {ROW_ID}` shows it) into a posting-ready Cell
 Ontology New Term Request. Mirrors the judgment-call steps of
 `~/Documents/GitHub/evidencell/workflows/cl-term-request.md`, sourced from the
-CSV instead of a KB YAML graph.
+work item instead of a KB YAML graph.
 
 ## Run parameters
 
@@ -27,7 +27,7 @@ just gen-ntr {ROW_ID}
 
 Writes `reports/{atlas_slug}/cl_term_requests/{ROW_ID}_ntr.md` (mechanical
 fields only: current CL mapping as parent, raw `proposed_cl_term`, evidence,
-notes) and flips `github_issue_status: not_started -> drafted`. Read the
+notes). The work item then shows as drafted: that's worked out from the draft existing. Read the
 stub — every `[NEEDS CURATOR INPUT]` placeholder is yours to fill below.
 
 ## Step 2 — Resolve the parent term
@@ -43,7 +43,8 @@ was found and the curator needs to pick one.
 ## Step 3 — Clean the preferred label
 
 The stub quotes the raw `proposed_cl_term` verbatim under "RAW proposed_cl_term
-(needs cleanup)" because many of this CSV's values embed commentary, e.g.
+(needs cleanup)" because some proposed term names (many carried over from the
+old spreadsheet) embed commentary, e.g.
 `"dura fibroblast (new; CL:1000298 is mesothelial, not fibroblast)"` or
 `"split into L (CL:0003048) + M (CL:0003049), or map to parent cone
 photoreceptor cell"`. Extract the actual candidate label and write it as the
@@ -209,15 +210,15 @@ When the curator gives the issue URL (and a PR URL, if one exists yet —
 the ai4c-agent bot usually opens one titled "... fixes #N"), record them:
 
 ```
-just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N
-just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N https://github.com/obophenotype/cell-ontology/pull/M
+just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N "<curator name>"
+just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N "<curator name>" https://github.com/obophenotype/cell-ontology/pull/M
 ```
 
-This sets `github_ticket`, `github_issue_status=filed` and, if given,
-`closing_pr`. Re-run it with the PR URL once a PR appears. Only record URLs
+This records a `file_ntr` decision (who, when, the issue) and stores the
+issue and, if given, the PR on the work item's `new_term_request`. Re-run it with the PR URL once a PR appears. Only record URLs
 the curator gives or that a read-only lookup confirms; never guess an issue
 or PR number. `just sync-tickets` (read-only) later refreshes
-`github_issue_state` and fills `closing_pr` from PRs GitHub links to the
+the issue's state and fills `closing_pr` from PRs GitHub links to the
 issue; it keeps a hand-recorded PR when GitHub reports none.
 
 ## Quality rules

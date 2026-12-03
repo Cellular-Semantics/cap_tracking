@@ -5,7 +5,7 @@ description: Draft a manual CAP-website edit note from a cap_tracking row whose 
 
 # draft-cap-comment
 
-Turns one row of `data/findings_tracker.xlsx` into a checklist for a
+Turns one work item (`just findings {ROW_ID}` shows it) into a checklist for a
 manual edit on the CAP website. Confirmed: the `cap-client` package in the
 sibling `cap_skills` repo is read-only (datasets/expression/DEGs/labelsets
 queries only) — there is no API path for posting an ontology-mapping edit, so
@@ -28,13 +28,13 @@ just gen-cap-note {ROW_ID}
 ```
 
 Writes `reports/{atlas_slug}/cap_edit_notes/{ROW_ID}_cap_note.md` (current ->
-proposed mapping, evidence, notes, a manual action checklist) and flips
-`comment_status: not_started -> drafted`.
+proposed mapping, evidence, notes, a manual action checklist). The work
+item then shows as drafted: that's worked out from the note existing.
 
 ## Step 2 — Light polish only
 
 The note is already mechanical — current/proposed mapping, evidence, and
-notes are pulled straight from the CSV. Polish prose for clarity if useful,
+notes are pulled straight from the work item and its population. Polish prose for clarity if useful,
 but introduce no new facts beyond what's in the row. If the row's `label`
 describes a group (e.g. `"5 RPE labels"`, `"11 fibroblast labels..."`), the
 generated note already carries an explicit warning with the label count —
@@ -50,6 +50,6 @@ There is no CAP API to verify against. The curator needs to:
 
 ## Step 4 — After the edit is made
 
-The curator runs `just mark-cap-done {ROW_ID}` themselves once the CAP edit
+The curator runs `just mark-cap-done {ROW_ID} <their name>` themselves once the CAP edit
 is actually done — this skill does not call that command on their behalf,
 since only the curator can confirm the website edit actually happened.

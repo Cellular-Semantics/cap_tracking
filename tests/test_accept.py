@@ -19,7 +19,7 @@ COLUMNS = ["id", "atlas", "project_id", "dataset_ids", "labelset", "label", "n_c
 
 def candidate(**kw):
     base = dict(id="T009", atlas="Human Gut Cell Atlas (HGCA) v1", project_id="1070", dataset_ids="3548",
-                labelset="hgca_celltype_v1", label="Tuft Cells", n_cells="2993", current_id="CL:0002204",
+                labelset="hgca_celltype_v1", label="Example Cells", n_cells="2993", current_id="CL:0002204",
                 current_term="tuft cell", proposed_id="CL:0019046", proposed_term="intestinal tuft cell",
                 class_="under-specific", status="new", priority="med", signals="name-matches-other-term",
                 tracker_rows="", feedback="", next="mapping-check", notes="A gut-specific term exists.")
@@ -42,8 +42,8 @@ class FakeCap:
     def __init__(self, status="current", labels=None):
         self.status = status
         self.labels = labels if labels is not None else {
-            ("hgca_celltype_v1", "Tuft Cells"): {
-                "id": 952150, "name": "Tuft Cells", "ontology_term_id": "CL:0002204", "ontology_term": "tuft cell",
+            ("hgca_celltype_v1", "Example Cells"): {
+                "id": 952150, "name": "Example Cells", "ontology_term_id": "CL:0002204", "ontology_term": "tuft cell",
                 "count": 2993, "marker_genes": ["POU2F3", "TRPM5"], "canonical_marker_genes": ["unknown"],
                 "rationale": "Tuft markers", "synonyms": ["unknown"], "ontology_assessment": None}}
 
@@ -69,7 +69,8 @@ TERMS = {"CL:0019046": verify.Term("CL:0019046", True, "intestinal tuft cell"),
 def data_dir(tmp_path):
     """A copy of the real tracker data, so accept writes into a scratch data/."""
     d = tmp_path / "data"
-    shutil.copytree(REPO / "data" / "findings", d / "findings")
+    for kind in ("atlases", "populations", "work_items"):
+        shutil.copytree(REPO / "data" / kind, d / kind)
     shutil.copy(REPO / "data" / "decisions.jsonl", d / "decisions.jsonl")
     return d
 
@@ -91,9 +92,9 @@ def next_number(data_dir):
 def test_a_new_candidate_becomes_a_population_and_a_work_item(tmp_path, data_dir, capsys):
     n = next_number(data_dir)
     assert run(tmp_path, data_dir, [candidate()], ["T009"]) == 0
-    [pop] = records.load_all("population", data_dir).values()
-    [item] = records.load_all("work_item", data_dir).values()
-    assert pop["population_id"] == f"pop-{n}" and item["work_item_id"] == f"{n}_gut_tuft-cells"
+    pop = records.load_all("population", data_dir)[f"pop-{n}"]
+    item = records.load_all("work_item", data_dir)[f"{n}_gut_example-cells"]
+    assert pop["population_id"] == f"pop-{n}" and item["work_item_id"] == f"{n}_gut_example-cells"
     [label] = pop["labels"]
     assert (label["label_id"], label["cells"], label["evidence_markers"]) == ("952150", 2993, ["POU2F3", "TRPM5"])
     assert "canonical_markers" not in label and "author_synonyms" not in label  # CAP's "unknown" dropped
@@ -104,14 +105,18 @@ def test_a_new_candidate_becomes_a_population_and_a_work_item(tmp_path, data_dir
     atlas = records.load_all("atlas", data_dir)["gut"]
     assert {"project_id": "1070", "dataset_ids": ["3548"]} in atlas["cap_versions"]
     [d] = [d for d in decisions.read_all(data_dir / "decisions.jsonl")
-           if d.action == "accept_candidate" and d.row_id == f"{n}_gut_tuft-cells"]
-    assert (d.row_id, d.get("who"), d.get("proposed_cl_id")) == (f"{n}_gut_tuft-cells", "Courtney", "CL:0019046")
+           if d.action == "accept_candidate" and d.row_id == f"{n}_gut_example-cells"]
+    assert (d.row_id, d.get("who"), d.get("proposed_cl_id")) == (f"{n}_gut_example-cells", "Courtney", "CL:0019046")
+
+
+def files(data_dir):
+    return {p: p.read_bytes() for p in data_dir.rglob("*") if p.is_file()}
 
 
 def test_without_yes_nothing_is_written(tmp_path, data_dir, capsys):
-    before = (data_dir / "decisions.jsonl").read_text()
+    before = files(data_dir)
     run(tmp_path, data_dir, [candidate()], ["T009"], yes=False)
-    assert not (data_dir / "populations").exists() and (data_dir / "decisions.jsonl").read_text() == before
+    assert files(data_dir) == before
     assert "Dry run" in capsys.readouterr().out
 
 
@@ -120,10 +125,10 @@ def test_tracked_or_dismissed_candidates_are_refused_with_the_row(tmp_path, data
     run(tmp_path, data_dir, [candidate(status=status, tracker_rows="070_gut_mid-villus-enterocytes")], ["T009"])
     out = capsys.readouterr().out
     assert "REFUSED" in out and ("070_gut_mid-villus-enterocytes" in out or status == "dismissed")
-    assert not (data_dir / "work_items").exists()
+    assert len(records.load_all("work_item", data_dir)) == len(records.load_all("work_item", REPO / "data"))
 
 
-def test_a_label_already_in_an_old_finding_is_refused(tmp_path, data_dir, capsys):
+def test_a_label_already_in_a_work_item_is_refused(tmp_path, data_dir, capsys):
     cap = FakeCap(labels={("hgca_celltype_v1", "Secretory Progenitors"): {"id": 952111, "name": "Secretory Progenitors"}})
     run(tmp_path, data_dir, [candidate(label="Secretory Progenitors", proposed_id="")], ["T009"], cap=cap)
     assert "already tracked as 071_gut_secretory-progenitors" in capsys.readouterr().out
@@ -147,23 +152,25 @@ def test_a_made_up_proposed_term_is_refused(tmp_path, data_dir, capsys):
 
 
 def test_new_term_candidates_become_new_term_work_items_and_numbers_increase(tmp_path, data_dir):
-    cap = FakeCap(labels={("hgca_celltype_v1", "Tuft Cells"): FakeCap().labels[("hgca_celltype_v1", "Tuft Cells")],
-                          ("hgca_celltype_v1", "CD4 pTreg"): {"id": 952160, "name": "CD4 pTreg",
+    cap = FakeCap(labels={("hgca_celltype_v1", "Example Cells"): FakeCap().labels[("hgca_celltype_v1", "Example Cells")],
+                          ("hgca_celltype_v1", "Regulatory Example"): {"id": 999160, "name": "Regulatory Example",
                                                                "ontology_term_id": "CL:0000815"}})
-    rows = [candidate(), candidate(id="T016", label="CD4 pTreg", class_="new-term-needed", proposed_id="", proposed_term="")]
+    rows = [candidate(), candidate(id="T016", label="Regulatory Example", class_="new-term-needed", proposed_id="", proposed_term="")]
     n = next_number(data_dir)
     assert run(tmp_path, data_dir, rows, ["T009", "T016"], cap=cap) == 0
     items = records.load_all("work_item", data_dir)
-    assert items[f"{n + 1}_gut_cd4-ptreg"]["kind"] == "new_term"
-    assert set(items) == {f"{n}_gut_tuft-cells", f"{n + 1}_gut_cd4-ptreg"}
+    assert items[f"{n + 1}_gut_regulatory-example"]["kind"] == "new_term"
+    new = set(items) - set(records.load_all("work_item", REPO / "data"))
+    assert new == {f"{n}_gut_example-cells", f"{n + 1}_gut_regulatory-example"}
 
 
 def test_accepted_records_pass_the_repo_checks(tmp_path, data_dir):
     from cap_tracking import checks
 
+    n = next_number(data_dir)
     run(tmp_path, data_dir, [candidate()], ["T009"])
-    for kind in ("population", "work_item", "atlas"):
-        for p in records.folder(kind, data_dir).glob("*.yaml"):
+    for kind, rid in (("population", f"pop-{n}"), ("work_item", f"{n}_gut_example-cells"), ("atlas", "gut")):
+        for p in [records.path_for(kind, rid, data_dir)]:
             assert records.check_file(p, kind) == [], p
             r = verify.check_file(p, ols(tmp_path))
             assert r.problems == [], r.problems

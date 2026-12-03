@@ -63,18 +63,20 @@ def _issue_tags(route):
 
 
 def build():
-    # Old findings and new work items alike (findings_store reads both).
-    findings_dir = REPO / "data" / "findings"
-    row_ids = findings_store.known_ids(findings_dir)
-    rows = {r: findings_store.get_row(r, findings_dir=findings_dir,
-                                       decisions_path=REPO / "data" / "decisions.jsonl",
-                                       reports_dir=REPO / "reports") for r in row_ids}
-    raw = {r: {"cap_links": findings_store.cap_links(r, findings_dir)} for r in row_ids}
-    decisions_all = dec_mod.read_all(REPO / "data" / "decisions.jsonl")
-    by_row = defaultdict(list)
+    # One row per work item (data/work_items/), joined by findings_store.
+    data_dir = REPO / "data"
+    row_ids = findings_store.known_ids(data_dir)
+    rows = {r: findings_store.get_row(r, data_dir, data_dir / "decisions.jsonl", REPO / "reports") for r in row_ids}
+    raw = {r: {"cap_links": findings_store.cap_links(r, data_dir)} for r in row_ids}
+    # A work item's decisions and dossier include those of any old rows it continues.
+    continued = {r: findings_store.continued_ids(r, data_dir) for r in row_ids}
+    decisions_all = dec_mod.read_all(data_dir / "decisions.jsonl")
+    by_old = defaultdict(list)
     for d in decisions_all:
-        by_row[d.row_id].append(d.fields)
-    dossier_verdict = _dossier_verdicts()
+        by_old[d.row_id].append(d.fields)
+    by_row = {r: [d for i in continued[r] for d in by_old.get(i, [])] for r in row_ids}
+    dossiers = _dossier_verdicts()
+    dossier_verdict = {r: dossiers[i] for r in row_ids for i in continued[r] if i in dossiers}
 
     needs_you, waiting, done, agent_next = [], [], [], []
     seen = set()

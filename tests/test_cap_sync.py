@@ -1,295 +1,156 @@
-"""cap_sync tested against a fake Cap (no network): resolve()/snapshot()/
-feedback() return canned data in the real shapes resolve_dataset.py and
-cap-client produce, so sync_finding's branching is verified without
-touching CAP."""
+"""cap_sync against a fake CAP (no network): resolve()/snapshot()/feedback()
+return canned data in the real shapes resolve_dataset.py produces, so the
+refresh, proposal and flag logic is checked without touching CAP."""
 
-from datetime import date
 from pathlib import Path
 
-from cap_tracking import cap_sync, decisions, findings, findings_store, gh_sync
+import yaml
 
-ROW = "055_kidney_vsmc-ren-vsmc-ren"
+from cap_tracking import cap_sync, decisions, gh_sync, records
+
+WI = "200_kidney_vsmc-ren"
+LABEL = {"project_id": "1", "dataset_id": "10", "labelset_name": "author_cell_type", "label_id": "100",
+         "label_name": "L", "current_cl_id": "CL:0000359", "cells": 50}
 
 
 class FakeCap:
-    def __init__(self, resolves: dict, snapshots: dict, feedbacks: dict | None = None):
+    def __init__(self, resolves, snapshots, feedbacks=None):
         self._resolves, self._snapshots, self._feedbacks = resolves, snapshots, feedbacks or {}
 
     def resolve(self, project, dataset):
         return self._resolves[dataset]
 
     def snapshot(self, dataset):
-        return self._snapshots[dataset]
+        return {"labels": self._snapshots[dataset]}
 
     def feedback(self, project, dataset):
         return self._feedbacks.get(dataset, {})
 
 
-def snap(labels: dict) -> dict:
-    """labels: {(labelset, name): {"id": ..., "ontology_term_id": ..., "count": ...}}"""
-    return {"labels": labels}
+def lab(id_, name="L", term="CL:0000359", count=50, **kw):
+    return {"id": id_, "name": name, "ontology_term_id": term, "count": count, **kw}
 
 
-def finding_with(cap_links: list[dict], **extra) -> dict:
-    return {"row_id": ROW, "atlas": "Kidney", "cap_links": cap_links, "created": "2026-11-27", **extra}
+def make(tmp_path, labels=None, **item) -> Path:
+    data = tmp_path / "data"
+    records.write("atlas", {"atlas_id": "kidney", "atlas_name": "Kidney"}, data)
+    records.write("population", {"population_id": "pop-200", "atlas_id": "kidney", "labels": labels or [LABEL]}, data)
+    records.write("work_item", {"work_item_id": WI, "population_id": "pop-200", "kind": "mapping_fix",
+                                "created": "2026-12-03", **item}, data)
+    (data / "decisions.jsonl").touch()
+    return data
 
 
-def write(tmp_path: Path, fields: dict) -> Path:
-    findings_dir = tmp_path / "findings"
-    findings.write(fields, findings_dir)
-    return findings_dir
+def pop(data):
+    return yaml.safe_load(records.path_for("population", "pop-200", data).read_text())
 
 
-def test_current_cl_id_refreshes_when_the_term_changed(tmp_path):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links, current_cl_id="CL:OLD"))
-    cap = FakeCap(
-        resolves={"10": {"status": "current"}},
-        snapshots={"10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:NEW", "count": 50}})},
-    )
-    result = cap_sync.sync_finding(cap, ROW, fd)
-    assert result["refresh"]["current_cl_id"] == "CL:NEW"
-    assert result["proposals"] == []
-    assert result["flags"] == []
+def test_cap_facts_are_refreshed_onto_the_label(tmp_path):
+    data = make(tmp_path)
+    cap = FakeCap({"10": {"status": "current"}},
+                  {"10": {("author_cell_type", "L"): lab("100", term="CL:0000648", count=60,
+                                                         marker_genes=["REN"], canonical_marker_genes=["unknown"])}})
+    res = cap_sync.run(data_dir=data, cap=cap)["pop-200"]
+    [label] = pop(data)["labels"]
+    assert (label["current_cl_id"], label["cells"], label["evidence_markers"]) == ("CL:0000648", 60, ["REN"])
+    assert "canonical_markers" not in label  # CAP's "unknown" stores nothing
+    assert any("cells: 50 -> 60" in c for c in res["refresh"])
+    assert pop(data)["last_synced"]
 
 
-def test_disagreeing_links_are_flagged_not_guessed(tmp_path):
-    links = [
-        {"label_name": "A", "project_id": "1", "dataset_id": "10", "label_id": "100"},
-        {"label_name": "B", "project_id": "1", "dataset_id": "11", "label_id": "101"},
-    ]
-    fd = write(tmp_path, finding_with(links))
-    cap = FakeCap(
-        resolves={"10": {"status": "current"}, "11": {"status": "current"}},
-        snapshots={
-            "10": snap({("author_cell_type", "A"): {"id": "100", "ontology_term_id": "CL:0001"}}),
-            "11": snap({("author_cell_type", "B"): {"id": "101", "ontology_term_id": "CL:0002"}}),
-        },
-    )
-    result = cap_sync.sync_finding(cap, ROW, fd)
-    assert "current_cl_id" not in result["refresh"]
-    assert any("disagree" in f for f in result["flags"])
-
-
-def test_superseded_dataset_auto_relinks(tmp_path):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links))
-    cap = FakeCap(
-        resolves={"10": {"status": "superseded", "current_project": "2", "current_dataset": "20"}},
-        snapshots={
-            "10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:0001"}}),
-            "20": snap({("author_cell_type", "L"): {"id": "200", "ontology_term_id": "CL:0001"}}),
-        },
-    )
-    result = cap_sync.sync_finding(cap, ROW, fd)
-    new_link = result["refresh"]["cap_links"][0]
-    assert (new_link["project_id"], new_link["dataset_id"], new_link["label_id"]) == ("2", "20", "200")
-    assert any("out of date" in f for f in result["flags"])
+def test_a_superseded_dataset_is_relinked_by_name_and_flagged(tmp_path):
+    data = make(tmp_path)
+    cap = FakeCap({"10": {"status": "superseded", "current_project": "2", "current_dataset": "20"}},
+                  {"10": {("author_cell_type", "L"): lab("100")}, "20": {("author_cell_type", "L"): lab("200")}})
+    res = cap_sync.run(data_dir=data, cap=cap)["pop-200"]
+    [label] = pop(data)["labels"]
+    assert (label["project_id"], label["dataset_id"], label["label_id"]) == ("2", "20", "200")
+    assert any("out of date" in f for f in res["flags"])
 
 
 def test_superseded_with_no_matching_current_label_is_flagged_only(tmp_path):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links))
-    cap = FakeCap(
-        resolves={"10": {"status": "superseded", "current_project": "2", "current_dataset": "20"}},
-        snapshots={
-            "10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:0001"}}),
-            "20": snap({}),  # no label named "L" in the current dataset
-        },
-    )
-    result = cap_sync.sync_finding(cap, ROW, fd)
-    assert "cap_links" not in result["refresh"]
-    assert any("no matching label" in f or "no label named" in f for f in result["flags"])
+    data = make(tmp_path)
+    cap = FakeCap({"10": {"status": "superseded", "current_project": "2", "current_dataset": "20"}},
+                  {"10": {("author_cell_type", "L"): lab("100")}, "20": {}})
+    res = cap_sync.run(data_dir=data, cap=cap)["pop-200"]
+    assert pop(data)["labels"][0]["dataset_id"] == "10"
+    assert any("no label named" in f for f in res["flags"])
 
 
-def test_fully_applied_proposes_mark_cap_done(tmp_path):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links))
-    dp = tmp_path / "decisions.jsonl"
-    findings_store.append_decision({"row_id": ROW, "date": "2026-11-05", "who": "Courtney", "action": "set_route",
-                                     "route": "cap_comment", "reason": "x"}, fd, dp)
-    findings_store.append_decision({"row_id": ROW, "date": "2026-11-05", "who": "Courtney", "action": "accept_proposal",
-                                     "proposed_cl_id": "CL:NEW", "reason": "x"}, fd, dp)
-    cap = FakeCap(
-        resolves={"10": {"status": "current"}},
-        snapshots={"10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:NEW"}})},
-    )
-    result = cap_sync.sync_finding(cap, ROW, fd, dp)
-    proposals = result["proposals"]
-    assert len(proposals) == 1 and proposals[0]["action"] == "mark_cap_done"
-    assert proposals[0]["row_id"] == ROW and "who" in proposals[0]
+def test_a_label_id_that_now_names_another_label_is_flagged_not_applied(tmp_path):
+    data = make(tmp_path)
+    cap = FakeCap({"10": {"status": "current"}}, {"10": {("author_cell_type", "M"): lab("100", name="M", count=9)}})
+    res = cap_sync.run(data_dir=data, cap=cap)["pop-200"]
+    assert pop(data)["labels"][0]["cells"] == 50
+    assert any("CAP now calls label 100" in f for f in res["flags"])
 
 
-def test_partial_application_is_flagged_not_proposed(tmp_path):
-    links = [
-        {"label_name": "A", "project_id": "1", "dataset_id": "10", "label_id": "100"},
-        {"label_name": "B", "project_id": "1", "dataset_id": "11", "label_id": "101"},
-    ]
-    fd = write(tmp_path, finding_with(links))
-    dp = tmp_path / "decisions.jsonl"
-    findings_store.append_decision({"row_id": ROW, "date": "2026-11-05", "who": "Courtney", "action": "set_route",
-                                     "route": "cap_comment", "reason": "x"}, fd, dp)
-    findings_store.append_decision({"row_id": ROW, "date": "2026-11-05", "who": "Courtney", "action": "accept_proposal",
-                                     "proposed_cl_id": "CL:NEW", "reason": "x"}, fd, dp)
-    cap = FakeCap(
-        resolves={"10": {"status": "current"}, "11": {"status": "current"}},
-        snapshots={
-            "10": snap({("author_cell_type", "A"): {"id": "100", "ontology_term_id": "CL:NEW"}}),
-            "11": snap({("author_cell_type", "B"): {"id": "101", "ontology_term_id": "CL:OLD"}}),
-        },
-    )
-    result = cap_sync.sync_finding(cap, ROW, fd, dp)
-    assert result["proposals"] == []
-    assert any("applied on 1 of 2" in f for f in result["flags"])
+def test_an_unresolvable_dataset_is_flagged(tmp_path):
+    data = make(tmp_path)
+    res = cap_sync.run(data_dir=data, cap=FakeCap({"10": {"status": "error", "note": "boom"}}, {}))["pop-200"]
+    assert any("boom" in f for f in res["flags"])
 
 
-def test_error_status_is_flagged(tmp_path):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links))
-    cap = FakeCap(resolves={"10": {"status": "error", "note": "boom"}}, snapshots={})
-    result = cap_sync.sync_finding(cap, ROW, fd)
-    assert result["refresh"] == {} and result["proposals"] == []
-    assert any("boom" in f for f in result["flags"])
+def test_feedback_is_refreshed_with_its_author(tmp_path):
+    data = make(tmp_path)
+    fb = {"100": [{"type": "refine", "created_at": "2026-11-20T09:00", "user": {"displayName": "Maria Keays"},
+                   "comment": "c", "changes": [{"attribute": "ontologyTermId", "to": "CL:0000648"}]}]}
+    cap = FakeCap({"10": {"status": "current"}}, {"10": {("author_cell_type", "L"): lab("100")}}, {"10": fb})
+    cap_sync.run(data_dir=data, cap=cap)
+    [entry] = pop(data)["labels"][0]["feedback"]
+    assert (entry["fb_author"], entry["fb_to_term_ids"]) == ("Maria Keays", ["CL:0000648"])
 
 
-def test_feedback_is_refreshed_onto_the_cap_link(tmp_path):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links))
-    cap = FakeCap(
-        resolves={"10": {"status": "current"}},
-        snapshots={"10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:0001"}})},
-        feedbacks={"10": {"100": [{"type": "refine", "created_at": "2026-11-05", "user": {"displayName": "Maria"},
-                                   "changes": [{"attribute": "ontologyTermId", "to": "CL:9999"}], "comment": ""}]}},
-    )
-    result = cap_sync.sync_finding(cap, ROW, fd)
-    new_link = result["refresh"]["cap_links"][0]
-    assert new_link["feedback"] == [{"fb_type": "refine", "fb_date": "2026-11-05", "fb_author": "Maria",
-                                     "fb_to_term_ids": ["CL:9999"], "fb_comment": ""}]
+def test_a_proposed_term_on_every_label_proposes_mark_cap_done(tmp_path):
+    data = make(tmp_path, proposed_cl_id="CL:0000648")
+    cap = FakeCap({"10": {"status": "current"}}, {"10": {("author_cell_type", "L"): lab("100", term="CL:0000648")}})
+    [p] = cap_sync.run(data_dir=data, cap=cap)["pop-200"]["proposals"]
+    assert (p["row_id"], p["action"]) == (WI, "mark_cap_done")
+
+
+def test_a_proposed_term_on_only_some_labels_is_flagged(tmp_path):
+    other = {**LABEL, "dataset_id": "11", "label_id": "101"}
+    data = make(tmp_path, [LABEL, other], proposed_cl_id="CL:0000648")
+    cap = FakeCap({"10": {"status": "current"}, "11": {"status": "current"}},
+                  {"10": {("author_cell_type", "L"): lab("100", term="CL:0000648")},
+                   "11": {("author_cell_type", "L"): lab("101")}})
+    res = cap_sync.run(data_dir=data, cap=cap)["pop-200"]
+    assert res["proposals"] == [] and any("1 of 2" in f for f in res["flags"])
 
 
 def test_feedback_proposing_something_else_is_flagged(tmp_path):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links))
-    dp = tmp_path / "decisions.jsonl"
-    findings_store.append_decision({"row_id": ROW, "date": "2026-11-05", "who": "Courtney", "action": "set_route",
-                                     "route": "cap_comment", "reason": "x"}, fd, dp)
-    findings_store.append_decision({"row_id": ROW, "date": "2026-11-05", "who": "Courtney", "action": "accept_proposal",
-                                     "proposed_cl_id": "CL:OURS", "reason": "x"}, fd, dp)
-    cap = FakeCap(
-        resolves={"10": {"status": "current"}},
-        snapshots={"10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:OLD"}})},
-        feedbacks={"10": {"100": [{"type": "refine", "created_at": "2026-11-05", "user": {"displayName": "Maria"},
-                                   "changes": [{"attribute": "ontologyTermId", "to": "CL:DIFFERENT"}], "comment": ""}]}},
-    )
-    result = cap_sync.sync_finding(cap, ROW, fd, dp)
-    assert any("CL:DIFFERENT" in f and "not the current proposal" in f for f in result["flags"])
+    data = make(tmp_path, proposed_cl_id="CL:0000648")
+    fb = {"100": [{"type": "refine", "created_at": "2026-11-21T10:00", "user": {"displayName": "X"},
+                   "changes": [{"attribute": "ontologyTermId", "to": "CL:0019004"}]}]}
+    cap = FakeCap({"10": {"status": "current"}}, {"10": {("author_cell_type", "L"): lab("100")}}, {"10": fb})
+    res = cap_sync.run(data_dir=data, cap=cap)["pop-200"]
+    assert any("proposes CL:0019004" in f for f in res["flags"])
 
 
-def test_run_writes_proposals_file_and_report(tmp_path, monkeypatch):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links, current_cl_id="CL:OLD"))
-    cap = FakeCap(
-        resolves={"10": {"status": "current"}},
-        snapshots={"10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:NEW"}})},
-    )
-    monkeypatch.setattr(cap_sync, "load_resolver", lambda: None)
-    monkeypatch.setattr(cap_sync, "Cap", lambda rd: cap)
-    results = cap_sync.run(findings_dir=fd)
-    assert results[ROW]["refresh"]["current_cl_id"] == "CL:NEW"
-    f = findings.parse(findings.finding_path(ROW, fd).read_text())
-    assert f.fields["current_cl_id"] == "CL:NEW"  # actually written, not just returned
+def test_a_filed_issue_is_refreshed_from_github(tmp_path, monkeypatch):
+    data = make(tmp_path, [{"label_name": "L"}], kind="new_term")
+    decisions.append({"row_id": WI, "date": "2026-12-03", "who": "C", "action": "file_ntr", "reason": "r",
+                      "issue_url": "https://github.com/obophenotype/cell-ontology/issues/1"}, data / "decisions.jsonl")
+    monkeypatch.setattr(cap_sync, "GH_DELAY", 0)
+    monkeypatch.setattr(gh_sync, "fetch_issue_state", lambda t: {
+        "github_issue_state": "closed", "closing_pr": "https://github.com/obophenotype/cell-ontology/pull/2"})
+    res = cap_sync.run(data_dir=data, cap=FakeCap({}, {}))["pop-200"]
+    item = yaml.safe_load(records.path_for("work_item", WI, data).read_text())
+    assert item["new_term_request"]["github_issue_state"] == "closed"
+    assert any("was out of date" in f for f in res["flags"])
 
+
+def test_a_name_only_population_with_no_work_to_check_is_skipped(tmp_path):
+    data = make(tmp_path, [{"label_name": "stromal cell"}])
+    records.path_for("work_item", WI, data).unlink()
+    assert cap_sync.run(data_dir=data, cap=FakeCap({}, {})) == {}
+
+
+def test_report_counts_and_proposals_file(tmp_path):
+    data = make(tmp_path, proposed_cl_id="CL:0000648")
+    cap = FakeCap({"10": {"status": "current"}}, {"10": {("author_cell_type", "L"): lab("100", term="CL:0000648")}})
+    results = cap_sync.run(data_dir=data, cap=cap)
     report = cap_sync.render_report(results)
-    assert "1 findings checked" in report and "1 refreshed" in report
-    out = cap_sync.write_proposals(results, tmp_path / "reports")
-    assert out.exists()
-
-
-def test_last_synced_is_written_every_check_but_not_counted_as_refreshed(tmp_path, monkeypatch):
-    links = [{"label_name": "L", "project_id": "1", "dataset_id": "10", "label_id": "100"}]
-    fd = write(tmp_path, finding_with(links, current_cl_id="CL:SAME"))
-    cap = FakeCap(
-        resolves={"10": {"status": "current"}},
-        snapshots={"10": snap({("author_cell_type", "L"): {"id": "100", "ontology_term_id": "CL:SAME"}})},
-    )
-    monkeypatch.setattr(cap_sync, "load_resolver", lambda: None)
-    monkeypatch.setattr(cap_sync, "Cap", lambda rd: cap)
-    dp = tmp_path / "decisions.jsonl"
-    results = cap_sync.run(findings_dir=fd, decisions_path=dp)
-    assert results[ROW]["refresh"] == {"last_synced": date.today().isoformat()}
-    report = cap_sync.render_report(results)
-    assert "1 findings checked" in report and "0 refreshed" in report
-    f = findings.parse(findings.finding_path(ROW, fd).read_text())
-    assert f.fields["last_synced"] == date.today().isoformat()
-
-
-def test_run_skips_findings_with_no_resolved_cap_link(tmp_path, monkeypatch):
-    no_link = write(tmp_path, {"row_id": "x_1", "atlas": "A", "cap_links": [{"label_name": "L"}], "created": "2026-11-27"})
-    monkeypatch.setattr(cap_sync, "load_resolver", lambda: None)
-    monkeypatch.setattr(cap_sync, "Cap", lambda rd: FakeCap(resolves={}, snapshots={}))
-    results = cap_sync.run(findings_dir=no_link)
-    assert results == {}
-
-
-ISSUE_URL = "https://github.com/obophenotype/cell-ontology/issues/9999"
-
-
-def file_ntr(fd, dp, row_id=ROW, issue_url=ISSUE_URL):
-    """github_ticket isn't a Finding field -- it comes from the latest
-    file_ntr decision's issue_url (findings_store.get_row)."""
-    findings_store.append_decision({"row_id": row_id, "date": "2026-11-05", "who": "Courtney",
-                                     "action": "file_ntr", "issue_url": issue_url, "reason": "x"}, fd, dp)
-
-
-def test_sync_github_issue_refreshes_when_github_disagrees(tmp_path, monkeypatch):
-    fd = write(tmp_path, finding_with([{"label_name": "L"}], github_issue_state="open"))
-    dp = tmp_path / "decisions.jsonl"
-    file_ntr(fd, dp)
-    monkeypatch.setattr(gh_sync, "fetch_issue_state", lambda ticket: {"github_issue_state": "closed", "closing_pr": "https://github.com/obophenotype/cell-ontology/pull/10000"})
-    result = cap_sync.sync_github_issue(ROW, fd, dp)
-    assert result["refresh"] == {"github_issue_state": "closed",
-                                  "closing_pr": "https://github.com/obophenotype/cell-ontology/pull/10000"}
-    assert any("was cached as 'open'" in f for f in result["flags"])
-
-
-def test_sync_github_issue_no_change_when_already_matches(tmp_path, monkeypatch):
-    fd = write(tmp_path, finding_with([{"label_name": "L"}], github_issue_state="closed"))
-    dp = tmp_path / "decisions.jsonl"
-    file_ntr(fd, dp)
-    monkeypatch.setattr(gh_sync, "fetch_issue_state", lambda ticket: {"github_issue_state": "closed", "closing_pr": ""})
-    result = cap_sync.sync_github_issue(ROW, fd, dp)
-    assert result == {"refresh": {}, "proposals": [], "flags": []}
-
-
-def test_sync_github_issue_skips_findings_with_no_ticket(tmp_path):
-    fd = write(tmp_path, finding_with([{"label_name": "L"}]))
-    dp = tmp_path / "decisions.jsonl"
-    result = cap_sync.sync_github_issue(ROW, fd, dp)
-    assert result == {"refresh": {}, "proposals": [], "flags": []}
-
-
-def test_sync_github_issue_flags_a_failed_check(tmp_path, monkeypatch):
-    fd = write(tmp_path, finding_with([{"label_name": "L"}], github_issue_state="open"))
-    dp = tmp_path / "decisions.jsonl"
-    file_ntr(fd, dp)
-    monkeypatch.setattr(gh_sync, "fetch_issue_state", lambda ticket: {})
-    result = cap_sync.sync_github_issue(ROW, fd, dp)
-    assert result["refresh"] == {}
-    assert any("GitHub check failed" in f for f in result["flags"])
-
-
-def test_run_also_refreshes_github_issue_state_for_findings_with_no_cap_link(tmp_path, monkeypatch):
-    fd = write(tmp_path, {"row_id": ROW, "atlas": "Kidney", "cap_links": [{"label_name": "L"}],
-                          "github_issue_state": "open", "created": "2026-11-27"})
-    dp = tmp_path / "decisions.jsonl"
-    file_ntr(fd, dp)
-    monkeypatch.setattr(cap_sync, "load_resolver", lambda: None)
-    monkeypatch.setattr(cap_sync, "Cap", lambda rd: FakeCap(resolves={}, snapshots={}))
-    monkeypatch.setattr(gh_sync, "fetch_issue_state", lambda ticket: {"github_issue_state": "closed", "closing_pr": ""})
-    results = cap_sync.run(findings_dir=fd, decisions_path=dp)
-    refresh = results[ROW]["refresh"]
-    assert refresh["github_issue_state"] == "closed"
-    assert refresh["last_synced"] == date.today().isoformat()
-    f = findings.parse(findings.finding_path(ROW, fd).read_text())
-    assert f.fields["github_issue_state"] == "closed"
-    assert f.fields["last_synced"] == date.today().isoformat()
+    assert "1 populations checked" in report and "mark_cap_done" in report
+    path = cap_sync.write_proposals(results, tmp_path / "out")
+    assert '"action": "mark_cap_done"' in path.read_text()

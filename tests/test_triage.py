@@ -284,6 +284,6 @@ def test_refresh_flag_reaches_fetch_cas(monkeypatch, tmp_path):
         return {"labelsets": []}
 
     monkeypatch.setattr(triage, "fetch_cas", fake_fetch_cas)
-    monkeypatch.setattr(cli.xlsx_store, "load_rows", lambda: [])
+    monkeypatch.setattr(cli.records, "tracked_labels", lambda: [])
     cli.main(["triage-labels", URL, "--refresh", "--out", str(tmp_path / "t.tsv")])
     assert seen["refresh"] is True

@@ -1,34 +1,41 @@
-"""Read adapter: the tracker's records + data/decisions.jsonl, combined into
-the same row-dict shape xlsx_store.load_rows() returns, keyed by exactly
-schema.FIELDNAMES.
+"""Read adapter: work items, joined with their population, atlas and
+decisions, as one flat row per work item.
 
-Reads both formats while the move to Population/WorkItem is under way
-(docs/development.md): an old finding (data/findings/<id>.yaml) or a work
-item (data/work_items/<id>.yaml, joined with its population and atlas).
-Either way the row looks the same, so the dashboard, cap_note.py,
-ntr_render.py and status.py don't need to know which it came from. Once
-the migration is written into data/, only the work-item path is left.
+A row is keyed by exactly schema.FIELDNAMES (plus last_synced), the shape
+the dashboard, cap_note.py, ntr_render.py, ntr_preview.py and status.py
+read, so none of them needs to know how the records are stored:
 
-This is what lets cap_note.py, ntr_render.py, ntr_preview.py and status.py
-keep working unmodified against the new store. Nothing here changes those
-modules, and nothing here writes the xlsx.
+    data/work_items/<id>.yaml   what we're doing (kind, problem, proposal, outputs)
+    data/populations/<id>.yaml  what CAP says about the cells, per label and dataset
+    data/atlases/<id>.yaml      the atlas and its CAP versions
+    data/decisions.jsonl        who decided what, when and why
 
-Writing works only two ways: append_decision() for anything someone decided,
-and refresh_finding() for cached facts a sync pulls from CAP or GitHub.
-There is no general update_row() -- that's deliberate, not an oversight: it
-is what actually enforces "record decisions, with a reason" in code.
+A work item's decisions are its own plus those of the old tracker rows it
+`continues` (a row split during the move to this format).
+
+Writing works only two ways: append_decision() for anything someone
+decided, and records.update() for cached facts a sync pulls from CAP or
+GitHub. There is no general update_row(), deliberately: it is what
+enforces "record decisions, with a reason" in code.
 """
 
 from __future__ import annotations
 
 from pathlib import Path
 
-from cap_tracking import cap_note, decisions, findings, ntr_render, schema
-from cap_tracking.slugify import slug
+import yaml
 
-# Decisions whose latest one (by date) sets the finding's current mapping.
+from cap_tracking import cap_note, decisions, ntr_render, records, schema
+
+DATA = Path("data")
+
+# Decisions whose latest one sets the current mapping.
 # reject_proposal clears it rather than leaving an earlier accepted one showing.
 _MAPPING_ACTIONS = ("accept_proposal", "override", "reject_proposal")
+
+# What a work item's kind means for the route column, when no set_route
+# decision says otherwise.
+KIND_ROUTE = {"mapping_fix": "cap_comment", "new_term": "github_issue"}
 
 
 def _latest(decs: list[decisions.Decision], action: str, key: str) -> str:
@@ -47,102 +54,60 @@ def _current_mapping(decs: list[decisions.Decision]) -> tuple[str, str]:
     return "", ""
 
 
-def _rejoin_cap_links(cap_links: list[dict]) -> dict[str, str]:
-    """The legacy joined-string shape these fields had in the xlsx, rebuilt
-    from the structured list. The inverse of what import_findings splits apart."""
-    dataset_ids = ",".join(dict.fromkeys(l["dataset_id"] for l in cap_links if l.get("dataset_id")))
-    urls = [
-        f"https://celltype.info/project/{l['project_id']}/dataset/{l['dataset_id']}/label/{l['label_id']}"
-        for l in cap_links
-        if l.get("project_id") and l.get("dataset_id") and l.get("label_id")
-    ]
-    labelset_name = ", ".join(dict.fromkeys(l["labelset_name"] for l in cap_links if l.get("labelset_name")))
-    # Identical label_names collapse to one -- two links are often the same
-    # named population in two datasets (e.g. scRNA + snRNA), not two
-    # different labels, and shouldn't read as "BeamA / BeamA".
-    label = " / ".join(dict.fromkeys(l.get("label_name", "") for l in cap_links))
-
-    def per_label(key: str) -> str:
-        multi = len(cap_links) > 1
-        parts = [f"{l.get('label_name', '')}: {l[key]}" if multi else l[key] for l in cap_links if l.get(key)]
-        return " | ".join(parts)
-
-    # n_cells varies per CAP link (per dataset occurrence), not per label --
-    # the kidney-style grouping doesn't apply, so it's joined with ";", matching
-    # how the xlsx already wrote it when one label spans several datasets.
-    # Identical values collapse to one (two links sharing the same migrated
-    # count shouldn't read as "184;184" when the xlsx only ever had "184").
-    n_cells_vals = [str(l["n_cells"]) for l in cap_links if l.get("n_cells") not in (None, "")]
-    distinct = list(dict.fromkeys(n_cells_vals))
-    n_cells = (distinct[0] if distinct else "") if len(distinct) <= 1 else ";".join(n_cells_vals)
-
-    return {
-        "dataset_ids": dataset_ids,
-        "cap_url": "; ".join(urls),
-        "labelset_name": labelset_name,
-        "label": label,
-        "markers": per_label("markers"),
-        "canonical_markers": per_label("canonical_markers"),
-        "rationale": per_label("rationale"),
-        "synonyms": per_label("synonyms"),
-        "ontology_assessment": per_label("ontology_assessment"),
-        "n_cells": n_cells,
-    }
-
-
-def _computed_github_issue_status(row_id: str, atlas: str, decs: list[decisions.Decision],
-                                   github_ticket: str, github_issue_state: str, reports_dir: Path) -> str:
-    if not github_ticket:
-        drafted = ntr_render.ntr_output_path({"row_id": row_id, "atlas": atlas}, reports_dir).exists()
-        return "drafted" if drafted else "not_started"
-    return "done" if github_issue_state == "closed" else "filed"
-
-
-def _computed_comment_status(row_id: str, atlas: str, decs: list[decisions.Decision], reports_dir: Path) -> str:
-    if any(d.action == "mark_cap_done" for d in decs):
-        return "done"
-    drafted = cap_note.cap_note_output_path({"row_id": row_id, "atlas": atlas}, reports_dir).exists()
-    return "drafted" if drafted else "not_started"
-
-
-def _data_dir(findings_dir: Path) -> Path:
-    return Path(findings_dir).parent
-
-
-def work_item_ids(findings_dir: Path = Path("data/findings")) -> list[str]:
-    from cap_tracking import records
-
-    return sorted(p.stem for p in records.folder("work_item", _data_dir(findings_dir)).glob("*.yaml"))
-
-
-def known_ids(findings_dir: Path = Path("data/findings")) -> list[str]:
-    """Every row the tracker has: old findings and work items."""
-    return sorted(set(findings.find_findings(findings_dir)) | set(work_item_ids(findings_dir)))
-
-
 def _label_as_link(label: dict) -> dict:
-    """A PopulationLabel in the old cap_links shape (joined marker strings,
-    n_cells, rationale, synonyms), so existing consumers read it unchanged."""
+    """A PopulationLabel in the flat "cap link" shape rows and the dashboard
+    read: joined marker strings, n_cells, rationale, synonyms."""
     link = {k: label[k] for k in ("project_id", "dataset_id", "labelset_name", "label_id", "label_name",
-                                   "ontology_assessment", "feedback") if label.get(k)}
+                                   "ontology_assessment", "feedback", "current_cl_id", "current_cl_term")
+            if label.get(k)}
     for new, old in (("evidence_markers", "markers"), ("canonical_markers", "canonical_markers")):
         if label.get(new):
             link[old] = ", ".join(label[new])
     for new, old in (("author_rationale", "rationale"), ("author_synonyms", "synonyms"), ("cells", "n_cells")):
         if label.get(new) not in (None, ""):
             link[old] = label[new]
-    for k in ("current_cl_id", "current_cl_term"):
-        if label.get(k):
-            link[k] = label[k]
     return link
 
 
-def _work_item_parts(row_id: str, findings_dir: Path) -> tuple[dict, dict, dict]:
-    import yaml
+def _joined(links: list[dict]) -> dict[str, str]:
+    """The labels' facts as single strings, for one row."""
+    dataset_ids = ",".join(dict.fromkeys(lk["dataset_id"] for lk in links if lk.get("dataset_id")))
+    urls = [f"https://celltype.info/project/{lk['project_id']}/dataset/{lk['dataset_id']}/label/{lk['label_id']}"
+            for lk in links if lk.get("project_id") and lk.get("dataset_id") and lk.get("label_id")]
+    labelset_name = ", ".join(dict.fromkeys(lk["labelset_name"] for lk in links if lk.get("labelset_name")))
+    # The same label in several datasets reads once, not "BeamA / BeamA".
+    label = " / ".join(dict.fromkeys(lk.get("label_name", "") for lk in links))
 
-    from cap_tracking import records
+    def per_label(key: str) -> str:
+        multi = len(links) > 1
+        return " | ".join(f"{lk.get('label_name', '')}: {lk[key]}" if multi else lk[key]
+                          for lk in links if lk.get(key))
 
-    data_dir = _data_dir(findings_dir)
+    # Cell counts are per dataset; identical ones read once ("184", not "184;184").
+    counts = [str(lk["n_cells"]) for lk in links if lk.get("n_cells") not in (None, "")]
+    distinct = list(dict.fromkeys(counts))
+    n_cells = (distinct[0] if distinct else "") if len(distinct) <= 1 else ";".join(counts)
+    return {"dataset_ids": dataset_ids, "cap_url": "; ".join(urls), "labelset_name": labelset_name,
+            "label": label, "markers": per_label("markers"), "canonical_markers": per_label("canonical_markers"),
+            "rationale": per_label("rationale"), "synonyms": per_label("synonyms"),
+            "ontology_assessment": per_label("ontology_assessment"), "n_cells": n_cells}
+
+
+def _drafted(path_for, ids: list[str], atlas: str, reports_dir: Path) -> bool:
+    """A draft exists under this id or any old id the work item continues."""
+    return any(path_for({"row_id": i, "atlas": atlas}, reports_dir).exists() for i in ids)
+
+
+def work_item_ids(data_dir: Path = DATA) -> list[str]:
+    return sorted(p.stem for p in records.folder("work_item", data_dir).glob("*.yaml"))
+
+
+def known_ids(data_dir: Path = DATA) -> list[str]:
+    """Every row the tracker has: one per work item."""
+    return work_item_ids(data_dir)
+
+
+def _parts(row_id: str, data_dir: Path) -> tuple[dict, dict, dict]:
     path = records.path_for("work_item", row_id, data_dir)
     problems = records.check_file(path, "work_item")
     if problems:
@@ -155,54 +120,62 @@ def _work_item_parts(row_id: str, findings_dir: Path) -> tuple[dict, dict, dict]
     return item, pop, atlas
 
 
-def _atlas_display(atlas_id: str, atlas: dict) -> str:
-    """The atlas name rows group by: the old tracker's name where there is
-    one (so a work item and an old finding in the same atlas group together),
-    else the atlas's own name."""
-    from cap_tracking.migrate_populations import ATLAS_IDS
-
-    old = {v: k for k, v in ATLAS_IDS.items()}
-    return old.get(atlas_id) or atlas.get("atlas_name") or atlas_id
+def atlas_name(atlas_id: str, atlas: dict | None = None) -> str:
+    """The short atlas name rows group by (and reports/<slug>/ folders use)."""
+    return records.ATLAS_SHORT_NAMES.get(atlas_id) or (atlas or {}).get("atlas_name") or atlas_id
 
 
-# What a work item's kind means for the old route column, when no set_route
-# decision says otherwise.
-KIND_ROUTE = {"mapping_fix": "cap_comment", "new_term": "github_issue"}
-
-
-def cap_links(row_id: str, findings_dir: Path = Path("data/findings")) -> list[dict]:
-    """The row's CAP labels in the old cap_links shape, whichever format the row is in."""
-    path = findings.finding_path(row_id, findings_dir)
-    if path.exists():
-        return findings.parse(path.read_text()).fields.get("cap_links", [])
-    _, pop, _ = _work_item_parts(row_id, findings_dir)
+def cap_links(row_id: str, data_dir: Path = DATA) -> list[dict]:
+    """The work item's CAP labels, in the flat cap-link shape."""
+    _, pop, _ = _parts(row_id, data_dir)
     return [_label_as_link(lb) for lb in pop.get("labels", [])]
 
 
-def _work_item_row(row_id: str, findings_dir: Path, decisions_path: Path, reports_dir: Path) -> dict:
-    item, pop, atlas = _work_item_parts(row_id, findings_dir)
-    links = [_label_as_link(lb) for lb in pop.get("labels", [])]
-    atlas_name = _atlas_display(pop.get("atlas_id", ""), atlas)
+def continued_ids(row_id: str, data_dir: Path = DATA) -> list[str]:
+    """The work item's id, then any old tracker row ids it carries on."""
+    item, _, _ = _parts(row_id, data_dir)
+    return [row_id, *item.get("continues", [])]
 
-    decs = decisions.for_row(row_id, decisions_path)
-    route = _latest(decs, "set_route", "route") or KIND_ROUTE.get(item.get("kind", ""), "")
+
+def get_row(row_id: str, data_dir: Path = DATA, decisions_path: Path | None = None,
+            reports_dir: Path = Path("reports")) -> dict:
+    """The row for one work item, keyed by schema.FIELDNAMES (plus last_synced)."""
+    decisions_path = decisions_path or data_dir / "decisions.jsonl"
+    item, pop, atlas = _parts(row_id, data_dir)
+    links = [_label_as_link(lb) for lb in pop.get("labels", [])]
+    name = atlas_name(pop.get("atlas_id", ""), atlas)
+    ids = [row_id, *item.get("continues", [])]
+
+    decs = [d for d in decisions.read_all(decisions_path) if d.row_id in ids]
+    # An old route of "both" now means two work items; each takes its kind's route.
+    route = _latest(decs, "set_route", "route")
+    if route in ("", "both"):
+        route = KIND_ROUTE.get(item.get("kind", ""), "")
     proposed_cl_id, proposed_cl_term = _current_mapping(decs)
     if not (proposed_cl_id or any(d.action == "reject_proposal" for d in decs)):
         proposed_cl_id, proposed_cl_term = item.get("proposed_cl_id", ""), item.get("proposed_cl_term", "")
     ntr = item.get("new_term_request") or {}
     github_ticket = _latest(decs, "file_ntr", "issue_url") or ntr.get("issue_url", "")
     github_issue_state = ntr.get("github_issue_state", "")
+    if github_ticket:
+        github_issue_status = "done" if github_issue_state == "closed" else "filed"
+    else:
+        github_issue_status = "drafted" if _drafted(ntr_render.ntr_output_path, ids, name, reports_dir) else "not_started"
+    if any(d.action == "mark_cap_done" for d in decs):
+        comment_status = "done"
+    else:
+        comment_status = "drafted" if _drafted(cap_note.cap_note_output_path, ids, name, reports_dir) else "not_started"
 
-    project_id = next((lb.get("project_id", "") for lb in links if lb.get("project_id")), "")
+    project_id = next((lk.get("project_id", "") for lk in links if lk.get("project_id")), "")
     version = next((v for v in atlas.get("cap_versions", []) if v.get("project_id") == project_id), {})
-    current = next((lb for lb in links if lb.get("current_cl_id")), {})
+    current = next((lk for lk in links if lk.get("current_cl_id")), {})
     classes = list(item.get("problem", [])) + ([item["status"]] if item.get("status") else [])
 
-    row = {name: "" for name in schema.FIELDNAMES}
-    row.update(_rejoin_cap_links(links))
+    row = {field: "" for field in schema.FIELDNAMES}
+    row.update(_joined(links))
     row.update({
         "row_id": row_id,
-        "atlas": atlas_name,
+        "atlas": name,
         "project_id": project_id,
         "current_cl_id": current.get("current_cl_id", ""),
         "current_cl_term": current.get("current_cl_term", ""),
@@ -210,9 +183,8 @@ def _work_item_row(row_id: str, findings_dir: Path, decisions_path: Path, report
         "proposed_cl_term": proposed_cl_term,
         "class": "; ".join(classes),
         "action_route": route,
-        "github_issue_status": _computed_github_issue_status(row_id, atlas_name, decs, github_ticket,
-                                                             github_issue_state, reports_dir),
-        "comment_status": _computed_comment_status(row_id, atlas_name, decs, reports_dir),
+        "github_issue_status": github_issue_status,
+        "comment_status": comment_status,
         "evidence": item.get("evidence", ""),
         "project_name": atlas.get("atlas_name", ""),
         "project_version": version.get("project_version", ""),
@@ -227,91 +199,18 @@ def _work_item_row(row_id: str, findings_dir: Path, decisions_path: Path, report
     return row
 
 
-def get_row(row_id: str, findings_dir: Path = Path("data/findings"),
-            decisions_path: Path = Path("data/decisions.jsonl"),
-            reports_dir: Path = Path("reports")) -> dict:
-    """The row for one finding or work item, keyed by exactly schema.FIELDNAMES."""
-    path = findings.finding_path(row_id, findings_dir)
-    if not path.exists() and row_id in work_item_ids(findings_dir):
-        return _work_item_row(row_id, findings_dir, decisions_path, reports_dir)
-    f = findings.parse(path.read_text())
-    if f.problems:
-        raise ValueError(f"{path}: " + "; ".join(f.problems))
-    fi = f.fields
-    cap_links = fi.get("cap_links", [])
-    atlas = fi.get("atlas", "")
-
-    decs = decisions.for_row(row_id, decisions_path)
-    route = _latest(decs, "set_route", "route")
-    proposed_cl_id, proposed_cl_term = _current_mapping(decs)
-    github_ticket = _latest(decs, "file_ntr", "issue_url")
-    github_issue_state = fi.get("github_issue_state", "")
-
-    rejoined = _rejoin_cap_links(cap_links)
-    project_id = next((l.get("project_id", "") for l in cap_links if l.get("project_id")), "")
-
-    row = {name: "" for name in schema.FIELDNAMES}
-    row.update(rejoined)
-    row.update({
-        "row_id": row_id,
-        "atlas": atlas,
-        "project_id": project_id,
-        "current_cl_id": fi.get("current_cl_id", ""),
-        "current_cl_term": fi.get("current_cl_term", ""),
-        "proposed_cl_id": proposed_cl_id,
-        "proposed_cl_term": proposed_cl_term,
-        "class": "; ".join(fi.get("class", [])),
-        "action_route": route,
-        "github_issue_status": _computed_github_issue_status(row_id, atlas, decs, github_ticket, github_issue_state, reports_dir),
-        "comment_status": _computed_comment_status(row_id, atlas, decs, reports_dir),
-        "evidence": fi.get("evidence", ""),
-        "dataset_name": fi.get("dataset_name", ""),
-        "project_name": fi.get("project_name", ""),
-        "project_version": fi.get("project_version", ""),
-        "publication_date": fi.get("publication_date", ""),
-        "source_tags": "; ".join(fi.get("source_tags", [])),
-        "feedback_filed": fi.get("feedback_filed", ""),
-        "feedback_scope": fi.get("feedback_scope", ""),
-        "notes": "",  # now the reason on each decision, not one current value
-        "github_ticket": github_ticket,
-        "github_issue_state": github_issue_state,
-        "closing_pr": fi.get("closing_pr", ""),
-        "last_synced": fi.get("last_synced", ""),
-    })
-    return row
-
-
-def all_rows(findings_dir: Path = Path("data/findings"), decisions_path: Path = Path("data/decisions.jsonl"),
+def all_rows(data_dir: Path = DATA, decisions_path: Path | None = None,
              reports_dir: Path = Path("reports")) -> list[dict]:
-    return [get_row(row_id, findings_dir, decisions_path, reports_dir) for row_id in known_ids(findings_dir)]
+    return [get_row(row_id, data_dir, decisions_path, reports_dir) for row_id in known_ids(data_dir)]
 
 
-def append_decision(fields: dict, findings_dir: Path = Path("data/findings"),
-                     decisions_path: Path = Path("data/decisions.jsonl")) -> list[str]:
-    """Validate and append a decision, checking row_id against a real finding first.
+def append_decision(fields: dict, data_dir: Path = DATA, decisions_path: Path | None = None) -> list[str]:
+    """Validate and append a decision, checking row_id against a real work item first.
 
     This is the one check decisions.py itself can't do (no cross-file
     reference in a closed single-document schema) -- it needs to see both.
     """
     row_id = fields.get("row_id", "")
-    if row_id not in known_ids(findings_dir):
-        return [f"{row_id!r} is not a known finding or work item"]
-    return decisions.append(fields, decisions_path)
-
-
-def refresh_finding(row_id: str, findings_dir: Path = Path("data/findings"), **cached_fields) -> list[str]:
-    """Update a finding's cached facts in place (what a CAP/GitHub sync writes).
-
-    Only fields finding.yaml actually defines may be refreshed this way --
-    never action_route, proposed_cl_id/term or priority, which are decisions.
-    """
-    path = findings.finding_path(row_id, findings_dir)
-    if not path.exists():
-        return [f"{row_id!r} is not a known finding"]
-    f = findings.parse(path.read_text())
-    updated = {**f.fields, **cached_fields}
-    problems = findings.validate(updated)
-    if problems:
-        return problems
-    path.write_text(findings.render(updated))
-    return []
+    if row_id not in known_ids(data_dir):
+        return [f"{row_id!r} is not a known work item"]
+    return decisions.append(fields, decisions_path or data_dir / "decisions.jsonl")

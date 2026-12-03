@@ -12,7 +12,6 @@ def test_files_are_sorted_by_where_they_live():
     k = checks.kind
     assert k(Path("reports/kidney/evidence/055_x.md")) == "dossier"
     assert k(Path("reports/gut/cl_term_requests/066_x.md")) == "draft"
-    assert k(Path("data/findings/039_retina_db5.yaml")) == "finding"
     assert k(Path("data/decisions.jsonl")) == "decisions"
     assert k(Path("src/cap_tracking/schemas/population.yaml")) == "schema_derived"
     assert k(Path("data/populations/pop-039.yaml")) == "population"
@@ -42,19 +41,18 @@ def test_removing_an_old_decision_is_caught():
     assert "were removed; the log is append-only" in res.problems[0]
 
 
-def test_every_decision_points_at_a_finding_or_a_retired_one():
+def test_every_decision_points_at_a_work_item_or_a_retired_row():
     assert checks.check_references().problems == []
 
 
-def test_a_decision_for_a_finding_that_was_never_there_is_caught(tmp_path, monkeypatch):
+def test_a_decision_for_a_row_that_was_never_there_is_caught(tmp_path, monkeypatch):
     log = tmp_path / "data" / "decisions.jsonl"
     log.parent.mkdir()
     log.write_text(json.dumps({"row_id": "999_nowhere_x", "date": "2026-12-03", "who": "t",
                                "action": "mark_cap_done", "reason": "r"}) + "\n")
     monkeypatch.setattr(checks, "REPO", tmp_path)
-    (tmp_path / "data" / "findings").mkdir()
     res = checks.check_references()
-    assert res.problems and "'999_nowhere_x', which has no finding" in res.problems[0]
+    assert res.problems and "'999_nowhere_x', which is no work item" in res.problems[0]
 
 
 def test_annotations_point_github_at_the_file():

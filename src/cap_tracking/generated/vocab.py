@@ -111,23 +111,6 @@ GITHUB_ISSUE_STATE = (
     'closed',
 )
 
-FINDING_CLASS = (
-    'new-term-requested-by-curators',
-    'under-specific',
-    'mis-mapping',
-    'annotation-defect',
-    'new-term-found-here',
-    'needs-resolution-before-mapping',
-    'unresolved',
-    'interim-mapping-available',
-    'needs-disambiguation',
-    'new-term-needed',
-    'new-term-proposal-needs-work',
-    'internal-inconsistency',
-    'correct-mapping-but-annotation-defect',
-    'new-term-rejected',
-)
-
 
 # Subsets: named slices of values, declared in the schemas with in_subset.
 

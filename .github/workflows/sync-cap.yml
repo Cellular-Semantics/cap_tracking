@@ -1,6 +1,6 @@
 name: sync-cap (scheduled)
 
-# Refreshes every finding's cached CAP/GitHub facts (data/findings/*.yaml) so
+# Refreshes every population's and work item's cached CAP/GitHub facts (data/populations/, data/work_items/) so
 # the tracker and dashboard don't silently go stale between curation
 # sessions. Nothing here edits CAP or GitHub -- sync-cap is read-only against
 # both; it only updates our own cache and stamps last_synced.
@@ -32,11 +32,11 @@ jobs:
       - name: Run sync-cap across every finding
         run: uv run python -m cap_tracking sync-cap
 
-      - name: Commit refreshed findings cache
+      - name: Commit refreshed populations and work items
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/findings/
+          git add data/populations/ data/work_items/
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else

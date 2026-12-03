@@ -1,6 +1,6 @@
 # Examples: old findings converted to Population/WorkItem
 
-Hand-converted from three real files in `data/findings/`, to show what the
+Hand-converted from three of the old tracker's finding files (retired 2026-12-03), to show what the
 migration will produce. Not live data: nothing reads these, and the source
 files are unchanged. `tests/test_schema_examples.py` validates them against
 `population.yaml`/`work_item.yaml` so they can't drift from the schema.

@@ -1,6 +1,7 @@
 # Dashboard (prototype)
 
-A read-only, live view over `data/findings/*.yaml` + `data/decisions.jsonl` —
+A read-only, live view over the tracker's records (`data/work_items/`, `data/populations/`,
+`data/atlases/`) + `data/decisions.jsonl` —
 a work queue (what needs doing, grouped by who needs to do it and whether
 it's a CAP edit or a CL new-term request) and a progress view. Built with
 [Streamlit](https://streamlit.io).
@@ -50,18 +51,20 @@ built-in way to share a link. Pick one:
   from anywhere, dies when you close the tunnel, and isn't access-controlled
   beyond "whoever has the link."
 - **Proper hosting** (Streamlit Community Cloud, or internal infrastructure)
-  — needs `data/findings/*.yaml` and `data/decisions.jsonl` committed
+  — needs `data/` (work items, populations, atlases, decisions) committed
   somewhere the hosting can read, which is a bigger step than running this
   locally.
 
 ## What it reads, and how it stays current
 
-- `data/findings/*.yaml` — cached facts (CAP mapping, markers, community
-  feedback, GitHub issue state), refreshed by `just sync-cap`.
+- `data/work_items/` and `data/populations/` — one row per work item, with its
+  population's cached CAP facts (mapping, markers, cell counts, community
+  feedback) and GitHub issue state, refreshed by `just sync-cap`.
+- `data/atlases/` — each atlas and its CAP versions.
 - `data/decisions.jsonl` — an append-only log of who decided what and why,
   written by `mark-cap-done`, `mark-ntr-filed`, `review-proposals`, etc.
 
-It's read-only: nothing here writes back to either file. Status (To do /
+It's read-only: nothing here writes back to any of them. Status (To do /
 Waiting / Done) is computed fresh every time the page loads, never stored.
 If two curators are both working against the same repo, `git pull` before
 checking the dashboard to see each other's committed changes — the

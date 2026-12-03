@@ -1,4 +1,4 @@
-"""Column list and controlled vocabulary for the tracker spreadsheet."""
+"""The flat row shape findings_store.get_row() returns, and the route groups."""
 
 from __future__ import annotations
 
@@ -45,17 +45,6 @@ FIELDNAMES = [
 
 # Allowed values come from the LinkML schemas via generated/vocab.py; edit the
 # schema and run `just generate`, never these lines.
-
-# GitHub's own issue state, distinct from our github_issue_status lifecycle.
-# "" because the xlsx leaves it blank until an issue exists.
-GITHUB_ISSUE_STATE = {"", *vocab.GITHUB_ISSUE_STATE}
-
-ACTION_ROUTES = set(vocab.ACTION_ROUTE)
-
-# xlsx-only lifecycle columns, with no schema of their own: in the yaml store
-# these are worked out from decisions. They go when the xlsx is retired.
-GITHUB_ISSUE_STATUS = {"", "not_started", "drafted", "filed"}
-COMMENT_STATUS = {"", "not_started", "drafted", "done"}
 
 # action_route values that require a GitHub NTR issue
 GITHUB_ROUTES = set(vocab.NEEDS_GITHUB_ISSUE)

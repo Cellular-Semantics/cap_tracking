@@ -6,8 +6,6 @@
 cs-plugin *ARGS:
     uv run cs-plugin {{ARGS}}
 
-assign-ids:
-    uv run python -m cap_tracking assign-ids
 
 # GitHub NTR pipeline (github_issue / both rows)
 gen-ntr ROW_ID:
@@ -19,44 +17,30 @@ preview-ntr NTR_FILE:
 # This repo never posts to GitHub. Copy the preview-ntr output into a new
 # obophenotype/cell-ontology issue by hand, then record the issue URL (and the
 # PR URL, once there is one) against the row.
-mark-ntr-filed ROW_ID ISSUE_URL PR_URL="" WHO="":
+mark-ntr-filed ROW_ID ISSUE_URL WHO PR_URL="":
     uv run python -m cap_tracking mark-ntr-filed {{ROW_ID}} {{ISSUE_URL}} {{PR_URL}} --who "{{WHO}}"
 
 # CAP manual-edit pipeline (cap_comment / both rows)
 gen-cap-note ROW_ID:
     uv run python -m cap_tracking gen-cap-note {{ROW_ID}}
 
-mark-cap-done ROW_ID WHO="":
+mark-cap-done ROW_ID WHO:
     uv run python -m cap_tracking mark-cap-done {{ROW_ID}} --who "{{WHO}}"
 
 # Check filed issues' real GitHub state (open/closed) and any closing PR.
-# Read-only. Omit ROW_ID to check every row with a github_ticket set.
+# Updates the work item's new_term_request. Omit ROW_ID to check every filed issue.
 sync-tickets ROW_ID="":
     uv run python -m cap_tracking sync-tickets {{ROW_ID}}
 
-# Generate a formatted .xlsx review copy: Excel Table, bold frozen header,
-# columns sized to content, rows font-colored by completion status
-# (green=done, amber=in progress, red=untouched, grey=skip/blocked).
-export-xlsx OUT="data/findings_tracker.xlsx":
-    uv run python -m cap_tracking export-xlsx {{OUT}}
 
-# Migrate the tracker into data/findings/*.yaml + data/decisions.jsonl. Reads
-# the xlsx, never writes it; never overwrites an existing finding file.
-import-findings:
-    uv run python -m cap_tracking import-findings
-
-# Dry run of the move to Population/WorkItem files: writes OUT (never data/)
-# plus OUT/report.md of held-back rows and differences. --live reads CAP.
-migrate-populations OUT="reports/population_migration" *ARGS:
-    uv run python -m cap_tracking migrate-populations {{OUT}} {{ARGS}}
 
 # Read-only: list every finding, or print one row's assembled current state
-# (data/findings/{row_id}.yaml combined with its decisions.jsonl history).
+# (its work item, population and atlas, combined with its decisions.jsonl history).
 findings ROW_ID="":
     uv run python -m cap_tracking findings {{ROW_ID}}
 
-# Check findings against live CAP/GitHub. Refreshes cached facts straight
-# away; writes reports/cap_sync/{date}_proposals.jsonl for anything needing
+# Check populations and work items against live CAP/GitHub. Refreshes cached
+# facts straight away; writes reports/cap_sync/{date}_proposals.jsonl for anything needing
 # a person. Live network reads, paced -- don't run two at once.
 sync-cap *ROW_IDS:
     uv run python -m cap_tracking sync-cap {{ROW_IDS}}
