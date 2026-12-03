@@ -114,3 +114,44 @@ class: under-specific
 data: reports/optic-nerve/raw/015_optic-nerve_melanocyte-melanocytes/obs_3591.parquet
 versions: h5ad-obs 0.3.1; cap-client 0.4.0
 ```
+
+## mapping-check — 2026-12-03
+
+**Read as:** as in the annotation-check above: melanocytes from the choroid
+around the optic disc.
+
+**Searches:** read the melanocyte terms on CL master (`src/ontology/cl-edit.owl`),
+added by PR obophenotype/cell-ontology#3881 (merged 2026-12-02). They are not
+yet in a CL release, so this is a provisional result. OLS4 (CL 2026-11-13)
+does not have them yet.
+
+| Candidate | Label | Relation to current | Outcome |
+|---|---|---|---|
+| CL:0019054 | choroidal melanocyte | under CL:4030000 uveal melanocyte, under current | chosen: defined as a uveal melanocyte that is part of the choroid (UBERON:0001776) |
+| CL:4030000 | uveal melanocyte | under current | correct but less specific; chosen in the first mapping-check above |
+| CL:0019061 | leptomeningeal melanocyte | under current | rejected for the label; may fit the 85 cells from cranial nerve II, too few to split |
+| CL:0019053 | ocular melanocyte | under current; above uveal | rejected: less specific than uveal |
+
+**Why this and not the nearest rival:** the annotation-check points to the
+choroid specifically, and CL:0019054 says exactly that. CL:4030000 is
+still right if the choroid reading is not trusted.
+
+**Against the tracker:** this replaces the earlier verdict's CL:4030000. The
+tracker now records CL:0019054, with the route set to blocked until the term
+is released.
+
+```verdict
+step: mapping-check
+date: 2026-12-03
+verdict: under-specific; CL:0019054 choroidal melanocyte (CL master, unreleased)
+  sits under CL:4030000 and the current CL:0000148 melanocyte
+confidence: med
+confidence_reason: rests on the annotation-check's choroid reading; term not yet released
+assumptions: annotation per annotation-check of 2026-12-03
+next: stop
+next_reason: file CAP feedback once CL:0019054 is released and confirmed in OLS4
+term: CL:0019054 choroidal melanocyte
+class: under-specific
+data: none (ontology queries only)
+versions: CL master cl-edit.owl fetched 2026-12-03
+```

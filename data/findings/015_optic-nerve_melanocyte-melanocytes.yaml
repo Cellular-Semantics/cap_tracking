@@ -10,5 +10,8 @@ current_cl_id: CL:0000148
 current_cl_term: melanocyte
 class:
 - under-specific
+evidence: '99% of cells from optic disc samples, tracking fenestrated (choroidal)
+  capillaries: melanocytes from peripapillary choroid (see dossier). Deferred until
+  CL:0019054 choroidal melanocyte (CL master) is released.'
 feedback_filed: 'no'
 created: '2026-11-27'
