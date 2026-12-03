@@ -37,6 +37,17 @@ cap_links:
     https://doi.org/10.1016/S1534-5807(04)00134-0'
   labelset_name: fine_annotation
   n_cells: 184
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-03'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000648
+    fb_comment: Suggest mapping to juxtaglomerular granular cell (CL:0000648), in
+      line with the "granular cell" synonym on this label. If these REN+ cells may
+      include renin-producing smooth muscle cells outside the juxtaglomerular apparatus,
+      the broader parent "renin secreting kidney vascular associated smooth muscle
+      cell" (CL:0019004) may be more appropriate.
 current_cl_id: CL:0000359
 current_cl_term: vascular associated smooth muscle cell
 class:
@@ -52,3 +63,4 @@ evidence: CAP's own ontologyAssessment proposed CL:1001066 kidney arteriole SMC,
   cell/juxtaglomerular cell/renin secreting cell, matching the renin-secretion definition
 feedback_filed: 'yes'
 created: '2026-11-27'
+last_synced: '2026-12-03'
