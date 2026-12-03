@@ -18,9 +18,9 @@ cap_links:
   n_cells: 30619
   feedback: []
 - label_name: Mid Villus Enterocytes
-  project_id: '1030'
-  dataset_id: '3397'
-  label_id: '895193'
+  project_id: '1070'
+  dataset_id: '3546'
+  label_id: '951574'
   markers: APOA1, APOC3, ALDOB, ANPEP
   canonical_markers: APOA1, APOC3, ALDOB
   rationale: Enterocytes partway up the crypt, these display ANPEP and ALDOB alongside
@@ -31,6 +31,13 @@ cap_links:
     colonocytes and enterocytes, based on coexpression of early and late markers and
     middling positioning on the continuum of epithelia
   labelset_name: hgca_celltype_v1
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0019041
+    fb_comment: updating ontology mapping to new term
   n_cells: 30619
 current_cl_id: CL:0000584
 current_cl_term: enterocyte
@@ -38,9 +45,9 @@ class:
 - new-term-requested-by-curators
 - interim-mapping-available
 dataset_name: Human Gut Cell Atlas (HGCA) v1 - All Cells, Human Gut Cell Atlas (HGCA)
-  v1 - Epithelial Lineage
+  v1 - Epithelial
 project_name: Integrated Human Gut Cell Atlas
-project_version: '4.0'
+project_version: '5.0'
 publication_date: '2026-08-14'
 evidence: no mid-villus/zonation term exists, but a strictly-more-specific term than
   enterocyte is usable today without asserting zonation
@@ -48,3 +55,4 @@ feedback_filed: 'no'
 github_issue_state: closed
 closing_pr: https://github.com/obophenotype/cell-ontology/pull/3783
 created: '2026-11-27'
+last_synced: '2026-12-03'

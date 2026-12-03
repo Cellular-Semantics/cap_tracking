@@ -15,9 +15,9 @@ cap_links:
   labelset_name: hgca_celltype_v1
   n_cells: 18075
 - label_name: Crypt Top Colonocytes
-  project_id: '1030'
-  dataset_id: '3397'
-  label_id: '895178'
+  project_id: '1070'
+  dataset_id: '3546'
+  label_id: '951559'
   markers: CEACAM5, FABP1, AQP8, TFF1, SLC26A3, CEACAM7, GUCA2A
   canonical_markers: CEACAM5, FABP1, AQP8
   rationale: Mature surface colonocytes at the crypt top, AQP8 high with SLC26A3,
@@ -26,17 +26,25 @@ cap_links:
   ontology_assessment: No specific CL term for late/crypt top colonocytes - we separate
     these from other colonocytes to provide more resolution on epithelial subtypes
   labelset_name: hgca_celltype_v1
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids: []
+    fb_comment: updating ontology mapping to new term
+  n_cells: 18075
 current_cl_id: CL:1000347
 current_cl_term: colonocyte
 class:
 - new-term-requested-by-curators
 dataset_name: Human Gut Cell Atlas (HGCA) v1 - All Cells, Human Gut Cell Atlas (HGCA)
-  v1 - Epithelial Lineage
+  v1 - Epithelial
 project_name: Integrated Human Gut Cell Atlas
-project_version: '4.0'
+project_version: '5.0'
 publication_date: '2026-08-14'
 evidence: no late/crypt-top term exists
 feedback_filed: 'no'
 github_issue_state: closed
 closing_pr: https://github.com/obophenotype/cell-ontology/pull/3777
 created: '2026-11-27'
+last_synced: '2026-12-03'

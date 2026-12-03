@@ -17,9 +17,9 @@ cap_links:
   labelset_name: hgca_celltype_v1
   n_cells: 5431
 - label_name: Mid Crypt Colonocytes
-  project_id: '1030'
-  dataset_id: '3397'
-  label_id: '895179'
+  project_id: '1070'
+  dataset_id: '3546'
+  label_id: '951560'
   markers: CEACAM5, LEFTY1, ADH1C, SPINK5, AQP8
   canonical_markers: CEACAM5, LEFTY1, ADH1C
   rationale: Colonocytes partway up the crypt, these display CEACAM5, CA2 and AQP8
@@ -30,17 +30,26 @@ cap_links:
     colonocytes and enterocytes, based on coexpression of early and late markers and
     middling positioning on the continuum of epithelia
   labelset_name: hgca_celltype_v1
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0019042
+    fb_comment: updating ontology mapping to new term
+  n_cells: 5431
 current_cl_id: CL:1000347
 current_cl_term: colonocyte
 class:
 - new-term-requested-by-curators
 dataset_name: Human Gut Cell Atlas (HGCA) v1 - All Cells, Human Gut Cell Atlas (HGCA)
-  v1 - Epithelial Lineage
+  v1 - Epithelial
 project_name: Integrated Human Gut Cell Atlas
-project_version: '4.0'
+project_version: '5.0'
 publication_date: '2026-08-14'
 evidence: intermediate population exists in data, no CL term
 feedback_filed: 'no'
 github_issue_state: closed
 closing_pr: https://github.com/obophenotype/cell-ontology/pull/3779
 created: '2026-11-27'
+last_synced: '2026-12-03'
