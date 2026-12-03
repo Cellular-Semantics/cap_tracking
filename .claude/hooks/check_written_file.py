@@ -1,30 +1,20 @@
 """PostToolUse hook: check a tracker file after Claude edits it.
 
-Reads the hook's JSON from stdin. Runs two kinds of check on the edited
-file, and exits 2 with the problems on stderr so Claude sees and fixes
-them. Any other file is left alone.
+Reads the hook's JSON from stdin and runs cap_tracking.checks on the edited
+file -- the same checks as `just check`, pre-commit and CI:
 
-Format -- is the file well formed?
-- An evidence dossier (reports/*/evidence/*.md) -- same check as
-  `just evidence --check` (docs/evidence_dossiers.md).
-- A finding (data/findings/*.yaml) -- same check as `findings.check_file`
-  (docs/findings_and_decisions.md).
-- The decisions log (data/decisions.jsonl) -- checks only the last line.
-  The file is append-only, so an earlier line can't have just changed,
-  and re-validating the whole log on every edit would only get slower as
-  it grows. `just decisions --check` (once that exists) checks the lot.
-- A LinkML schema, a generated file, or a Markdown file with a generated
-  block -- same check as `just generate-check`: is everything derived from
-  the schemas still current?
+- Format: findings, decisions, dossiers and everything generated from the
+  schemas must be well formed. For data/decisions.jsonl only the last line
+  is checked: the log is append-only, so an earlier line can't have just
+  changed, and CI checks the whole file.
+- Facts (anti-hallucination, cap_tracking.verify): every CL term id is
+  checked in OLS4 -- it must exist; a term we propose must not be obsolete
+  and must carry its current name. A dossier verdict's `data:` path must
+  exist.
 
-Facts -- is what it says real? (cap_tracking.verify; anti-hallucination)
-- Dossiers, new-term drafts (reports/*/cl_term_requests/), CAP edit notes
-  (reports/*/cap_edit_notes/), and tracker data under data/ (YAML, and the
-  last line of decisions.jsonl): every CL term id is checked in OLS4 --
-  it must exist; a term we propose must not be obsolete and must carry
-  its current name. A dossier verdict's `data:` path must exist.
-  Warnings (e.g. OLS4 unreachable, a CAP-copied term now obsolete) are
-  shown to Claude without blocking.
+Problems exit 2 with the list on stderr, so Claude sees and fixes them.
+Warnings (e.g. OLS4 unreachable, a CAP-copied term renamed in CL) are shown
+to Claude without blocking. Any other file is left alone.
 """
 
 import json
@@ -35,62 +25,27 @@ path = Path(json.load(sys.stdin).get("tool_input", {}).get("file_path", ""))
 if not path.exists():
     sys.exit(0)
 
-FACT_DIRS = {"evidence", "cl_term_requests", "cap_edit_notes"}
-problems: list[str] = []
-label = ""
+from cap_tracking import checks  # noqa: E402
 
-# ---- format ----
-if path.suffix == ".md" and path.parent.name == "evidence" and "reports" in path.parts:
-    from cap_tracking import evidence  # noqa: E402  (only paid for when this path matches)
-    problems = evidence.check_file(path)
-    label = "evidence dossier (see docs/evidence_dossiers.md)"
-elif path.suffix == ".yaml" and path.parent.name == "findings" and "data" in path.parts:
-    from cap_tracking import findings  # noqa: E402
-    problems = findings.check_file(path)
-    label = "finding (see docs/findings_and_decisions.md)"
-elif path.name == "decisions.jsonl" and path.parent.name == "data":
-    from cap_tracking import decisions  # noqa: E402
-    problems = decisions.check_last_line(path)
-    label = "decisions log (see docs/findings_and_decisions.md)"
-elif (
-    (path.suffix == ".yaml" and path.parent.name == "schemas" and "cap_tracking" in path.parts)
-    or "generated" in path.parts
-    or (path.suffix == ".md" and "<!-- BEGIN GENERATED" in path.read_text())
-):
-    from cap_tracking import generate  # noqa: E402
-    try:
-        problems = [f"out of date: {p.relative_to(generate.REPO)}" for p in generate.stale(generate.expected())]
-    except generate.SchemaError as e:
-        problems = [str(e)]
-    if problems:
-        problems.append(
-            "Run `just generate`. Never edit generated files or GENERATED blocks by hand; change the schema."
-        )
-    label = "schema-derived files (see src/cap_tracking/generate.py)"
+path = path.resolve()
+rel = checks._rel(path)
+if checks.kind(rel) is None:
+    sys.exit(0)
 
-# ---- facts ----
-warnings: list[str] = []
-checks_facts = (
-    (path.suffix == ".md" and "reports" in path.parts and path.parent.name in FACT_DIRS)
-    or ("data" in path.parts and path.suffix in (".yaml", ".yml", ".jsonl"))
-)
-if checks_facts:
-    from cap_tracking import verify  # noqa: E402
-    result = verify.check_file(path.resolve())
-    if result.problems:
-        problems += result.problems
-        label = label or "file"
-    warnings = result.warnings
+last_line = None
+if rel == checks.DECISIONS:
+    last_line = len([ln for ln in path.read_text().splitlines() if ln.strip()])
+result = checks.check_file(path, decisions_from=last_line)
 
-if problems:
-    print(f"The {label} has problems:", file=sys.stderr)
-    print("\n".join(problems), file=sys.stderr)
-    if warnings:
-        print("\nAlso (not blocking):\n" + "\n".join(warnings), file=sys.stderr)
+if result.problems:
+    print(f"{rel} has problems:", file=sys.stderr)
+    print("\n".join(result.problems), file=sys.stderr)
+    if result.warnings:
+        print("\nAlso (not blocking):\n" + "\n".join(result.warnings), file=sys.stderr)
     sys.exit(2)
-if warnings:
+if result.warnings:
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "PostToolUse",
-        "additionalContext": "Checked, not blocking:\n" + "\n".join(warnings),
+        "additionalContext": "Checked, not blocking:\n" + "\n".join(result.warnings),
     }}))
 sys.exit(0)

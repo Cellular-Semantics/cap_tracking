@@ -78,6 +78,9 @@ that it exists, is not obsolete, and sits where you think it does.
   generated block to the skill.
 - After changing a schema, run `just generate`. The pre-commit hook
   (`just install-hooks`, once per clone), the tests and CI all fail on drift.
+- `just check` runs every format and fact check (CL ids in OLS4, verdict
+  data paths, decisions append-only). The edit hook, pre-commit and CI run
+  the same checks (`cap_tracking.checks`), so a pass here means a pass there.
 
 ## Other work in this repo
 

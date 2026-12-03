@@ -87,6 +87,13 @@ generate:
 generate-check:
     uv run python -m cap_tracking generate --check
 
+# Format and fact checks (schemas; CL ids in OLS4; decisions append-only).
+#   just check                      # every tracker file
+#   just check --since origin/main  # what this branch changed (what CI runs)
+#   just check --no-facts           # format only, no network
+check *ARGS:
+    uv run python -m cap_tracking check {{ARGS}}
+
 # One-off per clone: use the repo's git hooks (.githooks/), e.g. the drift check before each commit.
 install-hooks:
     git config core.hooksPath .githooks

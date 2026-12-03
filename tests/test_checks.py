@@ -1,0 +1,70 @@
+"""cap_tracking.checks: the one entry point for the hook, pre-commit, CI and the weekly scan."""
+
+import json
+from pathlib import Path
+
+from cap_tracking import checks, verify
+
+HEAD_DECISIONS = checks.base_text(checks.DECISIONS, "HEAD")
+
+
+def test_files_are_sorted_by_where_they_live():
+    k = checks.kind
+    assert k(Path("reports/kidney/evidence/055_x.md")) == "dossier"
+    assert k(Path("reports/gut/cl_term_requests/066_x.md")) == "draft"
+    assert k(Path("data/findings/039_retina_db5.yaml")) == "finding"
+    assert k(Path("data/decisions.jsonl")) == "decisions"
+    assert k(Path("src/cap_tracking/schemas/population.yaml")) == "schema_derived"
+    assert k(Path("data/populations/pop-039.yaml")) == "data_yaml"
+    assert k(Path("reports/cap_sync/2026-12-02.md")) is None
+    assert k(Path("README.md")) is None
+
+
+def test_appending_a_decision_is_fine():
+    new = HEAD_DECISIONS + json.dumps({"row_id": "x"}) + "\n"
+    res, first_new = checks.check_append_only("HEAD", new_text=new)
+    assert res.problems == []
+    assert first_new == len(HEAD_DECISIONS.splitlines()) + 1
+
+
+def test_changing_an_old_decision_is_caught():
+    lines = HEAD_DECISIONS.splitlines()
+    lines[2] = lines[2].replace('"who": "', '"who": "someone else, ')
+    res, _ = checks.check_append_only("HEAD", new_text="\n".join(lines) + "\n")
+    assert len(res.problems) == 1 and ":3: an existing decision was changed" in res.problems[0]
+
+
+def test_removing_an_old_decision_is_caught():
+    lines = HEAD_DECISIONS.splitlines()
+    res, _ = checks.check_append_only("HEAD", new_text="\n".join(lines[:-1]) + "\n")
+    assert "were removed; the log is append-only" in res.problems[0]
+
+
+def test_every_decision_points_at_a_finding_or_a_retired_one():
+    assert checks.check_references().problems == []
+
+
+def test_a_decision_for_a_finding_that_was_never_there_is_caught(tmp_path, monkeypatch):
+    log = tmp_path / "data" / "decisions.jsonl"
+    log.parent.mkdir()
+    log.write_text(json.dumps({"row_id": "999_nowhere_x", "date": "2026-12-03", "who": "t",
+                               "action": "mark_cap_done", "reason": "r"}) + "\n")
+    monkeypatch.setattr(checks, "REPO", tmp_path)
+    (tmp_path / "data" / "findings").mkdir()
+    res = checks.check_references()
+    assert res.problems and "'999_nowhere_x', which has no finding" in res.problems[0]
+
+
+def test_annotations_point_github_at_the_file():
+    r = checks.Report()
+    r.add("data/decisions.jsonl", verify.Result(problems=["bad\nthing"], warnings=["meh"]))
+    assert r.github_annotations().splitlines() == [
+        "::error file=data/decisions.jsonl::bad%0Athing",
+        "::warning file=data/decisions.jsonl::meh",
+    ]
+    assert "**1 problems**" in r.markdown("T")
+
+
+def test_format_checks_pass_on_the_whole_repo():
+    report = checks.run_checks(checks.all_files(), facts=False)
+    assert report.problems == {}, report.text()

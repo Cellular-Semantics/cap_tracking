@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the PR's base branch, to see what changed and that decisions only grew
 
       - uses: astral-sh/setup-uv@v6
         with:
@@ -26,6 +28,25 @@ jobs:
       - name: Tests
         run: uv run pytest -q
 
-      # Committed evidence dossiers must have well-formed verdict blocks.
-      - name: Check evidence dossiers
-        run: uv run python -m cap_tracking evidence --check
+      # Every finding, decision, dossier and draft is well formed, and every
+      # decision points at a finding. No network.
+      - name: Format checks (all tracker files)
+        run: uv run python -m cap_tracking check --all --no-facts --github
+
+      # Anti-hallucination on what this PR changed: CL ids checked in OLS4,
+      # verdict data paths exist, decisions.jsonl only appended to (and only
+      # its new lines fact-checked). OLS4 down -> warnings, not failures.
+      - name: Restore OLS4 lookup cache
+        if: github.event_name == 'pull_request'
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: ols-cl-${{ github.run_id }}
+          restore-keys: ols-cl-
+
+      - name: Fact checks (files this PR changed)
+        if: github.event_name == 'pull_request'
+        run: >
+          uv run python -m cap_tracking check
+          --since origin/${{ github.base_ref }} --github
+          --summary "$GITHUB_STEP_SUMMARY" --title "Fact checks on this PR"

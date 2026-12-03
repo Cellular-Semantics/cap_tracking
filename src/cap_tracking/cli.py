@@ -12,6 +12,7 @@ from pathlib import Path
 from cap_tracking import (
     cap_note,
     cap_sync,
+    checks,
     evidence,
     findings,
     findings_store,
@@ -568,6 +569,22 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--live", action="store_true",
                    help="Replace the old copy with CAP's current facts (current datasets only) and report differences.")
     p.set_defaults(func=lambda args: migrate_populations.run(args.out_dir, live=args.live))
+
+    p = sub.add_parser(
+        "check",
+        help="Format and fact checks (schemas, CL ids in OLS4, append-only decisions) on tracker files.",
+    )
+    which = p.add_mutually_exclusive_group()
+    which.add_argument("--all", action="store_true", help="every tracker file in the repo (the default)")
+    which.add_argument("--staged", action="store_true", help="files staged for commit (the pre-commit hook)")
+    which.add_argument("--since", metavar="REF", help="files changed since a git ref, e.g. origin/main (CI)")
+    p.add_argument("paths", nargs="*", help="particular files instead")
+    p.add_argument("--no-facts", action="store_true", help="format checks only; no OLS4 lookups")
+    p.add_argument("--github", action="store_true", help="print GitHub Actions annotations")
+    p.add_argument("--summary", metavar="FILE", help="append a Markdown report, e.g. $GITHUB_STEP_SUMMARY")
+    p.add_argument("--title", default="Tracker checks", help="heading for --summary")
+    p.add_argument("--warn-only", action="store_true", help="always exit 0 (report only)")
+    p.set_defaults(func=checks.main)
 
     p = sub.add_parser(
         "generate",
