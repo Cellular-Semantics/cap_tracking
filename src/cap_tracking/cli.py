@@ -363,7 +363,9 @@ def cmd_triage_labels(args: argparse.Namespace) -> int:
 
 def cmd_sync_tickets(args: argparse.Namespace) -> int:
     rows = [findings_store.get_row(r) for r in findings_store.work_item_ids()]
-    targets = [r for r in rows if r.get("github_ticket")]
+    # A split pair shares one ticket through `continues`, so gate on the route
+    # too: only the NTR half owns the issue and may have it written back.
+    targets = [r for r in rows if r.get("github_ticket") and r["action_route"] in GITHUB_ROUTES]
     if args.row_id:
         targets = [r for r in targets if r["row_id"] == args.row_id]
         if not targets:

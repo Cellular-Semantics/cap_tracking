@@ -43,3 +43,12 @@ def test_the_dashboard_shows_the_latest_verdict_not_the_first():
 
 def test_a_dossier_without_a_verdict_shows_none():
     assert queue_data.verdict_summary("# 015\n\nnotes only\n") is None
+
+
+def test_a_merged_ntr_counts_as_filed_and_closed():
+    # get_row reports a closed issue as "done", not "filed"; the funnel used to
+    # drop those into "Not started".
+    assert queue_data.ntr_stage({"github_issue_status": "done"}) == "filed_closed"
+    assert queue_data.ntr_stage({"github_issue_status": "filed"}) == "filed_open"
+    assert queue_data.ntr_stage({"github_issue_status": "drafted"}) == "drafted"
+    assert queue_data.ntr_stage({"github_issue_status": "not_started"}) == "not_started"

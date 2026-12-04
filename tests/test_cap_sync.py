@@ -141,6 +141,21 @@ def test_a_filed_issue_is_refreshed_from_github(tmp_path, monkeypatch):
     assert any("was out of date" in f for f in res["flags"])
 
 
+def test_a_sibling_that_shares_the_ntr_through_continues_is_left_alone(tmp_path, monkeypatch):
+    # A split pair shares one ticket through `continues`, but only the NTR half
+    # owns the issue: the mapping-fix half must not gain a new_term_request.
+    data = make(tmp_path, [{"label_name": "L"}], kind="mapping_fix", continues=["055_kidney_vsmc-ren"])
+    decisions.append({"row_id": "055_kidney_vsmc-ren", "date": "2026-12-03", "who": "C", "action": "file_ntr",
+                      "reason": "r", "issue_url": "https://github.com/obophenotype/cell-ontology/issues/1"},
+                     data / "decisions.jsonl")
+    monkeypatch.setattr(cap_sync, "GH_DELAY", 0)
+    monkeypatch.setattr(gh_sync, "fetch_issue_state", lambda t: {
+        "github_issue_state": "closed", "closing_pr": "https://github.com/obophenotype/cell-ontology/pull/2"})
+    cap_sync.run(data_dir=data, cap=FakeCap({}, {}))
+    item = yaml.safe_load(records.path_for("work_item", WI, data).read_text())
+    assert "new_term_request" not in item
+
+
 def test_a_name_only_population_with_no_work_to_check_is_skipped(tmp_path):
     data = make(tmp_path, [{"label_name": "stromal cell"}])
     records.path_for("work_item", WI, data).unlink()

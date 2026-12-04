@@ -23,6 +23,19 @@ COMPARABLE = set(vocab.MAPPING_CHECK_CLASS)
 TEAM_NAMES = ("courtney", "maria", "david", "ugur")
 
 
+def ntr_stage(r: dict) -> str:
+    """Which bar of the NTR funnel a row sits in. get_row folds the issue's
+    state into the status: "filed" is an open issue, "done" a closed or
+    merged one."""
+    if r["github_issue_status"] == "done":
+        return "filed_closed"
+    if r["github_issue_status"] == "filed":
+        return "filed_open"
+    if r["github_issue_status"] == "drafted":
+        return "drafted"
+    return "not_started"
+
+
 def is_team_member(author):
     if not author:
         return False
@@ -369,15 +382,7 @@ def build():
                 class_counts[c] += 1
     ntr_rows = [r for r in row_ids if rows[r]["action_route"] in GITHUB_ROUTES]
 
-    def ntr_stage(r):
-        rr = rows[r]
-        if rr["github_issue_status"] == "filed":
-            return "filed_closed" if rr["github_issue_state"] == "closed" else "filed_open"
-        if rr["github_issue_status"] == "drafted":
-            return "drafted"
-        return "not_started"
-
-    ntr_funnel = Counter(ntr_stage(r) for r in ntr_rows)
+    ntr_funnel = Counter(ntr_stage(rows[r]) for r in ntr_rows)
 
     feedback_by_row = {}
     cap_links_by_row = {}

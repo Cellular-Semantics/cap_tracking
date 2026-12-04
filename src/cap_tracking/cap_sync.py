@@ -35,7 +35,7 @@ from datetime import date
 from pathlib import Path
 
 from cap_tracking import decisions, findings_store, gh_sync, records
-from cap_tracking.schema import CAP_ROUTES
+from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 
 REPO = Path(__file__).resolve().parents[2]
 RESOLVER = REPO / ".claude" / "skills" / "cap-current-dataset" / "scripts" / "resolve_dataset.py"
@@ -245,7 +245,8 @@ def sync_github_issue(row: dict) -> dict:
     """A work item's filed CL issue against GitHub's real state. Read-only
     (gh api graphql). Returns {"output": new_term_request fields to refresh, "flags": [...]}."""
     ticket = row.get("github_ticket", "")
-    if not ticket:
+    # A split pair shares one ticket through `continues`; only the NTR half owns it.
+    if not ticket or row.get("action_route") not in GITHUB_ROUTES:
         return {"output": {}, "flags": []}
     time.sleep(GH_DELAY)
     result = gh_sync.fetch_issue_state(ticket)
