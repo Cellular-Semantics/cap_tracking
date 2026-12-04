@@ -309,6 +309,18 @@ def all_files() -> list[Path]:
     return [Path(f) for f in files if kind(Path(f))]
 
 
+def merge_base(ref: str) -> str:
+    """Where this branch forked from `ref`. The ref's own tip is the wrong
+    baseline: commits made on it since the fork would read as changes of ours,
+    and decisions.jsonl, which only ever grows at the end, would look rewritten
+    when it is the other side that appended. Falls back to the ref itself when
+    there is no common commit (unrelated histories, a shallow clone)."""
+    try:
+        return git("merge-base", ref, "HEAD").strip() or ref
+    except subprocess.CalledProcessError:
+        return ref
+
+
 def changed_files(since: str) -> list[Path]:
     """Files changed between `since` and the working tree that this checks (deleted ones dropped)."""
     files = git("diff", "--name-only", "--diff-filter=d", since).splitlines()
@@ -364,7 +376,8 @@ def main(args) -> int:
     elif args.staged:
         paths, since = staged_files(), "HEAD"
     elif args.since:
-        paths, since = changed_files(args.since), args.since
+        since = merge_base(args.since)
+        paths = changed_files(since)
     else:
         paths, since = [_rel(Path(p)) for p in args.paths], None
     report = run_checks(paths, facts=not args.no_facts, since=since, whole_repo=not args.paths)

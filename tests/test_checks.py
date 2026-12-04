@@ -106,3 +106,53 @@ def test_a_staged_file_with_unstaged_edits_too_is_stopped(monkeypatch):
     monkeypatch.setattr(checks, "git", lambda *a: "data/decisions.jsonl\nREADME.md\n" if a == ("diff", "--name-only") else "")
     res = checks.partly_staged([Path("data/decisions.jsonl"), Path("data/work_items/039_retina_db5.yaml")])
     assert len(res.problems) == 1 and "data/decisions.jsonl" in res.problems[0] and "unstaged" in res.problems[0]
+
+
+def git_repo(tmp_path, monkeypatch) -> dict[str, str]:
+    """A repo where main appended a decision after this branch forked from it."""
+    import subprocess
+
+    def run(*args):
+        return subprocess.run(["git", *args], cwd=tmp_path, capture_output=True, text=True, check=True).stdout.strip()
+
+    (tmp_path / "data").mkdir()
+    log, code = tmp_path / "data" / "decisions.jsonl", tmp_path / "README.md"
+    dec = lambda row: json.dumps({"row_id": row, "date": "2026-12-04", "who": "t",
+                                  "action": "mark_cap_done", "reason": "r"}) + "\n"
+    run("init", "-q", "-b", "main")
+    run("config", "user.email", "t@t")
+    run("config", "user.name", "t")
+    log.write_text(dec("a"))
+    code.write_text("one\n")
+    run("add", "-A")
+    run("commit", "-qm", "fork")
+    fork = run("rev-parse", "HEAD")
+    run("checkout", "-qb", "branch")
+    code.write_text("two\n")  # this branch never opens the log
+    run("commit", "-qam", "branch work")
+    run("checkout", "-q", "main")
+    log.write_text(dec("a") + dec("b"))
+    run("commit", "-qam", "a decision lands on main")
+    run("checkout", "-q", "branch")
+    monkeypatch.setattr(checks, "REPO", tmp_path)
+    return {"fork": fork}
+
+
+def test_the_baseline_is_where_the_branch_forked_not_the_ref_tip(tmp_path, monkeypatch):
+    repo = git_repo(tmp_path, monkeypatch)
+    assert checks.merge_base("main") == repo["fork"]
+
+
+def test_a_decision_landing_on_main_is_not_read_as_our_branch_rewriting_the_log(tmp_path, monkeypatch):
+    git_repo(tmp_path, monkeypatch)
+    # Against main's tip the branch looks as if it had dropped main's new line...
+    assert checks.check_append_only("main")[0].problems
+    # ...but against the fork point, which is the question being asked, it is clean.
+    assert checks.check_append_only(checks.merge_base("main"))[0].problems == []
+
+
+def test_only_this_branch_s_changes_are_checked(tmp_path, monkeypatch):
+    git_repo(tmp_path, monkeypatch)
+    log = Path("data/decisions.jsonl")
+    assert log in checks.changed_files("main")  # main's own commit counted as ours
+    assert log not in checks.changed_files(checks.merge_base("main"))
