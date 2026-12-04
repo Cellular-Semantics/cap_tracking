@@ -9,7 +9,7 @@ Run this before touching individual work items. It makes sure the tracker
 is in a state the other skills (`draft-github-issue`, `draft-cap-comment`,
 `mapping-check`) can trust, and gives the curator a current picture.
 
-The tracker is the records under `data/` (see `docs/development.md`):
+The tracker is the records under `data/` (see `CLAUDE.md`, "The tracker"):
 one work item per piece of work (`data/work_items/`), the CAP facts about
 its labels (`data/populations/`), and every decision (`data/decisions.jsonl`).
 There is no spreadsheet.
