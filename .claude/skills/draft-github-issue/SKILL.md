@@ -10,6 +10,23 @@ Ontology New Term Request. Mirrors the judgment-call steps of
 `~/Documents/GitHub/evidencell/workflows/cl-term-request.md`, sourced from the
 work item instead of a KB YAML graph.
 
+## CL's own guides: read these first
+
+The Cell Ontology's editors publish how terms must be named, defined and
+requested. They are the authority for every request this skill drafts;
+the steps below apply them. Where this skill and CL's guides disagree,
+follow CL's guides and say so in "Additional notes".
+
+| Guide | Covers |
+|---|---|
+| [Guidelines for CL editors](https://github.com/obophenotype/cell-ontology/blob/master/docs/editing_guidelines.md) | Labels, definitions (what to include and avoid), comments, synonyms, citing the literature |
+| [Writing textual definitions (SOP)](https://github.com/obophenotype/cell-ontology/blob/master/docs/textual_definitions_SOP.md) | Genus, differentia and gloss; the extended description; transcriptomic types |
+| [LLM prompt guidelines for CL definitions](https://github.com/obophenotype/cell-ontology/blob/master/docs/LLM_prompt_guidelines_for_CL_definitions.md) | CL's standard prompt: 80-120 words, species for every marker, references inline |
+| [How to contribute to CL](https://github.com/obophenotype/cell-ontology/blob/master/docs/contributing.md) | Writing an issue: pick the issue category, keep the `[NTR]` tag in the title, one term per issue |
+
+The same guides apply to an issue asking CL to change existing terms (a
+`cl_change` work item): use the matching issue category on CL's issue form.
+
 ## Run parameters
 
 ```
@@ -48,8 +65,13 @@ old spreadsheet) embed commentary, e.g.
 `"dura fibroblast (new; CL:1000298 is mesothelial, not fibroblast)"` or
 `"split into L (CL:0003048) + M (CL:0003049), or map to parent cone
 photoreceptor cell"`. Extract the actual candidate label and write it as the
-**Preferred term label**, following CL convention:
-- Lowercase except proper nouns.
+**Preferred term label**, following CL's editing guidelines ("Naming
+terms"):
+- A singular noun, lowercase except proper nouns or standard capitals
+  (e.g. "B" in "Peyer's patch B cell").
+- Only letters, digits, spaces, `-`, `/` and `'`.
+- Clear on its own: people meet terms out of context, so prefer
+  "peripheral nervous system neuron" over "peripheral neuron".
 - Include anatomical/species context only when it distinguishes the term.
 - No atlas-specific jargon, cluster IDs, or abbreviations.
 
@@ -132,7 +154,12 @@ each one actually rests on.
 
 ## Step 5 — Write the definition (80-120 words, single paragraph)
 
-Same rules as evidencell's CL definition guidelines, written in this order:
+Follow CL's textual definitions SOP and editing guidelines (linked
+above): genus, then differentia, then gloss. Two of their rules shape
+everything below: avoid gene expression as the main differentia unless the
+type is named for its markers, and never put doubt or the reasons for
+believing a claim in the definition (those go in "Additional notes", which
+becomes the term's comment). Written in this order:
 
 1. **Genus** — open with the parent class (the resolved parent from Step 2),
    never the term being defined: "A [parent class] that …".
@@ -142,10 +169,12 @@ Same rules as evidencell's CL definition guidelines, written in this order:
    to neighbouring lineage stages (e.g. "that arises from … and gives rise
    to …", or "intermediate between … and …").
    - Use the Step 4b outcome to set the wording. Rank 1–2 evidence → state it
-     plainly with its citation. Rank 3 → qualify it ("transcriptionally
-     inferred to …", "predicted by trajectory analysis to …") with its
-     citation. Rank 4 only → leave the claim out of the definition and record
-     it in "Additional notes" as the atlas annotation's claim.
+     plainly with its citation. Rank 3 → CL's guidelines don't allow
+     hedging in a definition, so leave it out of the definition and record
+     it in "Additional notes" with its citation and how it was inferred
+     (e.g. "predicted by trajectory analysis"). Rank 4 only → also leave it
+     out and record it in "Additional notes" as the atlas annotation's
+     claim.
 3. **Then markers.** Only after genus and differentia, give the defining
    marker genes ("This cell type is characterised by expression of …"),
    specifying species. Mention markers only if they are defining.
@@ -154,7 +183,8 @@ Same rules as evidencell's CL definition guidelines, written in this order:
 Applies throughout:
 - Ground every claim in the row's `evidence`/`notes`/`markers`/`rationale`
   fields *and* what Steps 4–4b found. Cite inline using CL's convention —
-  `PMID:XXXXXX` or `doi:...` — for any claim a resolved paper actually
+  `PMID:XXXXXX` or `doi:...`, preferring the PMID when a paper has both —
+  for any claim a resolved paper actually
   supports; cite marker genes and `CAP project {project_id}` as provenance
   for claims only CAP's own rationale supports.
 - 80-120 words.
@@ -223,9 +253,9 @@ issue; it keeps a hand-recorded PR when GitHub reports none.
 
 ## Quality rules
 
-1. Definition follows the guidelines exactly — genus (parent class) first,
-   then location and lineage differentia, then markers; never self-naming;
-   80-120 words.
+1. Definition follows CL's guides (linked at the top) exactly — genus
+   (parent class) first, then location and lineage differentia, then
+   markers; never self-naming; no doubt or hedging; 80-120 words.
 2. Every location and lineage claim in the definition has a recorded
    evidence basis (Step 4b). A claim backed only by the cluster name never
    appears in the definition as fact.
