@@ -51,8 +51,8 @@ and the dashboard shows what's next.
    [cell-ontology issues](https://github.com/obophenotype/cell-ontology/issues/new).
    The repo never edits CAP or posts to GitHub itself.
 9. **Record it.**
-   - `just mark-cap-done 118 "Your name"`
-   - `just mark-ntr-filed 125 <issue link> "Your name"`
+   - `just mark-cap-done 118 --who "Your name"`
+   - `just mark-ntr-filed 125 <issue link> --who "Your name"`
    - A CL change: `just add-cl-change 055_kidney_vsmc-ren <issue link> --who "Your name" --reason "..."`
 
 ## What happens by itself

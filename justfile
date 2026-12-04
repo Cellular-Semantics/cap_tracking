@@ -17,8 +17,9 @@ preview-ntr NTR_FILE:
 # This repo never posts to GitHub. Copy the preview-ntr output into a new
 # obophenotype/cell-ontology issue by hand, then record the issue URL (and the
 # PR URL, once there is one) against the row.
-mark-ntr-filed ROW_ID ISSUE_URL WHO PR_URL="":
-    uv run python -m cap_tracking mark-ntr-filed {{ROW_ID}} {{ISSUE_URL}} {{PR_URL}} --who "{{WHO}}"
+#   just mark-ntr-filed ROW_ID ISSUE_URL [PR_URL] --who "Your name"
+mark-ntr-filed *ARGS:
+    uv run python -m cap_tracking mark-ntr-filed {{ARGS}}
 
 # A CL issue (filed by hand) that changes existing terms a population needed:
 #   just add-cl-change 055_kidney_vsmc-ren <issue link> [<PR link>] --who Courtney --reason "..."
@@ -29,8 +30,9 @@ add-cl-change *ARGS:
 gen-cap-note ROW_ID:
     uv run python -m cap_tracking gen-cap-note {{ROW_ID}}
 
-mark-cap-done ROW_ID WHO:
-    uv run python -m cap_tracking mark-cap-done {{ROW_ID}} --who "{{WHO}}"
+#   just mark-cap-done ROW_ID --who "Your name"
+mark-cap-done *ARGS:
+    uv run python -m cap_tracking mark-cap-done {{ARGS}}
 
 # Check filed issues' real GitHub state (open/closed) and any closing PR.
 # Updates the work item's new_term_request. Omit ROW_ID to check every filed issue.

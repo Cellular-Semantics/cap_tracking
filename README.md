@@ -162,7 +162,7 @@ just gen-ntr ROW_ID        # draft a stub under reports/{atlas}/cl_term_requests
 just preview-ntr PATH      # prints paste-ready title/body, no network call
 # → post it by hand at https://github.com/obophenotype/cell-ontology/issues/new
 #   (label: "new term request") →
-just mark-ntr-filed ROW_ID ISSUE_URL WHO [PR_URL]
+just mark-ntr-filed ROW_ID ISSUE_URL [PR_URL] --who NAME
                            # records a file_ntr decision; issue + PR on the work item
 ```
 
@@ -191,7 +191,7 @@ lists, and the closing `---` rule on their own lines. What you see in
 ```sh
 just gen-cap-note ROW_ID   # draft a checklist under reports/{atlas}/cap_edit_notes/
 # → edit CAP by hand →
-just mark-cap-done ROW_ID WHO   # records a mark_cap_done decision
+just mark-cap-done ROW_ID --who NAME   # records a mark_cap_done decision
 ```
 
 ### Triage (analysis, step 1)

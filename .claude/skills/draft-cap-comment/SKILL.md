@@ -50,6 +50,6 @@ There is no CAP API to verify against. The curator needs to:
 
 ## Step 4 — After the edit is made
 
-The curator runs `just mark-cap-done {ROW_ID} <their name>` themselves once the CAP edit
+The curator runs `just mark-cap-done {ROW_ID} --who "<their name>"` themselves once the CAP edit
 is actually done — this skill does not call that command on their behalf,
 since only the curator can confirm the website edit actually happened.

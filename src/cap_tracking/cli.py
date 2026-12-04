@@ -51,7 +51,12 @@ def _who(args: argparse.Namespace) -> str | None:
     who = (args.who or "").strip()
     if not who:
         print("ERROR: --who is required: every change is recorded as a decision, with who made it.", file=sys.stderr)
-    return who or None
+        return None
+    if "://" in who or who.startswith("www."):
+        # e.g. a PR link given where the name used to go (an older argument order)
+        print(f"ERROR: --who {who!r} looks like a link, not a name.", file=sys.stderr)
+        return None
+    return who
 
 
 def cmd_gen_ntr(args: argparse.Namespace) -> int:
@@ -171,7 +176,7 @@ def cmd_gen_cap_note(args: argparse.Namespace) -> int:
         return 1
     out_path = cap_note.write_cap_note(row)
     print(f"CAP edit note written: {out_path}")
-    print(f"Next: edit CAP by hand, then run: just mark-cap-done {args.row_id} <your name>")
+    print(f"Next: edit CAP by hand, then run: just mark-cap-done {args.row_id} --who \"<your name>\"")
     return 0
 
 
@@ -251,11 +256,16 @@ def cmd_review_proposals(args: argparse.Namespace) -> int:
             print(f"{p['row_id']}: {p['action']} -- {p['reason']}")
         return 0
 
-    if not args.who:
-        print("ERROR: --who is required when accepting proposals -- who is accepting them?", file=sys.stderr)
+    who = _who(args)
+    if who is None:
         return 1
 
     ok = True
+    today = date.today().isoformat()
+    # Already accepted: the same row and action decided on or after the sync
+    # that proposed it. The log is append-only, so a second run must not
+    # record it again.
+    done = {(d.row_id, d.action, d.get("date")) for d in decisions.read_all(Path("data/decisions.jsonl"))}
     for row_id in args.row_ids:
         matches = [p for p in proposals if p["row_id"] == row_id]
         if not matches:
@@ -263,7 +273,12 @@ def cmd_review_proposals(args: argparse.Namespace) -> int:
             ok = False
             continue
         for p in matches:
-            problems = findings_store.append_decision({**p, "who": args.who})
+            if any(r == row_id and a == p["action"] and d >= p.get("date", "") for r, a, d in done):
+                print(f"Already recorded: {row_id} {p['action']} (skipped)")
+                continue
+            # Dated the day a person accepted it, not the day the sync proposed it.
+            problems = findings_store.append_decision({**p, "who": who, "date": today})
+            done.add((row_id, p["action"], today))
             if problems:
                 print(f"ERROR accepting {row_id}: {'; '.join(problems)}", file=sys.stderr)
                 ok = False

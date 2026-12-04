@@ -210,8 +210,8 @@ When the curator gives the issue URL (and a PR URL, if one exists yet —
 the ai4c-agent bot usually opens one titled "... fixes #N"), record them:
 
 ```
-just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N "<curator name>"
-just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N "<curator name>" https://github.com/obophenotype/cell-ontology/pull/M
+just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N --who "<curator name>"
+just mark-ntr-filed {ROW_ID} https://github.com/obophenotype/cell-ontology/issues/N https://github.com/obophenotype/cell-ontology/pull/M --who "<curator name>"
 ```
 
 This records a `file_ntr` decision (who, when, the issue) and stores the
