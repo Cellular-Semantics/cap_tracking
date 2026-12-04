@@ -1,0 +1,28 @@
+population_id: pop-120
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952137'
+  label_name: CD4 Tfr
+  current_cl_id: CL:0000815
+  current_cl_term: regulatory T cell
+  evidence_markers:
+  - CXCR5
+  - IL10
+  - BCL6
+  - FOXP3
+  - IL2RA
+  canonical_markers:
+  - CXCR5
+  - IL10
+  - BCL6
+  cells: 2407
+  author_rationale: Tfr sit between Tfh and Treg. They bring the follicular program of CXCR5 and BCL6
+    together with a regulatory one of FOXP3, IL2RA and IL10, and they are there to keep the germinal centre
+    response in check.
+  author_synonyms: Tfr, follicular regulatory T cell
+  ontology_assessment: No specific Cell Ontology term for T follicular regulatory (Tfr) cells so mapped
+    up to regulatory T cell.
+last_synced: '2026-12-03'

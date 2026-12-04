@@ -1,6 +1,8 @@
-"""Column list and controlled vocabulary for the tracker spreadsheet."""
+"""The flat row shape findings_store.get_row() returns, and the route groups."""
 
 from __future__ import annotations
+
+from cap_tracking.generated import vocab
 
 FIELDNAMES = [
     "row_id",
@@ -41,15 +43,10 @@ FIELDNAMES = [
     "closing_pr",
 ]
 
-# GitHub's own issue state, distinct from our github_issue_status lifecycle.
-GITHUB_ISSUE_STATE = {"", "open", "closed"}
-
-ACTION_ROUTES = {"cap_comment", "skip", "github_issue", "blocked", "both"}
-
-GITHUB_ISSUE_STATUS = {"", "not_started", "drafted", "filed"}
-COMMENT_STATUS = {"", "not_started", "drafted", "done"}
+# Allowed values come from the LinkML schemas via generated/vocab.py; edit the
+# schema and run `just generate`, never these lines.
 
 # action_route values that require a GitHub NTR issue
-GITHUB_ROUTES = {"github_issue", "both"}
+GITHUB_ROUTES = set(vocab.NEEDS_GITHUB_ISSUE)
 # action_route values that require a manual CAP-website edit
-CAP_ROUTES = {"cap_comment", "both"}
+CAP_ROUTES = set(vocab.NEEDS_CAP_EDIT)

@@ -14,8 +14,13 @@ class StatusReport:
     warnings: list[str] = field(default_factory=list)
 
 
+# Filing the NTR is where our work ends, so both "filed" (issue open) and
+# "done" (issue closed or merged) count as complete.
+GITHUB_FILED = ("filed", "done")
+
+
 def _github_complete(row: dict) -> bool:
-    return row.get("github_issue_status") == "filed" and bool(row.get("github_ticket"))
+    return row.get("github_issue_status") in GITHUB_FILED and bool(row.get("github_ticket"))
 
 
 def _cap_complete(row: dict) -> bool:
@@ -26,7 +31,7 @@ def classify(row: dict, warnings: list[str]) -> str:
     route = row.get("action_route")
     row_id = row.get("row_id") or "(no row_id)"
 
-    if row.get("github_issue_status") == "filed" and not row.get("github_ticket"):
+    if row.get("github_issue_status") in GITHUB_FILED and not row.get("github_ticket"):
         warnings.append(
             f"{row_id}: github_issue_status=filed but github_ticket is empty (data integrity)"
         )
@@ -67,8 +72,8 @@ def _github_suffix(row: dict) -> str:
 def _route_state(row: dict) -> str:
     route = row.get("action_route")
     if route == "both":
-        gh = "filed" if _github_complete(row) else (row.get("github_issue_status") or "not_started")
-        cap = "done" if _cap_complete(row) else (row.get("comment_status") or "not_started")
+        gh = row.get("github_issue_status") or "not_started"
+        cap = row.get("comment_status") or "not_started"
         return f"both: github={gh}, cap={cap}{_github_suffix(row)}"
     if route == "github_issue":
         status = row.get("github_issue_status") or "not_started"

@@ -1,0 +1,11 @@
+population_id: pop-089
+atlas_id: reproductive-system
+labels:
+- label_name: urogenital sinus-derived vaginal epithelial cell
+  current_cl_id: CL:1100001
+  current_cl_term: secretory epithelial cell
+  evidence_markers:
+  - FOXA1
+  - PRAC1
+  author_rationale: The upper (Mullerian) / lower (UGS) origin split of vaginal epithelium has no CL representation;
+    the lower set is currently on secretory epithelial cell. FOXA1/PRAC1.

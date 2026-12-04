@@ -1,0 +1,66 @@
+population_id: pop-043
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1153'
+  labelset_name: author_cell_type
+  label_id: '210061'
+  label_name: PG_OFF
+  current_cl_id: CL:4023189
+  current_cl_term: parasol ganglion cell of retina
+  cells: 10104
+  evidence_markers:
+  - C8orf34
+  - MGAT5B
+  - WWC1
+  - PLCL1
+  - PROX1
+  - HPGD
+  - COL24A1
+  - GRIP2
+  canonical_markers:
+  - FABP4
+  author_rationale: 99.7%PG-OFF of the Sanes dataset; 96.9%RGC4 of the Shekhar dataset; 88.7%PG_OFF+11.3%Unassigned
+    of the macaque dataset; 52.1%12_ooDS_NT+41.0%Unassigned of the mouse dataset; Known markers are curated
+    from human, macaque, and mouse markers.
+  author_synonyms: M cell,  M ganglion cell
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033051
+    fb_comment: Suggest updating closest ontology term to "OFF parasol ganglion cell" (http://purl.obolibrary.org/obo/CL_4033051)
+      instead of "parasol ganglion cell of retina"
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713554'
+  label_name: PG_OFF
+  current_cl_id: CL:4023189
+  current_cl_term: parasol ganglion cell of retina
+  cells: 10104
+  evidence_markers:
+  - C8orf34
+  - MGAT5B
+  - WWC1
+  - PLCL1
+  - PROX1
+  - HPGD
+  - COL24A1
+  - GRIP2
+  canonical_markers:
+  - FABP4
+  author_rationale: 99.7%PG-OFF of the Sanes dataset; 96.9%RGC4 of the Shekhar dataset; 88.7%PG_OFF+11.3%Unassigned
+    of the macaque dataset; 52.1%12_ooDS_NT+41.0%Unassigned of the mouse dataset; Known markers are curated
+    from human, macaque, and mouse markers.
+  author_synonyms: M cell,  M ganglion cell
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033051
+    fb_comment: Suggest updating closest ontology term to "OFF parasol ganglion cell" (http://purl.obolibrary.org/obo/CL_4033051)
+      instead of "parasol ganglion cell of retina"
+last_synced: '2026-12-02'

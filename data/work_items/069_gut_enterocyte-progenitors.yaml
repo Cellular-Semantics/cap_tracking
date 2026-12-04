@@ -1,0 +1,11 @@
+work_item_id: 069_gut_enterocyte-progenitors
+population_id: pop-069
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: CL:4047019 early enterocyte is nearest but not equivalent
+created: '2026-11-27'
+last_synced: '2026-12-02'
+new_term_request:
+  github_issue_state: closed

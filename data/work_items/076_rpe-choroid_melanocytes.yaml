@@ -1,0 +1,12 @@
+work_item_id: 076_rpe-choroid_melanocytes
+population_id: pop-076
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+evidence: largest melanocyte population in the dataset; choroid-atlas context makes choroidal origin likely
+  but the label itself is unqualified. Deferred until CL:0019054 choroidal melanocyte (CL master) is released.
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

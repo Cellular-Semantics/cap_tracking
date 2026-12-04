@@ -1,0 +1,20 @@
+work_item_id: 039_retina_db5
+population_id: pop-039
+kind: mapping_fix
+found_by: triage
+problem:
+- mis-mapping
+evidence: mapped to mouse BC5A type though primate term CL:4033085 exists
+source_tags:
+- OLS
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '1154'
+  - '1156'
+  feedback_date: '2026-11-05'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:4033085

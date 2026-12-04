@@ -1,0 +1,13 @@
+work_item_id: 090_human-reproductive-system-cell-atlas_cervical-stromal-cell
+population_id: pop-090
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (3): L4:Mesen_CervixFibs; L4:Mesen_CervixFib_Fetal; L3:Cervix stroma | Current
+  mappings: CL:0000499 stromal cell (broad match) | Location evidence: Mesen_CervixFibs [Organ_part=cervix:0.94
+  Vagina:0.06] || Mesen_CervixFib_Fetal [Organ_part=uterus, cervix:0.33 uterus, cervix, vagina:0.29] ||
+  Cervix stroma [Organ_part=uterus, cervix:0.32 uterus, cervix, vagina:0.28]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

@@ -1,0 +1,7 @@
+atlas_id: trabecular-meshwork
+atlas_name: Trabecular meshwork
+cap_versions:
+- project_id: '1078'
+  dataset_ids:
+  - '3582'
+  - '3583'

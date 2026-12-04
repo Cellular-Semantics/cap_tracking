@@ -1,0 +1,19 @@
+work_item_id: 016_optic-nerve_db5
+population_id: pop-016
+kind: mapping_fix
+found_by: triage
+problem:
+- mis-mapping
+evidence: label's own rationale says 'Mapped to mouse BC5C' (a type it says it is not); mapped to mouse
+  type though primate term exists
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '3591'
+  feedback_date: '2026-12-02'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:4033085

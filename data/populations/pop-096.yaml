@@ -1,0 +1,10 @@
+population_id: pop-096
+atlas_id: reproductive-system
+labels:
+- label_name: uterine ligament fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PTGER3
+  author_rationale: No CL term; the only ligament fibroblast in CL is CL:2000017 fibroblast of peridontal
+    ligament. PTGER3.

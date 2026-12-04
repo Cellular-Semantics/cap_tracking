@@ -1,0 +1,18 @@
+population_id: pop-029
+atlas_id: rpe-choroid
+labels:
+- project_id: '1091'
+  dataset_id: '3629'
+  labelset_name: author_cell_type
+  label_id: '992769'
+  label_name: Fibroblasts_Fetal_GRHL2
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - GRHL2
+  - MIR205HG
+  cells: 10
+  author_rationale: This Fibroblasts Fetal GRHL2 subclass is annotated by its contribution from 10 weeks
+    fetal donors. It is defined as fibroblasts given this sub-class clustered together with other fibroblast
+    sub-class in low resolution leiden clustering. This cluster also specifically express GRHL2 and MIR205HG
+last_synced: '2026-12-02'

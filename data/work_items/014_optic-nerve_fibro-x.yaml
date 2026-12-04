@@ -1,0 +1,10 @@
+work_item_id: 014_optic-nerve_fibro-x
+population_id: pop-014
+kind: mapping_fix
+found_by: triage
+status: unresolved
+evidence: EBF2, SLC22A3, DCN
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

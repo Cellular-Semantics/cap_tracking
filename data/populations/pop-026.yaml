@@ -1,0 +1,25 @@
+population_id: pop-026
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985656'
+  label_name: Fetal_Epi/LSC/LPC
+  current_cl_id: CL:0011026
+  current_cl_term: progenitor cell
+  evidence_markers:
+  - PTPRD
+  - NEDD4L
+  - EXOC6B
+  - KRT17
+  - MT-ATP6
+  - IGF2BP2
+  - MT-CO3
+  - DSC3
+  - KMT2C
+  - MT-CYB
+  cells: 12995
+  author_rationale: majorclass annotated by KRT5; all from fetal multiome dataset from Chen lab; a relative-higher
+    expression of MT-genes, not sure whether we should keep this cluster
+last_synced: '2026-12-02'

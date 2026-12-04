@@ -1,0 +1,11 @@
+work_item_id: 010_optic-nerve_fibro-lamina-cribrosa
+population_id: pop-010
+kind: new_term
+found_by: triage
+problem:
+- new-term-needed
+evidence: SHOX, SMOC2, BICC1
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

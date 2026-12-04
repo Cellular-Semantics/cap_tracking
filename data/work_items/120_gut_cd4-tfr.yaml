@@ -1,0 +1,15 @@
+work_item_id: 120_gut_cd4-tfr
+population_id: pop-120
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-11-18_hgca.candidates.tsv T011: Exact-name term under the current CL:0000815
+  regulatory T cell. Listed in hacking''s notes; not in the tracker.'
+problem:
+- under-specific
+proposed_cl_id: CL:0009113
+proposed_cl_term: T follicular regulatory cell
+evidence: 'triage signals: curator-says-no-term has-assessment mapped-to-category name-matches-other-term:under-current'
+source_tags:
+- triage
+created: '2026-12-03'
+last_synced: '2026-12-03'

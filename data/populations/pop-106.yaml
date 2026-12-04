@@ -1,0 +1,10 @@
+population_id: pop-106
+atlas_id: reproductive-system
+labels:
+- label_name: uterocervical epithelial cell
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - UCA1
+  - DLX5
+  author_rationale: Fetal uterocervical epithelium currently on the bare epithelial cell term. UCA1/DLX5.

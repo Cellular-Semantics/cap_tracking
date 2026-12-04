@@ -1,0 +1,15 @@
+work_item_id: 070_gut_mid-villus-enterocytes-new-term
+population_id: pop-070
+kind: new_term
+found_by: curators_term_list
+continues:
+- 070_gut_mid-villus-enterocytes
+problem:
+- new-term-needed
+evidence: no mid-villus/zonation term exists, but a strictly-more-specific term than enterocyte is usable
+  today without asserting zonation
+created: '2026-11-27'
+last_synced: '2026-12-02'
+new_term_request:
+  github_issue_state: closed
+  closing_pr: https://github.com/obophenotype/cell-ontology/pull/3783

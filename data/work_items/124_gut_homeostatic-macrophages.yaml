@@ -1,0 +1,13 @@
+work_item_id: 124_gut_homeostatic-macrophages
+population_id: pop-124
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-11-18_hgca.candidates.tsv T015: Curators say no term exists (no ontologyAssessment).
+  Mapped to its category, tissue-resident macrophage.'
+problem:
+- new-term-needed
+evidence: 'triage signals: curator-says-no-term mapped-to-category'
+source_tags:
+- triage
+created: '2026-12-03'
+last_synced: '2026-12-03'

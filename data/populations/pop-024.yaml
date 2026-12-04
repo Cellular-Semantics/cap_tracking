@@ -1,0 +1,51 @@
+population_id: pop-024
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985654'
+  label_name: LPC
+  current_cl_id: CL:0011026
+  current_cl_term: progenitor cell
+  evidence_markers:
+  - KRT15
+  - KRT14
+  - S100A2
+  - CXCL14
+  - RPLP1
+  - MIR205HG
+  - DST
+  - AQP3
+  - MT1X
+  - SLC6A6
+  canonical_markers:
+  - KRT15
+  cells: 28208
+  author_rationale: 81.5% limbal progenitor cells+50.8% melanocytes from Lako adult dataset;9.1% corneal
+    epithelium from Lako fetal dataset;34.8% LPC from Chen dataset; majorclass annotated by KRT5, high
+    expression of KRT15
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986068'
+  label_name: LPC
+  current_cl_id: CL:0011026
+  current_cl_term: progenitor cell
+  evidence_markers:
+  - KRT15
+  - ANK3
+  - ARHGAP24
+  - SLC6A6
+  - RPLP1
+  - RPL13
+  - NTNG1
+  - EEF1A1
+  - TXNIP
+  - CCSER1
+  canonical_markers:
+  - KRT15
+  cells: 3111
+  author_rationale: 99.6% Conj_Epi-Basal+47.8% Conj_Epi-Wing+97.7% Limbal_Epi-Basal from Sanes datasets;
+    majorclass annotated by PAX6, celltype annotated by KRT15
+last_synced: '2026-12-02'

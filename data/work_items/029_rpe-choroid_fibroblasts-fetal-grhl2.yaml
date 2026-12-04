@@ -1,0 +1,9 @@
+work_item_id: 029_rpe-choroid_fibroblasts-fetal-grhl2
+population_id: pop-029
+kind: mapping_fix
+problem:
+- mis-mapping
+evidence: GRHL2, MIR205HG are epithelial markers; own rationale concedes clustering artifact ('clustered
+  together with other fibroblast sub-class')
+created: '2026-11-27'
+last_synced: '2026-12-02'

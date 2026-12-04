@@ -1,0 +1,19 @@
+work_item_id: 002_trabecular-meshwork_beamb
+population_id: pop-002
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+source_tags:
+- CAS
+- CL
+created: '2026-11-27'
+last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '3582'
+  - '3583'
+  feedback_date: '2026-12-02'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:7770006

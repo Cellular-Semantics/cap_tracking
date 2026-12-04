@@ -1,0 +1,25 @@
+population_id: pop-055-vsmc-ren-plus
+atlas_id: kidney
+labels:
+- project_id: '1073'
+  dataset_id: '3565'
+  labelset_name: fine_annotation
+  label_id: '982311'
+  label_name: VSMC_REN+
+  current_cl_id: CL:0000359
+  current_cl_term: vascular associated smooth muscle cell
+  cells: 184
+  evidence_markers:
+  - REN
+  canonical_markers:
+  - ACTA2
+  - MYH11
+  - TAGLN
+  - CNN1
+  - PDGFRB
+  author_rationale: Annotation with ACTA2, MYH11, TAGLN, CNN1, PDGFRB. Differential expression showed
+    REN.
+  author_synonyms: granular cell
+  ontology_assessment: 'Parent term - CL:0000359, Synonym term: CL:1001066, DOIs: https://doi.org/10.1152/ajpregu.00428.2014,
+    https://doi.org/10.1016/j.kint.2017.04.014, https://doi.org/10.1016/S1534-5807(04)00134-0'
+last_synced: '2026-12-02'

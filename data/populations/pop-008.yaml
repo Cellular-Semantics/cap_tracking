@@ -1,0 +1,18 @@
+population_id: pop-008
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990272'
+  label_name: Fibro_pia
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - AL445250
+  - ABCA9
+  - BICC1
+  cells: 25789
+  author_rationale: A fibroblast sub cluster that expresses AL445250 and ABCA9
+  author_synonyms: pia fibroblast cell
+last_synced: '2026-12-02'

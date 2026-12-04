@@ -1,0 +1,23 @@
+population_id: pop-121
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952115'
+  label_name: Tuft Progenitors
+  current_cl_id: CL:0002204
+  current_cl_term: tuft cell
+  evidence_markers:
+  - POU2F3
+  - STMN1
+  canonical_markers:
+  - POU2F3
+  - STMN1
+  cells: 686
+  author_rationale: Tuft cells that have lineage defining markers separating them from early secretory
+    lineage progenitors but show clear expression of Tuft markers POU2F3
+  author_synonyms: tuft progenitor cells, tuft cell progenitors
+  ontology_assessment: HGCA supports additional intermediate cell states between secretory progenitors
+    and mature tuft cells
+last_synced: '2026-12-03'

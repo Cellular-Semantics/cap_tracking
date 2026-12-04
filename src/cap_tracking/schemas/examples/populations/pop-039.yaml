@@ -1,0 +1,49 @@
+# From data/findings/039_retina_db5.yaml.
+# Two PopulationLabel entries with the same label_name: one population seen in
+# two datasets, so no bundle_reason. CAP holds each dataset's facts and
+# comments separately, so each label carries its own -- including Maria
+# Keays's comment, which she filed on each dataset.
+population_id: pop-039
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1154'
+  labelset_name: author_cell_type
+  label_id: '211298'
+  label_name: DB5
+  current_cl_id: CL:0004215
+  current_cl_term: type 5a cone bipolar cell
+  cells: 52358
+  evidence_markers: [CDH18, COL19A1, DOK5, HDAC2-AS2, HS3ST5]
+  canonical_markers: [MYO16]
+  author_rationale: Mapped to mouse BC5C, macaque DB5. Known markers are curated from
+    macaque markers.
+  author_synonyms: DB5 cell
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids: [CL:4033085]
+    fb_comment: Suggest updating closest ontology term to "diffuse bipolar 5 cell"
+      (http://purl.obolibrary.org/obo/CL_4033085) instead of "type 5a cone bipolar cell".
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713437'
+  label_name: DB5
+  current_cl_id: CL:0004215
+  current_cl_term: type 5a cone bipolar cell
+  cells: 52358
+  evidence_markers: [CDH18, COL19A1, DOK5, HDAC2-AS2, HS3ST5]
+  canonical_markers: [MYO16]
+  author_rationale: Mapped to mouse BC5C, macaque DB5. Known markers are curated from
+    macaque markers.
+  author_synonyms: DB5 cell
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-05'
+    fb_author: Maria Keays
+    fb_to_term_ids: [CL:4033085]
+    fb_comment: Suggest updating closest ontology term to "diffuse bipolar 5 cell"
+      (http://purl.obolibrary.org/obo/CL_4033085) instead of "type 5a cone bipolar cell".
+last_synced: '2026-12-01'

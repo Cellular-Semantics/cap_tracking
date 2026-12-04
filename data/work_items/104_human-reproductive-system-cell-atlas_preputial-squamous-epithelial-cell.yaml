@@ -1,0 +1,13 @@
+work_item_id: 104_human-reproductive-system-cell-atlas_preputial-squamous-epithelial-cell
+population_id: pop-104
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Epi_PrepuceSquamous_Fetal; L3:Preputial squamous epithelial | Current
+  mappings: - ; CL:0000076 squamous epithelial cell (broad match; ungraded) | Location evidence: Epi_PrepuceSquamous_Fetal
+  [Organ_part=external genitalia:0.59 uterus, cervix, vagina:0.20] || Preputial squamous epithelial [Organ_part=external
+  genitalia:0.59 uterus, cervix, vagina:0.20]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

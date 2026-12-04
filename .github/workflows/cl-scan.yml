@@ -1,0 +1,35 @@
+name: cl-scan
+
+# Weekly: every CL term id in the repo checked against OLS4 (the newest CL
+# release). Reports terms CL has since renamed or made obsolete, and any id
+# that doesn't exist, on the run's summary page. Report only: it never fails
+# and never posts anything to GitHub. Scheduled runs only happen on the
+# default branch (main).
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"  # Mondays 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      # No cache: the point is to see CL as it is today.
+      - name: Check every CL id in the repo
+        run: >
+          uv run python -m cap_tracking check --all --warn-only
+          --summary "$GITHUB_STEP_SUMMARY" --title "Weekly CL scan"

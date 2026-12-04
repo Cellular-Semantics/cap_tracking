@@ -1,0 +1,28 @@
+population_id: pop-125
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952153'
+  label_name: CD4 pTreg
+  current_cl_id: CL:0000815
+  current_cl_term: regulatory T cell
+  evidence_markers:
+  - IL1R1
+  - RORC
+  - IL10
+  - FOXP3
+  canonical_markers:
+  - IL1R1
+  - RORC
+  - IL10
+  - FOXP3
+  cells: 4808
+  author_rationale: Peripherally induced Treg, FOXP3 positive but made out in the periphery and the gut
+    rather than the thymus, so Helios (IKZF2) stays low and you get a gut-induced flavour with IL1R1,
+    RORC and IL10. Helios is really the thing separating these from the thymic ones.
+  author_synonyms: pTreg, peripherally derived Treg, induced Treg, iTreg
+  ontology_assessment: pTreg and tTreg are Treg subsets separated by Helios (IKZF2) - are these present
+    across tissues to warrant a CO label?
+last_synced: '2026-12-03'

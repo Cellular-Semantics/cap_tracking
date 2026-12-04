@@ -1,0 +1,10 @@
+population_id: pop-098
+atlas_id: reproductive-system
+labels:
+- label_name: corpus cavernosum fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - SOX9
+  - PRR16
+  author_rationale: No CL term contains corpus cavernosum. SOX9/PRR16.

@@ -73,7 +73,7 @@ def render_cap_note(row: dict) -> str:
    apply whatever fix the notes/evidence describe, if this isn't a simple
    relabel).
 5. Optionally add the evidence above as a curator comment on CAP.
-6. Come back here and run: `just mark-cap-done {row['row_id']}`
+6. Come back here and run: `just mark-cap-done {row['row_id']} --who "<your name>"`
 """
 
 

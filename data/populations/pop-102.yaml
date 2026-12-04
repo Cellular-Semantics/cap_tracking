@@ -1,0 +1,7 @@
+population_id: pop-102
+atlas_id: reproductive-system
+labels:
+- label_name: labial fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  author_rationale: No CL term.

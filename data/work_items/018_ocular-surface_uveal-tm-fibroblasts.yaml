@@ -1,0 +1,11 @@
+work_item_id: 018_ocular-surface_uveal-tm-fibroblasts
+population_id: pop-018
+kind: mapping_fix
+found_by: triage
+problem:
+- mis-mapping
+evidence: TRPM1, PMEL, TYR, PAX3, ABCB5 are melanocyte markers
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

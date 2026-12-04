@@ -1,0 +1,19 @@
+population_id: pop-016
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990206'
+  label_name: DB5
+  current_cl_id: CL:0004215
+  current_cl_term: type 5a cone bipolar cell
+  cells: 2075
+  evidence_markers:
+  - COL19A1
+  - DOK5
+  canonical_markers:
+  - MYO16
+  author_rationale: Predicted as DB5 based on human retina cell atlas reference using scArches
+  author_synonyms: DB5 cell
+last_synced: '2026-12-02'

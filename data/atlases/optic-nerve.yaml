@@ -1,0 +1,6 @@
+atlas_id: optic-nerve
+atlas_name: Optic nerve
+cap_versions:
+- project_id: '1080'
+  dataset_ids:
+  - '3591'

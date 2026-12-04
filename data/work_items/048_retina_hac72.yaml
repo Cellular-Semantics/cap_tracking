@@ -1,0 +1,11 @@
+work_item_id: 048_retina_hac72
+population_id: pop-048
+kind: mapping_fix
+found_by: triage
+problem:
+- annotation-defect
+evidence: TF, RLBP1, RGR, COLEC12, CDH23 are Muller glia markers, not amacrine
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'

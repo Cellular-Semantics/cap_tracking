@@ -1,0 +1,12 @@
+population_id: pop-111
+atlas_id: reproductive-system
+labels:
+- label_name: arteriolar smooth muscle cell
+  current_cl_id: CL:0000359
+  current_cl_term: vascular associated smooth muscle cell
+  evidence_markers:
+  - RERGL
+  - NRGN
+  - NET1
+  author_rationale: Every arterial smooth muscle term in CL is organ-specific, so there is no calibre-based
+    term for medium artery / arteriolar SMC.

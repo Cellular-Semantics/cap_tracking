@@ -1,0 +1,11 @@
+work_item_id: 051_heoca-lung-organoid_club-cells-level-1
+population_id: pop-051
+kind: mapping_fix
+found_by: triage
+problem:
+- internal-inconsistency
+evidence: same label name, same dataset, mapped correctly in level_2 but to generic parent in level_1
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

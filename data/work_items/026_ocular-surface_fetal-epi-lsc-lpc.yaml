@@ -1,0 +1,10 @@
+work_item_id: 026_ocular-surface_fetal-epi-lsc-lpc
+population_id: pop-026
+kind: mapping_fix
+found_by: triage
+status: needs-resolution-before-mapping
+evidence: annotators flag same doubt as Unknown Epithelium
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

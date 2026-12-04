@@ -1,0 +1,491 @@
+"""Streamlit prototype of the CAP findings work queue -- reads the real
+cap_tracking store directly (no snapshot file, no writes). One network call:
+`git ls-remote` against this checkout's upstream, to warn if it's stale."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+from queue_data import build  # noqa: E402
+from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES  # noqa: E402
+
+st.set_page_config(page_title="CAP Findings Tracker", layout="wide")
+
+QUAD_META = {
+    "needs_you": {"label": "Needs you", "sub": "decide, post or check",
+                  "desc": "Things only a person can do. Start here.", "color": "#dc3c3d"},
+    "waiting": {"label": "Waiting on others", "sub": "authors or blockers",
+                "desc": "Filed or raised. Nothing to do until someone else acts, beyond an occasional check.", "color": "#b5790a"},
+    "agent_next": {"label": "Agent can do next", "sub": "you review the result",
+                   "desc": "An agent can prepare the draft or note; a person reviews the result before it goes out.", "color": "#257de0"},
+    "done": {"label": "Done", "sub": "applied or closed",
+             "desc": "Applied, closed, or marked skip.", "color": "#0aac23"},
+}
+ROUTE_LABEL = {"cap_comment": "CAP comment", "github_issue": "GitHub issue", "both": "Both",
+               "blocked": "Blocked", "skip": "Skip", "(none)": "Unset"}
+NTR_LABEL = {"not_started": "Not started", "drafted": "Drafted",
+             "filed_open": "Filed, open", "filed_closed": "Filed, merged"}
+NTR_ORDER = ["not_started", "drafted", "filed_open", "filed_closed"]
+
+STAGE_COLOR = {
+    "fix_landed": "#0aac23", "fix_filed": "#17998f", "no_change_needed": "#8a93a6",
+    "investigated": "#257de0", "found": "#e3ad4e", "blocked": "#dc3c3d",
+}
+STAGE_LABEL = {
+    "fix_landed": "Fix landed", "fix_filed": "Fix filed", "no_change_needed": "No change needed",
+    "investigated": "Investigated", "found": "Found", "blocked": "Blocked",
+}
+
+
+@st.cache_data(ttl=60)
+def load_data():
+    return build()
+
+
+@st.cache_data(ttl=60)
+def pull_status():
+    """Is this checkout behind its upstream right now, as distinct from
+    ahead of it (unpushed local commits -- normal mid-session, not a
+    reason to warn) or both (diverged). Needs a real `git fetch` to tell
+    those apart by commit count, not just a SHA match/mismatch from
+    `ls-remote` -- a bare mismatch can't say which side moved. Cached the
+    same 60s as the data itself: a real check, not a live one on every click."""
+    try:
+        subprocess.run(["git", "fetch", "--quiet"], capture_output=True, text=True, timeout=20, check=True)
+        upstream = subprocess.run(["git", "rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}"],
+                                   capture_output=True, text=True, timeout=5, check=True).stdout.strip()
+        counts = subprocess.run(["git", "rev-list", "--left-right", "--count", f"HEAD...{upstream}"],
+                                 capture_output=True, text=True, timeout=5, check=True).stdout.split()
+        ahead, behind = int(counts[0]), int(counts[1])
+        return {"ok": True, "ahead": ahead, "behind": behind, "upstream": upstream}
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+
+
+data = load_data()
+status = pull_status()
+if status["ok"] and status["behind"]:
+    n = status["behind"]
+    st.error(
+        f"This checkout is {n} commit{'s' if n != 1 else ''} behind `{status['upstream']}` -- "
+        "run `git pull` before trusting this view. Someone else's edit, or the "
+        "scheduled sync-cap job, may already be ahead of what's shown here."
+    )
+elif not status["ok"]:
+    st.caption(f":gray[Couldn't check whether this checkout is up to date ({status['error']}) -- `git pull` to be sure.]")
+TO_DO_ROW_IDS = {it["row_id"] for key in ("needs_you", "agent_next") for g in data["queue"][key] for it in g["items"]}
+
+if "selected_quad" not in st.session_state:
+    st.session_state.selected_quad = "needs_you"
+if "detail_row" not in st.session_state:
+    st.session_state.detail_row = None
+
+
+def _multi_label_warning(label_field):
+    import re
+    m = re.search(r"(\d+)\s*labels?", label_field, re.IGNORECASE)
+    if m:
+        return (f"This single row covers approximately **{m.group(1)} underlying CAP "
+                 "labels** -- make sure every one is edited, not just the first.")
+    if "," in label_field or " / " in label_field:
+        return (f"This row's label lists **multiple CAP labels** (`{label_field}`) -- "
+                "make sure every one is edited, not just the first.")
+    return None
+
+
+def _grouped_by_value(cap_links, field):
+    """{text: [label_names]} so identical rationale/markers across links
+    (common when one row covers several labels) show once, not repeated."""
+    groups = {}
+    for cl in cap_links:
+        val = cl.get(field)
+        if val:
+            groups.setdefault(val, []).append(cl["label_name"])
+    return groups
+
+
+def render_cap_action(row_id, r, cap_links, label_field):
+    st.markdown("#### Post a CAP comment")
+    if not r["proposed_cl_id"]:
+        st.warning("No proposed mapping recorded yet -- this needs a mapping-check "
+                    "before anyone can post an edit.")
+        return
+
+    warn = _multi_label_warning(label_field)
+    if warn:
+        st.warning(warn)
+
+    current = f"{r['current_cl_term']} (`{r['current_cl_id']}`)" if r["current_cl_id"] else "*(not currently mapped)*"
+    proposed = f"{r['proposed_cl_term']} (`{r['proposed_cl_id']}`)"
+    st.markdown(f"**Change:** {current} &rarr; **{proposed}**")
+
+    st.markdown("**Where to make the edit:**")
+    if cap_links:
+        for cl in cap_links:
+            pid, did, lid = cl["project_id"], cl["dataset_id"], cl["label_id"]
+            if pid and did and lid:
+                url = f"https://celltype.info/project/{pid}/dataset/{did}/label/{lid}"
+                st.markdown(f"- **{cl['label_name']}**: [{url}]({url})")
+            else:
+                st.markdown(f"- **{cl['label_name']}**: :gray[not yet looked up on CAP -- find it manually]")
+    else:
+        st.markdown(":gray[No CAP links resolved yet for this row -- you'll need to find the label on CAP yourself.]")
+
+    evidence_lines = []
+    if r.get("evidence"):
+        evidence_lines.append(r["evidence"])
+    for field, heading in (("rationale", "Rationale"), ("ontology_assessment", "CAP's own ontology assessment"), ("markers", "Markers")):
+        for val, names in _grouped_by_value(cap_links, field).items():
+            who = ", ".join(names) if len(names) < len(cap_links) or len(cap_links) > 1 else ""
+            prefix = f"**{heading}** ({who}): " if who else f"**{heading}:** "
+            evidence_lines.append(prefix + val)
+    if evidence_lines:
+        st.markdown("**Why:**")
+        for line in evidence_lines:
+            st.markdown(f"- {line}")
+
+    st.markdown(
+        "**Steps:**\n"
+        "1. Open each CAP link above.\n"
+        f"2. Change the mapping from {current} to {proposed}.\n"
+        "3. Optionally add the evidence above as a curator comment on CAP.\n"
+        "4. Record it:"
+    )
+    st.code(f"just mark-cap-done {row_id} --who \"<your name>\"", language="bash")
+
+
+def render_ntr_action(row_id, r):
+    st.markdown("#### File a CL new-term request")
+    status = r["github_issue_status"]
+    st.markdown("A draft already exists -- review and post it." if status == "drafted"
+                else "No draft exists yet.")
+    if r["proposed_cl_id"]:
+        st.markdown(f"**Proposed term:** {r['proposed_cl_term']} (`{r['proposed_cl_id']}`)")
+    elif r["proposed_cl_term"]:
+        st.markdown(f"**Proposed term (not yet a real CL id):** {r['proposed_cl_term']}")
+    else:
+        st.warning("No proposed term recorded yet -- this needs investigation before an NTR can be drafted.")
+    if r.get("evidence"):
+        st.markdown(f"**Why:** {r['evidence']}")
+    st.markdown(
+        "**Steps:**\n"
+        f"1. Draft it (if not already): `just gen-ntr {row_id}`\n"
+        "2. Polish it with the `draft-github-issue` skill (resolves the parent term, "
+        "searches ASTA for real supporting literature, writes the definition).\n"
+        "3. Preview paste-ready text: `just preview-ntr <path to the draft>`\n"
+        "4. Post it by hand at the CL repo's new-issue page "
+        "(label: \"new term request\"): "
+        "[github.com/obophenotype/cell-ontology/issues/new]"
+        "(https://github.com/obophenotype/cell-ontology/issues/new)\n"
+        "5. Record it:"
+    )
+    st.code(f"just mark-ntr-filed {row_id} <issue_url> --who \"<your name>\"", language="bash")
+
+
+def render_action_plan(row_id, r, cap_links):
+    st.markdown("### What needs actioning")
+    route = r["action_route"]
+    label_field = r["label"]
+
+    if route == "skip":
+        st.info("Route is **skip** -- no action needed.")
+        return
+    if route == "blocked":
+        st.warning("Route is **blocked** -- see \"Decide: route is blocked\" on the "
+                    "To do tab for why, and what would unblock it.")
+        return
+
+    cap_done = r["comment_status"] == "done"
+    ntr_done = r["github_issue_status"] not in ("not_started", "drafted")
+    needs_cap = route in CAP_ROUTES and not cap_done
+    needs_ntr = route in GITHUB_ROUTES and not ntr_done
+
+    if not needs_cap and not needs_ntr:
+        st.success("Already done.")
+        return
+
+    if needs_cap:
+        render_cap_action(row_id, r, cap_links, label_field)
+    if needs_ntr:
+        if needs_cap:
+            st.markdown("---")
+        render_ntr_action(row_id, r)
+
+
+@st.dialog("Finding detail")
+def show_detail(row_id):
+    r = data["rows"][row_id]
+    cap_links = data["cap_links_by_row"].get(row_id, [])
+    st.markdown(f"**`{row_id}`**")
+    st.caption(f"{r['atlas']} -- {r['label']}")
+
+    render_action_plan(row_id, r, cap_links)
+    st.markdown("---")
+    st.markdown(
+        f"- **Route:** {ROUTE_LABEL.get(r['action_route'], r['action_route'] or 'unset')}\n"
+        f"- **Class:** {r['class'] or '(none)'}\n"
+        f"- **Current CL:** {(r['current_cl_term'] + ' (' + r['current_cl_id'] + ')') if r['current_cl_id'] else '(none)'}\n"
+        f"- **Proposed CL:** {(r['proposed_cl_term'] + ' (' + r['proposed_cl_id'] + ')') if r['proposed_cl_id'] else '(none)'}"
+    )
+    if r.get("github_ticket"):
+        st.markdown(f"- **GitHub:** [{r['github_ticket']}]({r['github_ticket']}) ({r['github_issue_state'] or '?'})")
+
+    # Feedback carries its own project/dataset, so it's shown with the CAP
+    # link that produced it (underneath each entry) rather than as a second,
+    # parallel section -- two links to the same dataset page used to show up
+    # disconnected from the near-identical feedback filed on each.
+    fb_entries = data["feedback_by_row"].get(row_id, [])
+    fed_datasets = {(fb.get("project_id"), fb.get("dataset_id")) for fb in fb_entries}
+
+    if fb_entries:
+        st.markdown(f"**CAP feedback ({len(fb_entries)})**")
+        for fb in fb_entries:
+            author = fb.get("fb_author") or "*Unknown*"
+            pid, did = fb.get("project_id"), fb.get("dataset_id")
+            st.markdown(
+                f"- **{fb.get('fb_type', '?')}** by {author}, {fb.get('fb_date', '?')}"
+                + (f" -- _{fb['fb_comment']}_" if fb.get("fb_comment") else "")
+            )
+            if pid and did:
+                url = f"https://celltype.info/project/{pid}/dataset/{did}/feedback"
+                st.markdown(f"  &nbsp;&nbsp;&nbsp;&nbsp;[{url}]({url})")
+
+        # Agreement is about the term reviewers actually point at, not the
+        # feedback type -- a "disagree" that names the same term a "refine"
+        # proposes is agreement, not conflict. Entries naming no term at all
+        # (plain agree/idk) carry no signal either way.
+        term_ids = {tid for fb in fb_entries for tid in (fb.get("fb_to_term_ids") or [])}
+        conclusion = "Inconsistent feedback suggestions." if len(term_ids) > 1 else "All comments in agreement."
+        st.markdown(f"**CAP feedback conclusion:** {conclusion}")
+
+    # Links that have no feedback at all still get listed, just not mixed in
+    # with feedback that belongs to a different dataset.
+    other_links = [cl for cl in cap_links if (cl["project_id"], cl["dataset_id"]) not in fed_datasets]
+    if other_links:
+        st.markdown(f"**Other CAP links, no feedback yet ({len(other_links)})**")
+        for cl in other_links:
+            pid, did, lid = cl["project_id"], cl["dataset_id"], cl["label_id"]
+            if pid and did and lid:
+                url = f"https://celltype.info/project/{pid}/dataset/{did}/label/{lid}"
+                st.markdown(f"- **{cl['label_name']}** &mdash; project `{pid}`, dataset `{did}`, label `{lid}`  \n  [{url}]({url})")
+            else:
+                st.markdown(f"- **{cl['label_name']}** &mdash; :gray[not yet looked up on CAP (no project/dataset/label id recorded)]")
+
+    decs = data["decisions"].get(row_id, [])
+    if row_id in TO_DO_ROW_IDS:
+        # Still to do -- a migration backfill line is noise, not information;
+        # it'll be replaced once someone actually starts this.
+        decs = [d for d in decs if d.get("who") != "migration"]
+    st.markdown(f"**Decision history ({len(decs)})**")
+    if not decs:
+        st.caption("No decisions recorded yet.")
+    for d in reversed(decs):
+        who = d.get("who", "") or "unattributed"
+        line = f"- **{d['action']}** -- {d.get('reason', '')}  \n  :gray[{d.get('date', '')} · {who}]"
+        if who == "migration":
+            line += "  :orange-badge[backfilled, no real name]"
+        st.markdown(line)
+
+
+STATUS_META = {
+    "to_do": {"label": "To do", "desc": "Everything that needs a person or an agent to act."},
+    "waiting": {"label": "Waiting", "desc": QUAD_META["waiting"]["desc"]},
+    "done": {"label": "Done", "desc": QUAD_META["done"]["desc"]},
+}
+ISSUE_TYPE_ROUTES = {"CAP issue": CAP_ROUTES, "CL issue": GITHUB_ROUTES}
+
+tab_todo, tab_progress = st.tabs(["To do", "Progress"])
+
+with tab_todo:
+    st.title("CAP tracking dashboard")
+    st.caption(
+        "Every work item in `data/work_items/`, sorted by what has to happen next and who has to do "
+        "it. Nothing here was typed for this view: each row's next step is worked out live from the store."
+    )
+    st.caption(f"Tracker &middot; live read &nbsp;&middot;&nbsp; CAP sync &middot; scan of {data['last_sync_date']} "
+               "&nbsp;&middot;&nbsp; Dossiers &middot; 4 rows, PR #13", unsafe_allow_html=True)
+
+    with st.expander("Curator guide: how to use this, step by step", icon=":material/menu_book:"):
+        # The same file the README links to, so the guide exists once.
+        st.markdown((Path(__file__).resolve().parent.parent / "docs" / "curator_guide.md").read_text())
+
+    with st.expander("How this tracker works and how it's updated", icon=":material/info:"):
+        st.markdown(
+            "This page reads the real tracker files live -- `data/work_items/` and `data/populations/` (cached facts: "
+            "CAP mapping, markers, community feedback, GitHub issue state) and `data/decisions.jsonl` "
+            "(an append-only log of who decided what, and why). It's not a snapshot: reload the page "
+            "and it reflects whatever's currently on disk.\n"
+            "\n"
+            "**How the cached facts get updated** -- `just sync-cap` checks CAP and GitHub live and "
+            "writes straight back to the populations and work items: a superseded dataset link, a "
+            "new piece of community feedback, a changed cell count, an NTR that's since been merged. "
+            "It runs every morning at 8am once the work is merged into `main`, and anyone can run it "
+            "by hand. Anything that needs a person becomes a proposal (`review-proposals`), never a "
+            "decision on its own.\n"
+            "\n"
+            "**How decisions get recorded** -- a curator runs a CLI command for the real action they "
+            "took: `mark-cap-done` once a CAP edit is posted, `mark-ntr-filed` once an NTR is filed, "
+            "`review-proposals` to accept something `sync-cap` flagged. Each one is recorded with a "
+            "real name, a date, and a required reason -- never silently.\n"
+            "\n"
+            "**What `migration` means** -- the tracker was migrated from the old spreadsheet in one "
+            "batch, and everything carried over that way is recorded with `who: migration` rather than "
+            "a real person, because the spreadsheet never recorded who made the original call. These "
+            "are placeholders, not real decisions -- they're hidden from a row's decision history while "
+            "it's still **To do** (nothing real has happened yet to show), and only kept visible, "
+            "flagged, on rows that are already **Done**.\n"
+            "\n"
+            "**Status (To do / Waiting / Done)** is computed fresh from the facts and decisions above "
+            "every time the page loads -- nobody sets it by hand, and it can change the moment the "
+            "underlying file does.\n"
+            "\n"
+            "**This page itself is read-only.** It never writes anything back; every real change "
+            "happens through the CLI, and this page just reflects it (cached up to 60 seconds)."
+        )
+
+    fcol1, fcol2, fcol3, fcol4 = st.columns([1, 1, 1, 2])
+    with fcol1:
+        atlas_filter = st.selectbox("Atlas", ["All atlases"] + list(data["atlas_counts"].keys()))
+    with fcol2:
+        issue_type = st.selectbox("Issue type", ["All", "CAP issue", "CL issue"])
+    with fcol3:
+        sort_mode = st.selectbox("Sort", ["Default", "Easiest first"])
+    with fcol4:
+        search = st.text_input("Search row id or label", "")
+
+    def effort_key(item):
+        # Lower sorts first: a proposed mapping already exists (the
+        # investigation is done, only drafting/posting left), and fewer CAP
+        # links to touch -- the real "low-hanging fruit" signal, since
+        # priority has never actually been set on any real row.
+        return (0 if item.get("has_proposed") else 1, item.get("n_links", 0))
+
+    def item_matches(item):
+        if atlas_filter != "All atlases" and item["atlas"] != atlas_filter:
+            return False
+        if issue_type != "All" and item.get("route") not in ISSUE_TYPE_ROUTES[issue_type]:
+            return False
+        if search and search.lower() not in (item["row_id"] + " " + item["label"]).lower():
+            return False
+        return True
+
+    def status_count(status):
+        keys = ("needs_you", "agent_next") if status == "to_do" else (status,)
+        return sum(1 for k in keys for g in data["queue"][k] for it in g["items"] if item_matches(it))
+
+    status = st.segmented_control(
+        "Status",
+        options=["to_do", "waiting", "done"],
+        format_func=lambda k: f"{STATUS_META[k]['label']} ({status_count(k)})",
+        default="to_do",
+        label_visibility="collapsed",
+    ) or "to_do"
+    st.caption(STATUS_META[status]["desc"])
+    st.divider()
+
+    if status == "to_do":
+        sections = [("Needs a decision by curator", data["queue"]["needs_you"]), ("Ready to draft", data["queue"]["agent_next"])]
+    else:
+        sections = [(None, data["queue"][status])]
+
+    any_shown = False
+    for section_title, groups in sections:
+        section_items = sum(len([it for it in g["items"] if item_matches(it)]) for g in groups)
+        if not section_items:
+            continue
+        if section_title:
+            st.subheader(f"{section_title} ({section_items})")
+        for g in groups:
+            shown_items = [it for it in g["items"] if item_matches(it)]
+            if not shown_items:
+                continue
+            if sort_mode == "Easiest first":
+                shown_items = sorted(shown_items, key=effort_key)
+            any_shown = True
+            st.markdown(f"**{g['title']}** &nbsp;<span style='color:gray'>{len(shown_items)}</span>", unsafe_allow_html=True)
+            st.caption(g["desc"])
+            for item in shown_items:
+                with st.container(border=True):
+                    c1, c2, c3 = st.columns([3, 2, 1])
+                    with c1:
+                        st.markdown(f"**{item['label']}**  \n:gray[{item['atlas']}]")
+                    with c2:
+                        tag_color = {"cap": "blue", "cl": "violet", "blocked": "red", "skip": "gray"}
+                        tags_md = " ".join(f":{tag_color[kind]}-badge[{label}]" for label, kind in item["issue_tags"])
+                        if item.get("dossier"):
+                            tags_md += " :gray-badge[Dossier]"
+                        if item.get("has_proposed"):
+                            tags_md += " :green-badge[Ready]"
+                        st.markdown(tags_md)
+                    with c3:
+                        if st.button("Details", key=f"detail_{status}_{item['row_id']}_{item['group']}"):
+                            show_detail(item["row_id"])
+                    st.markdown(f"{item['reason']}  \n:gray[*{item['source']}*]")
+            st.write("")
+
+    if not any_shown:
+        st.info("Nothing here matches these filters.")
+
+with tab_progress:
+    st.title("Progress")
+    st.caption("Each finding is one CAP label that needs a better CL mapping or a new CL term.")
+
+    ov = data["progress_overview"]
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.metric("Findings", ov["total_findings"])
+        st.caption(f"across {ov['total_atlases']} HCA atlases")
+    with c2:
+        st.metric("Addressed", f"{ov['addressed_count']} ({ov['addressed_pct']}%)")
+        st.caption("fix filed, landed, or not needed")
+    with c3:
+        st.metric("New CL terms", ov["ntr_merged_count"])
+        st.caption("requested by us and now in CL")
+    with c4:
+        st.metric("Atlases started", f"{ov['atlases_started']} of {ov['total_atlases']}")
+        st.caption("at least one finding worked on")
+
+    st.subheader("Progress by atlas")
+    legend_html = " &nbsp; ".join(
+        f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{STAGE_COLOR[s]};margin-right:4px;vertical-align:-1px;"></span>{STAGE_LABEL[s]}'
+        for s in data["stage_order"]
+    )
+    st.markdown(f'<div style="font-size:0.78rem;color:gray;margin-bottom:10px;">{legend_html}</div>', unsafe_allow_html=True)
+
+    atlas_rows = sorted(data["progress_by_atlas"].items(), key=lambda kv: -sum(kv[1].values()))
+    bar_html = []
+    for atlas, stages in atlas_rows:
+        total = sum(stages.values())
+        addressed = sum(stages[s] for s in data["addressed_stages"])
+        pct = round(100 * addressed / total) if total else 0
+        segs = "".join(
+            f'<div style="width:{100*stages[s]/total:.2f}%;background:{STAGE_COLOR[s]};" '
+            f'title="{STAGE_LABEL[s]}: {stages[s]}"></div>'
+            for s in data["stage_order"] if stages[s] > 0
+        )
+        bar_html.append(
+            '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
+            f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{atlas}">{atlas} <span style="color:gray;">({total})</span></div>'
+            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,0.2);gap:1px;min-width:0;">{segs}</div>'
+            f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">{pct}%</div>'
+            '</div>'
+        )
+    st.markdown("".join(bar_html), unsafe_allow_html=True)
+    st.caption("% on the right = addressed (fix filed, landed, or decided no change was needed).")
+
+    st.subheader("Route")
+    st.bar_chart({ROUTE_LABEL.get(k, k): v for k, v in data["route_counts"].items()}, horizontal=True)
+
+    st.subheader("New-term requests (CL)")
+    st.bar_chart({NTR_LABEL[k]: data["ntr_funnel"].get(k, 0) for k in NTR_ORDER}, horizontal=True)
+    st.caption(f"{data['ntr_total']} findings route through a CL new-term request.")
+
+    st.subheader("Top problem classes")
+    top_classes = dict(list(data["class_counts"].items())[:8])
+    st.bar_chart(top_classes, horizontal=True)
+
+st.caption("Read-only, live read of `data/work_items/`, `data/populations/`, `data/atlases/` + `data/decisions.jsonl`. Nothing here writes back to the repo.")

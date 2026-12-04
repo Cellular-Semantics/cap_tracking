@@ -1,0 +1,23 @@
+population_id: pop-035
+atlas_id: liver
+labels:
+- project_id: '1045'
+  dataset_id: '3442'
+  labelset_name: author_cell_type
+  label_id: '900700'
+  label_name: Central Venous LSEC
+  current_cl_id: CL:1000413
+  current_cl_term: endothelial cell of artery
+  evidence_markers:
+  - CD14
+  - LYVE1
+  - FCGR2B
+  - STAB1
+  canonical_markers:
+  - CD14
+  - LYVE1
+  - FCGR2B
+  - STAB1
+  cells: 22202
+  author_rationale: Annotated based on the listed marker genes.
+last_synced: '2026-12-02'

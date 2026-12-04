@@ -1,0 +1,48 @@
+population_id: pop-001
+atlas_id: trabecular-meshwork
+labels:
+- project_id: '1078'
+  dataset_id: '3582'
+  labelset_name: author_cell_type
+  label_id: '986389'
+  label_name: BeamA
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:7770003
+    fb_comment: Suggest changing ontology mapping to 'beam A cell'
+  evidence_markers:
+  - BMP5
+  - FABP4
+  - EDN3
+  canonical_markers:
+  - BMP5
+  cells: 30436
+  author_rationale: This BeamA sub-class is only from TM tissue and annotated by the marker BMP5.
+- project_id: '1078'
+  dataset_id: '3583'
+  labelset_name: author_cell_type
+  label_id: '986981'
+  label_name: BeamA
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:7770003
+    fb_comment: Suggest updating the ontology mapping to 'beam A cell'
+  evidence_markers:
+  - BMP5
+  - FABP4
+  - EDN3
+  canonical_markers:
+  - BMP5
+  cells: 31160
+  author_rationale: This BeamA sub-class is only from TM tissue and annotated by the marker BMP5.
+last_synced: '2026-12-02'

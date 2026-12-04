@@ -1,0 +1,19 @@
+population_id: pop-047
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713520'
+  label_name: ML_Cone
+  current_cl_id: CL:0003048
+  current_cl_term: L cone cell
+  cells: 118559
+  canonical_markers:
+  - OPN1LW
+  - OPN1MW
+  author_rationale: ML Cone (Medium/long wavelength - cone) is one type of Cone cells. The marker for
+    S Cone are OPN1LW and OPN1MW.
+  author_synonyms: L cone, L-cone, long wavelength sensitive cone, long- (L) wavelength-sensitive cone,
+    long-wavelength cone
+last_synced: '2026-12-02'

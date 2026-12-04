@@ -1,0 +1,61 @@
+population_id: pop-115
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1155'
+  labelset_name: author_cell_type
+  label_id: '212732'
+  label_name: ON-SAC
+  current_cl_id: CL:0004232
+  current_cl_term: starburst amacrine cell
+  evidence_markers:
+  - GRAMD2B
+  - COL2A1
+  - TNFRSF11A
+  - FLT1
+  - EFHD2
+  - CHAT
+  - CCDC39
+  - TMEM255A
+  - SLC5A7
+  - ADAMTS18
+  canonical_markers:
+  - MEGF10
+  author_rationale: 99.9%Gaba5 of the Sanes dataset; 91.5%Ga24 of the macaque dataset; 99.7%AC17 of the
+    mouse dataset; Known markers are curated from human, macaque, and mouse markers.
+  feedback:
+  - fb_type: agree
+    fb_date: '2025-01-27'
+    fb_author: Rui Chen
+    fb_to_term_ids: []
+    fb_comment: Positive marker MEGF10
+  - fb_type: agree
+    fb_date: '2025-01-27'
+    fb_author: Petr Baranov
+    fb_to_term_ids: []
+    fb_comment: test agree.
+  cells: 15349
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713541'
+  label_name: ON-SAC
+  current_cl_id: CL:0004232
+  current_cl_term: starburst amacrine cell
+  evidence_markers:
+  - GRAMD2B
+  - COL2A1
+  - TNFRSF11A
+  - FLT1
+  - EFHD2
+  - CHAT
+  - CCDC39
+  - TMEM255A
+  - SLC5A7
+  - ADAMTS18
+  canonical_markers:
+  - MEGF10
+  author_rationale: 99.9%Gaba5 of the Sanes dataset; 91.5%Ga24 of the macaque dataset; 99.7%AC17 of the
+    mouse dataset; Known markers are curated from human, macaque, and mouse markers.
+  cells: 15349
+last_synced: '2026-12-02'

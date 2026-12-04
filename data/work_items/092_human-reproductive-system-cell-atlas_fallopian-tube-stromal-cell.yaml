@@ -1,0 +1,14 @@
+work_item_id: 092_human-reproductive-system-cell-atlas_fallopian-tube-stromal-cell
+population_id: pop-092
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (3): L4:Mesen_FallopianFibs; L4:Mesen_FallopianFib_Fetal; L3:Fallopian tube stroma
+  | Current mappings: CL:0000499 stromal cell (broad match) | Location evidence: Mesen_FallopianFibs [Organ_part=Fallopian
+  Tube Fimbria:0.55 Fallopian Tube Ampulla:0.30] || Mesen_FallopianFib_Fetal [Organ_part=Fallopian Tube:0.61
+  Gonad_and_extragonadal:0.25] || Fallopian tube stroma [Organ_part=Fallopian Tube Fimbria:0.34 Fallopian
+  Tube:0.26]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

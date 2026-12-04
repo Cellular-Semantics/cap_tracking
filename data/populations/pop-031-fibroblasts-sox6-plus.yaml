@@ -1,0 +1,18 @@
+population_id: pop-031-fibroblasts-sox6-plus
+atlas_id: rpe-choroid
+labels:
+- project_id: '1091'
+  dataset_id: '3632'
+  labelset_name: author_cell_type
+  label_id: '993687'
+  label_name: Fibroblasts SOX6+
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PDGFRA
+  - SOX6
+  canonical_markers:
+  - PDGFRA
+  - SOX6
+  cells: 544
+  author_rationale: This Fibroblasts PI16+ sub-class is annotated by markers PDGFRA, SOX6

@@ -1,0 +1,13 @@
+work_item_id: 110_human-reproductive-system-cell-atlas_endometrial-pericyte-stromal-like-cell
+population_id: pop-110
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Mesen_Pericyte_EndoStromalLike; L4:Mesen_Pericyte_EndoStromalLike_MenstrualFluid
+  | Current mappings: CL:0000669 pericyte (broad match) | Location evidence: Mesen_Pericyte_EndoStromalLike
+  [Organ_part=Endometrium:0.95 Whole_Uterus:0.04] || Mesen_Pericyte_EndoStromalLike_MenstrualFluid [Organ_part=Mentrual
+  fluid:0.99 Endometrium:0.01]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

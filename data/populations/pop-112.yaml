@@ -1,0 +1,17 @@
+population_id: pop-112
+atlas_id: reproductive-system
+labels:
+- label_name: first wave pre-granulosa cell
+  current_cl_id: CL:4033066
+  current_cl_term: pre-granulosa cell
+  evidence_markers:
+  - GATA4
+  - WNT6
+  - OSR1
+  - FOXL2
+  - WNT4
+  - LHX9
+  - LHX2
+  - TOX3
+  author_rationale: Wave-1 (coelomic-epithelium-derived) and wave-2 (OSE-derived) pre-granulosa have distinct
+    origins that CL cannot express.

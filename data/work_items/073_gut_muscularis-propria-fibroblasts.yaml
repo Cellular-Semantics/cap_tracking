@@ -1,0 +1,9 @@
+work_item_id: 073_gut_muscularis-propria-fibroblasts
+population_id: pop-073
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: doesn't fit existing S1/S2/S3 fibroblast scheme
+created: '2026-11-27'
+last_synced: '2026-12-02'

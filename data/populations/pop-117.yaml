@@ -1,0 +1,25 @@
+population_id: pop-117
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952132'
+  label_name: NKT Cells
+  current_cl_id: CL:0000814
+  current_cl_term: mature NK T cell
+  evidence_markers:
+  - FCER1G
+  - HOPX
+  - TRAV24
+  canonical_markers:
+  - TRAV24
+  - ZBTB16
+  - FCER1G
+  cells: 17114
+  author_rationale: ZBTB16 expressing, CD7, JUND, NKG7, these could be NK T cells - but not sure of TCR
+    expression
+  author_synonyms: NKT cell
+  ontology_assessment: unconventional T cell category would be useful to encapsulate non-CD8/CD4 t cell
+    subclasses. https://doi.org/10.1038/ni.3298
+last_synced: '2026-12-03'

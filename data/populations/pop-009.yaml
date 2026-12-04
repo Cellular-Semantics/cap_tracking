@@ -1,0 +1,18 @@
+population_id: pop-009
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990274'
+  label_name: Fibro_arachnoid
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - CEMIP
+  - PKP2
+  - BICC1
+  cells: 32368
+  author_rationale: A fibroblast sub cluster that expresses CEMIP and PKP2
+  author_synonyms: arachnoid fibroblast cell
+last_synced: '2026-12-02'

@@ -1,0 +1,22 @@
+population_id: pop-014
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990276'
+  label_name: Fibro_x
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - EBF2
+  - SLC22A3
+  - DCN
+  canonical_markers:
+  - EBF2
+  - SLC22A3
+  - DCN
+  cells: 2130
+  author_rationale: A fibroblast sub cluster that expresses EBF2 and SLC22A3
+  author_synonyms: fibrolast x cell
+last_synced: '2026-12-02'

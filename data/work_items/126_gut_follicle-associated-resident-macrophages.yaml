@@ -1,0 +1,13 @@
+work_item_id: 126_gut_follicle-associated-resident-macrophages
+population_id: pop-126
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-11-18_hgca.candidates.tsv T018: Curators say no term exists; ontologyAssessment
+  requests one. Mapped to its category, tissue-resident macrophage.'
+problem:
+- new-term-needed
+evidence: 'triage signals: curator-says-no-term has-assessment mapped-to-category'
+source_tags:
+- triage
+created: '2026-12-03'
+last_synced: '2026-12-03'

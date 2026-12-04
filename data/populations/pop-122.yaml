@@ -1,0 +1,27 @@
+population_id: pop-122
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952161'
+  label_name: migDC
+  current_cl_id: CL:0000451
+  current_cl_term: dendritic cell
+  evidence_markers:
+  - LAMP3
+  - IDO1
+  - CCR7
+  - CD40
+  - CCL5
+  canonical_markers:
+  - LAMP3
+  - CCR7
+  - IDO1
+  cells: 346
+  author_rationale: LAMP3, CCR7, IDO1, CD40, CCL5, capture the antigen experienced, lymph node directed
+    migratory DC state which has been repeatedly observed in barrier tissues
+  author_synonyms: migratory DCs, migratory dendritic cells
+  ontology_assessment: migratory DCs are a well described rare celltype relevant to mucosal biology that
+    are increasingly being annotated in single cell atlases - they should have a cell ontology label!
+last_synced: '2026-12-03'

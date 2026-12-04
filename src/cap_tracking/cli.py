@@ -3,36 +3,67 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from collections import Counter
+from datetime import date
 from pathlib import Path
 
-from cap_tracking import cap_note, gh_sync, ntr_preview, ntr_render, xlsx_store
+import yaml
+
+from cap_tracking import (
+    accept,
+    cap_note,
+    cap_sync,
+    checks,
+    decisions,
+    evidence,
+    findings_store,
+    generate,
+    records,
+    gh_sync,
+    ntr_preview,
+    ntr_render,
+    schema,
+    triage,
+)
+from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 from cap_tracking.status import StatusReport, build_status_report, format_report
 
 
-def cmd_assign_ids(args: argparse.Namespace) -> int:
-    rows = xlsx_store.load_rows()
-    assigned = xlsx_store.assign_missing_ids(rows)
-    xlsx_store.save_rows(rows)
-    print(f"Assigned row_id to {assigned} row(s). Total rows: {len(rows)}.")
-    return 0
+def _row(row_id: str) -> dict | None:
+    """One tracker row (old finding or work item), or None with an error printed."""
+    if row_id not in findings_store.known_ids():
+        print(f"ERROR: no finding or work item {row_id!r} under data/.", file=sys.stderr)
+        return None
+    return findings_store.get_row(row_id)
+
+
+def _needs_route(row: dict, routes: set[str]) -> bool:
+    if row["action_route"] in routes:
+        return True
+    print(f"ERROR: {row['row_id']} has route {row['action_route']!r}, not one of {sorted(routes)}.", file=sys.stderr)
+    return False
+
+
+def _who(args: argparse.Namespace) -> str | None:
+    who = (args.who or "").strip()
+    if not who:
+        print("ERROR: --who is required: every change is recorded as a decision, with who made it.", file=sys.stderr)
+        return None
+    if "://" in who or who.startswith("www."):
+        # e.g. a PR link given where the name used to go (an older argument order)
+        print(f"ERROR: --who {who!r} looks like a link, not a name.", file=sys.stderr)
+        return None
+    return who
 
 
 def cmd_gen_ntr(args: argparse.Namespace) -> int:
-    rows = xlsx_store.load_rows()
-    row = xlsx_store.get_row(rows, args.row_id)
-    if row["action_route"] not in GITHUB_ROUTES:
-        print(
-            f"ERROR: row {args.row_id} has action_route={row['action_route']!r}, "
-            f"not one of {sorted(GITHUB_ROUTES)}.",
-            file=sys.stderr,
-        )
+    row = _row(args.row_id)
+    if row is None or not _needs_route(row, GITHUB_ROUTES):
         return 1
     out_path = ntr_render.write_ntr_draft(row)
-    if row.get("github_issue_status") == "not_started":
-        xlsx_store.update_row(rows, args.row_id, github_issue_status="drafted")
-        xlsx_store.save_rows(rows)
     print(f"NTR draft written: {out_path}")
     print(f"Next: just preview-ntr {out_path}")
     return 0
@@ -59,68 +90,301 @@ def cmd_mark_ntr_filed(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
         return 1
-
-    rows = xlsx_store.load_rows()
-    row = xlsx_store.get_row(rows, args.row_id)
-    if row["action_route"] not in GITHUB_ROUTES:
-        print(
-            f"ERROR: row {args.row_id} has action_route={row['action_route']!r}, "
-            f"not one of {sorted(GITHUB_ROUTES)}.",
-            file=sys.stderr,
-        )
+    who = _who(args)
+    row = _row(args.row_id)
+    if who is None or row is None or not _needs_route(row, GITHUB_ROUTES):
         return 1
-    updates = {"github_ticket": issue_url, "github_issue_status": "filed"}
-    if pr_url:
-        updates["closing_pr"] = pr_url
-    xlsx_store.update_row(rows, args.row_id, **updates)
-    xlsx_store.save_rows(rows)
-    summary = ", ".join(f"{k}={v}" for k, v in updates.items())
-    print(f"Tracker updated: {args.row_id} -> {summary}")
+    problems = findings_store.append_decision({
+        "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
+        "action": "file_ntr", "issue_url": issue_url,
+        "reason": f"Filed to GitHub: {issue_url}" + (f"; PR {pr_url}" if pr_url else ""),
+    })
+    if problems:
+        print(f"ERROR: decision not recorded: {problems}", file=sys.stderr)
+        return 1
+    if args.row_id in findings_store.work_item_ids():
+        output = {"issue_url": issue_url, **({"closing_pr": pr_url} if pr_url else {})}
+        problems = records.update("work_item", args.row_id, new_term_request=output)
+        if problems:
+            print(f"WARNING: work item not updated: {problems}", file=sys.stderr)
+    print(f"Decision recorded: {args.row_id} file_ntr by {who}")
+    return 0
+
+
+def cmd_add_cl_change(args: argparse.Namespace) -> int:
+    """A cl_change work item for a CL issue already filed by hand: a change to
+    existing CL terms that a work item's population needed. The new item sits
+    on the same population, takes the id <work item>-cl-change, and the
+    filing is recorded as a file_ntr decision."""
+    issue_url, pr_url = args.issue_url.strip(), (args.pr_url or "").strip()
+    if not ntr_preview.ISSUE_URL_RE.match(issue_url):
+        print(f"ERROR: {issue_url!r} is not a CL issue URL "
+              "(https://github.com/obophenotype/cell-ontology/issues/N).", file=sys.stderr)
+        return 1
+    if pr_url and not ntr_preview.PR_URL_RE.match(pr_url):
+        print(f"ERROR: {pr_url!r} is not a CL PR URL "
+              "(https://github.com/obophenotype/cell-ontology/pull/N).", file=sys.stderr)
+        return 1
+    who = _who(args)
+    reason = (args.reason or "").strip()
+    if who is None:
+        return 1
+    if not reason:
+        print("ERROR: --reason is required: say what the CL issue changes and why this population needed it.",
+              file=sys.stderr)
+        return 1
+    if args.work_item_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.work_item_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    new_id = f"{args.work_item_id}-cl-change"
+    if new_id in findings_store.work_item_ids():
+        print(f"ERROR: {new_id} already exists.", file=sys.stderr)
+        return 1
+    base = yaml.safe_load(records.path_for("work_item", args.work_item_id).read_text())
+    today = date.today().isoformat()
+    item = {
+        "work_item_id": new_id, "population_id": base["population_id"], "kind": "cl_change",
+        "found_by": "by_hand", "found_note": reason, "source_tags": [], "created": today,
+        "new_term_request": {"issue_url": issue_url, **({"closing_pr": pr_url} if pr_url else {})},
+    }
+    decision = {"row_id": new_id, "date": today, "who": who, "action": "file_ntr", "issue_url": issue_url,
+                "reason": reason + (f" PR {pr_url}." if pr_url else "")}
+    # Check both before writing either, so a failure never leaves a work item
+    # with no decision behind it.
+    problems = records.validate("work_item", item) + decisions.validate(decision)
+    if problems:
+        print(f"ERROR: nothing written: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    try:
+        records.write("work_item", item)
+    except (ValueError, FileExistsError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    problems = findings_store.append_decision(decision)
+    if problems:
+        print(f"ERROR: work item written but decision not recorded: {problems}", file=sys.stderr)
+        return 1
+    print(f"Work item added: {new_id} (cl_change, population {base['population_id']})")
+    print(f"Decision recorded: {new_id} file_ntr by {who}")
+    print(f"Next: just sync-tickets {new_id}")
     return 0
 
 
 def cmd_gen_cap_note(args: argparse.Namespace) -> int:
-    rows = xlsx_store.load_rows()
-    row = xlsx_store.get_row(rows, args.row_id)
-    if row["action_route"] not in CAP_ROUTES:
-        print(
-            f"ERROR: row {args.row_id} has action_route={row['action_route']!r}, "
-            f"not one of {sorted(CAP_ROUTES)}.",
-            file=sys.stderr,
-        )
+    row = _row(args.row_id)
+    if row is None or not _needs_route(row, CAP_ROUTES):
         return 1
     out_path = cap_note.write_cap_note(row)
-    if row.get("comment_status") == "not_started":
-        xlsx_store.update_row(rows, args.row_id, comment_status="drafted")
-        xlsx_store.save_rows(rows)
     print(f"CAP edit note written: {out_path}")
-    print(f"Next: edit CAP by hand, then run: just mark-cap-done {args.row_id}")
+    print(f"Next: edit CAP by hand, then run: just mark-cap-done {args.row_id} --who \"<your name>\"")
     return 0
 
 
 def cmd_mark_cap_done(args: argparse.Namespace) -> int:
-    rows = xlsx_store.load_rows()
-    row = xlsx_store.get_row(rows, args.row_id)
-    if row["action_route"] not in CAP_ROUTES:
-        print(
-            f"ERROR: row {args.row_id} has action_route={row['action_route']!r}, "
-            f"not one of {sorted(CAP_ROUTES)}.",
-            file=sys.stderr,
-        )
+    who = _who(args)
+    row = _row(args.row_id)
+    if who is None or row is None or not _needs_route(row, CAP_ROUTES):
         return 1
-    xlsx_store.update_row(rows, args.row_id, comment_status="done")
-    xlsx_store.save_rows(rows)
-    print(f"{args.row_id}: comment_status -> done")
+    problems = findings_store.append_decision({
+        "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
+        "action": "mark_cap_done", "reason": "CAP edit applied by hand.",
+    })
+    if problems:
+        print(f"ERROR: decision not recorded: {problems}", file=sys.stderr)
+        return 1
+    print(f"Decision recorded: {args.row_id} mark_cap_done by {who}")
+    return 0
+
+
+def cmd_findings(args: argparse.Namespace) -> int:
+    # Read-only: the new store, combined the same way findings_store.get_row()
+    # combines it for cap_note.py etc. Nothing here writes anything.
+    row_ids = findings_store.known_ids()
+    if not row_ids:
+        print("No findings or work items under data/.", file=sys.stderr)
+        return 1
+    if args.row_id:
+        if args.row_id not in row_ids:
+            print(f"ERROR: no finding or work item {args.row_id!r} under data/.", file=sys.stderr)
+            return 1
+        row = findings_store.get_row(args.row_id)
+        for key in schema.FIELDNAMES:
+            if row[key]:
+                print(f"{key}: {row[key]}")
+        return 0
+    for row_id in row_ids:
+        row = findings_store.get_row(row_id)
+        print(f"{row_id}  [{row['action_route'] or '?'}]  {row['class']}")
+    return 0
+
+
+def cmd_sync_cap(args: argparse.Namespace) -> int:
+    # Live reads against CAP and GitHub. Refreshes populations' and work items' cached facts
+    # straight away (that part is auto-applied); anything needing a person
+    # goes to a proposals file, never straight into decisions.jsonl.
+    results = cap_sync.run(args.row_ids or None)
+    report = cap_sync.render_report(results)
+    out_dir = Path("reports/cap_sync")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"{date.today().isoformat()}.md").write_text(report)
+    proposals_path = cap_sync.write_proposals(results, out_dir)
+    print(report)
+    print(f"Report: {out_dir / f'{date.today().isoformat()}.md'}")
+    print(f"Proposals: {proposals_path}")
+    return 0
+
+
+def cmd_review_proposals(args: argparse.Namespace) -> int:
+    out_dir = Path("reports/cap_sync")
+    if args.date:
+        path = out_dir / f"{args.date}_proposals.jsonl"
+        if not path.exists():
+            print(f"ERROR: no proposals file for {args.date}.", file=sys.stderr)
+            return 1
+    else:
+        files = sorted(out_dir.glob("*_proposals.jsonl"))
+        if not files:
+            print("No proposals found. Run `just sync-cap` first.", file=sys.stderr)
+            return 0
+        path = files[-1]
+
+    proposals = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not args.row_ids:
+        if not proposals:
+            print(f"{path}: no proposals.")
+        for p in proposals:
+            print(f"{p['row_id']}: {p['action']} -- {p['reason']}")
+        return 0
+
+    who = _who(args)
+    if who is None:
+        return 1
+
+    ok = True
+    today = date.today().isoformat()
+    # Already accepted: the same row and action decided on or after the sync
+    # that proposed it. The log is append-only, so a second run must not
+    # record it again.
+    done = {(d.row_id, d.action, d.get("date")) for d in decisions.read_all(Path("data/decisions.jsonl"))}
+    for row_id in args.row_ids:
+        matches = [p for p in proposals if p["row_id"] == row_id]
+        if not matches:
+            print(f"ERROR: no proposal for {row_id!r} in {path}.", file=sys.stderr)
+            ok = False
+            continue
+        for p in matches:
+            if any(r == row_id and a == p["action"] and d >= p.get("date", "") for r, a, d in done):
+                print(f"Already recorded: {row_id} {p['action']} (skipped)")
+                continue
+            # Dated the day a person accepted it, not the day the sync proposed it.
+            problems = findings_store.append_decision({**p, "who": who, "date": today})
+            done.add((row_id, p["action"], today))
+            if problems:
+                print(f"ERROR accepting {row_id}: {'; '.join(problems)}", file=sys.stderr)
+                ok = False
+            else:
+                print(f"Accepted: {row_id} {p['action']}")
+    return 0 if ok else 1
+
+
+def cmd_gen_evidence(args: argparse.Namespace) -> int:
+    row = _row(args.row_id)
+    if row is None:
+        return 1
+    path, created = evidence.write_header(row)
+    if created:
+        print(f"Evidence dossier started: {path}")
+    else:
+        print(f"Evidence dossier already exists, left as is: {path}")
+    return 0
+
+
+def _short(text: str, width: int) -> str:
+    return text if len(text) <= width else text[: width - 1] + "…"
+
+
+def cmd_evidence(args: argparse.Namespace) -> int:
+    dossiers = evidence.find_dossiers()
+    if args.row_id:
+        if args.row_id not in dossiers:
+            print(f"ERROR: no evidence dossier for {args.row_id!r} under reports/*/evidence/.", file=sys.stderr)
+            return 1
+        dossiers = {args.row_id: dossiers[args.row_id]}
+
+    n_problems = 0
+    for row_id, path in dossiers.items():
+        dossier = evidence.parse_dossier(path.read_text())
+        verdicts = dossier.verdicts
+        n_problems += dossier.n_problems
+        if args.check:
+            for problem in evidence.check_file(path):
+                print(problem)
+            continue
+        if args.row_id:
+            print(f"{row_id}  ({path})")
+            if not verdicts:
+                print("  no verdicts yet")
+            for v in verdicts:
+                print(f"\n  [{v.get('date') or '?'}] {v.step or '?'}")
+                for key, reason in (("verdict", ""), ("confidence", "confidence_reason"),
+                                    ("assumptions", ""), ("next", "next_reason")):
+                    value = v.get(key) + (f" — {v.get(reason)}" if reason and v.get(reason) else "")
+                    print(f"    {key + ':':13}{value}")
+            for problem in dossier.problem_lines():
+                print(f"  PROBLEM: {problem}")
+        else:
+            last = verdicts[-1] if verdicts else None
+            step = last.step if last else "—"
+            nxt = last.next_step if last else "—"
+            text = _short(last.get("verdict"), 60) if last else "no verdicts yet"
+            flag = "  !" if dossier.n_problems else ""
+            print(f"{row_id:55} {step:17} next: {nxt:17} {text}{flag}")
+
+    if args.check:
+        print(f"Checked {len(dossiers)} dossier(s): {n_problems} problem(s).")
+        return 1 if n_problems else 0
+    if not args.row_id:
+        print(f"\n{len(dossiers)} dossier(s).{' ! = has format problems; run with --check.' if n_problems else ''}")
+    return 0
+
+
+def cmd_triage_labels(args: argparse.Namespace) -> int:
+    # Reads the tracker's work items only to hint which labels may already be tracked.
+    rows: list[dict] = []
+    for url in args.dataset_urls:
+        payload = triage.fetch_cas(url, refresh=args.refresh)
+        got = triage.flatten(payload, url)
+        print(f"{url}: {len(got)} labels ({payload.get('name', '')})", file=sys.stderr)
+        rows.extend(got)
+    if not args.no_ontology and rows:
+        print("Searching CL for each label's name (batched)…", file=sys.stderr)
+        for w in triage.ontology_pass(rows):
+            print(f"  oq warning: {w}", file=sys.stderr)
+    triage.add_signals(rows)
+    triage.mark_tracked(rows, records.tracked_labels())
+
+    out = args.out or Path("reports/triage/raw") / (
+        f"{date.today().isoformat()}_" + "_".join(r for r in dict.fromkeys(x["dataset_id"] for x in rows)) + ".labels.tsv"
+    )
+    triage.write_tsv(rows, out)
+
+    counts = Counter(sig.split(":")[0] for r in rows for sig in r["signals"].split())
+    print(f"{len(rows)} labels -> {out}")
+    for sig, n in counts.most_common():
+        print(f"  {sig:30} {n}")
+    print(f"  {'already in tracker (by name)':30} {sum(1 for r in rows if r['tracker_rows'])}")
     return 0
 
 
 def cmd_sync_tickets(args: argparse.Namespace) -> int:
-    rows = xlsx_store.load_rows()
-    targets = [r for r in rows if r.get("github_ticket")]
+    rows = [findings_store.get_row(r) for r in findings_store.work_item_ids()]
+    # A split pair shares one ticket through `continues`, so gate on the route
+    # too: only the NTR half owns the issue and may have it written back.
+    targets = [r for r in rows if r.get("github_ticket") and r["action_route"] in GITHUB_ROUTES]
     if args.row_id:
         targets = [r for r in targets if r["row_id"] == args.row_id]
         if not targets:
-            print(f"ERROR: no row with row_id={args.row_id!r} and a github_ticket set.", file=sys.stderr)
+            print(f"ERROR: no work item {args.row_id!r} with a filed CL issue.", file=sys.stderr)
             return 1
 
     changed = 0
@@ -131,26 +395,18 @@ def cmd_sync_tickets(args: argparse.Namespace) -> int:
         # Keep a PR link recorded by hand (mark-ntr-filed) when GitHub reports no linked PR.
         if not result["closing_pr"] and row.get("closing_pr"):
             result["closing_pr"] = row["closing_pr"]
-        if (
-            row.get("github_issue_state") != result["github_issue_state"]
-            or row.get("closing_pr") != result["closing_pr"]
-        ):
-            xlsx_store.update_row(rows, row["row_id"], **result)
-            changed += 1
-        state = result["github_issue_state"]
+        if row.get("github_issue_state") != result["github_issue_state"] or row.get("closing_pr") != result["closing_pr"]:
+            output = {"github_issue_state": result["github_issue_state"]}
+            if result["closing_pr"]:
+                output["closing_pr"] = result["closing_pr"]
+            problems = records.update("work_item", row["row_id"], new_term_request=output)
+            if problems:
+                print(f"WARNING: {row['row_id']} not updated: {problems}", file=sys.stderr)
+            else:
+                changed += 1
         pr = f"  closing_pr={result['closing_pr']}" if result["closing_pr"] else ""
-        print(f"{row['row_id']}: {state}{pr}")
-
-    if changed:
-        xlsx_store.save_rows(rows)
+        print(f"{row['row_id']}: {result['github_issue_state']}{pr}")
     print(f"\nChecked {len(targets)} ticket(s), updated {changed}.")
-    return 0
-
-
-def cmd_export_xlsx(args: argparse.Namespace) -> int:
-    rows = xlsx_store.load_rows()
-    xlsx_store.save_rows(rows, args.out_path)
-    print(f"Wrote {args.out_path} ({len(rows)} rows)")
     return 0
 
 
@@ -163,7 +419,7 @@ _ROUTE_FILTER_ATTR = {
 
 
 def cmd_status(args: argparse.Namespace) -> int:
-    rows = xlsx_store.load_rows()
+    rows = findings_store.all_rows()
     report = build_status_report(rows)
 
     if args.outstanding_only:
@@ -185,10 +441,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="cap_tracking")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("assign-ids", help="Fill blank row_id cells in the tracker.").set_defaults(
-        func=cmd_assign_ids
-    )
-
     p = sub.add_parser("gen-ntr", help="Draft an NTR markdown stub for a github_issue/both row.")
     p.add_argument("row_id")
     p.set_defaults(func=cmd_gen_ntr)
@@ -209,7 +461,23 @@ def build_parser() -> argparse.ArgumentParser:
         "pr_url", nargs="?", default=None,
         help="Optional: https://github.com/obophenotype/cell-ontology/pull/N",
     )
+    p.add_argument(
+        "--who", default=None,
+        help="Your name (required): recorded with the file_ntr decision in data/decisions.jsonl.",
+    )
     p.set_defaults(func=cmd_mark_ntr_filed)
+
+    p = sub.add_parser(
+        "add-cl-change",
+        help="Record a CL issue (filed by hand) that changes existing CL terms, as a cl_change work item "
+             "on the same population as WORK_ITEM_ID.",
+    )
+    p.add_argument("work_item_id", help="the work item whose population needed the change")
+    p.add_argument("issue_url")
+    p.add_argument("pr_url", nargs="?", default="", help="the CL PR that closed it, if any")
+    p.add_argument("--who", default=None, help="your name (required)")
+    p.add_argument("--reason", default=None, help="what the issue changes and why (required)")
+    p.set_defaults(func=cmd_add_cl_change)
 
     p = sub.add_parser("gen-cap-note", help="Draft a CAP edit note for a cap_comment/both row.")
     p.add_argument("row_id")
@@ -217,7 +485,63 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("mark-cap-done", help="Mark a row's manual CAP edit as done.")
     p.add_argument("row_id")
+    p.add_argument(
+        "--who", default=None,
+        help="Your name (required): recorded with the mark_cap_done decision in data/decisions.jsonl.",
+    )
     p.set_defaults(func=cmd_mark_cap_done)
+
+    p = sub.add_parser(
+        "sync-cap",
+        help="Check populations and work items against live CAP and GitHub. Refreshes cached facts automatically; "
+             "writes a proposals file for anything needing a person.",
+    )
+    p.add_argument("row_ids", nargs="*", help="only these work items or populations (default: all)")
+    p.set_defaults(func=cmd_sync_cap)
+
+    p = sub.add_parser(
+        "review-proposals",
+        help="List the latest sync-cap proposals, or accept named ones with --who.",
+    )
+    p.add_argument("row_ids", nargs="*", help="accept the proposal(s) for these rows; omit to just list")
+    p.add_argument("--who", help="required when accepting: the curator accepting them")
+    p.add_argument("--date", help="which day's proposals file (default: the latest)")
+    p.set_defaults(func=cmd_review_proposals)
+
+    p = sub.add_parser(
+        "findings",
+        help="Read-only: list every finding, or print one row's assembled current state.",
+    )
+    p.add_argument("row_id", nargs="?", default=None)
+    p.set_defaults(func=cmd_findings)
+
+    p = sub.add_parser(
+        "gen-evidence",
+        help="Start an evidence dossier for a row (reads the tracker, never writes it).",
+    )
+    p.add_argument("row_id")
+    p.set_defaults(func=cmd_gen_evidence)
+
+    p = sub.add_parser(
+        "evidence",
+        help="Read-only: latest verdict and next step per dossier, or all verdicts for one row.",
+    )
+    p.add_argument("row_id", nargs="?", default=None)
+    p.add_argument("--check", action="store_true", help="Validate verdict blocks; exit 1 on problems.")
+    p.set_defaults(func=cmd_evidence)
+
+    p = sub.add_parser(
+        "triage-labels",
+        help="Flatten CAP datasets' labels with cheap triage signals into a TSV (never writes the tracker).",
+    )
+    p.add_argument("dataset_urls", nargs="+", metavar="DATASET_URL",
+                   help="https://celltype.info/project/<p>/dataset/<d>; check it is current first")
+    p.add_argument("--out", type=Path, default=None,
+                   help="default: reports/triage/raw/<date>_<dataset ids>.labels.tsv (gitignored)")
+    p.add_argument("--no-ontology", action="store_true", help="skip the CL name search")
+    p.add_argument("--refresh", action="store_true",
+                   help="download CAS JSON again instead of using the cached copy")
+    p.set_defaults(func=cmd_triage_labels)
 
     p = sub.add_parser(
         "sync-tickets",
@@ -226,26 +550,49 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("row_id", nargs="?", default=None, help="Sync just this row (default: all filed).")
     p.set_defaults(func=cmd_sync_tickets)
 
-    p = sub.add_parser(
-        "export-xlsx",
-        help="Rebuild/reformat the tracker in place (table, frozen bold header, color-coded rows).",
-    )
-    p.add_argument(
-        "out_path",
-        type=Path,
-        nargs="?",
-        default=Path("data/findings_tracker.xlsx"),
-    )
-    p.set_defaults(func=cmd_export_xlsx)
-
     p = sub.add_parser("status", help="Audit report: every row in exactly one bucket.")
     p.add_argument(
         "--route",
-        choices=["all", "cap_comment", "skip", "github_issue", "blocked", "both"],
+        choices=["all", *vocab.ACTION_ROUTE],
         default="all",
     )
     p.add_argument("--outstanding-only", action="store_true")
     p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser(
+        "accept",
+        help="Accept triage candidates: each becomes a population and a work item, with CAP facts pulled live.",
+    )
+    p.add_argument("candidates_file", type=Path, help="reports/triage/<date>_<atlas>.candidates.tsv")
+    p.add_argument("ids", nargs="+", help="candidate ids, e.g. T009 T011")
+    p.add_argument("--who", default="", help="the curator accepting them")
+    p.add_argument("--reason", default="", help="why they're worth working on")
+    p.add_argument("--atlas-id", help="only for a project not yet in any atlas")
+    p.add_argument("--yes", action="store_true", help="write; without it, show what would be written")
+    p.set_defaults(func=lambda a: accept.run(a.candidates_file, a.ids, a.who, a.reason, yes=a.yes, atlas_id=a.atlas_id))
+
+    p = sub.add_parser(
+        "check",
+        help="Format and fact checks (schemas, CL ids in OLS4, append-only decisions) on tracker files.",
+    )
+    which = p.add_mutually_exclusive_group()
+    which.add_argument("--all", action="store_true", help="every tracker file in the repo (the default)")
+    which.add_argument("--staged", action="store_true", help="files staged for commit (the pre-commit hook)")
+    which.add_argument("--since", metavar="REF", help="files this branch changed since it forked from a git ref, e.g. origin/main (CI)")
+    p.add_argument("paths", nargs="*", help="particular files instead")
+    p.add_argument("--no-facts", action="store_true", help="format checks only; no OLS4 lookups")
+    p.add_argument("--github", action="store_true", help="print GitHub Actions annotations")
+    p.add_argument("--summary", metavar="FILE", help="append a Markdown report, e.g. $GITHUB_STEP_SUMMARY")
+    p.add_argument("--title", default="Tracker checks", help="heading for --summary")
+    p.add_argument("--warn-only", action="store_true", help="always exit 0 (report only)")
+    p.set_defaults(func=checks.main)
+
+    p = sub.add_parser(
+        "generate",
+        help="Rebuild everything derived from the LinkML schemas (models, JSON Schema, vocab, skill tables).",
+    )
+    p.add_argument("--check", action="store_true", help="Write nothing; fail if anything generated is out of date.")
+    p.set_defaults(func=lambda args: generate.run(check=args.check))
 
     return parser
 

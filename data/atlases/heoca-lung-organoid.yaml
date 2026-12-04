@@ -1,0 +1,6 @@
+atlas_id: heoca-lung-organoid
+atlas_name: HEOCA lung organoid
+cap_versions:
+- project_id: '604'
+  dataset_ids:
+  - '1375'

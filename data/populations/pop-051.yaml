@@ -1,0 +1,14 @@
+population_id: pop-051
+atlas_id: heoca-lung-organoid
+labels:
+- project_id: '604'
+  dataset_id: '1375'
+  labelset_name: level_1
+  label_id: '297793'
+  label_name: club cells
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  cells: 1257
+  author_rationale: N/A
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-02'

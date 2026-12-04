@@ -1,0 +1,14 @@
+population_id: pop-091
+atlas_id: reproductive-system
+labels:
+- label_name: vaginal stromal cell
+  current_cl_id: CL:0000499
+  current_cl_term: stromal cell
+  evidence_markers:
+  - PDGFRA
+  - DCN
+  - FOXF1
+  - SRD5A2
+  - FENDRR
+  - GAP43
+  author_rationale: No CL term for vaginal stroma; currently the bare stromal cell term. PDGFRA/DCN/FOXF1.

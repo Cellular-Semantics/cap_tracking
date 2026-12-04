@@ -1,0 +1,7 @@
+population_id: pop-017
+atlas_id: ocular-surface
+labels:
+- project_id: '565'
+  label_name: Limbus/Sclera Fibroblasts C1/C2
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast

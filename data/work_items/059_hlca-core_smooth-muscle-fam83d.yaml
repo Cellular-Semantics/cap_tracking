@@ -1,0 +1,9 @@
+work_item_id: 059_hlca-core_smooth-muscle-fam83d
+population_id: pop-059
+kind: mapping_fix
+problem:
+- annotation-defect
+evidence: FAM83D is a mitotic-spindle/proliferation-state gene, not a cell-type marker; label also lacks
+  airway/vascular distinction
+created: '2026-11-27'
+last_synced: '2026-12-02'

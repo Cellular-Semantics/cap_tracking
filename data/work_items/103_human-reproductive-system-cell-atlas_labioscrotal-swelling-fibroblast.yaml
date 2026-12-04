@@ -1,0 +1,13 @@
+work_item_id: 103_human-reproductive-system-cell-atlas_labioscrotal-swelling-fibroblast
+population_id: pop-103
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Mesen_LabioScrotalSwelling_Fetal; L3:Labioscrotal swelling fibroblast
+  | Current mappings: - ; CL:0000057 fibroblast (broad match; ungraded) | Location evidence: Mesen_LabioScrotalSwelling_Fetal
+  [Organ_part=external genitalia:0.48 Whole_tract:0.24] || Labioscrotal swelling fibroblast [Organ_part=external
+  genitalia:0.48 Whole_tract:0.24]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

@@ -1,0 +1,9 @@
+population_id: pop-097
+atlas_id: reproductive-system
+labels:
+- label_name: fallopian tube ligament fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PTGER3
+  author_rationale: As uterine ligament fibroblast; no suitable CL term exists.

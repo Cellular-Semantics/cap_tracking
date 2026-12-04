@@ -1,0 +1,51 @@
+population_id: pop-022-epi-tdc-pmc
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985645'
+  label_name: Epi-TDC/PMC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - EZR
+  - LYPD3
+  - DSP
+  - CLDN1
+  - APOBEC3A
+  - SFN
+  - TACSTD2
+  - DSC2
+  - MAL2
+  - CLDN4
+  cells: 17770
+  author_rationale: all from chen_cornea and chen_limbus, show the status between PMC and TDC; majorclass
+    annotated by KRT5; from Epi-PMC, Epi-TDC/PMC, to Epi-TDC, KRT3 and KRT12 expression increase
+  author_synonyms: epitheliocyte
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986062'
+  label_name: Epi-TDC/PMC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - DENND2C
+  - SLC20A1
+  - CDH1
+  - B4GALNT3
+  - ST14
+  - DSG3
+  - DSP
+  - DNAJB6
+  - CLDN4
+  - PHLDB2
+  canonical_markers:
+  - KRT12
+  cells: 4174
+  author_rationale: only 1 sample from Sanes dataset and only 1 sample from our lab, not sure whether
+    we should keep this cluster; majorclass annotated by PAX6; from Epi-TAC, Epi-PMC, Epi-TDC/PMC, to
+    Epi-TDC, KRT3 expression increases
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-02'

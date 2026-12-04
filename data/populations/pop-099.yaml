@@ -1,0 +1,10 @@
+population_id: pop-099
+atlas_id: reproductive-system
+labels:
+- label_name: corpus spongiosum fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - FOXF1
+  - SALL1
+  author_rationale: No CL term contains corpus spongiosum. FOXF1/SALL1.

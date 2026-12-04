@@ -1,0 +1,11 @@
+population_id: pop-084
+atlas_id: reproductive-system
+labels:
+- label_name: paramesonephric (Mullerian) duct stromal fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - AMHR2
+  - CNTN1
+  author_rationale: No CL term for Mullerian duct mesenchyme. AMHR2/CNTN1. This is the progenitor mesenchyme
+    of the entire upper female tract.

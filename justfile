@@ -6,8 +6,6 @@
 cs-plugin *ARGS:
     uv run cs-plugin {{ARGS}}
 
-assign-ids:
-    uv run python -m cap_tracking assign-ids
 
 # GitHub NTR pipeline (github_issue / both rows)
 gen-ntr ROW_ID:
@@ -19,26 +17,84 @@ preview-ntr NTR_FILE:
 # This repo never posts to GitHub. Copy the preview-ntr output into a new
 # obophenotype/cell-ontology issue by hand, then record the issue URL (and the
 # PR URL, once there is one) against the row.
-mark-ntr-filed ROW_ID ISSUE_URL PR_URL="":
-    uv run python -m cap_tracking mark-ntr-filed {{ROW_ID}} {{ISSUE_URL}} {{PR_URL}}
+#   just mark-ntr-filed ROW_ID ISSUE_URL [PR_URL] --who "Your name"
+mark-ntr-filed *ARGS:
+    uv run python -m cap_tracking mark-ntr-filed {{ARGS}}
+
+# A CL issue (filed by hand) that changes existing terms a population needed:
+#   just add-cl-change 055_kidney_vsmc-ren <issue link> [<PR link>] --who Courtney --reason "..."
+add-cl-change *ARGS:
+    uv run python -m cap_tracking add-cl-change {{ARGS}}
 
 # CAP manual-edit pipeline (cap_comment / both rows)
 gen-cap-note ROW_ID:
     uv run python -m cap_tracking gen-cap-note {{ROW_ID}}
 
-mark-cap-done ROW_ID:
-    uv run python -m cap_tracking mark-cap-done {{ROW_ID}}
+#   just mark-cap-done ROW_ID --who "Your name"
+mark-cap-done *ARGS:
+    uv run python -m cap_tracking mark-cap-done {{ARGS}}
 
 # Check filed issues' real GitHub state (open/closed) and any closing PR.
-# Read-only. Omit ROW_ID to check every row with a github_ticket set.
+# Updates the work item's new_term_request. Omit ROW_ID to check every filed issue.
 sync-tickets ROW_ID="":
     uv run python -m cap_tracking sync-tickets {{ROW_ID}}
 
-# Generate a formatted .xlsx review copy: Excel Table, bold frozen header,
-# columns sized to content, rows font-colored by completion status
-# (green=done, amber=in progress, red=untouched, grey=skip/blocked).
-export-xlsx OUT="data/findings_tracker.xlsx":
-    uv run python -m cap_tracking export-xlsx {{OUT}}
+
+
+# Read-only: list every finding, or print one row's assembled current state
+# (its work item, population and atlas, combined with its decisions.jsonl history).
+findings ROW_ID="":
+    uv run python -m cap_tracking findings {{ROW_ID}}
+
+# Check populations and work items against live CAP/GitHub. Refreshes cached
+# facts straight away; writes reports/cap_sync/{date}_proposals.jsonl for anything needing
+# a person. Live network reads, paced -- don't run two at once.
+sync-cap *ROW_IDS:
+    uv run python -m cap_tracking sync-cap {{ROW_IDS}}
+
+# List the latest sync-cap proposals, or accept named ones:
+#   just review-proposals                            # list
+#   just review-proposals 055_kidney_... --who Courtney
+review-proposals *ARGS:
+    uv run python -m cap_tracking review-proposals {{ARGS}}
+
+# Evidence dossiers (reports/{atlas}/evidence/{row_id}.md). Neither touches the tracker.
+gen-evidence ROW_ID:
+    uv run python -m cap_tracking gen-evidence {{ROW_ID}}
+
+evidence *ARGS:
+    uv run python -m cap_tracking evidence {{ARGS}}
+
+# Accept triage candidates: each becomes a population and a work item, with
+# CAP's facts pulled live. Without --yes it only shows what it would write.
+#   just accept reports/triage/2026-11-18_hgca.candidates.tsv T009 T011
+#   just accept reports/triage/2026-11-18_hgca.candidates.tsv T009 --yes --who Courtney --reason "..."
+accept *ARGS:
+    uv run python -m cap_tracking accept {{ARGS}}
+
+# Triage (step 1): labels of CAP datasets with cheap signals. Never touches the tracker.
+triage-labels *ARGS:
+    uv run python -m cap_tracking triage-labels {{ARGS}}
+
+# Schema-derived files: Pydantic models, JSON Schema, vocab.py and the
+# generated tables in skill files. Run after any change to src/cap_tracking/schemas/.
+generate:
+    uv run python -m cap_tracking generate
+
+# Fail if anything generated is out of date (the pre-commit hook and CI run this).
+generate-check:
+    uv run python -m cap_tracking generate --check
+
+# Format and fact checks (schemas; CL ids in OLS4; decisions append-only).
+#   just check                      # every tracker file
+#   just check --since origin/main  # what this branch changed (what CI runs)
+#   just check --no-facts           # format only, no network
+check *ARGS:
+    uv run python -m cap_tracking check {{ARGS}}
+
+# One-off per clone: use the repo's git hooks (.githooks/), e.g. the drift check before each commit.
+install-hooks:
+    git config core.hooksPath .githooks
 
 # Audit
 status:

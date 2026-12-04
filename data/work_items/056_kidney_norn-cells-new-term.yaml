@@ -1,0 +1,17 @@
+work_item_id: 056_kidney_norn-cells-new-term
+population_id: pop-056
+kind: new_term
+found_by: triage
+continues:
+- 056_kidney_norn-cells
+problem:
+- new-term-needed
+evidence: CAP proposed CL:4052030 adventitial fibroblast, which is wrong (vascular-adventitia cell, not
+  the EPO-producing peritubular interstitial cell); CL has no Norn cell term
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'
+new_term_request:
+  github_issue_state: closed
+  closing_pr: https://github.com/obophenotype/cell-ontology/pull/3752

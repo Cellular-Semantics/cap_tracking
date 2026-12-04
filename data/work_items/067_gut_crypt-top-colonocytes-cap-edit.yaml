@@ -1,0 +1,15 @@
+work_item_id: 067_gut_crypt-top-colonocytes-cap-edit
+population_id: pop-067
+kind: mapping_fix
+found_by: curators_term_list
+found_note: The CAP mapping fix that followed this row's closed CL new-term request (Maria Keays set route
+  both, 2026-12-03).
+continues:
+- 067_gut_crypt-top-colonocytes
+source_tags: []
+created: '2026-12-03'
+cap_feedback:
+  datasets:
+  - '3546'
+  feedback_date: '2026-11-18'
+  filed_by: Maria Keays

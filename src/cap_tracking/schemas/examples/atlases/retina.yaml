@@ -1,0 +1,7 @@
+atlas_id: retina
+atlas_name: Single cell atlas of the human retina
+cap_versions:
+- project_id: '544'
+  dataset_ids: ['1153', '1154', '1155', '1156', '1157']
+  project_version: '4.0'
+  publication_date: '2024-12-04'

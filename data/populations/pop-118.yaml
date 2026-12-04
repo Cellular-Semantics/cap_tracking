@@ -1,0 +1,27 @@
+population_id: pop-118
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952110'
+  label_name: Tuft Cells
+  current_cl_id: CL:0002204
+  current_cl_term: tuft cell
+  evidence_markers:
+  - POU2F3
+  - SH2D6
+  - LRMP
+  - TRPM5
+  - SOX4
+  - CD24
+  - SPIB
+  - IRAG2
+  canonical_markers:
+  - POU2F3
+  - TRPM5
+  - LRMP
+  cells: 2993
+  author_rationale: Tuft cells are rare in single cell data, these often have POU2F3 in gene lists but
+    LRMP is a more distinct marker
+last_synced: '2026-12-03'

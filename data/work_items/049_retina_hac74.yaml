@@ -1,0 +1,9 @@
+work_item_id: 049_retina_hac74
+population_id: pop-049-hac74
+kind: new_term
+continues:
+- 049_retina_hac-10-labels-gabaergic-glycinergic-amac
+status: new-term-proposal-needs-work
+evidence: assessment cites GAD1, GAD2, SLC6A9 as deciding markers but none of the 10 labels lists them;
+  clusters map to distinct mouse/macaque types in their own rationales
+created: '2026-11-27'

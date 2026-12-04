@@ -1,0 +1,12 @@
+population_id: pop-109
+atlas_id: reproductive-system
+labels:
+- label_name: pericyte-smooth muscle intermediate cell
+  current_cl_id: CL:0000669
+  current_cl_term: pericyte
+  evidence_markers:
+  - DES
+  - CLSTN2
+  - HMCN2
+  author_rationale: Transitional population between pericyte and smooth muscle; currently mapped to pericyte.
+    DES/CLSTN2/HMCN2.

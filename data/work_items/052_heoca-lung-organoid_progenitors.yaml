@@ -1,0 +1,11 @@
+work_item_id: 052_heoca-lung-organoid_progenitors
+population_id: pop-052
+kind: mapping_fix
+found_by: triage
+problem:
+- annotation-defect
+evidence: 'markerGenes: unknown; rationale: N/A'
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

@@ -1,0 +1,54 @@
+name: sync-cap (scheduled)
+
+# Refreshes every population's and work item's cached CAP/GitHub facts (data/populations/, data/work_items/) so
+# the tracker and dashboard don't silently go stale between curation
+# sessions. Nothing here edits CAP or GitHub -- sync-cap is read-only against
+# both; it only updates our own cache and stamps last_synced.
+on:
+  schedule:
+    # 08:00 UTC daily -- 8am GMT / 9am during British Summer Time (cron has
+    # no timezone concept, so this drifts an hour against UK clocks each
+    # spring/autumn; adjust the minute/hour here if that's not acceptable).
+    - cron: "0 8 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  sync-cap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked --no-dev
+
+      # gh (used to read each filed CL issue's state) won't run in Actions
+      # without a token. The workflow's own read token is enough: the CL repo
+      # is public.
+      - name: Run sync-cap across every work item
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          uv run python -m cap_tracking sync-cap
+          cat "reports/cap_sync/$(date -u +%F).md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      # The day's report and proposals are committed, so a curator sees them
+      # after a pull (`just review-proposals`); nothing is decided here.
+      - name: Commit refreshed records and the day's proposals
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/populations/ data/work_items/ reports/cap_sync/
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "sync-cap: scheduled refresh of cached CAP/GitHub facts, and the day's proposals"
+            git push
+          fi

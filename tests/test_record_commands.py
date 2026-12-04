@@ -1,0 +1,44 @@
+"""The commands that record a person's decision: review-proposals and --who."""
+
+import json
+from datetime import date
+
+from cap_tracking import cli, records
+
+ROW = "055_kidney_vsmc-ren"
+
+
+def make(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    data = tmp_path / "data"
+    records.write("atlas", {"atlas_id": "kidney", "atlas_name": "Kidney atlas"}, data)
+    records.write("population", {"population_id": "pop-055", "atlas_id": "kidney",
+                                 "labels": [{"project_id": "1073", "dataset_id": "3565", "labelset_name": "coarse",
+                                             "label_id": "982137", "label_name": "VSMC_REN"}]}, data)
+    records.write("work_item", {"work_item_id": ROW, "population_id": "pop-055", "kind": "mapping_fix",
+                                "created": "2026-11-27"}, data)
+    (data / "decisions.jsonl").touch()
+    out = tmp_path / "reports" / "cap_sync"
+    out.mkdir(parents=True)
+    (out / "2026-12-02_proposals.jsonl").write_text(json.dumps(
+        {"row_id": ROW, "date": "2026-12-02", "action": "mark_cap_done", "reason": "CAP now shows the term"}) + "\n")
+    return data
+
+
+def logged(data):
+    return [json.loads(line) for line in (data / "decisions.jsonl").read_text().splitlines()]
+
+
+def test_accepting_a_proposal_twice_records_it_once_dated_today(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    assert cli.main(["review-proposals", ROW, "--who", "Courtney"]) == 0
+    assert cli.main(["review-proposals", ROW, "--who", "Courtney"]) == 0
+    [d] = logged(data)
+    assert (d["action"], d["who"], d["date"]) == ("mark_cap_done", "Courtney", date.today().isoformat())
+
+
+def test_a_link_given_as_the_name_is_refused(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    assert cli.main(["review-proposals", ROW, "--who", "https://github.com/obophenotype/cell-ontology/pull/2"]) == 1
+    assert cli.main(["mark-cap-done", ROW, "--who", "https://example.org"]) == 1
+    assert logged(data) == []

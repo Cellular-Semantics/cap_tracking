@@ -1,0 +1,60 @@
+population_id: pop-067
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952105'
+  label_name: Crypt Top Colonocytes
+  current_cl_id: CL:1000347
+  current_cl_term: colonocyte
+  cells: 18075
+  evidence_markers:
+  - CEACAM5
+  - FABP1
+  - AQP8
+  - TFF1
+  - SLC26A3
+  - CEACAM7
+  - GUCA2A
+  canonical_markers:
+  - CEACAM5
+  - FABP1
+  - AQP8
+  author_rationale: Mature surface colonocytes at the crypt top, AQP8 high with SLC26A3, CEACAM5, CEACAM7,
+    GUCA2A and TFF1.
+  author_synonyms: colonocytes late, surface colonocyte
+  ontology_assessment: No specific CL term for late/crypt top colonocytes - we separate these from other
+    colonocytes to provide more resolution on epithelial subtypes
+- project_id: '1070'
+  dataset_id: '3546'
+  labelset_name: hgca_celltype_v1
+  label_id: '951559'
+  label_name: Crypt Top Colonocytes
+  current_cl_id: CL:1000347
+  current_cl_term: colonocyte
+  evidence_markers:
+  - CEACAM5
+  - FABP1
+  - AQP8
+  - TFF1
+  - SLC26A3
+  - CEACAM7
+  - GUCA2A
+  canonical_markers:
+  - CEACAM5
+  - FABP1
+  - AQP8
+  cells: 18075
+  author_rationale: Mature surface colonocytes at the crypt top, AQP8 high with SLC26A3, CEACAM5, CEACAM7,
+    GUCA2A and TFF1.
+  author_synonyms: colonocytes late, surface colonocyte
+  ontology_assessment: No specific CL term for late/crypt top colonocytes - we separate these from other
+    colonocytes to provide more resolution on epithelial subtypes
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids: []
+    fb_comment: updating ontology mapping to new term
+last_synced: '2026-12-03'

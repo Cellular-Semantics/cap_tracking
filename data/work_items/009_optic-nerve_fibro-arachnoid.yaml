@@ -1,0 +1,11 @@
+work_item_id: 009_optic-nerve_fibro-arachnoid
+population_id: pop-009
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+evidence: CEMIP, PKP2, BICC1
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

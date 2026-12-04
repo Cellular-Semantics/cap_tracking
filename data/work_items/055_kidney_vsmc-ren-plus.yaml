@@ -1,0 +1,22 @@
+work_item_id: 055_kidney_vsmc-ren-plus
+population_id: pop-055-vsmc-ren-plus
+kind: mapping_fix
+found_by: triage
+continues:
+- 055_kidney_vsmc-ren-vsmc-ren
+problem:
+- mis-mapping
+evidence: CAP's own ontologyAssessment proposed CL:1001066 kidney arteriole SMC, also wrong; CAP's own
+  synonyms field says 'granular cell'; CL:0000648 synonyms are JG cell/juxtaglomerular cell/renin secreting
+  cell, matching the renin-secretion definition
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '3565'
+  feedback_date: '2026-12-03'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:0000648

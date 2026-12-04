@@ -1,0 +1,11 @@
+work_item_id: 007_optic-nerve_fibro-dura
+population_id: pop-007
+kind: new_term
+found_by: triage
+problem:
+- new-term-needed
+evidence: SLC47A1, THSD4, BICC1
+source_tags:
+- CAS
+created: '2026-11-27'
+last_synced: '2026-12-02'

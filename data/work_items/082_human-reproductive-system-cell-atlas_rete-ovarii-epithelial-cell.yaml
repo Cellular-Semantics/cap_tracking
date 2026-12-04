@@ -1,0 +1,13 @@
+work_item_id: 082_human-reproductive-system-cell-atlas_rete-ovarii-epithelial-cell
+population_id: pop-082
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L4:Epi_reteOvarii_Fetal_Undiff; L3:Rete ovarii epithelial | Current mappings:
+  - ; CL:1100001 secretory epithelial cell (broad match; ungraded) | Location evidence: Epi_reteOvarii_Fetal_Undiff
+  [Organ_part=Gonad_and_extragonadal:0.56 Gonad:0.42] || Rete ovarii epithelial [Organ_part=Gonad_and_extragonadal:0.56
+  Gonad:0.42]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

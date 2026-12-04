@@ -1,0 +1,20 @@
+population_id: pop-058
+atlas_id: hlca-core
+labels:
+- project_id: '684'
+  dataset_id: '1780'
+  labelset_name: ann_finest_level
+  label_id: '560759'
+  label_name: Neuroendocrine
+  current_cl_id: CL:1000223
+  current_cl_term: pulmonary neuroendocrine cell
+  cells: 159
+  evidence_markers:
+  - FOXI1
+  - CALCA
+  - TMEM61
+  - ASCL5
+  - CHGA
+  author_synonyms: pulmonary neuroendocrine cell, PNEC
+  author_rationale: NA
+last_synced: '2026-12-02'

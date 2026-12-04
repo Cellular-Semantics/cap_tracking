@@ -1,0 +1,10 @@
+population_id: pop-093
+atlas_id: reproductive-system
+labels:
+- label_name: uterine interstitial fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - ITGA4
+  - RORB
+  author_rationale: No CL term; currently the bare fibroblast term. ITGA4/RORB.

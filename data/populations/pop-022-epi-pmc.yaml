@@ -1,0 +1,50 @@
+population_id: pop-022-epi-pmc
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985644'
+  label_name: Epi-PMC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - COL17A1
+  - CXCL14
+  - MIR205HG
+  - TKT
+  - TGFBI
+  - GJB6
+  - NQO1
+  - CTSV
+  - ALDH3A1
+  - CLU
+  cells: 64378
+  author_rationale: majorclass annotated by KRT5; from Epi-PMC, Epi-TDC/PMC, to Epi-TDC, KRT3 and KRT12
+    expression increase; 82.2% limbal neural crest progenitors from Lako adult dataset;59.7% corneal epithelium+59.4%
+    limbal stem/progenitor cells+58.6% proliferating epithelial progenitors from Lako fetal dataset;99.4%
+    PMC+64.5% TAC from Chen dataset
+  author_synonyms: epitheliocyte
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986057'
+  label_name: Epi-PMC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - COL17A1
+  - NKAIN2
+  - MIR205HG
+  - DST
+  - IVNS1ABP
+  - RASSF6
+  - LAMA3
+  - TENM2
+  - MOXD1
+  - SOX6
+  cells: 23875
+  author_rationale: 95.3% K_Epi-Basal+21.3% K_Epi-TA from Sanes datasets; majorclass annotated by PAX6;
+    from Epi-TAC, Epi-PMC, Epi-TDC/PMC, to Epi-TDC, KRT3 expression increases
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-02'

@@ -1,0 +1,18 @@
+population_id: pop-075-db4b
+atlas_id: optic-nerve
+labels:
+- project_id: '1080'
+  dataset_id: '3591'
+  labelset_name: author_cell_type
+  label_id: '990211'
+  label_name: DB4b
+  current_cl_id: CL:4033031
+  current_cl_term: diffuse bipolar 4 cell
+  evidence_markers:
+  - PRSS12
+  canonical_markers:
+  - PRSS12
+  cells: 357
+  author_rationale: Predicted as DB4b based on human retina cell atlas reference using scArches
+  author_synonyms: DB4b cell
+last_synced: '2026-12-02'

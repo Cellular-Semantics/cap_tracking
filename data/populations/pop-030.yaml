@@ -1,0 +1,18 @@
+population_id: pop-030
+atlas_id: rpe-choroid
+labels:
+- project_id: '1091'
+  dataset_id: '3634'
+  labelset_name: author_cell_type
+  label_id: '993775'
+  label_name: Fibroblasts IL6+
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PDGFRA
+  - IL6
+  canonical_markers:
+  - PDGFRA
+  cells: 6038
+  author_rationale: This fibroblast IL6+ sub-class was annotatedy by markers PDGFRA, IL6
+last_synced: '2026-12-02'

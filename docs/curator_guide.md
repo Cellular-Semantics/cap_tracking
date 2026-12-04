@@ -1,0 +1,123 @@
+# Curator guide
+
+How to use cap_tracking day to day. You mostly ask Claude in plain words;
+it runs the right command or skill for you. Every change is recorded with
+your name and a reason.
+
+## The idea in one line
+
+**Pull → health check → triage → accept → mapping check → draft → do it by
+hand on CAP or GitHub → record it.** A daily sync keeps everything current,
+and the dashboard shows what's next.
+
+## What's in the tracker
+
+- A **work item** is one piece of work on one CAP label: a **CAP edit**
+  (fix the mapping on CAP by hand), a **new term** (request one from the
+  Cell Ontology), or a **CL change** (ask CL to fix existing terms, such as
+  where they sit in the hierarchy).
+- A **population** holds what CAP says about the label: its current term,
+  markers, cell counts and community feedback.
+- A **decision** records who did or decided what, when and why. Decisions
+  are never edited or deleted.
+
+## Start of a session
+
+1. **Get the latest.** Pull from `main`. The dashboard shows a red warning if
+   your copy is behind.
+2. **Health check.** Ask Claude to *"process findings"*. It checks every
+   record, refreshes filed CL issues from GitHub, and shows the status report.
+3. **Open the dashboard** to see what's waiting.
+
+## Find new work
+
+4. **Sweep an atlas.** *"Triage the kidney atlas."* Claude checks every
+   label using cheap evidence and writes a list of candidates: a TSV file
+   in the reports folder, `reports/triage/<date>_<atlas>.candidates.tsv`.
+   Nothing is added to the tracker yet.
+5. **Choose what to work on.** Read the list, then *"accept T009 and T011"*.
+   Claude shows what it would add; confirm with your name and a reason.
+   Each candidate becomes a work item, with CAP's facts pulled live.
+   Anything already tracked is refused, with the existing row named.
+
+## Do the work
+
+6. **Check the mapping.** *"Run a mapping check on 118."* Claude finds the
+   best CL term with ontology tools and writes an evidence dossier. Most
+   CAP edits stop here; a new-term request needs every evidence step.
+7. **Draft.** *"Draft the CAP comment for 118"* gives a checklist for the
+   edit. *"Draft the NTR for 125"* gives a request ready to post.
+8. **Do it by hand.** Edit the mapping on CAP, or post the request at
+   [cell-ontology issues](https://github.com/obophenotype/cell-ontology/issues/new).
+   The repo never edits CAP or posts to GitHub itself.
+9. **Record it.**
+   - `just mark-cap-done 118 --who "Your name"`
+   - `just mark-ntr-filed 125 <issue link> --who "Your name"`
+   - A CL change: `just add-cl-change 055_kidney_vsmc-ren <issue link> --who "Your name" --reason "..."`
+
+## What happens by itself
+
+- **Every morning at 8am** the sync checks CAP and GitHub: new feedback,
+  term changes, cell counts, republished datasets, closed issues. It never
+  decides for you. When, say, CAP now shows your proposed term, it
+  *suggests* marking the edit done. (This runs once the work is merged
+  into `main`.)
+- **Review its suggestions.** The morning sync saves them in the repo
+  (`reports/cap_sync/`), so pull first. *"Review the sync proposals"*, then accept the
+  ones that are right.
+- **Every Monday** a scan reports any CL term in the tracker that CL has
+  renamed or made obsolete.
+
+## Reading the dashboard
+
+- **To do** tab. Pick a status at the top, and filter by atlas, by issue
+  type (CAP or CL) or sort easiest first.
+  - **To do** has two parts. *Needs a decision by curator*: a person must
+    decide (blocked work, feedback from outside the team, a check that
+    disagrees with the tracker). *Ready to draft*: Claude can prepare the
+    CAP note or NTR; you review it before anything goes out.
+  - **Waiting**: filed; nothing to do until the CL maintainers act.
+  - **Done**: posted, merged, or decided not needed.
+- **Details** on any row shows its CAP labels, community feedback (with a
+  link to the CAP feedback page), decisions and dossier.
+- **Progress** tab: how far each atlas has got.
+- The dashboard only reads. To change anything, use the steps above.
+
+## Safety checks you don't need to run
+
+Claude can sound sure about something that isn't true, for example a CL
+term id written from memory. Two **anti-hallucination hooks** check every
+fact that can be looked up before it reaches the tracker. You don't run
+them; they run by themselves.
+
+1. **The edit hook** runs every time Claude writes or changes a file. If
+   the file holds something false, Claude is stopped straight away and
+   told what to fix.
+2. **The commit hook** runs every time anyone, person or Claude, saves
+   work to git. It catches the same problems in files edited by hand.
+   (Turn it on once per copy of the repo with `just install-hooks`.)
+
+Both check the same things:
+- **Every CL term id** (`CL:nnnnnnn`) is looked up in OLS4, which has the
+  newest Cell Ontology. A made-up or mistyped id is stopped.
+- **A term we propose** must not be obsolete, and its name must be the
+  real one: "CL:0000057 smooth muscle cell" is stopped, because that id is
+  "fibroblast".
+- **A term copied from CAP** that CL has since renamed or made obsolete is
+  only a warning, not a block: CAP being out of date can be the very
+  problem we're recording.
+- **A dossier** that points to its raw data must point to a file that exists.
+- **Every record** must be well formed, and **past decisions** can't be
+  changed or deleted.
+
+The same checks run again on every pull request, and every Monday a scan
+re-checks every CL term against the newest release. If OLS4 is down, the
+checks warn rather than block, so work isn't held up.
+
+What they can't do: they check facts, not judgement. Whether a term really
+fits a label is still for the mapping check and for you.
+
+## If something looks wrong
+
+Don't edit files under `data/` by hand. Ask Claude what happened, or record
+a decision that corrects it. Every past decision stays in the log.

@@ -1,0 +1,69 @@
+population_id: pop-048
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1155'
+  labelset_name: author_cell_type
+  label_id: '212786'
+  label_name: HAC72
+  current_cl_id: CL:0000561
+  current_cl_term: amacrine cell
+  cells: 483
+  evidence_markers:
+  - HKDC1
+  - TF
+  - TRDN
+  - EGF
+  - F3
+  - RLBP1
+  - CPA6
+  - COLEC12
+  - CDH23
+  - RGR
+  author_rationale: 65.8%Unassigned+22.8%Gly2 of the Sanes dataset; 91.3%Gl4 of the macaque dataset; 97.9%Unassigned
+    of the mouse dataset; Known markers are curated from human, macaque, and mouse markers.
+  author_synonyms: ACs, AC, amacrine neuron
+  ontology_assessment: "The Cell Ontology has two existing terms for two amacrine subclasses: GABAergic\
+    \ amacrine cells (CL:4030027) and Glycinergic amacrine cells (CL:4030028). They have specific markers:\
+    \ GABA-synthetic enzymes GAD1 and GAD2 for GABAergic amacrine cells; glycine transporter SLC6A9 for\
+    \ Glycinergic amacrine cells. However, the Cell Ontology does not have a term for amacrine cells expressing\
+    \ markers for both of these amacrine subclasses. \n\nThe evidence for the new term is that around\
+    \ 10 amacrine clusters in the Human Retina Cell Atlas highly express markers for both GABAergic and\
+    \ Glycinergic amacrine cells as discussed in the following publications: \nhttps://doi.org/10.1038/s41598-020-66092-9\n\
+    https://doi.org/10.1523/JNEUROSCI.0471-20.2020\n\nThe new ontology term of GABAergic Glycinergic amacrine\
+    \ cells should be at the same level as GABAergic amacrine cells (CL:4030027) and Glycinergic amacrine\
+    \ cells (CL:4030028). Its parent term should be CL:0000561, and there is no synonym term for this\
+    \ new term."
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713492'
+  label_name: HAC72
+  current_cl_id: CL:0000561
+  current_cl_term: amacrine cell
+  cells: 483
+  evidence_markers:
+  - HKDC1
+  - TF
+  - TRDN
+  - EGF
+  - F3
+  - RLBP1
+  - CPA6
+  - COLEC12
+  - CDH23
+  - RGR
+  author_rationale: 65.8%Unassigned+22.8%Gly2 of the Sanes dataset; 91.3%Gl4 of the macaque dataset; 97.9%Unassigned
+    of the mouse dataset; Known markers are curated from human, macaque, and mouse markers.
+  author_synonyms: ACs, AC, amacrine neuron
+  ontology_assessment: "GABAergic amacrine cells (CL:4030027) and Glycinergic amacrine cells (CL:4030028).\
+    \ They have specific markers: GABA-synthetic enzymes GAD1 and GAD2 for GABAergic amacrine cells; glycine\
+    \ transporter SLC6A9 for Glycinergic amacrine cells. However, the Cell Ontology does not have a term\
+    \ for amacrine cells expressing markers for both of these amacrine subclasses. \n\nThe evidence for\
+    \ the new term is that around 10 amacrine clusters in the Human Retina Cell Atlas highly express markers\
+    \ for both GABAergic and Glycinergic amacrine cells as discussed in the following publications: \n\
+    https://doi.org/10.1038/s41598-020-66092-9\nhttps://doi.org/10.1523/JNEUROSCI.0471-20.2020\n\nThe\
+    \ new ontology term of GABAergic Glycinergic amacrine cells should be at the same level as GABAergic\
+    \ amacrine cells (CL:4030027) and Glycinergic amacrine cells (CL:4030028). Its parent term should\
+    \ be CL:0000561, and there is no synonym term for this new term."
+last_synced: '2026-12-02'

@@ -1,0 +1,40 @@
+population_id: pop-072
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952178'
+  label_name: Submucosal Fibroblasts (S3)
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  cells: 5204
+  evidence_markers:
+  - GREM1
+  - C7
+  - OLFM4
+  - PTGS2
+  - THY1
+  - SEMA3A
+  - GLI1
+  canonical_markers:
+  - RSPO3
+  - GREM1
+  - PDGFRA
+  author_rationale: Submucosal S3 fibroblasts occupy deeper layers and crypt base regions and are enriched
+    for GREM1, C7, OLFM4, PTGS2, THY1, SEMA3A and GLI1, consistent with crypt-support or trophocyte roles.
+    Cluster-level annotations describe RSPO3, GREM1, DCN and C3 as strong markers of submucosal fibroblasts
+    (for example Stroma_2_0) and we note that S3 populations have lower dataset diversity and appear deeper
+    than lamina propria fibroblasts, especially in resection-derived data. Multiple clusters labeled as
+    Fibroblasts Submucosal (aka Crypt Support/Trophocytes/S3) recur with similar signatures, supporting
+    a distinct S3 fibroblast class even though a dedicated CL term is still needed.
+  ontology_assessment: This is a commonly used label in literature for deeper tissue (submucosa) gut fibroblasts,
+    and fits with existing S2a/S2b labels. It is supported by HGCA subclustering
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0020123
+    fb_comment: updating ontology mapping to new term
+last_synced: '2026-12-02'

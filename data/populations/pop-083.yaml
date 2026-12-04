@@ -1,0 +1,9 @@
+population_id: pop-083
+atlas_id: reproductive-system
+labels:
+- label_name: epoophoron fibroblast
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - PLAC1
+  author_rationale: No CL term contains epoophoron. Mesonephric remnant adjacent to the ovary. PLAC1.

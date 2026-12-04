@@ -1,0 +1,28 @@
+population_id: pop-119
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952148'
+  label_name: Gamma Delta T Cells
+  current_cl_id: CL:0000798
+  current_cl_term: gamma-delta T cell
+  evidence_markers:
+  - TRGC1
+  - TRDC
+  - TRDV1
+  - TRDV2
+  - TRDV3
+  - KLRK1
+  canonical_markers:
+  - TRDC
+  - TRGC2
+  - TRDV1
+  cells: 2946
+  author_rationale: TRDC, TRGC2 and SOX4 point to gamma delta T cells, but these do not show the canonical
+    TRGC9, TRDC2 variants.
+  author_synonyms: gamma delta T cell, Tgd
+  ontology_assessment: The category term "unconventional T cells" is commonly used in immunology to catch
+    non CD4/CD8 T cell subtypes and would be useful for analysts
+last_synced: '2026-12-03'

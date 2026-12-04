@@ -1,0 +1,26 @@
+population_id: pop-023-limbus-epi
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986066'
+  label_name: Limbus_Epi
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - KAZN
+  - EGFR
+  - FOXP2
+  - MEIS1
+  - CSRP2
+  - L3MBTL4
+  - ARHGEF3
+  - KRT5
+  - SH3RF1
+  - RASAL2
+  cells: 1719
+  author_rationale: 16.6% Conj_Epi-Wing+73.9% Limbal_Epi-Wing from Sanes datasets; majorclass annotated
+    by PAX6
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-02'

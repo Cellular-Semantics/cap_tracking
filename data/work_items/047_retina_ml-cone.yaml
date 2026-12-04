@@ -1,0 +1,12 @@
+work_item_id: 047_retina_ml-cone
+population_id: pop-047
+kind: mapping_fix
+found_by: triage
+problem:
+- annotation-defect
+evidence: label asserts M and L pooled but mapped to L-only term; rationale also misstates S Cone markers
+  as OPN1LW/OPN1MW (those are actually L/M opsins)
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'

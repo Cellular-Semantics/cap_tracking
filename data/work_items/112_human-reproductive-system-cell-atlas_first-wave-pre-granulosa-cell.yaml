@@ -1,0 +1,13 @@
+work_item_id: 112_human-reproductive-system-cell-atlas_first-wave-pre-granulosa-cell
+population_id: pop-112
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (2): L3:Gonadal_preGranulosa-CEderived; L4:Gonadal_preGranulosa-OSEderived_early
+  | Current mappings: CL:0000501 granulosa cell; CL:0000630 supporting cell (broad match) | Location evidence:
+  Gonadal_preGranulosa-CEderived [Organ_part=Gonad_and_extragonadal:0.65 Gonad:0.35] || Gonadal_preGranulosa-OSEderived_early
+  [Organ_part=Gonad:0.62 Gonad_and_extragonadal:0.37]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

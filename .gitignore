@@ -10,3 +10,8 @@ hca_ontology_findings.csv
 sbx-policy-rebalance.sh
 ~$*
 reports/*/raw/
+reports/population_migration/
+.cache/
+
+# Office lock files
+~$*

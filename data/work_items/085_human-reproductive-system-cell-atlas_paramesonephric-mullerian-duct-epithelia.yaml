@@ -1,0 +1,11 @@
+work_item_id: 085_human-reproductive-system-cell-atlas_paramesonephric-mullerian-duct-epithelia
+population_id: pop-085
+kind: new_term
+found_by: curators_term_list
+problem:
+- new-term-needed
+evidence: 'Atlas labels (1): L3:Epi_Mullerian_Undiff | Current mappings: CL:0000066 epithelial cell (broad
+  match) | Location evidence: Epi_Mullerian_Undiff [Organ_part=Gonad_and_extragonadal:0.35 Whole_tract:0.16]'
+source_tags:
+- cl_new_term_candidates.tsv
+created: '2026-11-27'

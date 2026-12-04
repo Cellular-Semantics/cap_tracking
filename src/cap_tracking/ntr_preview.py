@@ -4,7 +4,7 @@ for obophenotype/cell-ontology. Adapted from evidencell's `cl_post.py`.
 
 This repo never posts to GitHub. The curator copies the printed title and
 body into a new CL issue by hand, then records the result with
-`just mark-ntr-filed ROW_ID ISSUE_URL [PR_URL]`.
+`just mark-ntr-filed ROW_ID ISSUE_URL [PR_URL] --who NAME`.
 
 Usage:
     python -m cap_tracking.ntr_preview {ntr_md_file}
@@ -114,7 +114,7 @@ def preview(ntr_path: Path) -> int:
     print()
     print(
         "After posting, record it with: "
-        f"just mark-ntr-filed {row_id_from_ntr_path(ntr_path)} ISSUE_URL [PR_URL]"
+        f"just mark-ntr-filed {row_id_from_ntr_path(ntr_path)} ISSUE_URL [PR_URL] --who \"<your name>\""
     )
     return 0
 

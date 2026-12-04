@@ -1,0 +1,15 @@
+work_item_id: 118_gut_tuft-cells
+population_id: pop-118
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-11-18_hgca.candidates.tsv T009: Not flagged by the tool: the label''s
+  name matches its term exactly. Found by comparing with hacking''s tuft review. CL now has CL:0019046
+  intestinal tuft cell under the current CL:0002204.'
+problem:
+- under-specific
+proposed_cl_id: CL:0019046
+proposed_cl_term: intestinal tuft cell
+source_tags:
+- triage
+created: '2026-12-03'
+last_synced: '2026-12-03'

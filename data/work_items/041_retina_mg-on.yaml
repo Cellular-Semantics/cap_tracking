@@ -1,0 +1,18 @@
+work_item_id: 041_retina_mg-on
+population_id: pop-041
+kind: mapping_fix
+found_by: triage
+problem:
+- under-specific
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '1153'
+  - '1156'
+  feedback_date: '2026-11-05'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:4033046

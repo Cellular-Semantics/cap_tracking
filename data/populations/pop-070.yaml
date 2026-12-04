@@ -1,0 +1,57 @@
+population_id: pop-070
+atlas_id: gut
+labels:
+- project_id: '1070'
+  dataset_id: '3548'
+  labelset_name: hgca_celltype_v1
+  label_id: '952120'
+  label_name: Mid Villus Enterocytes
+  current_cl_id: CL:0000584
+  current_cl_term: enterocyte
+  cells: 30619
+  evidence_markers:
+  - APOA1
+  - APOC3
+  - ALDOB
+  - ANPEP
+  canonical_markers:
+  - APOA1
+  - APOC3
+  - ALDOB
+  author_rationale: Enterocytes partway up the crypt, these display ANPEP and ALDOB alongside APOA1 and
+    APOC3. They are placed clearly in the middle of the enterocyte maturation trajectory.
+  author_synonyms: enterocytes mid villus
+  ontology_assessment: GCA supports an intermediate between early and late absorptive colonocytes and
+    enterocytes, based on coexpression of early and late markers and middling positioning on the continuum
+    of epithelia
+- project_id: '1070'
+  dataset_id: '3546'
+  labelset_name: hgca_celltype_v1
+  label_id: '951574'
+  label_name: Mid Villus Enterocytes
+  current_cl_id: CL:0000584
+  current_cl_term: enterocyte
+  evidence_markers:
+  - APOA1
+  - APOC3
+  - ALDOB
+  - ANPEP
+  canonical_markers:
+  - APOA1
+  - APOC3
+  - ALDOB
+  cells: 30619
+  author_rationale: Enterocytes partway up the crypt, these display ANPEP and ALDOB alongside APOA1 and
+    APOC3. They are placed clearly in the middle of the enterocyte maturation trajectory.
+  author_synonyms: enterocytes mid villus
+  ontology_assessment: GCA supports an intermediate between early and late absorptive colonocytes and
+    enterocytes, based on coexpression of early and late markers and middling positioning on the continuum
+    of epithelia
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-18'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0019041
+    fb_comment: updating ontology mapping to new term
+last_synced: '2026-12-03'

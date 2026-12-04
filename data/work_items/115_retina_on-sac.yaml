@@ -1,0 +1,13 @@
+work_item_id: 115_retina_on-sac
+population_id: pop-115
+kind: new_term
+found_by: triage
+problem:
+- new-term-needed
+evidence: CL has no ON/OFF split for this type. Split from '045_retina_on-sac-off-sac', which incorrectly
+  bundled two distinct CAP clusters into one finding; data/findings.tsv's original export (F016-F019)
+  always had these as separate entries.
+source_tags:
+- OLS
+created: '2026-11-27'
+last_synced: '2026-12-02'

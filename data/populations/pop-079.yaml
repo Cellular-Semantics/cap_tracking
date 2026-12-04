@@ -1,0 +1,14 @@
+population_id: pop-079
+atlas_id: reproductive-system
+labels:
+- label_name: glandular epithelial cell of endometrial basalis
+  current_cl_id: CL:0009084
+  current_cl_term: glandular epithelial cell of endometrium
+  evidence_markers:
+  - PAX8
+  - SLC6A2
+  - CDH2
+  - CYP24A1
+  - WIF1
+  author_rationale: Counterpart of the functionalis term; the basalis is the regenerative compartment
+    retained through menstruation. PAX8/SLC6A2/CDH2/CYP24A1 distinguish it.

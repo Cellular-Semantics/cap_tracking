@@ -1,0 +1,20 @@
+work_item_id: 035_human-liver-cell-atlas_central-venous-lsec
+population_id: pop-035
+kind: mapping_fix
+found_by: triage
+problem:
+- mis-mapping
+evidence: CD14, LYVE1, FCGR2B, STAB1 (LYVE1/STAB1 are canonical pericentral LSEC pair)
+source_tags:
+- OBS
+- CAS
+- CL
+created: '2026-11-27'
+last_synced: '2026-12-02'
+cap_feedback:
+  datasets:
+  - '3442'
+  feedback_date: '2026-12-02'
+  filed_by: Maria Keays
+  proposed_term_ids:
+  - CL:0019022

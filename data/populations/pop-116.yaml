@@ -1,0 +1,50 @@
+population_id: pop-116
+atlas_id: retina
+labels:
+- project_id: '544'
+  dataset_id: '1155'
+  labelset_name: author_cell_type
+  label_id: '212723'
+  label_name: OFF-SAC
+  current_cl_id: CL:0004232
+  current_cl_term: starburst amacrine cell
+  evidence_markers:
+  - SH3BP4
+  - WIF1
+  - SLC5A7
+  - TMEM255A
+  - CCDC39
+  - SLC1A3
+  - SLC24A4
+  - SLC35F4
+  - RGS6
+  - LINC01568
+  canonical_markers:
+  - TENM3
+  author_rationale: 100.0%Gaba5 of the Sanes dataset; 99.9%Ga23 of the macaque dataset; 85.9%Unassigned+14.0%AC17
+    of the mouse dataset; Known markers are curated from human, macaque, and mouse markers.
+  cells: 4647
+- project_id: '544'
+  dataset_id: '1156'
+  labelset_name: author_cell_type
+  label_id: '713519'
+  label_name: OFF-SAC
+  current_cl_id: CL:0004232
+  current_cl_term: starburst amacrine cell
+  evidence_markers:
+  - SH3BP4
+  - WIF1
+  - SLC5A7
+  - TMEM255A
+  - CCDC39
+  - SLC1A3
+  - SLC24A4
+  - SLC35F4
+  - RGS6
+  - LINC01568
+  canonical_markers:
+  - TENM3
+  author_rationale: 100.0%Gaba5 of the Sanes dataset; 99.9%Ga23 of the macaque dataset; 85.9%Unassigned+14.0%AC17
+    of the mouse dataset; Known markers are curated from human, macaque, and mouse markers.
+  cells: 4647
+last_synced: '2026-12-02'
