@@ -15,4 +15,11 @@ labels:
   cells: 357
   author_rationale: Predicted as DB4b based on human retina cell atlas reference using scArches
   author_synonyms: DB4b cell
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033096
+    fb_comment: Suggest changing ontology mapping to 'diffuse bipolar 4b cell'
+last_synced: '2026-12-05'

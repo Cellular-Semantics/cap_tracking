@@ -8,7 +8,6 @@ labels:
   label_name: Schlemm Endothelium
   current_cl_id: CL:0000115
   current_cl_term: endothelial cell
-  cells: 868
   evidence_markers:
   - FLT1
   - TCF4
@@ -20,9 +19,17 @@ labels:
   - SLC2A3
   - A2M
   - PTPRB
+  cells: 868
   author_rationale: 19.7% lymphatic vessels from Lako fetal dataset; majorclass annotated by PECAM1, celltype
     annotated by PLAT, FN1
   author_synonyms: endotheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033097
+    fb_comment: Suggest changing ontology mapping to 'Schlemm's canal endothelial cell'
 - project_id: '1077'
   dataset_id: '3581'
   labelset_name: author_cell_type
@@ -30,7 +37,6 @@ labels:
   label_name: Schlemm Endothelium
   current_cl_id: CL:0000115
   current_cl_term: endothelial cell
-  cells: 251
   evidence_markers:
   - LINC02147
   - LDB2
@@ -46,7 +52,15 @@ labels:
   - PECAM1
   - FN1
   - PLAT
+  cells: 251
   author_rationale: 93.6% Schlemm_Endo from Sanes datasets; majorclass annotated by PECAM1, celltype annotated
     by FN1, PLAT
   author_synonyms: endotheliocyte
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033097
+    fb_comment: Suggest changing ontology mapping to 'Schlemm's canal endothelial cell'
+last_synced: '2026-12-05'

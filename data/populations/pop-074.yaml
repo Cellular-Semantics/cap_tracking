@@ -8,7 +8,6 @@ labels:
   label_name: Contractile Pericytes
   current_cl_id: CL:0000669
   current_cl_term: pericyte
-  cells: 1313
   evidence_markers:
   - RERGL
   - NTRK2
@@ -16,9 +15,10 @@ labels:
   - NTRK2
   - RERGL
   - ACTA2
+  cells: 1313
   author_rationale: Defined by RERGL and NTRK2, suggesting a pericyte subset with enhanced contractile
     apparatus.
   ontology_assessment: Pericytes in the gut tend to sub-cluster based on differential expression of functional
     programs, mostly paracrine/secretory modules versus contractile modules. This could also be a state
     change
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

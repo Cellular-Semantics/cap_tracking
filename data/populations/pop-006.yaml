@@ -8,15 +8,22 @@ labels:
   label_name: Uveal_Melanocyte
   current_cl_id: CL:0000148
   current_cl_term: melanocyte
-  cells: 21599
   evidence_markers:
   - MET
   - ERBB4
   - NRG3
   canonical_markers:
   - MET
+  cells: 21599
   author_rationale: This Uveal_Melanocyte sub-class is annotated by the marker MET.
   author_synonyms: melanophore
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4030000
+    fb_comment: Suggest changing ontology mapping to 'uveal melanocyte'
 - project_id: '1078'
   dataset_id: '3583'
   labelset_name: author_cell_type
@@ -24,13 +31,20 @@ labels:
   label_name: Uveal_Melanocyte
   current_cl_id: CL:0000148
   current_cl_term: melanocyte
-  cells: 69821
   evidence_markers:
   - MET
   - ERBB4
   - NRG3
   canonical_markers:
   - MET
+  cells: 69821
   author_rationale: This Uveal_Melanocyte sub-class is annotated by the marker MET.
   author_synonyms: melanophore
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4030000
+    fb_comment: Suggest changing ontology mapping to 'uveal melanocyte'
+last_synced: '2026-12-05'

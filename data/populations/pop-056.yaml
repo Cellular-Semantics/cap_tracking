@@ -8,15 +8,22 @@ labels:
   label_name: Norn_cells
   current_cl_id: CL:0000057
   current_cl_term: fibroblast
-  cells: 77
   canonical_markers:
   - NOX4
   - CXCL14
   - TCF21
   - MFAP5
+  cells: 77
   author_rationale: Annotation with CXCL14, TCF21, MFAP5
   ontology_assessment: 'Parent term - CL:0000057, Synonym term - CL:4052030, DOIs: https://doi.org/10.1038/s41591-023-02314-7,
     https://doi.org/10.1016/j.kint.2020.04.040,'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0020120
+    fb_comment: Suggest changing ontology mapping to 'norn cell'
 - project_id: '1073'
   dataset_id: '3564'
   labelset_name: fine_annotation
@@ -24,13 +31,20 @@ labels:
   label_name: Norn_cells
   current_cl_id: CL:0000057
   current_cl_term: fibroblast
-  cells: 226
   canonical_markers:
   - CXCL14
   - TCF21
   - PI16
   - MFAP5
+  cells: 226
   author_rationale: Annotation with CXCL14, TCF21, PI16, MFAP5
   ontology_assessment: 'Parent term - CL:0000057, Synonym term - CL:4052030, DOIs: https://doi.org/10.1038/s41591-023-02314-7,
     https://doi.org/10.1016/j.kint.2020.04.040,'
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0020120
+    fb_comment: Suggest changing ontology mapping to 'Norn cell'
+last_synced: '2026-12-05'

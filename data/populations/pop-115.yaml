@@ -21,6 +21,7 @@ labels:
   - ADAMTS18
   canonical_markers:
   - MEGF10
+  cells: 15349
   author_rationale: 99.9%Gaba5 of the Sanes dataset; 91.5%Ga24 of the macaque dataset; 99.7%AC17 of the
     mouse dataset; Known markers are curated from human, macaque, and mouse markers.
   feedback:
@@ -34,7 +35,6 @@ labels:
     fb_author: Petr Baranov
     fb_to_term_ids: []
     fb_comment: test agree.
-  cells: 15349
 - project_id: '544'
   dataset_id: '1156'
   labelset_name: author_cell_type
@@ -55,7 +55,7 @@ labels:
   - ADAMTS18
   canonical_markers:
   - MEGF10
+  cells: 15349
   author_rationale: 99.9%Gaba5 of the Sanes dataset; 91.5%Ga24 of the macaque dataset; 99.7%AC17 of the
     mouse dataset; Known markers are curated from human, macaque, and mouse markers.
-  cells: 15349
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

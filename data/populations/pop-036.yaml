@@ -8,7 +8,6 @@ labels:
   label_name: Hepatic Artery
   current_cl_id: CL:0002544
   current_cl_term: aortic endothelial cell
-  cells: 23642
   evidence_markers:
   - SYT1
   - FBLN5
@@ -17,6 +16,7 @@ labels:
   - SYT1
   - FBLN5
   - SEMA3G
+  cells: 23642
   author_rationale: Annotated based on the listed marker genes.
   author_synonyms: MaVEC (macrovascular endothelial cells)
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

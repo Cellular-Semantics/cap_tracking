@@ -8,13 +8,13 @@ labels:
   label_name: Colonocyte Progenitors
   current_cl_id: CL:4047018
   current_cl_term: early colonocyte
-  cells: 13609
   evidence_markers:
   - NOTCH1
   - EDN1
   canonical_markers:
   - NOTCH1
   - EDN1
+  cells: 13609
   author_rationale: Absorptive colonic progenitors, NOTCH1 and EDN1 with some residual cycling, committed
     towards the colonocyte lineage but not yet showing surface maturation like AQP8. There isn't a colonocyte
     progenitor term so these map to early colonocyte.
@@ -48,4 +48,4 @@ labels:
     fb_to_term_ids:
     - CL:0019039
     fb_comment: updating ontology mapping to new term
-last_synced: '2026-12-03'
+last_synced: '2026-12-05'

@@ -8,7 +8,6 @@ labels:
   label_name: MG_OFF
   current_cl_id: CL:4023188
   current_cl_term: midget ganglion cell of retina
-  cells: 200402
   evidence_markers:
   - ADAMTSL3
   - GRB14
@@ -22,6 +21,7 @@ labels:
   - SVEP1
   canonical_markers:
   - TBR1
+  cells: 200402
   author_rationale: 97.0%MG-OFF of the Sanes dataset; 99.3%MG_OFF of the Shekhar dataset; 76.3%MG_OFF+23.7%Unassigned
     of the macaque dataset; 80.8%17_Tbr1_S1+14.8%Unassigned of the mouse dataset; Known markers are curated
     from human, macaque, and mouse markers.
@@ -44,7 +44,6 @@ labels:
   label_name: MG_OFF
   current_cl_id: CL:4023188
   current_cl_term: midget ganglion cell of retina
-  cells: 200402
   evidence_markers:
   - ADAMTSL3
   - GRB14
@@ -58,6 +57,7 @@ labels:
   - SVEP1
   canonical_markers:
   - TBR1
+  cells: 200402
   author_rationale: 97.0%MG-OFF of the Sanes dataset; 99.3%MG_OFF of the Shekhar dataset; 76.3%MG_OFF+23.7%Unassigned
     of the macaque dataset; 80.8%17_Tbr1_S1+14.8%Unassigned of the mouse dataset; Known markers are curated
     from human, macaque, and mouse markers.
@@ -69,4 +69,4 @@ labels:
     - CL:4033047
     fb_comment: Suggest updating closest ontology term to "OFF midget ganglion cell" (http://purl.obolibrary.org/obo/CL_4033047)
       instead of "midget ganglion cell of retina".
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

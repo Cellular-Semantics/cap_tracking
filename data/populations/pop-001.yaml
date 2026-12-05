@@ -8,13 +8,6 @@ labels:
   label_name: BeamA
   current_cl_id: CL:0000057
   current_cl_term: fibroblast
-  feedback:
-  - fb_type: refine
-    fb_date: '2026-12-02'
-    fb_author: Maria Keays
-    fb_to_term_ids:
-    - CL:7770003
-    fb_comment: Suggest changing ontology mapping to 'beam A cell'
   evidence_markers:
   - BMP5
   - FABP4
@@ -23,6 +16,13 @@ labels:
   - BMP5
   cells: 30436
   author_rationale: This BeamA sub-class is only from TM tissue and annotated by the marker BMP5.
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:7770003
+    fb_comment: Suggest changing ontology mapping to 'beam A cell'
 - project_id: '1078'
   dataset_id: '3583'
   labelset_name: author_cell_type
@@ -30,13 +30,6 @@ labels:
   label_name: BeamA
   current_cl_id: CL:0000057
   current_cl_term: fibroblast
-  feedback:
-  - fb_type: refine
-    fb_date: '2026-12-02'
-    fb_author: Maria Keays
-    fb_to_term_ids:
-    - CL:7770003
-    fb_comment: Suggest updating the ontology mapping to 'beam A cell'
   evidence_markers:
   - BMP5
   - FABP4
@@ -45,4 +38,11 @@ labels:
   - BMP5
   cells: 31160
   author_rationale: This BeamA sub-class is only from TM tissue and annotated by the marker BMP5.
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:7770003
+    fb_comment: Suggest updating the ontology mapping to 'beam A cell'
+last_synced: '2026-12-05'

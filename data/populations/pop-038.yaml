@@ -8,12 +8,12 @@ labels:
   label_name: Cycling
   current_cl_id: CL:4033069
   current_cl_term: cycling T cell
-  cells: 5342
   evidence_markers:
   - TOP2A
   - MKI67
   canonical_markers:
   - TOP2A
   - MKI67
+  cells: 5342
   author_rationale: Annotated based on the listed marker genes.
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

@@ -3,6 +3,7 @@ atlas_id: kidney
 labels:
 - project_id: '1073'
   dataset_id: '3565'
+  labelset_name: coarse_annotation
   label_id: '982136'
   label_name: POD_ECMmodulating
   current_cl_id: CL:0000653
@@ -14,12 +15,13 @@ labels:
   - NPHS1
   - NPHS2
   - PODXL
+  cells: 446
   author_rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell categories.
   ontology_assessment: 'Parent term - CL:0000653, Synonym term: CL:0002525, DOIs: https://doi.org/10.1038/sj.ki.5001941,
     https://doi.org/10.1371/journal.pone.0200487, https://doi.org/10.1038/sj.ki.5001941'
-  cells: 446
 - project_id: '1073'
   dataset_id: '3565'
+  labelset_name: fine_annotation
   label_id: '982309'
   label_name: POD_ECMmodulating
   current_cl_id: CL:0000653
@@ -31,12 +33,13 @@ labels:
   - NPHS1
   - NPHS2
   - PODXL
+  cells: 446
   author_rationale: Annotation with NPHS1, NPHS2, PODXL. Differential expression showed AIF1, SPOCK2
   ontology_assessment: 'Parent term - CL:0000653, Synonym term: CL:0002525, DOIs: https://doi.org/10.1038/sj.ki.5001941,
     https://doi.org/10.1371/journal.pone.0200487, https://doi.org/10.1038/sj.ki.5001941'
-  cells: 446
 - project_id: '1073'
   dataset_id: '3564'
+  labelset_name: coarse_annotation
   label_id: '976189'
   label_name: POD_ECMmodulating
   current_cl_id: CL:0000653
@@ -48,12 +51,13 @@ labels:
   - NPHS1
   - NPHS2
   - PODXL
+  cells: 366
   author_rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell categories.
   ontology_assessment: 'Parent term - CL:0000653, Synonym term: CL:0002525, DOIs: https://doi.org/10.1038/sj.ki.5001941,
     https://doi.org/10.1371/journal.pone.0200487, https://doi.org/10.1038/sj.ki.5001941'
-  cells: 366
 - project_id: '1073'
   dataset_id: '3564'
+  labelset_name: fine_annotation
   label_id: '976800'
   label_name: POD_ECMmodulating
   current_cl_id: CL:0000653
@@ -65,8 +69,8 @@ labels:
   - NPHS1
   - NPHS2
   - PODXL
+  cells: 366
   author_rationale: Annotation with NPHS1, NPHS2, PODXL. Differential expression showed AIF1, SPOCK2
   ontology_assessment: 'Parent term - CL:0000653, Synonym term: CL:0002525, DOIs: https://doi.org/10.1038/sj.ki.5001941,
     https://doi.org/10.1371/journal.pone.0200487, https://doi.org/10.1038/sj.ki.5001941'
-  cells: 366
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

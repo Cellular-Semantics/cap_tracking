@@ -8,7 +8,6 @@ labels:
   label_name: Mid Villus Enterocytes
   current_cl_id: CL:0000584
   current_cl_term: enterocyte
-  cells: 30619
   evidence_markers:
   - APOA1
   - APOC3
@@ -18,6 +17,7 @@ labels:
   - APOA1
   - APOC3
   - ALDOB
+  cells: 30619
   author_rationale: Enterocytes partway up the crypt, these display ANPEP and ALDOB alongside APOA1 and
     APOC3. They are placed clearly in the middle of the enterocyte maturation trajectory.
   author_synonyms: enterocytes mid villus
@@ -54,4 +54,4 @@ labels:
     fb_to_term_ids:
     - CL:0019041
     fb_comment: updating ontology mapping to new term
-last_synced: '2026-12-03'
+last_synced: '2026-12-05'

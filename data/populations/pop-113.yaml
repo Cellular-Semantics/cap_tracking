@@ -15,9 +15,16 @@ labels:
   - PTPRK
   canonical_markers:
   - TTR
+  cells: 44604
   author_rationale: Mapped to mouse BC5A, macaque DB4. Known markers are curated from macaque markers.
   author_synonyms: DB4 cell
-  cells: 44604
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033095
+    fb_comment: Suggest changing ontology mapping to 'diffuse bipolar 4a cell'
 - project_id: '544'
   dataset_id: '1156'
   labelset_name: author_cell_type
@@ -32,7 +39,14 @@ labels:
   - PTPRK
   canonical_markers:
   - TTR
+  cells: 44604
   author_rationale: Mapped to mouse BC5A, macaque DB4. Known markers are curated from macaque markers.
   author_synonyms: DB4 cell
-  cells: 44604
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033095
+    fb_comment: Suggest changing ontology mapping to 'diffuse bipolar 4a cell'
+last_synced: '2026-12-05'

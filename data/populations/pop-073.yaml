@@ -8,7 +8,6 @@ labels:
   label_name: Muscularis Propria Fibroblasts
   current_cl_id: CL:0000057
   current_cl_term: fibroblast
-  cells: 2419
   evidence_markers:
   - DPT
   - C7
@@ -19,6 +18,7 @@ labels:
   - DPT
   - KCNN3
   - PDGFRA
+  cells: 2419
   author_rationale: These fibroblasts are defined by DPT, C7, KCNN3, CA8 and PLCB4 expression and were
     initially annotated as Muscularis Propria fibroblasts in the hierarchy, but our experts repeatedly
     note that some clusters with this label are present in many biopsy-derived datasets, which is difficult
@@ -30,4 +30,4 @@ labels:
   ontology_assessment: Muscularis propria fibroblast exists as a subtype that doesn't fit under the other
     "S1/S2/S3" nomenclature. We should find a consensus from fibroblast experts and create a new label
     for these that fits the nomenclature
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

@@ -8,7 +8,6 @@ labels:
   label_name: MG_ON
   current_cl_id: CL:4023188
   current_cl_term: midget ganglion cell of retina
-  cells: 151685
   evidence_markers:
   - ACSL1
   - CRNDE
@@ -23,6 +22,7 @@ labels:
   - ZNF536
   canonical_markers:
   - TPBG
+  cells: 151685
   author_rationale: 88.0%MG-ON of the Sanes dataset; 99.8%MG_ON of the Shekhar dataset; 57.6%MG_ON+38.5%Unassigned
     of the macaque dataset; 75.6%21_Tbr1_S2+20.4%Unassigned of the mouse dataset; Known markers are curated
     from human, macaque, and mouse markers.
@@ -41,7 +41,6 @@ labels:
   label_name: MG_ON
   current_cl_id: CL:4023188
   current_cl_term: midget ganglion cell of retina
-  cells: 151685
   evidence_markers:
   - ACSL1
   - CRNDE
@@ -56,6 +55,7 @@ labels:
   - ZNF536
   canonical_markers:
   - TPBG
+  cells: 151685
   author_rationale: 88.0%MG-ON of the Sanes dataset; 99.8%MG_ON of the Shekhar dataset; 57.6%MG_ON+38.5%Unassigned
     of the macaque dataset; 75.6%21_Tbr1_S2+20.4%Unassigned of the mouse dataset; Known markers are curated
     from human, macaque, and mouse markers.
@@ -67,4 +67,4 @@ labels:
     - CL:4033046
     fb_comment: Suggest updating closest ontology term to "ON midget ganglion cell" (http://purl.obolibrary.org/obo/CL_4033046)
       instead of "midget ganglion cell of retina".
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

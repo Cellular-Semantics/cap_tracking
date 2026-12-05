@@ -8,15 +8,6 @@ labels:
   label_name: Melanocytes
   current_cl_id: CL:0000148
   current_cl_term: melanocyte
-  feedback:
-  - fb_type: refine
-    fb_date: '2026-11-10'
-    fb_author: Courtney Townend
-    fb_to_term_ids: []
-    fb_comment: Refine from melanocyte (CL:0000148) to choroidal melanocyte (CL:4030000). This dataset's
-      tissue annotation is chorioretinal region / choroid, and CL defines CL:4030000 as a melanocyte located
-      in the vascular uvea. CL:4030000 is a child of melanocyte, so this is a more specific term within
-      the same branch.
   evidence_markers:
   - MLANA
   - TEX41
@@ -26,13 +17,6 @@ labels:
   cells: 101139
   author_rationale: This Melanocytes sub-class is annotated by the markers TEX41 and MLANA
   author_synonyms: melanophore
-- project_id: '1091'
-  dataset_id: '3631'
-  labelset_name: author_cell_type
-  label_id: '993389'
-  label_name: Melanocytes
-  current_cl_id: CL:0000148
-  current_cl_term: melanocyte
   feedback:
   - fb_type: refine
     fb_date: '2026-11-10'
@@ -42,6 +26,13 @@ labels:
       tissue annotation is chorioretinal region / choroid, and CL defines CL:4030000 as a melanocyte located
       in the vascular uvea. CL:4030000 is a child of melanocyte, so this is a more specific term within
       the same branch.
+- project_id: '1091'
+  dataset_id: '3631'
+  labelset_name: author_cell_type
+  label_id: '993389'
+  label_name: Melanocytes
+  current_cl_id: CL:0000148
+  current_cl_term: melanocyte
   evidence_markers:
   - MLANA
   - EDNRB
@@ -50,4 +41,13 @@ labels:
   cells: 29947
   author_rationale: This melanocyte sub-class is annotated by markers MLANA, EDNRB
   author_synonyms: melanophore
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-11-10'
+    fb_author: Courtney Townend
+    fb_to_term_ids: []
+    fb_comment: Refine from melanocyte (CL:0000148) to choroidal melanocyte (CL:4030000). This dataset's
+      tissue annotation is chorioretinal region / choroid, and CL defines CL:4030000 as a melanocyte located
+      in the vascular uvea. CL:4030000 is a child of melanocyte, so this is a more specific term within
+      the same branch.
+last_synced: '2026-12-05'

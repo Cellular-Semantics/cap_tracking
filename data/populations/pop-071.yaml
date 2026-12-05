@@ -8,7 +8,6 @@ labels:
   label_name: Secretory Progenitors
   current_cl_id: CL:1100001
   current_cl_term: secretory epithelial cell
-  cells: 4875
   evidence_markers:
   - ATOH1
   - TFF3
@@ -21,6 +20,7 @@ labels:
   - ATOH1
   - TFF3
   - CLCA1
+  cells: 4875
   author_rationale: Epithelial secretory lineage progenitors clearly separate from early absorptive lineages
     in the gut cell atlas. These appear to be on their way to goblet, paneth, or EEC fates, with treffoils
     (TFF3), KLK1, CLCA1, and clear proliferative markers. Overlaps with TA and goblet cells so could be
@@ -69,4 +69,4 @@ labels:
     fb_to_term_ids:
     - CL:0019044
     fb_comment: updating ontology mapping to new term
-last_synced: '2026-12-03'
+last_synced: '2026-12-05'

@@ -8,7 +8,6 @@ labels:
   label_name: Crypt Top Colonocytes
   current_cl_id: CL:1000347
   current_cl_term: colonocyte
-  cells: 18075
   evidence_markers:
   - CEACAM5
   - FABP1
@@ -21,6 +20,7 @@ labels:
   - CEACAM5
   - FABP1
   - AQP8
+  cells: 18075
   author_rationale: Mature surface colonocytes at the crypt top, AQP8 high with SLC26A3, CEACAM5, CEACAM7,
     GUCA2A and TFF1.
   author_synonyms: colonocytes late, surface colonocyte
@@ -57,4 +57,4 @@ labels:
     fb_author: Maria Keays
     fb_to_term_ids: []
     fb_comment: updating ontology mapping to new term
-last_synced: '2026-12-03'
+last_synced: '2026-12-05'

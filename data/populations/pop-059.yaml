@@ -8,10 +8,10 @@ labels:
   label_name: Smooth muscle FAM83D+
   current_cl_id: CL:0000192
   current_cl_term: smooth muscle cell
-  cells: 335
   evidence_markers:
   - MYH11
   - FAM83D
-  author_synonyms: non-striated muscle cell, myocytes, smooth muscle, smooth muscle fiber, SMCs
+  cells: 335
   author_rationale: NA
-last_synced: '2026-12-02'
+  author_synonyms: non-striated muscle cell, myocytes, smooth muscle, smooth muscle fiber, SMCs
+last_synced: '2026-12-05'

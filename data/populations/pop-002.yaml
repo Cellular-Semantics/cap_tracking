@@ -8,6 +8,12 @@ labels:
   label_name: BeamB
   current_cl_id: CL:0000057
   current_cl_term: fibroblast
+  evidence_markers:
+  - TMEFF2
+  canonical_markers:
+  - TMEFF2
+  cells: 3099
+  author_rationale: This BeamB sub-class is annotated by the marker BMP5.
   feedback:
   - fb_type: refine
     fb_date: '2026-12-02'
@@ -15,12 +21,6 @@ labels:
     fb_to_term_ids:
     - CL:7770006
     fb_comment: Suggest changing ontology mapping to 'beam B cell'
-  evidence_markers:
-  - TMEFF2
-  canonical_markers:
-  - TMEFF2
-  cells: 3099
-  author_rationale: This BeamB sub-class is annotated by the marker BMP5.
 - project_id: '1078'
   dataset_id: '3583'
   labelset_name: author_cell_type
@@ -28,6 +28,12 @@ labels:
   label_name: BeamB
   current_cl_id: CL:0000057
   current_cl_term: fibroblast
+  evidence_markers:
+  - TMEFF2
+  canonical_markers:
+  - TMEFF2
+  cells: 11113
+  author_rationale: This BeamB sub-class is annotated by the marker BMP5.
   feedback:
   - fb_type: refine
     fb_date: '2026-12-02'
@@ -35,10 +41,4 @@ labels:
     fb_to_term_ids:
     - CL:7770006
     fb_comment: Suggest changing ontology mapping to 'beam B cell'
-  evidence_markers:
-  - TMEFF2
-  canonical_markers:
-  - TMEFF2
-  cells: 11113
-  author_rationale: This BeamB sub-class is annotated by the marker BMP5.
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

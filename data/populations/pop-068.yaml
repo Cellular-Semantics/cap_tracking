@@ -8,7 +8,6 @@ labels:
   label_name: Mid Crypt Colonocytes
   current_cl_id: CL:1000347
   current_cl_term: colonocyte
-  cells: 5431
   evidence_markers:
   - CEACAM5
   - LEFTY1
@@ -19,6 +18,7 @@ labels:
   - CEACAM5
   - LEFTY1
   - ADH1C
+  cells: 5431
   author_rationale: Colonocytes partway up the crypt, these display CEACAM5, CA2 and AQP8 alongside PIGR,
     MUC1 and MUC4. They are placed clearly in the middle of the colonocyte maturation trajectory.
   author_synonyms: colonocytes mid crypt
@@ -56,4 +56,4 @@ labels:
     fb_to_term_ids:
     - CL:0019042
     fb_comment: updating ontology mapping to new term
-last_synced: '2026-12-03'
+last_synced: '2026-12-05'

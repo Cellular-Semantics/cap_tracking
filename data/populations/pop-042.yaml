@@ -8,7 +8,6 @@ labels:
   label_name: PG_ON
   current_cl_id: CL:4023189
   current_cl_term: parasol ganglion cell of retina
-  cells: 6184
   evidence_markers:
   - ARPP21
   - CDH8
@@ -23,6 +22,7 @@ labels:
   - AC011995.2
   canonical_markers:
   - CHRNA2
+  cells: 6184
   author_rationale: 99.7%PG-ON of the Sanes dataset; 99.9%PG_ON of the Shekhar dataset; 99.5%PG_ON of
     the macaque dataset; 96.6%Unassigned of the mouse dataset; Known markers are curated from human, macaque,
     and mouse markers.
@@ -42,7 +42,6 @@ labels:
   label_name: PG_ON
   current_cl_id: CL:4023189
   current_cl_term: parasol ganglion cell of retina
-  cells: 6184
   evidence_markers:
   - ARPP21
   - CDH8
@@ -57,6 +56,7 @@ labels:
   - AC011995.2
   canonical_markers:
   - CHRNA2
+  cells: 6184
   author_rationale: 99.7%PG-ON of the Sanes dataset; 99.9%PG_ON of the Shekhar dataset; 99.5%PG_ON of
     the macaque dataset; 96.6%Unassigned of the mouse dataset; Known markers are curated from human, macaque,
     and mouse markers.
@@ -69,4 +69,4 @@ labels:
     - CL:4033052
     fb_comment: Suggest updating closest ontology term to "ON parasol ganglion cell" (http://purl.obolibrary.org/obo/CL_4033052)
       instead of "parasol ganglion cell of retina"
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

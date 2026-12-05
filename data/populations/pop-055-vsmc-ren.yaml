@@ -8,7 +8,6 @@ labels:
   label_name: VSMC_REN
   current_cl_id: CL:0000359
   current_cl_term: vascular associated smooth muscle cell
-  cells: 184
   evidence_markers:
   - REN
   canonical_markers:
@@ -17,6 +16,7 @@ labels:
   - TAGLN
   - CNN1
   - PDGFRB
+  cells: 184
   author_rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell categories.
   author_synonyms: granular cell
   ontology_assessment: 'Parent term - CL:0000359, Synonym term: CL:1001066, DOIs: https://doi.org/10.1152/ajpregu.00428.2014,
@@ -29,4 +29,4 @@ labels:
     - CL:0000648
     fb_comment: Suggestion for ontology mapping. There is also "renin secreting kidney vascular associated
       smooth muscle cell" (CL:0019004) which may be more appropriate?
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

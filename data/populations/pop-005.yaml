@@ -16,6 +16,13 @@ labels:
   cells: 626
   author_rationale: This Schlemm Endotheliumsub-class is annotated by the marker FN1.
   author_synonyms: endotheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033097
+    fb_comment: Suggest changing ontology mapping to 'Schlemm's canal endothelial cell'
 - project_id: '1078'
   dataset_id: '3583'
   labelset_name: author_cell_type
@@ -31,4 +38,11 @@ labels:
   cells: 635
   author_rationale: This Schlemm Endotheliumsub-class is annotated by the marker FN1.
   author_synonyms: endotheliocyte
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033097
+    fb_comment: Suggest changing ontology mapping to 'Schlemm's canal endothelial cell'
+last_synced: '2026-12-05'

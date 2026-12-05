@@ -8,13 +8,13 @@ labels:
   label_name: Neuroendocrine
   current_cl_id: CL:1000223
   current_cl_term: pulmonary neuroendocrine cell
-  cells: 159
   evidence_markers:
   - FOXI1
   - CALCA
   - TMEM61
   - ASCL5
   - CHGA
-  author_synonyms: pulmonary neuroendocrine cell, PNEC
+  cells: 159
   author_rationale: NA
-last_synced: '2026-12-02'
+  author_synonyms: pulmonary neuroendocrine cell, PNEC
+last_synced: '2026-12-05'

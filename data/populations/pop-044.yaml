@@ -8,7 +8,6 @@ labels:
   label_name: ipRGC
   current_cl_id: CL:0000740
   current_cl_term: retinal ganglion cell
-  cells: 1292
   evidence_markers:
   - AL445433.2
   - CAMK2A
@@ -28,6 +27,7 @@ labels:
   - TMEFF2
   canonical_markers:
   - OPN4
+  cells: 1292
   author_rationale: 84.7%hRGC5+12.5%Unassigned of the Sanes dataset; 99.2%RGC6 of the Shekhar dataset;
     93.6%RGC8 of the macaque dataset; 77.0%8_Novel of the mouse dataset; Known markers are curated from
     human, macaque, and mouse markers.
@@ -46,7 +46,6 @@ labels:
   label_name: ipRGC
   current_cl_id: CL:0000740
   current_cl_term: retinal ganglion cell
-  cells: 1292
   evidence_markers:
   - AL445433.2
   - CAMK2A
@@ -66,6 +65,7 @@ labels:
   - TMEFF2
   canonical_markers:
   - OPN4
+  cells: 1292
   author_rationale: 84.7%hRGC5+12.5%Unassigned of the Sanes dataset; 99.2%RGC6 of the Shekhar dataset;
     93.6%RGC8 of the macaque dataset; 77.0%8_Novel of the mouse dataset; Known markers are curated from
     human, macaque, and mouse markers.
@@ -77,4 +77,4 @@ labels:
     - CL:0020014
     fb_comment: Suggest updating closest ontology term to "intrinsically photosensitive retinal ganglion
       cell" (http://purl.obolibrary.org/obo/CL_0020014) instead of "retinal ganglion cell"
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'

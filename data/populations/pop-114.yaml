@@ -12,9 +12,16 @@ labels:
   - NOS1AP
   canonical_markers:
   - PRSS12
+  cells: 4553
   author_rationale: Mapped to mouse BC5D, macaque DB4. Known markers are curated from macaque markers.
   author_synonyms: DB4b cell
-  cells: 4553
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033096
+    fb_comment: Suggest changing ontology mapping to 'diffuse bipolar 4b cell'
 - project_id: '544'
   dataset_id: '1156'
   labelset_name: author_cell_type
@@ -26,7 +33,14 @@ labels:
   - NOS1AP
   canonical_markers:
   - PRSS12
+  cells: 4553
   author_rationale: Mapped to mouse BC5D, macaque DB4. Known markers are curated from macaque markers.
   author_synonyms: DB4b cell
-  cells: 4553
-last_synced: '2026-12-02'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-02'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4033096
+    fb_comment: Suggest changing ontology mapping to 'diffuse bipolar 4b cell'
+last_synced: '2026-12-05'

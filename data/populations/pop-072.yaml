@@ -8,7 +8,6 @@ labels:
   label_name: Submucosal Fibroblasts (S3)
   current_cl_id: CL:0000057
   current_cl_term: fibroblast
-  cells: 5204
   evidence_markers:
   - GREM1
   - C7
@@ -21,6 +20,7 @@ labels:
   - RSPO3
   - GREM1
   - PDGFRA
+  cells: 5204
   author_rationale: Submucosal S3 fibroblasts occupy deeper layers and crypt base regions and are enriched
     for GREM1, C7, OLFM4, PTGS2, THY1, SEMA3A and GLI1, consistent with crypt-support or trophocyte roles.
     Cluster-level annotations describe RSPO3, GREM1, DCN and C3 as strong markers of submucosal fibroblasts
@@ -37,4 +37,4 @@ labels:
     fb_to_term_ids:
     - CL:0020123
     fb_comment: updating ontology mapping to new term
-last_synced: '2026-12-02'
+last_synced: '2026-12-05'
