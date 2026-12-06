@@ -9,4 +9,4 @@ evidence: 'Atlas labels (1): L4:Immune_tolDC | Current mappings: CL:0000451 dend
 source_tags:
 - cl_new_term_candidates.tsv
 created: '2026-11-27'
-last_synced: '2026-12-05'
+last_synced: '2026-12-06'
