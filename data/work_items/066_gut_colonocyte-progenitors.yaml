@@ -6,6 +6,6 @@ problem:
 - new-term-needed
 evidence: CL has only CL:1000347, CL:4047018 (early), CL:4047052 (BEST4+)
 created: '2026-11-27'
-last_synced: '2026-12-06'
+last_synced: '2026-12-07'
 new_term_request:
   github_issue_state: closed
