@@ -36,18 +36,19 @@ schemas/*.yaml ──just generate──▶ generated/vocab.py         (allowed 
 | `src/cap_tracking/schemas/` | LinkML schemas: `population.yaml` (atlases, populations), `work_item.yaml`, `decision.yaml`, `evidence_verdict.yaml` (dossier verdicts and the shared `Problem` list). `examples/` are hand-converted records, validated by a test. |
 | `src/cap_tracking/generate.py` | Builds everything in `generated/` and the skill blocks; `--check` fails on drift. |
 | `src/cap_tracking/verify.py` | Fact checks (anti-hallucination): CL ids in OLS4, verdict data paths. |
-| `src/cap_tracking/checks.py` | The one entry point for every check, used by all four places below. |
+| `src/cap_tracking/checks.py` | The one entry point for every check, used everywhere checks run (below). |
 | `src/cap_tracking/records.py` | Reads, validates and writes work items, populations and atlases. |
 | `src/cap_tracking/findings_store.py` | A work item joined with its population, atlas and decisions, as one row (what the dashboard and CLI read). |
 | `src/cap_tracking/accept.py`, `cap_sync.py` | New work items from triage; refreshing records from CAP and GitHub. |
 | `.claude/hooks/check_written_file.py` | Runs `checks` on each file Claude edits. |
+| `.claude/hooks/check_bash_changes.py` | Runs `checks` on tracker files a Bash command of Claude's changed (including the `just` CLI). |
 | `.githooks/pre-commit` | Runs `generate --check` and `checks` on staged files. |
 | `.githooks/py` | The Python both hooks run: `uv run` on the Mac, `.venv-sandbox` in the sandbox. |
 | `.github/workflows/` | `test.yml` (every PR), `cl-scan.yml` (weekly CL scan), `sync-cap.yml` (daily CAP sync). |
 | `data/` | The tracker's records. Changed only through the CLI, never by hand or ad hoc scripts. |
 | `reports/{atlas}/evidence/` | Evidence dossiers, named after a work item id. |
 
-## Checks: one module, four places
+## Checks: one module, run in several places
 
 `cap_tracking.checks` decides what kind of file something is by where it
 lives, then runs:
@@ -68,6 +69,7 @@ lives, then runs:
 | Where | Files | Blocks on |
 |---|---|---|
 | Claude Code edit hook | the file just edited (decisions: last line) | problems; warnings shown |
+| Claude Code Bash hook | tracker files the command changed (decisions: append-only, new lines) | problems; warnings shown, and a change to `data/` outside the CLI |
 | pre-commit | staged files (a file with unstaged edits too is stopped: stage or stash them) | problems |
 | CI, every PR | format: everything; facts: files the PR changed | problems |
 | `sync-cap.yml`, daily | files the sync changed, before it commits | problems (nothing is pushed) |
