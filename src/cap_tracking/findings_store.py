@@ -229,6 +229,23 @@ def all_rows(data_dir: Path = DATA, decisions_path: Path | None = None,
     return [get_row(row_id, data_dir, decisions_path, reports_dir) for row_id in known_ids(data_dir)]
 
 
+def record_assignment(row_id: str, who: str, to: str | None = None, reason: str = "",
+                      data_dir: Path = DATA, today: str | None = None) -> list[str]:
+    """Record who is working on a work item (`to`), or that nobody is
+    (`to` None). Used by `just assign` and the dashboard, so both record it
+    the same way and through the same checks."""
+    from datetime import date
+
+    if to:
+        fields = {"action": "assign", "assigned_to": to}
+        default = "Taking this on." if who == to else f"Handed to {to}."
+    else:
+        fields = {"action": "unassign"}
+        default = "No longer working on it."
+    return append_decision({"row_id": row_id, "date": today or date.today().isoformat(), "who": who,
+                            "reason": reason.strip() or default, **fields}, data_dir)
+
+
 def append_decision(fields: dict, data_dir: Path = DATA, decisions_path: Path | None = None) -> list[str]:
     """Validate and append a decision, checking row_id against a real work item first.
 

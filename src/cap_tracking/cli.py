@@ -176,26 +176,18 @@ def cmd_assign(args: argparse.Namespace) -> int:
     if args.row_id not in findings_store.work_item_ids():
         print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
         return 1
-    if args.unassign:
-        fields = {"action": "unassign"}
-        default_reason = "No longer working on it."
-    else:
+    if not args.unassign:
         args.who = args.who or args.to
-        fields = {"action": "assign", "assigned_to": args.to}
-        default_reason = "Taking this on." if args.who == args.to else f"Handed to {args.to}."
     who = _who(args)
     if who is None:
         return 1
-    problems = findings_store.append_decision({
-        "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
-        "reason": (args.reason or "").strip() or default_reason, **fields,
-    })
+    problems = findings_store.record_assignment(args.row_id, who, None if args.unassign else args.to,
+                                                args.reason or "")
     if problems:
         print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
         return 1
     print(f"{args.row_id}: " + (f"unassigned by {who}" if args.unassign else f"assigned to {args.to} by {who}"))
     return 0
-
 
 def cmd_gen_cap_note(args: argparse.Namespace) -> int:
     row = _row(args.row_id)

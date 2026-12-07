@@ -43,7 +43,8 @@ and the dashboard shows what's next.
 ## Do the work
 
 **Take it first.** So the team can see who's on what, put your name on a
-work item before you start: *"assign 118 to me"*, or
+work item before you start: **Assign to me** in its Details on the
+dashboard, *"assign 118 to me"* to Claude, or
 `just assign 118_gut_tuft-cells --to Maria`. To hand it on, add who's
 handing it over: `--to Courtney --who Maria`. To let it go:
 `just assign 118_gut_tuft-cells --unassign --who Maria`. Each change is
@@ -89,7 +90,11 @@ recorded as a decision.
 - **Details** on any row shows its CAP labels, community feedback (with a
   link to the CAP feedback page), decisions and dossier.
 - **Progress** tab: how far each atlas has got.
-- The dashboard only reads. To change anything, use the steps above.
+- The dashboard only reads, except for who is working on what: in a
+  row's **Details**, pick your name, then **Assign to me**, **Hand to**
+  someone, or **Unassign**. That's saved in your copy, so commit and push
+  `data/decisions.jsonl` for the team to see it. To change anything else,
+  use the steps above.
 
 ## Safety checks you don't need to run
 

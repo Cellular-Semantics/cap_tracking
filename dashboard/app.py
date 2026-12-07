@@ -13,6 +13,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from queue_data import build  # noqa: E402
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES  # noqa: E402
 from cap_tracking.generated import vocab  # noqa: E402
+from cap_tracking import findings_store  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
 
 st.set_page_config(page_title="CAP Findings Tracker", layout="wide")
 
@@ -217,16 +220,52 @@ def render_action_plan(row_id, r, cap_links):
         render_ntr_action(row_id, r)
 
 
+def render_assignment(row_id, r):
+    """Who is working on this, with buttons to take it, hand it on or let
+    it go. The one thing this page writes: an assign/unassign decision,
+    through the same checked code as `just assign`."""
+    current = r.get("assigned_to") or ""
+    if current:
+        st.markdown(f":orange-badge[:material/person: {current}] :gray[working on this since {r['assigned_since']}]")
+    else:
+        st.caption("Nobody has taken this yet.")
+    team = list(vocab.TEAM_MEMBER)
+    c1, c2, c3 = st.columns([2, 2, 2])
+    with c1:
+        # Remembered for the session, so you pick your name once.
+        me = st.selectbox("You are", team, index=None, placeholder="Pick your name", key="me")
+    with c2:
+        other = st.selectbox("Hand to", [t for t in team if t != current], index=None,
+                             placeholder="Pick someone", key=f"hand_{row_id}")
+
+    def record(to, label):
+        problems = findings_store.record_assignment(row_id, me, to, data_dir=REPO / "data")
+        if problems:
+            st.error("Not recorded: " + "; ".join(problems))
+            return
+        load_data.clear()
+        st.session_state["assign_msg"] = f"{row_id}: {label}"
+        st.rerun()
+
+    with c3:
+        st.write("")
+        if me and current != me and st.button("Assign to me", key=f"take_{row_id}", type="primary"):
+            record(me, f"assigned to {me}")
+        if me and other and st.button(f"Hand to {other}", key=f"give_{row_id}"):
+            record(other, f"handed to {other} by {me}")
+        if me and current and st.button("Unassign", key=f"drop_{row_id}"):
+            record(None, f"unassigned by {me}")
+    if not me:
+        st.caption("Pick your name to take this, hand it on or let it go.")
+
+
 @st.dialog("Finding detail")
 def show_detail(row_id):
     r = data["rows"][row_id]
     cap_links = data["cap_links_by_row"].get(row_id, [])
     st.markdown(f"**`{row_id}`**")
     st.caption(f"{r['atlas']} -- {r['label']}")
-    if r.get("assigned_to"):
-        st.markdown(f":orange-badge[:material/person: {r['assigned_to']}] :gray[working on this since {r['assigned_since']}]")
-    else:
-        st.caption(f"Nobody has taken this yet: `just assign {row_id} --to <your name>`")
+    render_assignment(row_id, r)
 
     render_action_plan(row_id, r, cap_links)
     st.markdown("---")
@@ -307,6 +346,9 @@ tab_todo, tab_progress = st.tabs(["To do", "Progress"])
 
 with tab_todo:
     st.title("CAP tracking dashboard")
+    if msg := st.session_state.pop("assign_msg", None):
+        st.success(f"Recorded: {msg}. It's saved in your copy only: commit and push "
+                   "`data/decisions.jsonl` so the team sees it.", icon=":material/person:")
     st.caption(
         "Every work item in `data/work_items/`, sorted by what has to happen next and who has to do "
         "it. Nothing here was typed for this view: each row's next step is worked out live from the store."
@@ -348,8 +390,11 @@ with tab_todo:
             "every time the page loads -- nobody sets it by hand, and it can change the moment the "
             "underlying file does.\n"
             "\n"
-            "**This page itself is read-only.** It never writes anything back; every real change "
-            "happens through the CLI, and this page just reflects it (cached up to 60 seconds)."
+            "**This page only reads, with one exception: who is working on what.** In a row's "
+            "Details you can take it, hand it on or let it go; that records an assign decision "
+            "through the same checks as `just assign`, in your copy of `data/decisions.jsonl`. "
+            "Commit and push it so the team sees it. Every other change happens through the CLI, "
+            "and this page just reflects it (cached up to 60 seconds)."
         )
 
     fcol1, fcol2, fcol5, fcol3, fcol4 = st.columns([1, 1, 1, 1, 2])
