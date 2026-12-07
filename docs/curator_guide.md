@@ -79,8 +79,8 @@ recorded as a decision.
 ## Reading the dashboard
 
 - **To do** tab. Pick a status at the top, and filter by atlas, by issue
-  type (CAP or CL), by **who it's assigned to** (or *Nobody*), or sort
-  easiest first. An orange name badge shows who has taken a work item.
+  type (CAP or CL), or by **who it's assigned to** (or *Nobody*). An
+  orange name badge shows who has taken a work item.
   - **To do** has two parts. *Needs a decision by curator*: a person must
     decide (blocked work, feedback from outside the team, a check that
     disagrees with the tracker). *Ready to draft*: Claude can prepare the

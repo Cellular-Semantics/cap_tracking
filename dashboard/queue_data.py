@@ -108,17 +108,13 @@ def build():
     def add(bucket, rid, group, desc, reason, source):
         seen.add(rid)
         r = rows[rid]
-        # "Easy" proxy: a proposed mapping already exists (the investigation
-        # is done, only mechanical drafting/posting is left), and fewer CAP
-        # links to touch. priority (set_priority) isn't used here -- it's
-        # never actually been set on any real row, so there's nothing to rank by.
+        # Ranking (tier, priority, focus, effort, age) is ranking.rank's, above.
         bucket.append({
             "row_id": rid, "label": r["label"], "atlas": r["atlas"], "route": r["action_route"],
             "group": group, "group_desc": desc, "reason": reason, "source": source,
             "issue_tags": _issue_tags(r["action_route"]),
             "dossier": rid in dossier_verdict,
             "has_proposed": bool(r["proposed_cl_id"]),
-            "n_links": len(raw[rid].get("cap_links", [])),
             "ranked": ranks[rid].ranked,
             "rank_key": ranks[rid].key,
             "rank_reason": ranks[rid].reason,

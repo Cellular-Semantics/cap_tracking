@@ -407,16 +407,9 @@ with tab_todo:
         assignee_filter = st.selectbox("Assigned to", ["Anyone", *vocab.ASSIGNABLE, "Nobody"])
     with fcol3:
         # Priority: tiers and focus areas from cap_tracking/ranking.py.
-        sort_mode = st.selectbox("Sort", ["Priority", "Default", "Easiest first"])
+        sort_mode = st.selectbox("Sort", ["Priority", "Default"])
     with fcol4:
         search = st.text_input("Search row id or label", "")
-
-    def effort_key(item):
-        # Lower sorts first: a proposed mapping already exists (the
-        # investigation is done, only drafting/posting left), and fewer CAP
-        # links to touch -- the real "low-hanging fruit" signal, since
-        # priority has never actually been set on any real row.
-        return (0 if item.get("has_proposed") else 1, item.get("n_links", 0))
 
     def item_matches(item):
         if atlas_filter != "All atlases" and item["atlas"] != atlas_filter:
@@ -461,9 +454,7 @@ with tab_todo:
             shown_items = [it for it in g["items"] if item_matches(it)]
             if not shown_items:
                 continue
-            if sort_mode == "Easiest first":
-                shown_items = sorted(shown_items, key=effort_key)
-            elif sort_mode == "Priority":
+            if sort_mode == "Priority":
                 # Ranked items in rank order; organoid, blocked and skipped ones last.
                 shown_items = sorted(shown_items, key=lambda it: (not it["ranked"], it["rank_key"]))
             any_shown = True
