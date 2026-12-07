@@ -42,6 +42,7 @@ schemas/*.yaml ──just generate──▶ generated/vocab.py         (allowed 
 | `src/cap_tracking/accept.py`, `cap_sync.py` | New work items from triage; refreshing records from CAP and GitHub. |
 | `.claude/hooks/check_written_file.py` | Runs `checks` on each file Claude edits. |
 | `.githooks/pre-commit` | Runs `generate --check` and `checks` on staged files. |
+| `.githooks/py` | The Python both hooks run: `uv run` on the Mac, `.venv-sandbox` in the sandbox. |
 | `.github/workflows/` | `test.yml` (every PR), `cl-scan.yml` (weekly CL scan), `sync-cap.yml` (daily CAP sync). |
 | `data/` | The tracker's records. Changed only through the CLI, never by hand or ad hoc scripts. |
 | `reports/{atlas}/evidence/` | Evidence dossiers, named after a work item id. |
@@ -69,6 +70,7 @@ lives, then runs:
 | Claude Code edit hook | the file just edited (decisions: last line) | problems; warnings shown |
 | pre-commit | staged files (a file with unstaged edits too is stopped: stage or stash them) | problems |
 | CI, every PR | format: everything; facts: files the PR changed | problems |
+| `sync-cap.yml`, daily | files the sync changed, before it commits | problems (nothing is pushed) |
 | `cl-scan.yml`, Mondays | every CL id in the repo | nothing; report only |
 
 How strictly a CL id is checked comes from its schema slot's `cl_check`
@@ -132,8 +134,12 @@ CAP, never a CL id from memory) are in `CLAUDE.md`. In addition:
   after its PR merges: a squash merge (as with #28) leaves it sharing no
   recent history with `main`.
 - **Two virtual environments.** The Mac uses `.venv`; the sandbox uses
-  `.venv-sandbox` (via `UV_PROJECT_ENVIRONMENT`). Run Python with `uv run`;
-  add dependencies with `uv add`; never `uv sync --active`.
+  `.venv-sandbox`. The sandbox shares the Mac's folder, so a `uv run` there
+  without `UV_PROJECT_ENVIRONMENT=.venv-sandbox` rebuilds the Mac's `.venv`
+  for Linux and breaks it. Don't rely on that variable being set: the hooks
+  go through `.githooks/py`, which picks the right Python, and in the
+  sandbox you run `.githooks/py -m pytest -q` rather than `uv run`. Add
+  dependencies with `uv add` on the Mac; never `uv sync --active`.
 - **Tests never write into `data/`.** Use `tmp_path`, fakes for OLS4
   (`tests/test_verify.py`) and CAP (`FakeCap` in `tests/test_cap_sync.py`),
   and leave the real files byte-for-byte unchanged.
