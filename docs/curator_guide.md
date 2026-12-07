@@ -87,6 +87,18 @@ recorded as a decision.
     CAP note or NTR; you review it before anything goes out.
   - **Waiting**: filed; nothing to do until the CL maintainers act.
   - **Done**: posted, merged, or decided not needed.
+- **Priority** sort (the default) puts quickest wins first:
+  - **Tier A** is every CAP edit; **Tier B** is requests to CL (new terms,
+    CL changes).
+  - Within a tier: your own priority (`just set-priority <id> high --who
+    "Name" --reason "..."`), then **focus areas**, then a term already
+    proposed, then fewest labels to edit, then oldest.
+  - Focus areas are atlases or CL cell types (with everything under them).
+    Now: gut, kidney, ocular surface and fibroblasts. See them with
+    `just focus list`; change them with `just focus add` / `remove`.
+  - Not ranked, shown last: blocked or skipped items, and organoid atlases.
+  - Each card says why it's where it is, e.g. *A · CAP edit · focus: Gut ·
+    term ready · 1 label*. Cell counts and community feedback don't count.
 - **Details** on any row shows its CAP labels, community feedback (with a
   link to the CAP feedback page), decisions and dossier.
 - **Progress** tab: how far each atlas has got.

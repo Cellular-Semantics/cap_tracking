@@ -22,6 +22,13 @@
                         "array",
                         "null"
                     ]
+                },
+                "organoid": {
+                    "description": "An organoid atlas. Left out of the to-do ranking and of coverage counts; its work items still show on the dashboard.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
                 }
             },
             "required": [
@@ -131,6 +138,79 @@
             ],
             "title": "FeedbackType",
             "type": "string"
+        },
+        "FocusArea": {
+            "additionalProperties": false,
+            "description": "Something the team is focusing on now: an atlas, or a CL cell type and everything under it. Work items in a focus area rank first within their tier on the to-do list (cap_tracking.ranking). One file per area in data/focus_areas/.",
+            "oneOf": [
+                {
+                    "properties": {
+                        "atlas_id": {}
+                    },
+                    "required": [
+                        "atlas_id"
+                    ]
+                },
+                {
+                    "properties": {
+                        "cl_id": {}
+                    },
+                    "required": [
+                        "cl_id"
+                    ]
+                }
+            ],
+            "properties": {
+                "added_by": {
+                    "description": "Who added the focus area.",
+                    "type": "string"
+                },
+                "added_on": {
+                    "description": "When (YYYY-MM-DD).",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": "string"
+                },
+                "atlas_id": {
+                    "description": "The atlas in focus. Give this or cl_id, not both.",
+                    "pattern": "^[a-z0-9-]+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "cl_id": {
+                    "description": "The CL cell type in focus. Work items whose current or proposed term is this term or sits under it (is_a) are in focus.",
+                    "pattern": "^CL:\\d{7}$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "cl_term": {
+                    "description": "The CL term's current name, as OLS4 gives it.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "focus_id": {
+                    "description": "Short id for a focus area, e.g. fibroblast or kidney. Names its file.",
+                    "pattern": "^[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "reason": {
+                    "description": "Why this is a focus now.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "focus_id",
+                "reason",
+                "added_by",
+                "added_on"
+            ],
+            "title": "FocusArea",
+            "type": "object"
         },
         "Population": {
             "additionalProperties": false,

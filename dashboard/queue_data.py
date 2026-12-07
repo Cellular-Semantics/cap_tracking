@@ -8,6 +8,7 @@ from pathlib import Path
 from cap_tracking import decisions as dec_mod
 from cap_tracking import evidence
 from cap_tracking import findings_store
+from cap_tracking import ranking, verify
 from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 
@@ -93,6 +94,14 @@ def build():
     dossier_verdict = {r: next(dossiers[i] for i in continued[r] if i in dossiers)
                        for r in row_ids if any(i in dossiers for i in continued[r])}
 
+    # The to-do ranking (ranking.py): focus areas, organoid atlases, and the
+    # is_a ancestors of each CL term (only needed when a CL term is in focus;
+    # cached by verify.Ols, so only the first load waits on OLS4).
+    focus = ranking.Focus.load(data_dir)
+    organoids = ranking.organoid_atlases(data_dir)
+    ancestors = verify.Ols().ancestors(ranking.terms_to_look_up(list(rows.values()))) if focus.terms else {}
+    ranks = {rid: ranking.rank(rows[rid], focus, ancestors, organoids) for rid in row_ids}
+
     needs_you, waiting, done, agent_next = [], [], [], []
     seen = set()
 
@@ -110,6 +119,9 @@ def build():
             "dossier": rid in dossier_verdict,
             "has_proposed": bool(r["proposed_cl_id"]),
             "n_links": len(raw[rid].get("cap_links", [])),
+            "ranked": ranks[rid].ranked,
+            "rank_key": ranks[rid].key,
+            "rank_reason": ranks[rid].reason,
             "assignee": r.get("assigned_to", ""),
             "assigned_since": r.get("assigned_since", ""),
         })

@@ -166,6 +166,7 @@ NEEDS_GITHUB_ISSUE = (
 #   cap_copy: copied from CAP: a missing or obsolete term is reported, never blocked (it may be the finding)
 #   pending: a term we expect to exist soon: missing is reported, not blocked (e.g. not yet in a CL release)
 CL_ID_SLOTS = {
+    'cl_id': ('claim', 'cl_term'),
     'cl_term_id': ('claim', None),
     'current_cl_id': ('cap_copy', 'current_cl_term'),
     'fb_to_term_ids': ('cap_copy', None),

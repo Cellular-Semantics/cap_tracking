@@ -406,7 +406,8 @@ with tab_todo:
         # Names from the schema (the assignable subset in decision.yaml).
         assignee_filter = st.selectbox("Assigned to", ["Anyone", *vocab.ASSIGNABLE, "Nobody"])
     with fcol3:
-        sort_mode = st.selectbox("Sort", ["Default", "Easiest first"])
+        # Priority: tiers and focus areas from cap_tracking/ranking.py.
+        sort_mode = st.selectbox("Sort", ["Priority", "Default", "Easiest first"])
     with fcol4:
         search = st.text_input("Search row id or label", "")
 
@@ -462,6 +463,9 @@ with tab_todo:
                 continue
             if sort_mode == "Easiest first":
                 shown_items = sorted(shown_items, key=effort_key)
+            elif sort_mode == "Priority":
+                # Ranked items in rank order; organoid, blocked and skipped ones last.
+                shown_items = sorted(shown_items, key=lambda it: (not it["ranked"], it["rank_key"]))
             any_shown = True
             st.markdown(f"**{g['title']}** &nbsp;<span style='color:gray'>{len(shown_items)}</span>", unsafe_allow_html=True)
             st.caption(g["desc"])
@@ -484,6 +488,8 @@ with tab_todo:
                         if st.button("Details", key=f"detail_{status}_{item['row_id']}_{item['group']}"):
                             show_detail(item["row_id"])
                     st.markdown(f"{item['reason']}  \n:gray[*{item['source']}*]")
+                    if sort_mode == "Priority":
+                        st.caption(f":material/sort: {item['rank_reason']}")
             st.write("")
 
     if not any_shown:

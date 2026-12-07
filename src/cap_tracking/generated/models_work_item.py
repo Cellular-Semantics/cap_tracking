@@ -263,8 +263,9 @@ class Atlas(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/cellular-semantics/cap-tracking/population',
          'tree_root': True})
 
-    atlas_id: str = Field(default=..., description="""Short id set once, e.g. gut. Carries no meaning read back out of it (issue""", json_schema_extra = { "linkml_meta": {'domain_of': ['Atlas', 'Population']} })
+    atlas_id: str = Field(default=..., description="""Short id set once, e.g. gut. Carries no meaning read back out of it (issue""", json_schema_extra = { "linkml_meta": {'domain_of': ['Atlas', 'FocusArea', 'Population']} })
     atlas_name: str = Field(default=..., description="""Display name, generated from CAP's own project title.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Atlas']} })
+    organoid: Optional[bool] = Field(default=None, description="""An organoid atlas. Left out of the to-do ranking and of coverage counts; its work items still show on the dashboard.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Atlas']} })
     cap_versions: Optional[list[CapVersion]] = Field(default=None, description="""Every published version of this atlas seen so far, newest last.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Atlas']} })
 
     @field_validator('atlas_id')
@@ -277,6 +278,84 @@ class Atlas(ConfiguredBaseModel):
                     raise ValueError(err_msg)
         elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid atlas_id format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+
+class FocusArea(ConfiguredBaseModel):
+    """
+    Something the team is focusing on now: an atlas, or a CL cell type and everything under it. Work items in a focus area rank first within their tier on the to-do list (cap_tracking.ranking). One file per area in data/focus_areas/.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exactly_one_of': [{'slot_conditions': {'atlas_id': {'name': 'atlas_id',
+                                                              'required': True}}},
+                            {'slot_conditions': {'cl_id': {'name': 'cl_id',
+                                                           'required': True}}}],
+         'from_schema': 'https://w3id.org/cellular-semantics/cap-tracking/population',
+         'slot_usage': {'atlas_id': {'description': 'The atlas in focus. Give this or '
+                                                    'cl_id, not both.',
+                                     'name': 'atlas_id',
+                                     'required': False}},
+         'tree_root': True})
+
+    focus_id: str = Field(default=..., description="""Short id for a focus area, e.g. fibroblast or kidney. Names its file.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FocusArea']} })
+    atlas_id: Optional[str] = Field(default=None, description="""The atlas in focus. Give this or cl_id, not both.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Atlas', 'FocusArea', 'Population']} })
+    cl_id: Optional[str] = Field(default=None, description="""The CL cell type in focus. Work items whose current or proposed term is this term or sits under it (is_a) are in focus.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'claim'},
+                         'cl_label_slot': {'tag': 'cl_label_slot', 'value': 'cl_term'}},
+         'domain_of': ['FocusArea']} })
+    cl_term: Optional[str] = Field(default=None, description="""The CL term's current name, as OLS4 gives it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FocusArea']} })
+    reason: str = Field(default=..., description="""Why this is a focus now.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FocusArea']} })
+    added_by: str = Field(default=..., description="""Who added the focus area.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FocusArea']} })
+    added_on: str = Field(default=..., description="""When (YYYY-MM-DD).""", json_schema_extra = { "linkml_meta": {'domain_of': ['FocusArea']} })
+
+    @field_validator('focus_id')
+    def pattern_focus_id(cls, v):
+        pattern=re.compile(r"^[a-z0-9-]+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid focus_id format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid focus_id format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+    @field_validator('atlas_id')
+    def pattern_atlas_id(cls, v):
+        pattern=re.compile(r"^[a-z0-9-]+$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid atlas_id format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid atlas_id format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+    @field_validator('cl_id')
+    def pattern_cl_id(cls, v):
+        pattern=re.compile(r"^CL:\d{7}$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid cl_id format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid cl_id format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+    @field_validator('added_on')
+    def pattern_added_on(cls, v):
+        pattern=re.compile(r"^\d{4}-\d{2}-\d{2}$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid added_on format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid added_on format: {v}"
             raise ValueError(err_msg)
         return v
 
@@ -302,7 +381,7 @@ class Population(ConfiguredBaseModel):
          'tree_root': True})
 
     population_id: str = Field(default=..., description="""Which population this work item is about.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Population', 'WorkItem']} })
-    atlas_id: str = Field(default=..., description="""Short id set once, e.g. gut. Carries no meaning read back out of it (issue""", json_schema_extra = { "linkml_meta": {'domain_of': ['Atlas', 'Population']} })
+    atlas_id: str = Field(default=..., description="""Short id set once, e.g. gut. Carries no meaning read back out of it (issue""", json_schema_extra = { "linkml_meta": {'domain_of': ['Atlas', 'FocusArea', 'Population']} })
     labels: list[PopulationLabel] = Field(default=..., description="""One entry per dataset and version this population's label(s) appear in.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Population']} })
     bundle_reason: Optional[str] = Field(default=None, description="""Why this population bundles more than one distinct label_name under one id, e.g. \"same underlying population, split only by a labelset technicality.\" Required when labels spans more than one label_name (checked in code, not here); absent for the common one-label_name case. Resolved per docs/population_schema_open_questions.md Q12, option 2 -- bundling is the deliberate exception, not the default.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Population']} })
     last_synced: Optional[str] = Field(default=None, description="""The day this work item's cached facts were last refreshed from CAP, GitHub or OLS4.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Population', 'WorkItem']} })
@@ -574,6 +653,7 @@ class ReferenceLinkOutput(ConfiguredBaseModel):
 # Model rebuild
 # see https://pydantic-docs.helpmanual.io/usage/models/#rebuilding-a-model
 Atlas.model_rebuild()
+FocusArea.model_rebuild()
 CapVersion.model_rebuild()
 Population.model_rebuild()
 PopulationLabel.model_rebuild()

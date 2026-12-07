@@ -43,7 +43,30 @@ classes:
     slots:
       - atlas_id
       - atlas_name
+      - organoid
       - cap_versions
+  FocusArea:
+    tree_root: true
+    description: >-
+      Something the team is focusing on now: an atlas, or a CL cell type
+      and everything under it. Work items in a focus area rank first within
+      their tier on the to-do list (cap_tracking.ranking). One file per
+      area in data/focus_areas/.
+    slots:
+      - focus_id
+      - atlas_id
+      - cl_id
+      - cl_term
+      - reason
+      - added_by
+      - added_on
+    slot_usage:
+      atlas_id:
+        required: false
+        description: The atlas in focus. Give this or cl_id, not both.
+    exactly_one_of:
+      - slot_conditions: {atlas_id: {required: true}}
+      - slot_conditions: {cl_id: {required: true}}
   CapVersion:
     description: One published version of an atlas on CAP (A4).
     slots:
@@ -122,6 +145,35 @@ slots:
   atlas_name:
     description: Display name, generated from CAP's own project title.
     required: true
+  organoid:
+    description: >-
+      An organoid atlas. Left out of the to-do ranking and of coverage
+      counts; its work items still show on the dashboard.
+    range: boolean
+  focus_id:
+    description: Short id for a focus area, e.g. fibroblast or kidney. Names its file.
+    pattern: "^[a-z0-9-]+$"
+    required: true
+  cl_id:
+    description: >-
+      The CL cell type in focus. Work items whose current or proposed term
+      is this term or sits under it (is_a) are in focus.
+    pattern: "^CL:\\d{7}$"
+    annotations:
+      cl_check: claim
+      cl_label_slot: cl_term
+  cl_term:
+    description: The CL term's current name, as OLS4 gives it.
+  reason:
+    description: Why this is a focus now.
+    required: true
+  added_by:
+    description: Who added the focus area.
+    required: true
+  added_on:
+    description: When (YYYY-MM-DD).
+    required: true
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
   cap_versions:
     description: Every published version of this atlas seen so far, newest last.
     range: CapVersion
