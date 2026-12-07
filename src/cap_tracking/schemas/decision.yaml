@@ -19,6 +19,8 @@ subsets:
     description: Routes that need a curator to edit the mapping on CAP by hand.
   needs_github_issue:
     description: Routes that need a CL new-term request on GitHub.
+  assignable:
+    description: Team members work items can be assigned to.
 
 classes:
   Decision:
@@ -86,7 +88,8 @@ slots:
   assigned_to:
     description: >-
       Required when action is assign (a rule on Decision): who is now
-      working on the work item. The latest assign or unassign decides.
+      working on the work item, one of the assignable team members. The
+      latest assign or unassign decides.
     range: TeamMember
   reason:
     description: Why. Required on every decision, whatever the action.
@@ -138,12 +141,14 @@ enums:
         in_subset: [needs_cap_edit, needs_github_issue]
   TeamMember:
     description: >-
-      The curation team: who a work item can be assigned to, and whose CAP
-      feedback the dashboard counts as the team's own. Add a person here
-      and run `just generate`.
+      The curation team: whose CAP feedback the dashboard counts as the
+      team's own. Those in the assignable subset can also be assigned work
+      items. Add or change a person here and run `just generate`.
     permissible_values:
       Courtney:
+        in_subset: [assignable]
       Maria:
+        in_subset: [assignable]
       David:
       Ugur:
   Priority:

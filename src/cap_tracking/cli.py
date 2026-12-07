@@ -505,7 +505,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("row_id")
     who_to = p.add_mutually_exclusive_group(required=True)
-    who_to.add_argument("--to", choices=vocab.TEAM_MEMBER, help="who is now working on it")
+    who_to.add_argument("--to", choices=vocab.ASSIGNABLE, help="who is now working on it")
     who_to.add_argument("--unassign", action="store_true", help="nobody is working on it any more")
     p.add_argument("--who", default=None, help="who is recording this (default: the person assigned)")
     p.add_argument("--reason", default=None, help="optional; a default is recorded if left out")

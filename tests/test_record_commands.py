@@ -59,3 +59,10 @@ def test_assign_yourself_hand_on_and_unassign(tmp_path, monkeypatch):
 def test_assign_refuses_an_unknown_work_item(tmp_path, monkeypatch):
     make(tmp_path, monkeypatch)
     assert cli.main(["assign", "999_x_y", "--to", "Maria"]) == 1
+
+
+def test_only_assignable_team_members_can_be_assigned(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    assert findings_store.record_assignment(ROW, "Courtney", "David", data_dir=data)
+    assert logged(data) == []

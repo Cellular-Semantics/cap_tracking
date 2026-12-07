@@ -236,6 +236,10 @@ def record_assignment(row_id: str, who: str, to: str | None = None, reason: str 
     the same way and through the same checks."""
     from datetime import date
 
+    from cap_tracking.generated import vocab
+
+    if to and to not in vocab.ASSIGNABLE:
+        return [f"{to!r} can't be assigned work items (assignable: {', '.join(vocab.ASSIGNABLE)})"]
     if to:
         fields = {"action": "assign", "assigned_to": to}
         default = "Taking this on." if who == to else f"Handed to {to}."

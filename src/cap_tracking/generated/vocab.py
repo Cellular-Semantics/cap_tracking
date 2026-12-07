@@ -132,6 +132,12 @@ ACTIONABLE_FEEDBACK = (
     'disagree',  # FeedbackType
 )
 
+# Team members work items can be assigned to.
+ASSIGNABLE = (
+    'Courtney',  # TeamMember
+    'Maria',  # TeamMember
+)
+
 # The classes the mapping-check skill (step 2) may give a row. Their descriptions are the skill's own classification table, generated into .claude/skills/mapping-check/SKILL.md by `just generate`.
 MAPPING_CHECK_CLASS = (
     'under-specific',  # Problem

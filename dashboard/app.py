@@ -229,7 +229,7 @@ def render_assignment(row_id, r):
         st.markdown(f":orange-badge[:material/person: {current}] :gray[working on this since {r['assigned_since']}]")
     else:
         st.caption("Nobody has taken this yet.")
-    team = list(vocab.TEAM_MEMBER)
+    team = list(vocab.ASSIGNABLE)
     c1, c2, c3 = st.columns([2, 2, 2])
     with c1:
         # Remembered for the session, so you pick your name once.
@@ -403,8 +403,8 @@ with tab_todo:
     with fcol2:
         issue_type = st.selectbox("Issue type", ["All", "CAP issue", "CL issue"])
     with fcol5:
-        # Names from the schema (TeamMember in decision.yaml); set with `just assign`.
-        assignee_filter = st.selectbox("Assigned to", ["Anyone", *vocab.TEAM_MEMBER, "Nobody"])
+        # Names from the schema (the assignable subset in decision.yaml).
+        assignee_filter = st.selectbox("Assigned to", ["Anyone", *vocab.ASSIGNABLE, "Nobody"])
     with fcol3:
         sort_mode = st.selectbox("Sort", ["Default", "Easiest first"])
     with fcol4:

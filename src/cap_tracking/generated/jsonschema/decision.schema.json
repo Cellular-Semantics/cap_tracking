@@ -151,7 +151,7 @@
                             "type": "null"
                         }
                     ],
-                    "description": "Required when action is assign (a rule on Decision): who is now working on the work item. The latest assign or unassign decides."
+                    "description": "Required when action is assign (a rule on Decision): who is now working on the work item, one of the assignable team members. The latest assign or unassign decides."
                 },
                 "date": {
                     "description": "The day the decision was made.",
@@ -260,7 +260,7 @@
             "type": "string"
         },
         "TeamMember": {
-            "description": "The curation team: who a work item can be assigned to, and whose CAP feedback the dashboard counts as the team's own. Add a person here and run `just generate`.",
+            "description": "The curation team: whose CAP feedback the dashboard counts as the team's own. Those in the assignable subset can also be assigned work items. Add or change a person here and run `just generate`.",
             "enum": [
                 "Courtney",
                 "Maria",
@@ -412,7 +412,7 @@
                     "type": "null"
                 }
             ],
-            "description": "Required when action is assign (a rule on Decision): who is now working on the work item. The latest assign or unassign decides."
+            "description": "Required when action is assign (a rule on Decision): who is now working on the work item, one of the assignable team members. The latest assign or unassign decides."
         },
         "date": {
             "description": "The day the decision was made.",
