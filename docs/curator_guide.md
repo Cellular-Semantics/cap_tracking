@@ -42,6 +42,13 @@ and the dashboard shows what's next.
 
 ## Do the work
 
+**Take it first.** So the team can see who's on what, put your name on a
+work item before you start: *"assign 118 to me"*, or
+`just assign 118_gut_tuft-cells --to Maria`. To hand it on, add who's
+handing it over: `--to Courtney --who Maria`. To let it go:
+`just assign 118_gut_tuft-cells --unassign --who Maria`. Each change is
+recorded as a decision.
+
 6. **Check the mapping.** *"Run a mapping check on 118."* Claude finds the
    best CL term with ontology tools and writes an evidence dossier. Most
    CAP edits stop here; a new-term request needs every evidence step.
@@ -71,7 +78,8 @@ and the dashboard shows what's next.
 ## Reading the dashboard
 
 - **To do** tab. Pick a status at the top, and filter by atlas, by issue
-  type (CAP or CL) or sort easiest first.
+  type (CAP or CL), by **who it's assigned to** (or *Nobody*), or sort
+  easiest first. An orange name badge shows who has taken a work item.
   - **To do** has two parts. *Needs a decision by curator*: a person must
     decide (blocked work, feedback from outside the team, a check that
     disagrees with the tracker). *Ready to draft*: Claude can prepare the

@@ -41,6 +41,8 @@ FIELDNAMES = [
     "github_ticket",
     "github_issue_state",
     "closing_pr",
+    "assigned_to",
+    "assigned_since",
 ]
 
 # Allowed values come from the LinkML schemas via generated/vocab.py; edit the

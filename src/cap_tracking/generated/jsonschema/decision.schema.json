@@ -114,6 +114,26 @@
                             "issue_url"
                         ]
                     }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "action": {
+                                "const": "assign"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "assigned_to": {}
+                        },
+                        "required": [
+                            "assigned_to"
+                        ]
+                    }
                 }
             ],
             "description": "One decision about one finding.",
@@ -121,6 +141,17 @@
                 "action": {
                     "$ref": "#/$defs/DecisionAction",
                     "description": "What kind of decision this is."
+                },
+                "assigned_to": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/TeamMember"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Required when action is assign (a rule on Decision): who is now working on the work item. The latest assign or unassign decides."
                 },
                 "date": {
                     "description": "The day the decision was made.",
@@ -211,7 +242,9 @@
                 "override",
                 "set_priority",
                 "file_ntr",
-                "mark_cap_done"
+                "mark_cap_done",
+                "assign",
+                "unassign"
             ],
             "title": "DecisionAction",
             "type": "string"
@@ -224,6 +257,17 @@
                 "high"
             ],
             "title": "Priority",
+            "type": "string"
+        },
+        "TeamMember": {
+            "description": "The curation team: who a work item can be assigned to, and whose CAP feedback the dashboard counts as the team's own. Add a person here and run `just generate`.",
+            "enum": [
+                "Courtney",
+                "Maria",
+                "David",
+                "Ugur"
+            ],
+            "title": "TeamMember",
             "type": "string"
         }
     },
@@ -330,6 +374,26 @@
                     "issue_url"
                 ]
             }
+        },
+        {
+            "if": {
+                "properties": {
+                    "action": {
+                        "const": "assign"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "assigned_to": {}
+                },
+                "required": [
+                    "assigned_to"
+                ]
+            }
         }
     ],
     "description": "One decision about one finding.",
@@ -338,6 +402,17 @@
         "action": {
             "$ref": "#/$defs/DecisionAction",
             "description": "What kind of decision this is."
+        },
+        "assigned_to": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/TeamMember"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "Required when action is assign (a rule on Decision): who is now working on the work item. The latest assign or unassign decides."
         },
         "date": {
             "description": "The day the decision was made.",

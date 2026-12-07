@@ -54,6 +54,17 @@ def _current_mapping(decs: list[decisions.Decision]) -> tuple[str, str]:
     return "", ""
 
 
+def assignee(decs: list[decisions.Decision]) -> tuple[str, str]:
+    """Who is working on it now, and since when: the latest assign or
+    unassign decision ("" if nobody)."""
+    for d in reversed(decs):
+        if d.action == "assign":
+            return d.get("assigned_to"), d.get("date")
+        if d.action == "unassign":
+            return "", ""
+    return "", ""
+
+
 def _label_as_link(label: dict) -> dict:
     """A PopulationLabel in the flat "cap link" shape rows and the dashboard
     read: joined marker strings, n_cells, rationale, synonyms."""
@@ -206,6 +217,8 @@ def get_row(row_id: str, data_dir: Path = DATA, decisions_path: Path | None = No
         "github_ticket": github_ticket,
         "github_issue_state": github_issue_state,
         "closing_pr": ntr.get("closing_pr", ""),
+        "assigned_to": assignee(decs)[0],
+        "assigned_since": assignee(decs)[1],
         "last_synced": item.get("last_synced", "") or pop.get("last_synced", ""),
     })
     return row

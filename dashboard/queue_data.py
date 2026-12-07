@@ -20,7 +20,7 @@ COMPARABLE = set(vocab.MAPPING_CHECK_CLASS)
 # Feedback from someone we can't identify as one of these needs a team
 # curator's own review before it's trusted -- it never silently lets a
 # finding stay marked Done.
-TEAM_NAMES = ("courtney", "maria", "david", "ugur")
+TEAM_NAMES = tuple(name.lower() for name in vocab.TEAM_MEMBER)  # from decision.yaml
 
 
 def ntr_stage(r: dict) -> str:
@@ -110,6 +110,8 @@ def build():
             "dossier": rid in dossier_verdict,
             "has_proposed": bool(r["proposed_cl_id"]),
             "n_links": len(raw[rid].get("cap_links", [])),
+            "assignee": r.get("assigned_to", ""),
+            "assigned_since": r.get("assigned_since", ""),
         })
 
     def latest_mapping_who(rid):

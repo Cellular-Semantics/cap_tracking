@@ -138,3 +138,20 @@ def test_our_own_cap_feedback_marks_feedback_as_filed(tmp_path):
     r = row(data, tmp_path)
     assert r["feedback_filed"] == "yes"
     assert r["feedback_scope"] == "Filed by Maria Keays on 2026-11-19, dataset(s) 3565 proposing CL:0000648"
+
+
+def test_the_latest_assign_or_unassign_says_who_is_on_it(tmp_path):
+    data = make(tmp_path)
+    assert (row(data, tmp_path)["assigned_to"], row(data, tmp_path)["assigned_since"]) == ("", "")
+    decide(data, action="assign", assigned_to="Maria")
+    assert (row(data, tmp_path)["assigned_to"], row(data, tmp_path)["assigned_since"]) == ("Maria", "2026-12-03")
+    decide(data, action="assign", assigned_to="Courtney")
+    assert row(data, tmp_path)["assigned_to"] == "Courtney"
+    decide(data, action="unassign")
+    assert row(data, tmp_path)["assigned_to"] == ""
+
+
+def test_assign_needs_a_team_member():
+    assert decisions.validate({"row_id": ROW, "date": "2026-12-03", "who": "C", "action": "assign", "reason": "r"})
+    assert decisions.validate({"row_id": ROW, "date": "2026-12-03", "who": "C", "action": "assign",
+                               "assigned_to": "Someone Else", "reason": "r"})

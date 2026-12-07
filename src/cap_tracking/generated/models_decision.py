@@ -134,6 +134,14 @@ class DecisionAction(str, Enum):
     """
     A curator made the proposed edit on CAP by hand.
     """
+    assign = "assign"
+    """
+    Someone took on a work item, or handed it to a teammate (assigned_to). Shown on the dashboard until a later assign or unassign.
+    """
+    unassign = "unassign"
+    """
+    Nobody is working on the work item any more.
+    """
 
 
 class ActionRoute(str, Enum):
@@ -145,6 +153,16 @@ class ActionRoute(str, Enum):
     github_issue = "github_issue"
     blocked = "blocked"
     both = "both"
+
+
+class TeamMember(str, Enum):
+    """
+    The curation team: who a work item can be assigned to, and whose CAP feedback the dashboard counts as the team's own. Add a person here and run `just generate`.
+    """
+    Courtney = "Courtney"
+    Maria = "Maria"
+    David = "David"
+    Ugur = "Ugur"
 
 
 class Priority(str, Enum):
@@ -181,6 +199,10 @@ class Decision(ConfiguredBaseModel):
                    {'postconditions': {'slot_conditions': {'issue_url': {'name': 'issue_url',
                                                                          'required': True}}},
                     'preconditions': {'slot_conditions': {'action': {'equals_string': 'file_ntr',
+                                                                     'name': 'action'}}}},
+                   {'postconditions': {'slot_conditions': {'assigned_to': {'name': 'assigned_to',
+                                                                           'required': True}}},
+                    'preconditions': {'slot_conditions': {'action': {'equals_string': 'assign',
                                                                      'name': 'action'}}}}],
          'tree_root': True})
 
@@ -196,6 +218,7 @@ class Decision(ConfiguredBaseModel):
     proposed_cl_term: Optional[str] = Field(default=None, description="""The CL term name that goes with proposed_cl_id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     priority: Optional[Priority] = Field(default=None, description="""Required when action is set_priority (a rule on Decision).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     issue_url: Optional[str] = Field(default=None, description="""Required when action is file_ntr (a rule on Decision). The GitHub issue URL, once a curator has posted it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
+    assigned_to: Optional[TeamMember] = Field(default=None, description="""Required when action is assign (a rule on Decision): who is now working on the work item. The latest assign or unassign decides.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     reason: str = Field(default=..., description="""Why. Required on every decision, whatever the action.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     dossier_ref: Optional[str] = Field(default=None, description="""A path and section into the finding's dossier, when the decision follows from one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
 

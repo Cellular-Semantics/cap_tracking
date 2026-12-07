@@ -170,6 +170,33 @@ def cmd_add_cl_change(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_assign(args: argparse.Namespace) -> int:
+    """Record who is working on a work item (assign), or that nobody is
+    (unassign). --who defaults to the person assigned: taking it yourself."""
+    if args.row_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    if args.unassign:
+        fields = {"action": "unassign"}
+        default_reason = "No longer working on it."
+    else:
+        args.who = args.who or args.to
+        fields = {"action": "assign", "assigned_to": args.to}
+        default_reason = "Taking this on." if args.who == args.to else f"Handed to {args.to}."
+    who = _who(args)
+    if who is None:
+        return 1
+    problems = findings_store.append_decision({
+        "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
+        "reason": (args.reason or "").strip() or default_reason, **fields,
+    })
+    if problems:
+        print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    print(f"{args.row_id}: " + (f"unassigned by {who}" if args.unassign else f"assigned to {args.to} by {who}"))
+    return 0
+
+
 def cmd_gen_cap_note(args: argparse.Namespace) -> int:
     row = _row(args.row_id)
     if row is None or not _needs_route(row, CAP_ROUTES):
@@ -478,6 +505,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--who", default=None, help="your name (required)")
     p.add_argument("--reason", default=None, help="what the issue changes and why (required)")
     p.set_defaults(func=cmd_add_cl_change)
+
+    p = sub.add_parser(
+        "assign",
+        help="Record who is working on a work item (shown on the dashboard). "
+             "Taking it yourself: assign ID --to NAME. Handing it on: add --who YOUR_NAME.",
+    )
+    p.add_argument("row_id")
+    who_to = p.add_mutually_exclusive_group(required=True)
+    who_to.add_argument("--to", choices=vocab.TEAM_MEMBER, help="who is now working on it")
+    who_to.add_argument("--unassign", action="store_true", help="nobody is working on it any more")
+    p.add_argument("--who", default=None, help="who is recording this (default: the person assigned)")
+    p.add_argument("--reason", default=None, help="optional; a default is recorded if left out")
+    p.set_defaults(func=cmd_assign)
 
     p = sub.add_parser("gen-cap-note", help="Draft a CAP edit note for a cap_comment/both row.")
     p.add_argument("row_id")

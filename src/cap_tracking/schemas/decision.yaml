@@ -34,6 +34,7 @@ classes:
       - proposed_cl_term
       - priority
       - issue_url
+      - assigned_to
       - reason
       - dossier_ref
     rules:
@@ -49,6 +50,8 @@ classes:
         postconditions: {slot_conditions: {priority: {required: true}}}
       - preconditions: {slot_conditions: {action: {equals_string: file_ntr}}}
         postconditions: {slot_conditions: {issue_url: {required: true}}}
+      - preconditions: {slot_conditions: {action: {equals_string: assign}}}
+        postconditions: {slot_conditions: {assigned_to: {required: true}}}
 
 slots:
   row_id:
@@ -80,6 +83,11 @@ slots:
     range: Priority
   issue_url:
     description: Required when action is file_ntr (a rule on Decision). The GitHub issue URL, once a curator has posted it.
+  assigned_to:
+    description: >-
+      Required when action is assign (a rule on Decision): who is now
+      working on the work item. The latest assign or unassign decides.
+    range: TeamMember
   reason:
     description: Why. Required on every decision, whatever the action.
     required: true
@@ -110,6 +118,13 @@ enums:
         description: A curator posted a new-term request to GitHub and recorded its issue_url.
       mark_cap_done:
         description: A curator made the proposed edit on CAP by hand.
+      assign:
+        description: >-
+          Someone took on a work item, or handed it to a teammate
+          (assigned_to). Shown on the dashboard until a later assign or
+          unassign.
+      unassign:
+        description: Nobody is working on the work item any more.
   ActionRoute:
     description: Same five values as today's action_route column.
     permissible_values:
@@ -121,6 +136,16 @@ enums:
       blocked:
       both:
         in_subset: [needs_cap_edit, needs_github_issue]
+  TeamMember:
+    description: >-
+      The curation team: who a work item can be assigned to, and whose CAP
+      feedback the dashboard counts as the team's own. Add a person here
+      and run `just generate`.
+    permissible_values:
+      Courtney:
+      Maria:
+      David:
+      Ugur:
   Priority:
     description: Low, medium or high.
     permissible_values:

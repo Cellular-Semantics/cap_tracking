@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from queue_data import build  # noqa: E402
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES  # noqa: E402
+from cap_tracking.generated import vocab  # noqa: E402
 
 st.set_page_config(page_title="CAP Findings Tracker", layout="wide")
 
@@ -222,6 +223,10 @@ def show_detail(row_id):
     cap_links = data["cap_links_by_row"].get(row_id, [])
     st.markdown(f"**`{row_id}`**")
     st.caption(f"{r['atlas']} -- {r['label']}")
+    if r.get("assigned_to"):
+        st.markdown(f":orange-badge[:material/person: {r['assigned_to']}] :gray[working on this since {r['assigned_since']}]")
+    else:
+        st.caption(f"Nobody has taken this yet: `just assign {row_id} --to <your name>`")
 
     render_action_plan(row_id, r, cap_links)
     st.markdown("---")
@@ -347,11 +352,14 @@ with tab_todo:
             "happens through the CLI, and this page just reflects it (cached up to 60 seconds)."
         )
 
-    fcol1, fcol2, fcol3, fcol4 = st.columns([1, 1, 1, 2])
+    fcol1, fcol2, fcol5, fcol3, fcol4 = st.columns([1, 1, 1, 1, 2])
     with fcol1:
         atlas_filter = st.selectbox("Atlas", ["All atlases"] + list(data["atlas_counts"].keys()))
     with fcol2:
         issue_type = st.selectbox("Issue type", ["All", "CAP issue", "CL issue"])
+    with fcol5:
+        # Names from the schema (TeamMember in decision.yaml); set with `just assign`.
+        assignee_filter = st.selectbox("Assigned to", ["Anyone", *vocab.TEAM_MEMBER, "Nobody"])
     with fcol3:
         sort_mode = st.selectbox("Sort", ["Default", "Easiest first"])
     with fcol4:
@@ -370,6 +378,10 @@ with tab_todo:
         if issue_type != "All" and item.get("route") not in ISSUE_TYPE_ROUTES[issue_type]:
             return False
         if search and search.lower() not in (item["row_id"] + " " + item["label"]).lower():
+            return False
+        if assignee_filter == "Nobody" and item.get("assignee"):
+            return False
+        if assignee_filter not in ("Anyone", "Nobody") and item.get("assignee") != assignee_filter:
             return False
         return True
 
@@ -420,6 +432,8 @@ with tab_todo:
                             tags_md += " :gray-badge[Dossier]"
                         if item.get("has_proposed"):
                             tags_md += " :green-badge[Ready]"
+                        if item.get("assignee"):
+                            tags_md += f" :orange-badge[:material/person: {item['assignee']}]"
                         st.markdown(tags_md)
                     with c3:
                         if st.button("Details", key=f"detail_{status}_{item['row_id']}_{item['group']}"):

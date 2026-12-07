@@ -26,6 +26,13 @@ mark-ntr-filed *ARGS:
 add-cl-change *ARGS:
     uv run python -m cap_tracking add-cl-change {{ARGS}}
 
+# Who is working on a work item (shown on the dashboard):
+#   just assign 118_gut_tuft-cells --to Maria            # taking it yourself
+#   just assign 118_gut_tuft-cells --to Maria --who Courtney   # handing it on
+#   just assign 118_gut_tuft-cells --unassign --who Maria
+assign *ARGS:
+    uv run python -m cap_tracking assign {{ARGS}}
+
 # CAP manual-edit pipeline (cap_comment / both rows)
 gen-cap-note ROW_ID:
     uv run python -m cap_tracking gen-cap-note {{ROW_ID}}

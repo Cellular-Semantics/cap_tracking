@@ -42,3 +42,20 @@ def test_a_link_given_as_the_name_is_refused(tmp_path, monkeypatch):
     assert cli.main(["review-proposals", ROW, "--who", "https://github.com/obophenotype/cell-ontology/pull/2"]) == 1
     assert cli.main(["mark-cap-done", ROW, "--who", "https://example.org"]) == 1
     assert logged(data) == []
+
+
+def test_assign_yourself_hand_on_and_unassign(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    assert cli.main(["assign", ROW, "--to", "Maria"]) == 0
+    assert cli.main(["assign", ROW, "--to", "Courtney", "--who", "Maria"]) == 0
+    assert cli.main(["assign", ROW, "--unassign"]) == 1          # who is recording it?
+    assert cli.main(["assign", ROW, "--unassign", "--who", "Courtney"]) == 0
+    got = [(d["action"], d.get("assigned_to"), d["who"], d["reason"]) for d in logged(data)]
+    assert got == [("assign", "Maria", "Maria", "Taking this on."),
+                   ("assign", "Courtney", "Maria", "Handed to Courtney."),
+                   ("unassign", None, "Courtney", "No longer working on it.")]
+
+
+def test_assign_refuses_an_unknown_work_item(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch)
+    assert cli.main(["assign", "999_x_y", "--to", "Maria"]) == 1

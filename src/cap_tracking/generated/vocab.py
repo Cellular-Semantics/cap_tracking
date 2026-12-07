@@ -51,6 +51,8 @@ DECISION_ACTION = (
     'set_priority',
     'file_ntr',
     'mark_cap_done',
+    'assign',
+    'unassign',
 )
 
 ACTION_ROUTE = (
@@ -59,6 +61,13 @@ ACTION_ROUTE = (
     'github_issue',
     'blocked',
     'both',
+)
+
+TEAM_MEMBER = (
+    'Courtney',
+    'Maria',
+    'David',
+    'Ugur',
 )
 
 PRIORITY = (
