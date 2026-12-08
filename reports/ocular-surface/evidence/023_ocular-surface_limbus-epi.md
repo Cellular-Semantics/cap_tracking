@@ -165,3 +165,76 @@ class: under-specific
 data: reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel.csv
 versions: cap-client 0.4.0 (cap expression); CAP project 1077 v3.0, dataset 3581
 ```
+
+## literature-check — 2026-12-08
+
+**Question:** do published studies support the annotation-check's reading of
+Limbus_Epi as limbal suprabasal (wing) epithelium, defined by KRT15 and KRT12
+together and distinct from limbal basal stem cells, corneal cells and
+conjunctival cells? And do they describe that cell clearly enough for a new
+CL term?
+
+**Sources.** I started from the curator's Asta report ("Corneal Epithelium
+Cell States", 2026-12-03, raw folder) and checked each paper below in
+Semantic Scholar. I read the cited passages myself; none is taken from the
+Asta summary.
+
+| Claim | Source | What it says |
+|---|---|---|
+| The "Sanes" reference in the rationale is the van Zyl atlas | van Zyl et al. 2022, PNAS, doi:10.1073/pnas.2200914119 | Single-nucleus atlas of the human anterior segment from the Sanes lab, with the corneoscleral wedge (CSW) processed separately. This matches the study tag `sanes_csw_GSE199013` in 3581. I did not read the GEO accession in the paper. |
+| Limbal wing cells are a distinct, defined population | van Zyl et al. 2022 | Three limbal epithelial clusters (basal, wing, superficial). "Limbal basal cells were KRT15+KRT12−GJB6−, whereas limbal wing cells were KRT15+KRT12+GJB6+", validated by in situ hybridisation. Limbal wing cells are "more transcriptionally similar to their corneal counterparts". IGFBP3 marks conjunctival epithelium. |
+| The limbus is the transition zone where corneal and conjunctival epithelia meet; limbal stem cells sit in its basal layer | van Zyl et al. 2022; Schermer et al. 1986, J Cell Biol, doi:10.1083/jcb.103.1.49 | Schermer (rabbit): the corneal 64K keratin (K3, antibody AE5) stains limbal epithelium only suprabasally but central cornea in every layer. Limbal basal cells are less differentiated, which places the stem cells in the limbal basal layer. |
+| Suprabasal limbal cells are KRT12+ corneal-type cells, apart from KRT13+ conjunctival cells; KRT15 reaches some limbal suprabasal cells | Sasamoto et al. 2026, Research Square preprint, doi:10.21203/rs.3.rs-9948733/v1 | Spatial and CITE-seq: "KRT12-positive suprabasal corneal/limbal epithelium" against "KRT13-positive suprabasal conjunctival epithelium". "KRT15 expression was confined to basal epithelial cells of conjunctiva and limbus, with additional labeling in a subset of limbal suprabasal cells". Not peer reviewed. |
+| KRT15 and KRT14 are higher in limbal than central corneal epithelium | Nieto-Miguel et al. 2011, Mol Vis 17:2102, PMID 21850186 | qPCR: KRT15 29.5-fold and KRT14 5.6-fold higher in limbal than corneal epithelium. |
+| The stage model behind the atlas labels (LSC, LPC, TAC, PMC, TDC) | Li DQ et al. 2021, Ocul Surf 20:20, doi:10.1016/j.jtos.2020.12.004 | The "Chen" reference of the atlas. Defines the trajectory of limbal basal epithelium. It is about basal cells and does not describe limbal wing cells. |
+
+**Our data against the literature** (3581, percentage of nuclei from limbus
+samples, n = 1,176; second panel in the raw folder): KRT15 58%, KRT12 97%,
+GJB6 68%, IGFBP3 7%. LPC, the limbal basal stem and progenitor label in the
+same dataset, has GJB6 8% and KRT12 26%. This is van Zyl's limbal wing
+profile (KRT15+ KRT12+ GJB6+), and not their limbal basal one (KRT12−
+GJB6−). The low IGFBP3 and KRT13 rule out conjunctival wing cells.
+
+**Conclusion.** The literature supports a distinct limbal wing epithelial
+cell. It has a published marker definition (KRT15+ KRT12+ GJB6+) from a human
+atlas, and that atlas is the one the authors used as their reference. CL has
+no term for it (mapping-check). That justifies a new-term request, for
+example "limbal wing epithelial cell" (synonym "suprabasal limbal epithelial
+cell"):
+
+- parent: CL:0000240 stratified squamous epithelial cell
+- located in: UBERON:0006761 corneo-scleral junction
+- definition along the lines of: a suprabasal epithelial cell of the
+  corneal limbus, KRT15+ KRT12+ GJB6+, derived from limbal basal progenitors
+
+The name and parentage are for the curator and CL editors to settle. The
+request should list two things as open: the cornea-sample third of the label,
+which looks like corneal post-mitotic cells, and the fact that the Sasamoto
+paper is a preprint.
+
+Until a term exists, the CAP edit is CL:0000240. The tracker's CL:4033093 is
+wrong for this label: it is defined as basal stem cells, which are KRT12−
+in van Zyl and which this atlas labels separately as LPC.
+
+```verdict
+step: literature-check
+date: 2026-12-08
+verdict: >-
+  new-term-needed; published human data define a limbal wing epithelial cell
+  (KRT15+ KRT12+ GJB6+, van Zyl et al. 2022), and Limbus_Epi's limbus-sample
+  nuclei match it. Interim CAP edit CL:0000240; CL:4033093 rejected.
+confidence: med
+confidence_reason: >-
+  one peer-reviewed human atlas gives the marker definition, and two others
+  support it, one of them a rabbit study; our match uses detection rates only,
+  and a third of the label's nuclei come from cornea samples
+assumptions: annotation per annotation-check of 2026-12-08; cap tissue field taken as sampling site
+next: stop
+next_reason: >-
+  all four steps done; ready for a new-term request draft and an interim CAP
+  edit, both for a person to post
+term: none; proposed new term limbal wing epithelial cell (interim CL:0000240 stratified squamous epithelial cell)
+class: new-term-needed
+data: reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel2.csv
+versions: cap-client 0.4.0 (cap expression); Semantic Scholar via Asta MCP, 2026-12-08
+```
