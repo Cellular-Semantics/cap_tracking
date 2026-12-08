@@ -1,0 +1,48 @@
+population_id: pop-133
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3579'
+  labelset_name: author_cell_type
+  label_id: '985753'
+  label_name: Limbus_basal_LSC/LPC
+  current_cl_id: CL:0011026
+  current_cl_term: progenitor cell
+  evidence_markers:
+  - SLC6A6
+  - DCN
+  - SERPINF1
+  - ARL4A
+  - KRT15
+  - CREB5
+  - TXNIP
+  - TSC22D1
+  - TIMP1
+  - KRT19
+  canonical_markers:
+  - KRT15
+  cells: 27508
+  author_rationale: majorclass annotated by KRT5; 88.9% LPC,14.4% Conj,29.4% TAC,2.7% TDC from Chen dataset
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985794'
+  label_name: Limbus_basal_LSC/LPC
+  current_cl_id: CL:0011026
+  current_cl_term: progenitor cell
+  evidence_markers:
+  - SLC6A6
+  - DCN
+  - SERPINF1
+  - ARL4A
+  - KRT15
+  - CREB5
+  - TXNIP
+  - TSC22D1
+  - TIMP1
+  - KRT19
+  canonical_markers:
+  - KRT15
+  cells: 27508
+  author_rationale: majorclass annotated by KRT5; 88.9% LPC,14.4% Conj,29.4% TAC,2.7% TDC from Chen dataset
+last_synced: '2026-12-08'

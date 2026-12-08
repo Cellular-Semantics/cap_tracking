@@ -1,0 +1,15 @@
+work_item_id: 133_ocular-surface_limbus-basal-lsc-lpc
+population_id: pop-133
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T006: Limbal basal stem
+  and progenitor cells (KRT15, KRT19). Same population as old LPC (row 024, which proposes the same term),
+  under a new name in 3579/3580.'
+problem:
+- under-specific
+proposed_cl_id: CL:4033093
+proposed_cl_term: limbal epithelial stem cell of cornea
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

@@ -1,0 +1,15 @@
+work_item_id: 130_ocular-surface_corneal-basal-ltac
+population_id: pop-130
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T003: Corneal basal late
+  transit amplifying cells (''l'' = late, accepted by curator). CL:0000575 is the best existing term;
+  CL has no ocular TAC term (only gut ones under CL:0009010). Came from old Epi-PMC. 3580 has 7,301 cells.'
+problem:
+- under-specific
+proposed_cl_id: CL:0000575
+proposed_cl_term: corneal epithelial cell
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

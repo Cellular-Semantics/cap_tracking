@@ -1,0 +1,52 @@
+population_id: pop-128
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3579'
+  labelset_name: author_cell_type
+  label_id: '985751'
+  label_name: Corneal_superficial_TDC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - HES5
+  - AC092902.4
+  - MAL
+  - KRT3
+  - SCGB2A1
+  - ERICH5
+  - MGARP
+  - SLC20A1
+  - KRT12
+  - DAPL1
+  canonical_markers:
+  - KRT12
+  - KRT3
+  cells: 63553
+  author_rationale: majorclass annotated by KRT5; 2.8% TDC from Chen dataset
+  author_synonyms: epitheliocyte
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985792'
+  label_name: Corneal_superficial_TDC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - HES5
+  - AC092902.4
+  - MAL
+  - KRT3
+  - SCGB2A1
+  - ERICH5
+  - MGARP
+  - SLC20A1
+  - KRT12
+  - DAPL1
+  canonical_markers:
+  - KRT12
+  - KRT3
+  cells: 63553
+  author_rationale: majorclass annotated by KRT5; 2.8% TDC from Chen dataset
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-08'
