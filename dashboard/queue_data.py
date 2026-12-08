@@ -37,6 +37,27 @@ def ntr_stage(r: dict) -> str:
     return "not_started"
 
 
+def waiting_on_cl(r: dict) -> bool:
+    """A filed CL request that isn't closed yet: nothing to do until the CL
+    maintainers act. The issue's GitHub state is cached by the daily sync, so
+    a request filed since the last sync has no state yet; that is still
+    waiting, not a request to draft."""
+    return (r["action_route"] in GITHUB_ROUTES and r["github_issue_status"] == "filed"
+            and r.get("github_issue_state", "") in ("open", ""))
+
+
+def decisions_by_row(decisions_all: list, continued: dict[str, list[str]]) -> dict[str, list[dict]]:
+    """Each work item's decisions, its own and those of the old rows it
+    continues, in the log's order. "Latest" has to mean latest in the log:
+    grouping by row id first put a migration backfill on the old row after
+    a person's later decision on the new one."""
+    out = {}
+    for rid, ids in continued.items():
+        wanted = set(ids)
+        out[rid] = [d.fields for d in decisions_all if d.row_id in wanted]
+    return out
+
+
 def is_team_member(author):
     if not author:
         return False
@@ -85,10 +106,7 @@ def build():
     # A work item's decisions and dossier include those of any old rows it continues.
     continued = {r: findings_store.continued_ids(r, data_dir) for r in row_ids}
     decisions_all = dec_mod.read_all(data_dir / "decisions.jsonl")
-    by_old = defaultdict(list)
-    for d in decisions_all:
-        by_old[d.row_id].append(d.fields)
-    by_row = {r: [d for i in continued[r] for d in by_old.get(i, [])] for r in row_ids}
+    by_row = decisions_by_row(decisions_all, continued)
     dossiers = _dossier_verdicts()
     # The work item's own dossier first, then those of the rows it continues.
     dossier_verdict = {r: next(dossiers[i] for i in continued[r] if i in dossiers)
@@ -243,10 +261,12 @@ def build():
         if rid in seen:
             continue
         r = rows[rid]
-        if r["action_route"] in GITHUB_ROUTES and r["github_issue_status"] == "filed" and r["github_issue_state"] == "open":
+        if waiting_on_cl(r):
+            state = (f"Issue open: {r['github_ticket']}" if r.get("github_issue_state") == "open"
+                     else f"Issue filed: {r['github_ticket']} (state not synced yet)")
             add(waiting, rid, "Waiting: CL issue open, not yet merged",
                 "Filed. Nothing to do until the CL maintainers act, beyond an occasional check.",
-                f"Issue open: {r['github_ticket']}", "from GitHub")
+                state, "from GitHub")
 
     def mapping_note(r):
         if r["proposed_cl_id"]:

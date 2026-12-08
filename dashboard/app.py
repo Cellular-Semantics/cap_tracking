@@ -10,7 +10,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from queue_data import build  # noqa: E402
+from queue_data import build, waiting_on_cl  # noqa: E402
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES  # noqa: E402
 from cap_tracking.generated import vocab  # noqa: E402
 from cap_tracking import findings_store  # noqa: E402
@@ -209,7 +209,11 @@ def render_action_plan(row_id, r, cap_links):
     needs_ntr = route in GITHUB_ROUTES and not ntr_done
 
     if not needs_cap and not needs_ntr:
-        st.success("Already done.")
+        if waiting_on_cl(r):
+            st.info(f"Filed, waiting on CL: {r['github_ticket']}. Nothing to do until the CL "
+                    "maintainers act; the daily sync picks up the PR when one appears.")
+        else:
+            st.success("Already done.")
         return
 
     if needs_cap:
