@@ -99,6 +99,17 @@ accept *ARGS:
 triage-labels *ARGS:
     uv run python -m cap_tracking triage-labels {{ARGS}}
 
+# Coverage sweep: how many HCA cell sets on CAP have an exact CL term
+# (src/cap_tracking/coverage.py; the coverage-judge skill does the judging).
+#   just coverage-sweep                       # every HCA atlas
+#   just coverage-sweep --new-atlas 1035=breast
+#   just coverage-judge reports/coverage/raw/<date>_to_judge.tsv --who Claude
+coverage-sweep *ARGS:
+    uv run python -m cap_tracking coverage-sweep {{ARGS}}
+
+coverage-judge *ARGS:
+    uv run python -m cap_tracking coverage-judge {{ARGS}}
+
 # Schema-derived files: Pydantic models, JSON Schema, vocab.py and the
 # generated tables in skill files. Run after any change to src/cap_tracking/schemas/.
 generate:

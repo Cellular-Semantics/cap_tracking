@@ -8,7 +8,7 @@ from pathlib import Path
 from cap_tracking import decisions as dec_mod
 from cap_tracking import evidence
 from cap_tracking import findings_store
-from cap_tracking import ranking, verify
+from cap_tracking import coverage, ranking, records, verify
 from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 
@@ -436,4 +436,41 @@ def build():
         "progress_overview": progress_overview,
         "stage_order": STAGE_ORDER,
         "addressed_stages": ADDRESSED_STAGES,
+        "coverage": coverage_view(),
     }
+
+
+def coverage_view(data_dir: Path = records.DATA) -> dict:
+    """CL coverage of the HCA atlases on CAP (data/coverage/), for the Progress tab.
+
+    Counts are worked out live, so a work item proposing a term counts as
+    proposed straight away; the trend comes from the saved snapshots.
+    """
+    covs = records.load_all("coverage", data_dir)
+    if not covs:
+        return {}
+    atlases = records.load_all("atlas", data_dir)
+    props = coverage.proposals(data_dir)
+    per_atlas = []
+    judged_by = Counter()
+    for aid, cov in covs.items():
+        a = atlases.get(aid, {})
+        per_atlas.append({**coverage.count(cov, props),
+                          "name": records.ATLAS_SHORT_NAMES.get(aid, a.get("atlas_name", aid)),
+                          "organoid": bool(a.get("organoid")), "swept_on": str(cov.get("swept_on", ""))})
+        for cs in cov.get("cell_sets", []):
+            if cs.get("category") and not cs.get("excluded_reason"):
+                who = cs.get("judged_by", "")
+                judged_by["rule" if who == "rule" else "a curator" if who.lower() in TEAM_NAMES else who or "?"] += 1
+    snaps = records.load_all("coverage_snapshot", data_dir)
+    trend = []
+    for sid, snap in sorted(snaps.items()):
+        organoid = {c["atlas_id"] for c in snap.get("atlas_counts", []) if atlases.get(c["atlas_id"], {}).get("organoid")}
+        for scope, keep in (("all", lambda c: True), ("no_organoids", lambda c: c["atlas_id"] not in organoid)):
+            tot = Counter()
+            for c in snap.get("atlas_counts", []):
+                if keep(c):
+                    tot.update({k: c.get(k, 0) for k in ("cell_sets_counted", *coverage.COUNT_KEYS)})
+            trend.append({"date": sid, "scope": scope, **tot})
+    return {"per_atlas": per_atlas, "trend": trend, "judged_by": dict(judged_by),
+            "swept_on": max(str(c.get("swept_on", "")) for c in covs.values())}

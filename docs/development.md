@@ -33,13 +33,14 @@ schemas/*.yaml ──just generate──▶ generated/vocab.py         (allowed 
 
 | Path | What |
 |---|---|
-| `src/cap_tracking/schemas/` | LinkML schemas: `population.yaml` (atlases, populations), `work_item.yaml`, `decision.yaml`, `evidence_verdict.yaml` (dossier verdicts and the shared `Problem` list). `examples/` are hand-converted records, validated by a test. |
+| `src/cap_tracking/schemas/` | LinkML schemas: `population.yaml` (atlases, populations), `work_item.yaml`, `decision.yaml`, `evidence_verdict.yaml` (dossier verdicts and the shared `Problem` list), `coverage.yaml` (coverage sweep records and snapshots). `examples/` are hand-converted records, validated by a test. |
 | `src/cap_tracking/generate.py` | Builds everything in `generated/` and the skill blocks; `--check` fails on drift. |
 | `src/cap_tracking/verify.py` | Fact checks (anti-hallucination): CL ids in OLS4, verdict data paths. |
 | `src/cap_tracking/checks.py` | The one entry point for every check, used everywhere checks run (below). |
 | `src/cap_tracking/records.py` | Reads, validates and writes work items, populations and atlases. |
 | `src/cap_tracking/findings_store.py` | A work item joined with its population, atlas and decisions, as one row (what the dashboard and CLI read). |
 | `src/cap_tracking/accept.py`, `cap_sync.py` | New work items from triage; refreshing records from CAP and GitHub. |
+| `src/cap_tracking/coverage.py` | The coverage sweep: cell sets from every HCA dataset on CAP, judgements kept or cleared, counts and snapshots. Schema: `coverage.yaml`. |
 | `.claude/hooks/check_written_file.py` | Runs `checks` on each file Claude edits. |
 | `.claude/hooks/check_bash_changes.py` | Runs `checks` on tracker files a Bash command of Claude's changed (including the `just` CLI). |
 | `.githooks/pre-commit` | Runs `generate --check` and `checks` on staged files. |

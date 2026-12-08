@@ -45,6 +45,79 @@ STAGE_LABEL = {
 }
 
 
+COVERAGE_PARTS = [  # (count key, label, colour): darkest = best
+    ("exact", "Exact CL term", "#1b7a4b"),
+    ("proposed", "Proposed by us, not yet on CAP", "#6cc08b"),
+    ("better_term_exists", "Better term exists in CL", "#e8a33d"),
+    ("need_new_term", "Needs a new CL term", "#4a7fc1"),
+    ("need_new_term_state", "Needs a new term: a state or subcluster", "#a9c4e6"),
+    ("not_a_single_type", "Not a single cell type", "#9a9a9a"),
+    ("unjudged", "Not judged yet", "#e4e4e4"),
+]
+
+
+def _pct(part, whole):
+    return round(100 * part / whole) if whole else 0
+
+
+def render_coverage(cov: dict):
+    """CL coverage of the HCA atlases on CAP: data/coverage/ and data/coverage_snapshots/."""
+    st.subheader("CL coverage of HCA atlases on CAP")
+    if not cov:
+        st.caption("No coverage sweep yet. Run `just coverage-sweep`, then the coverage-judge skill.")
+        return
+    no_organoids = st.toggle("Leave out organoid atlases", value=True, key="cov_no_organoids",
+                             help="The 7-month plan counts primary-tissue atlases only.")
+    rows = [a for a in cov["per_atlas"] if not (no_organoids and a["organoid"])]
+    tot = {k: sum(a[k] for a in rows) for k, *_ in COVERAGE_PARTS}
+    n = sum(a["cell_sets_counted"] for a in rows)
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.metric("Exact CL term", f"{_pct(tot['exact'], n)}%")
+        st.caption(f"{tot['exact']} of {n} cell sets")
+    with c2:
+        st.metric("Exact + proposed", f"{_pct(tot['exact'] + tot['proposed'], n)}%")
+        st.caption("counting terms we've proposed")
+    with c3:
+        st.metric("+ better terms applied", f"{_pct(tot['exact'] + tot['proposed'] + tot['better_term_exists'], n)}%")
+        st.caption(f"{tot['better_term_exists']} quick mapping fixes")
+    with c4:
+        st.metric("Need new CL terms", tot["need_new_term"] + tot["need_new_term_state"])
+        st.caption(f"{tot['need_new_term_state']} of them states or subclusters")
+
+    legend = " &nbsp; ".join(
+        f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{col};'
+        f'margin-right:4px;vertical-align:-1px;"></span>{label}' for _, label, col in COVERAGE_PARTS)
+    st.markdown(f'<div style="font-size:0.78rem;color:gray;margin-bottom:10px;">{legend}</div>', unsafe_allow_html=True)
+    bars = []
+    for a in sorted(rows, key=lambda a: -_pct(a["exact"] + a["proposed"], a["cell_sets_counted"])):
+        total = a["cell_sets_counted"]
+        segs = "".join(
+            f'<div style="width:{100 * a[k] / total:.2f}%;background:{col};" title="{label}: {a[k]}"></div>'
+            for k, label, col in COVERAGE_PARTS if total and a[k])
+        bars.append(
+            '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
+            f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" '
+            f'title="{a["name"]}">{a["name"]} <span style="color:gray;">({total})</span></div>'
+            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
+            f'background:rgba(128,128,128,0.2);gap:1px;min-width:0;">{segs}</div>'
+            f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
+            f'{_pct(a["exact"] + a["proposed"], total)}%</div></div>')
+    st.markdown("".join(bars), unsafe_allow_html=True)
+    who = ", ".join(f"{k} {v}" for k, v in sorted(cov["judged_by"].items(), key=lambda kv: -kv[1]))
+    st.caption(f"% on the right = exact + proposed. Last sweep {cov['swept_on']}. Judged by: {who}. "
+               "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
+
+    scope = "no_organoids" if no_organoids else "all"
+    trend = [t for t in cov["trend"] if t["scope"] == scope]
+    if len(trend) > 1:
+        st.markdown("**Coverage over time**")
+        st.line_chart({
+            "Exact": {t["date"]: _pct(t["exact"], t["cell_sets_counted"]) for t in trend},
+            "Exact + proposed": {t["date"]: _pct(t["exact"] + t["proposed"], t["cell_sets_counted"]) for t in trend},
+        })
+
+
 @st.cache_data(ttl=60)
 def load_data():
     return build()
@@ -533,6 +606,8 @@ with tab_progress:
     with c4:
         st.metric("Atlases started", f"{ov['atlases_started']} of {ov['total_atlases']}")
         st.caption("at least one finding worked on")
+
+    render_coverage(data.get("coverage") or {})
 
     st.subheader("Progress by atlas")
     legend_html = " &nbsp; ".join(

@@ -214,6 +214,18 @@ just accept reports/triage/<date>_<atlas>.candidates.tsv T009 --yes --who NAME -
 
 Each becomes a population and a work item, with CAP's facts pulled live.
 
+### Coverage sweep (how many HCA cell sets have an exact CL term)
+
+```sh
+just coverage-sweep                     # every HCA atlas on CAP; --new-atlas PROJECT=ID names a new one
+just coverage-judge reports/coverage/raw/<date>_to_judge.tsv --who Claude
+```
+
+The sweep writes `data/coverage/<atlas>.yaml` (every cell set and its
+judgement) and `data/coverage_snapshots/<date>.yaml` (the counts), which the
+dashboard's Progress tab shows. The `coverage-judge` skill fills in the
+to-judge list. See the curator guide.
+
 ### Evidence files (analysis)
 
 ```sh

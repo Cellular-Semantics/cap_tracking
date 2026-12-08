@@ -52,3 +52,33 @@ def test_a_merged_ntr_counts_as_filed_and_closed():
     assert queue_data.ntr_stage({"github_issue_status": "filed"}) == "filed_open"
     assert queue_data.ntr_stage({"github_issue_status": "drafted"}) == "drafted"
     assert queue_data.ntr_stage({"github_issue_status": "not_started"}) == "not_started"
+
+
+def test_coverage_view_counts_live_and_leaves_organoids_out_of_the_trend(tmp_path):
+    from cap_tracking import records
+
+    data = tmp_path / "data"
+    for aid, organoid in (("eye", False), ("gut-organoid", True)):
+        records.write("atlas", {"atlas_id": aid, "atlas_name": aid, "organoid": organoid,
+                                "cap_versions": [{"project_id": aid, "dataset_ids": ["1"]}]}, data)
+        records.write("coverage", {"atlas_id": aid, "project_id": aid, "swept_on": "2026-12-08", "cell_sets": [
+            {"labelset": "a", "label": "x", "dataset_ids": ["1"], "category": "exact", "judged_by": "rule"},
+            {"labelset": "a", "label": "y", "dataset_ids": ["1"], "category": "not_a_single_type",
+             "judged_by": "Claude"},
+        ]}, data)
+    records.write("coverage_snapshot", {"snapshot_id": "2026-12-08", "taken_on": "2026-12-08", "atlas_counts": [
+        {"atlas_id": "eye", "cell_sets_counted": 2, "exact": 1},
+        {"atlas_id": "gut-organoid", "cell_sets_counted": 2, "exact": 2}]}, data)
+    (data / "work_items").mkdir()
+    (data / "populations").mkdir()
+    (data / "decisions.jsonl").write_text("")
+
+    view = queue_data.coverage_view(data)
+    assert {a["atlas_id"]: a["organoid"] for a in view["per_atlas"]} == {"eye": False, "gut-organoid": True}
+    assert view["judged_by"] == {"rule": 2, "Claude": 2}
+    trend = {t["scope"]: (t["exact"], t["cell_sets_counted"]) for t in view["trend"]}
+    assert trend == {"all": (3, 4), "no_organoids": (1, 2)}
+
+
+def test_no_coverage_sweep_yet_shows_nothing(tmp_path):
+    assert queue_data.coverage_view(tmp_path / "data") == {}

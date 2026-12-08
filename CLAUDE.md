@@ -82,7 +82,8 @@ step; check it with `just evidence --check` after.
   items, `add-cl-change` records a CL change issue, `sync-cap` and
   `sync-tickets` refresh cached facts, and `mark-cap-done`,
   `mark-ntr-filed` and `review-proposals` record decisions (always with
-  `--who`). Never edit `data/` by hand or with an ad hoc script, and never
+  `--who`). `coverage-sweep` and `coverage-judge` keep `data/coverage/`
+  (the coverage sweep; see `docs/curator_guide.md`). Never edit `data/` by hand or with an ad hoc script, and never
   edit or delete a line of `decisions.jsonl`. To correct a decision,
   record a new one.
 - Run `just check` to check every record (CL ids in OLS4, verdict data

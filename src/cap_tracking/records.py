@@ -1,4 +1,5 @@
-"""The new tracker records: data/atlases/, data/populations/, data/work_items/.
+"""The tracker records: data/atlases/, data/populations/, data/work_items/,
+data/focus_areas/, and the coverage sweep's data/coverage/ and data/coverage_snapshots/.
 
 One YAML file per record, named after its id, validated against
 population.yaml / work_item.yaml before it is written. Slots are written in
@@ -32,6 +33,10 @@ ATLAS_SHORT_NAMES = {
     "heoca-lung-organoid": "HEOCA lung organoid",
     "hlca-core": "HLCA core",
     "reproductive-system": "Human Reproductive System Cell Atlas",
+    "breast": "Breast",
+    "adipose": "Adipose",
+    "pbmc": "PBMC",
+    "neural-organoids": "Neural organoids",
 }
 
 # CAP's own label field -> PopulationLabel slot: what `accept` and `sync-cap` take from CAP.
@@ -54,6 +59,8 @@ KINDS = {
     "population": ("populations", "population.yaml", "Population", "population_id"),
     "work_item": ("work_items", "work_item.yaml", "WorkItem", "work_item_id"),
     "focus_area": ("focus_areas", "population.yaml", "FocusArea", "focus_id"),
+    "coverage": ("coverage", "coverage.yaml", "AtlasCoverage", "atlas_id"),
+    "coverage_snapshot": ("coverage_snapshots", "coverage.yaml", "CoverageSnapshot", "snapshot_id"),
 }
 
 

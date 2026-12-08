@@ -76,6 +76,24 @@ recorded as a decision.
 - **Every Monday** a scan reports any CL term in the tracker that CL has
   renamed or made obsolete.
 
+## Measuring coverage
+
+How many cell sets in the HCA atlases on CAP have an exact CL term. Run it
+after a batch of CAP edits lands, or monthly:
+
+1. *"Run the coverage sweep"*: `just coverage-sweep` reads every HCA
+   dataset on CAP, keeps every judgement whose CAP term hasn't changed, and
+   lists the rest in `reports/coverage/raw/<date>_to_judge.tsv`.
+2. *"Judge the coverage list"*: the `coverage-judge` skill judges each new
+   or changed cell set (exact, better term exists, needs a new term, or
+   not a single type), then records them with `just coverage-judge`.
+3. Commit `data/coverage/` and `data/coverage_snapshots/`. The dashboard
+   shows the new counts and the trend.
+
+Judgements are step 2 (labels taken at face value) and say who made them.
+Every *better term exists* is a cheap mapping fix: a candidate for `just
+accept`.
+
 ## Reading the dashboard
 
 - **To do** tab. Pick a status at the top, and filter by atlas, by issue
@@ -101,7 +119,11 @@ recorded as a decision.
     term ready · 1 label*. Cell counts and community feedback don't count.
 - **Details** on any row shows its CAP labels, community feedback (with a
   link to the CAP feedback page), decisions and dossier.
-- **Progress** tab: how far each atlas has got.
+- **Progress** tab: how far each atlas has got, and **CL coverage of HCA
+  atlases on CAP**: the share of cell sets with an exact CL term, per
+  atlas, from the latest coverage sweep (see below). Proposed terms count
+  as soon as a work item proposes them. Organoid atlases are left out
+  unless you switch the toggle off.
 - The dashboard only reads, except for who is working on what: in a
   row's **Details**, pick your name, then **Assign to me**, **Hand to**
   someone, or **Unassign**. That's saved in your copy, so commit and push

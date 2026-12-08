@@ -16,6 +16,7 @@ from cap_tracking import (
     cap_note,
     cap_sync,
     checks,
+    coverage,
     decisions,
     evidence,
     findings_store,
@@ -672,6 +673,26 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("row_id", nargs="?", default=None)
     p.add_argument("--check", action="store_true", help="Validate verdict blocks; exit 1 on problems.")
     p.set_defaults(func=cmd_evidence)
+
+    p = sub.add_parser(
+        "coverage-sweep",
+        help="Read every HCA dataset on CAP, keep saved judgements, list cell sets to judge, snapshot the counts.",
+    )
+    p.add_argument("atlases", nargs="*", help="only these atlas ids (default: every HCA atlas)")
+    p.add_argument("--new-atlas", action="append", default=[], metavar="PROJECT=ATLAS_ID",
+                   help="name a CAP project that is in no atlas yet, e.g. 1035=breast (repeatable)")
+    p.add_argument("--refresh", action="store_true", help="read CAP again instead of using today's cached copies")
+    p.add_argument("--no-hints", action="store_true", help="skip searching CL for each unjudged label's name")
+    p.set_defaults(func=lambda a: coverage.sweep(
+        a.atlases or None, dict(x.split("=", 1) for x in a.new_atlas), refresh=a.refresh, hints=not a.no_hints))
+
+    p = sub.add_parser(
+        "coverage-judge",
+        help="Record coverage judgements from a to-judge TSV; checks every better_cl_id in OLS4 first.",
+    )
+    p.add_argument("judged_file", type=Path, help="reports/coverage/raw/<date>_to_judge.tsv with categories filled in")
+    p.add_argument("--who", default="", help="who judged them, e.g. Claude or a curator's name")
+    p.set_defaults(func=lambda a: coverage.judge(a.judged_file, a.who))
 
     p = sub.add_parser(
         "triage-labels",
