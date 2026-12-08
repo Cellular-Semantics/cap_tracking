@@ -8,6 +8,7 @@ from pathlib import Path
 from cap_tracking import decisions as dec_mod
 from cap_tracking import evidence
 from cap_tracking import findings_store
+from cap_tracking import ranking, verify
 from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 
@@ -20,7 +21,7 @@ COMPARABLE = set(vocab.MAPPING_CHECK_CLASS)
 # Feedback from someone we can't identify as one of these needs a team
 # curator's own review before it's trusted -- it never silently lets a
 # finding stay marked Done.
-TEAM_NAMES = ("courtney", "maria", "david", "ugur")
+TEAM_NAMES = tuple(name.lower() for name in vocab.TEAM_MEMBER)  # from decision.yaml
 
 
 def ntr_stage(r: dict) -> str:
@@ -93,23 +94,32 @@ def build():
     dossier_verdict = {r: next(dossiers[i] for i in continued[r] if i in dossiers)
                        for r in row_ids if any(i in dossiers for i in continued[r])}
 
+    # The to-do ranking (ranking.py): focus areas, organoid atlases, and the
+    # is_a ancestors of each CL term (only needed when a CL term is in focus;
+    # cached by verify.Ols, so only the first load waits on OLS4).
+    focus = ranking.Focus.load(data_dir)
+    organoids = ranking.organoid_atlases(data_dir)
+    ancestors = verify.Ols().ancestors(ranking.terms_to_look_up(list(rows.values()))) if focus.terms else {}
+    ranks = {rid: ranking.rank(rows[rid], focus, ancestors, organoids) for rid in row_ids}
+
     needs_you, waiting, done, agent_next = [], [], [], []
     seen = set()
 
     def add(bucket, rid, group, desc, reason, source):
         seen.add(rid)
         r = rows[rid]
-        # "Easy" proxy: a proposed mapping already exists (the investigation
-        # is done, only mechanical drafting/posting is left), and fewer CAP
-        # links to touch. priority (set_priority) isn't used here -- it's
-        # never actually been set on any real row, so there's nothing to rank by.
+        # Ranking (tier, priority, focus, effort, age) is ranking.rank's, above.
         bucket.append({
             "row_id": rid, "label": r["label"], "atlas": r["atlas"], "route": r["action_route"],
             "group": group, "group_desc": desc, "reason": reason, "source": source,
             "issue_tags": _issue_tags(r["action_route"]),
             "dossier": rid in dossier_verdict,
             "has_proposed": bool(r["proposed_cl_id"]),
-            "n_links": len(raw[rid].get("cap_links", [])),
+            "ranked": ranks[rid].ranked,
+            "rank_key": ranks[rid].key,
+            "rank_reason": ranks[rid].reason,
+            "assignee": r.get("assigned_to", ""),
+            "assigned_since": r.get("assigned_since", ""),
         })
 
     def latest_mapping_who(rid):

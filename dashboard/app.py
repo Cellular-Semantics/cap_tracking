@@ -12,6 +12,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from queue_data import build  # noqa: E402
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES  # noqa: E402
+from cap_tracking.generated import vocab  # noqa: E402
+from cap_tracking import findings_store  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
 
 st.set_page_config(page_title="CAP Findings Tracker", layout="wide")
 
@@ -216,12 +220,52 @@ def render_action_plan(row_id, r, cap_links):
         render_ntr_action(row_id, r)
 
 
+def render_assignment(row_id, r):
+    """Who is working on this, with buttons to take it, hand it on or let
+    it go. The one thing this page writes: an assign/unassign decision,
+    through the same checked code as `just assign`."""
+    current = r.get("assigned_to") or ""
+    if current:
+        st.markdown(f":orange-badge[:material/person: {current}] :gray[working on this since {r['assigned_since']}]")
+    else:
+        st.caption("Nobody has taken this yet.")
+    team = list(vocab.ASSIGNABLE)
+    c1, c2, c3 = st.columns([2, 2, 2])
+    with c1:
+        # Remembered for the session, so you pick your name once.
+        me = st.selectbox("You are", team, index=None, placeholder="Pick your name", key="me")
+    with c2:
+        other = st.selectbox("Hand to", [t for t in team if t != current], index=None,
+                             placeholder="Pick someone", key=f"hand_{row_id}")
+
+    def record(to, label):
+        problems = findings_store.record_assignment(row_id, me, to, data_dir=REPO / "data")
+        if problems:
+            st.error("Not recorded: " + "; ".join(problems))
+            return
+        load_data.clear()
+        st.session_state["assign_msg"] = f"{row_id}: {label}"
+        st.rerun()
+
+    with c3:
+        st.write("")
+        if me and current != me and st.button("Assign to me", key=f"take_{row_id}", type="primary"):
+            record(me, f"assigned to {me}")
+        if me and other and st.button(f"Hand to {other}", key=f"give_{row_id}"):
+            record(other, f"handed to {other} by {me}")
+        if me and current and st.button("Unassign", key=f"drop_{row_id}"):
+            record(None, f"unassigned by {me}")
+    if not me:
+        st.caption("Pick your name to take this, hand it on or let it go.")
+
+
 @st.dialog("Finding detail")
 def show_detail(row_id):
     r = data["rows"][row_id]
     cap_links = data["cap_links_by_row"].get(row_id, [])
     st.markdown(f"**`{row_id}`**")
     st.caption(f"{r['atlas']} -- {r['label']}")
+    render_assignment(row_id, r)
 
     render_action_plan(row_id, r, cap_links)
     st.markdown("---")
@@ -302,6 +346,9 @@ tab_todo, tab_progress = st.tabs(["To do", "Progress"])
 
 with tab_todo:
     st.title("CAP tracking dashboard")
+    if msg := st.session_state.pop("assign_msg", None):
+        st.success(f"Recorded: {msg}. It's saved in your copy only: commit and push "
+                   "`data/decisions.jsonl` so the team sees it.", icon=":material/person:")
     st.caption(
         "Every work item in `data/work_items/`, sorted by what has to happen next and who has to do "
         "it. Nothing here was typed for this view: each row's next step is worked out live from the store."
@@ -343,26 +390,26 @@ with tab_todo:
             "every time the page loads -- nobody sets it by hand, and it can change the moment the "
             "underlying file does.\n"
             "\n"
-            "**This page itself is read-only.** It never writes anything back; every real change "
-            "happens through the CLI, and this page just reflects it (cached up to 60 seconds)."
+            "**This page only reads, with one exception: who is working on what.** In a row's "
+            "Details you can take it, hand it on or let it go; that records an assign decision "
+            "through the same checks as `just assign`, in your copy of `data/decisions.jsonl`. "
+            "Commit and push it so the team sees it. Every other change happens through the CLI, "
+            "and this page just reflects it (cached up to 60 seconds)."
         )
 
-    fcol1, fcol2, fcol3, fcol4 = st.columns([1, 1, 1, 2])
+    fcol1, fcol2, fcol5, fcol3, fcol4 = st.columns([1, 1, 1, 1, 2])
     with fcol1:
         atlas_filter = st.selectbox("Atlas", ["All atlases"] + list(data["atlas_counts"].keys()))
     with fcol2:
         issue_type = st.selectbox("Issue type", ["All", "CAP issue", "CL issue"])
+    with fcol5:
+        # Names from the schema (the assignable subset in decision.yaml).
+        assignee_filter = st.selectbox("Assigned to", ["Anyone", *vocab.ASSIGNABLE, "Nobody"])
     with fcol3:
-        sort_mode = st.selectbox("Sort", ["Default", "Easiest first"])
+        # Priority: tiers and focus areas from cap_tracking/ranking.py.
+        sort_mode = st.selectbox("Sort", ["Priority", "Default"])
     with fcol4:
         search = st.text_input("Search row id or label", "")
-
-    def effort_key(item):
-        # Lower sorts first: a proposed mapping already exists (the
-        # investigation is done, only drafting/posting left), and fewer CAP
-        # links to touch -- the real "low-hanging fruit" signal, since
-        # priority has never actually been set on any real row.
-        return (0 if item.get("has_proposed") else 1, item.get("n_links", 0))
 
     def item_matches(item):
         if atlas_filter != "All atlases" and item["atlas"] != atlas_filter:
@@ -370,6 +417,10 @@ with tab_todo:
         if issue_type != "All" and item.get("route") not in ISSUE_TYPE_ROUTES[issue_type]:
             return False
         if search and search.lower() not in (item["row_id"] + " " + item["label"]).lower():
+            return False
+        if assignee_filter == "Nobody" and item.get("assignee"):
+            return False
+        if assignee_filter not in ("Anyone", "Nobody") and item.get("assignee") != assignee_filter:
             return False
         return True
 
@@ -392,40 +443,74 @@ with tab_todo:
     else:
         sections = [(None, data["queue"][status])]
 
+    def render_card(item, step=None, show_rank=False):
+        with st.container(border=True):
+            c1, c2, c3 = st.columns([3, 2, 1])
+            with c1:
+                st.markdown(f"**{item['label']}**  \n:gray[{item['atlas']}]")
+            with c2:
+                tag_color = {"cap": "blue", "cl": "violet", "blocked": "red", "skip": "gray"}
+                tags_md = " ".join(f":{tag_color[kind]}-badge[{label}]" for label, kind in item["issue_tags"])
+                if step:
+                    tags_md += f" :gray-badge[{step}]"
+                if item.get("dossier"):
+                    tags_md += " :gray-badge[Dossier]"
+                if item.get("has_proposed"):
+                    tags_md += " :green-badge[Ready]"
+                if item.get("assignee"):
+                    tags_md += f" :orange-badge[:material/person: {item['assignee']}]"
+                st.markdown(tags_md)
+            with c3:
+                if st.button("Details", key=f"detail_{status}_{item['row_id']}_{item['group']}"):
+                    show_detail(item["row_id"])
+            st.markdown(f"{item['reason']}  \n:gray[*{item['source']}*]")
+            if show_rank:
+                st.caption(f":material/sort: {item['rank_reason']}")
+
     any_shown = False
-    for section_title, groups in sections:
-        section_items = sum(len([it for it in g["items"] if item_matches(it)]) for g in groups)
-        if not section_items:
-            continue
-        if section_title:
-            st.subheader(f"{section_title} ({section_items})")
-        for g in groups:
-            shown_items = [it for it in g["items"] if item_matches(it)]
-            if not shown_items:
+    if sort_mode == "Priority" and status == "to_do":
+        # One ranked list across every group (ranking.py): Tier A CAP edits,
+        # then Tier B requests to CL. Each card keeps its step as a tag.
+        # Blocked, skipped and organoid-atlas items aren't ranked: last, folded.
+        step_name = {"Needs a decision by curator": "Needs a decision", "Ready to draft": "Ready to draft"}
+        everything = [(step_name.get(title, title), it) for title, groups in sections
+                      for g in groups for it in g["items"] if item_matches(it)]
+        ranked = sorted([(st_, it) for st_, it in everything if it["ranked"]], key=lambda x: x[1]["rank_key"])
+        unranked = [(st_, it) for st_, it in everything if not it["ranked"]]
+        for tier, title in (("A", "Tier A · CAP edits"), ("B", "Tier B · requests to CL")):
+            tier_items = [(st_, it) for st_, it in ranked if it["rank_key"][0] == tier]
+            if not tier_items:
                 continue
-            if sort_mode == "Easiest first":
-                shown_items = sorted(shown_items, key=effort_key)
             any_shown = True
-            st.markdown(f"**{g['title']}** &nbsp;<span style='color:gray'>{len(shown_items)}</span>", unsafe_allow_html=True)
-            st.caption(g["desc"])
-            for item in shown_items:
-                with st.container(border=True):
-                    c1, c2, c3 = st.columns([3, 2, 1])
-                    with c1:
-                        st.markdown(f"**{item['label']}**  \n:gray[{item['atlas']}]")
-                    with c2:
-                        tag_color = {"cap": "blue", "cl": "violet", "blocked": "red", "skip": "gray"}
-                        tags_md = " ".join(f":{tag_color[kind]}-badge[{label}]" for label, kind in item["issue_tags"])
-                        if item.get("dossier"):
-                            tags_md += " :gray-badge[Dossier]"
-                        if item.get("has_proposed"):
-                            tags_md += " :green-badge[Ready]"
-                        st.markdown(tags_md)
-                    with c3:
-                        if st.button("Details", key=f"detail_{status}_{item['row_id']}_{item['group']}"):
-                            show_detail(item["row_id"])
-                    st.markdown(f"{item['reason']}  \n:gray[*{item['source']}*]")
+            st.subheader(f"{title} ({len(tier_items)})")
+            for st_, it in tier_items:
+                render_card(it, step=st_, show_rank=True)
             st.write("")
+        if unranked:
+            any_shown = True
+            with st.expander(f"Not ranked ({len(unranked)}): blocked, skipped, or in an organoid atlas"):
+                for st_, it in unranked:
+                    render_card(it, step=st_, show_rank=True)
+    else:
+        for section_title, groups in sections:
+            section_items = sum(len([it for it in g["items"] if item_matches(it)]) for g in groups)
+            if not section_items:
+                continue
+            if section_title:
+                st.subheader(f"{section_title} ({section_items})")
+            for g in groups:
+                shown_items = [it for it in g["items"] if item_matches(it)]
+                if not shown_items:
+                    continue
+                if sort_mode == "Priority":
+                    shown_items = sorted(shown_items, key=lambda it: (not it["ranked"], it["rank_key"]))
+                any_shown = True
+                st.markdown(f"**{g['title']}** &nbsp;<span style='color:gray'>{len(shown_items)}</span>",
+                            unsafe_allow_html=True)
+                st.caption(g["desc"])
+                for item in shown_items:
+                    render_card(item)
+                st.write("")
 
     if not any_shown:
         st.info("Nothing here matches these filters.")

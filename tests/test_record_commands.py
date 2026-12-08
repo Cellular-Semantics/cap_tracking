@@ -42,3 +42,51 @@ def test_a_link_given_as_the_name_is_refused(tmp_path, monkeypatch):
     assert cli.main(["review-proposals", ROW, "--who", "https://github.com/obophenotype/cell-ontology/pull/2"]) == 1
     assert cli.main(["mark-cap-done", ROW, "--who", "https://example.org"]) == 1
     assert logged(data) == []
+
+
+def test_assign_yourself_hand_on_and_unassign(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    assert cli.main(["assign", ROW, "--to", "Maria"]) == 0
+    assert cli.main(["assign", ROW, "--to", "Courtney", "--who", "Maria"]) == 0
+    assert cli.main(["assign", ROW, "--unassign"]) == 1          # who is recording it?
+    assert cli.main(["assign", ROW, "--unassign", "--who", "Courtney"]) == 0
+    got = [(d["action"], d.get("assigned_to"), d["who"], d["reason"]) for d in logged(data)]
+    assert got == [("assign", "Maria", "Maria", "Taking this on."),
+                   ("assign", "Courtney", "Maria", "Handed to Courtney."),
+                   ("unassign", None, "Courtney", "No longer working on it.")]
+
+
+def test_assign_refuses_an_unknown_work_item(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch)
+    assert cli.main(["assign", "999_x_y", "--to", "Maria"]) == 1
+
+
+def test_only_assignable_team_members_can_be_assigned(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    assert findings_store.record_assignment(ROW, "Courtney", "David", data_dir=data)
+    assert logged(data) == []
+
+
+def test_set_priority_needs_a_reason(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    assert cli.main(["set-priority", ROW, "high", "--who", "Courtney"]) == 1
+    assert cli.main(["set-priority", ROW, "high", "--who", "Courtney", "--reason", "Kidney push"]) == 0
+    [d] = logged(data)
+    assert (d["action"], d["priority"]) == ("set_priority", "high")
+
+
+def test_focus_add_list_remove_an_atlas(tmp_path, monkeypatch, capsys):
+    make(tmp_path, monkeypatch)
+    assert cli.main(["focus", "add", "kidney", "--atlas", "kidney", "--who", "Courtney"]) == 1   # no reason
+    assert cli.main(["focus", "add", "kidney", "--atlas", "nope", "--who", "Courtney", "--reason", "r"]) == 1
+    assert cli.main(["focus", "add", "kidney", "--atlas", "kidney", "--who", "Courtney", "--reason", "r"]) == 0
+    assert records.load_all("focus_area", tmp_path / "data")["kidney"]["atlas_id"] == "kidney"
+    assert cli.main(["focus", "remove", "kidney", "--who", "Courtney"]) == 0
+    assert records.load_all("focus_area", tmp_path / "data") == {}
+
+
+def test_set_organoid(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch)
+    assert cli.main(["set-organoid", "kidney", "yes"]) == 0
+    assert records.load_all("atlas", tmp_path / "data")["kidney"]["organoid"] is True

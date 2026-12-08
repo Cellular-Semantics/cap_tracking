@@ -156,3 +156,14 @@ def test_only_this_branch_s_changes_are_checked(tmp_path, monkeypatch):
     log = Path("data/decisions.jsonl")
     assert log in checks.changed_files("main")  # main's own commit counted as ours
     assert log not in checks.changed_files(checks.merge_base("main"))
+
+
+def test_a_focus_area_with_a_wrong_term_name_is_stopped(tmp_path):
+    ols = verify.Ols(cache=tmp_path / "c.json", fetch=lambda c: verify.Term(c, True, "fibroblast"))
+    f = tmp_path / "data" / "focus_areas" / "fibroblast.yaml"
+    f.parent.mkdir(parents=True)
+    f.write_text("focus_id: fibroblast\ncl_id: CL:0000057\ncl_term: smooth muscle cell\nreason: r\n"
+                 "added_by: Courtney\nadded_on: '2026-12-07'\n")
+    assert any("smooth muscle cell" in p for p in checks.check_file(f, ols).problems)
+    f.write_text("focus_id: fibroblast\nreason: r\nadded_by: Courtney\nadded_on: '2026-12-07'\n")
+    assert checks.check_file(f, ols).problems  # neither atlas_id nor cl_id

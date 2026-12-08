@@ -51,6 +51,8 @@ DECISION_ACTION = (
     'set_priority',
     'file_ntr',
     'mark_cap_done',
+    'assign',
+    'unassign',
 )
 
 ACTION_ROUTE = (
@@ -59,6 +61,13 @@ ACTION_ROUTE = (
     'github_issue',
     'blocked',
     'both',
+)
+
+TEAM_MEMBER = (
+    'Courtney',
+    'Maria',
+    'David',
+    'Ugur',
 )
 
 PRIORITY = (
@@ -123,6 +132,12 @@ ACTIONABLE_FEEDBACK = (
     'disagree',  # FeedbackType
 )
 
+# Team members work items can be assigned to.
+ASSIGNABLE = (
+    'Courtney',  # TeamMember
+    'Maria',  # TeamMember
+)
+
 # The classes the mapping-check skill (step 2) may give a row. Their descriptions are the skill's own classification table, generated into .claude/skills/mapping-check/SKILL.md by `just generate`.
 MAPPING_CHECK_CLASS = (
     'under-specific',  # Problem
@@ -151,6 +166,7 @@ NEEDS_GITHUB_ISSUE = (
 #   cap_copy: copied from CAP: a missing or obsolete term is reported, never blocked (it may be the finding)
 #   pending: a term we expect to exist soon: missing is reported, not blocked (e.g. not yet in a CL release)
 CL_ID_SLOTS = {
+    'cl_id': ('claim', 'cl_term'),
     'cl_term_id': ('claim', None),
     'current_cl_id': ('cap_copy', 'current_cl_term'),
     'fb_to_term_ids': ('cap_copy', None),

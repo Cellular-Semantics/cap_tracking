@@ -53,6 +53,7 @@ KINDS = {
     "atlas": ("atlases", "population.yaml", "Atlas", "atlas_id"),
     "population": ("populations", "population.yaml", "Population", "population_id"),
     "work_item": ("work_items", "work_item.yaml", "WorkItem", "work_item_id"),
+    "focus_area": ("focus_areas", "population.yaml", "FocusArea", "focus_id"),
 }
 
 

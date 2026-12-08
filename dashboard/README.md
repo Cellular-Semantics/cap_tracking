@@ -1,6 +1,6 @@
 # Dashboard (prototype)
 
-A read-only, live view over the tracker's records (`data/work_items/`, `data/populations/`,
+A live view over the tracker's records (`data/work_items/`, `data/populations/`,
 `data/atlases/`) + `data/decisions.jsonl` —
 a work queue (what needs doing, grouped by who needs to do it and whether
 it's a CAP edit or a CL new-term request) and a progress view. Built with
@@ -64,7 +64,10 @@ built-in way to share a link. Pick one:
 - `data/decisions.jsonl` — an append-only log of who decided what and why,
   written by `mark-cap-done`, `mark-ntr-filed`, `review-proposals`, etc.
 
-It's read-only: nothing here writes back to any of them. Status (To do /
+It only reads, with one exception: in a row's Details you can assign it
+(take it, hand it on, let it go). That appends an `assign`/`unassign`
+decision to `data/decisions.jsonl` through the same checks as
+`just assign`; commit and push it to share it. Nothing else here writes. Status (To do /
 Waiting / Done) is computed fresh every time the page loads, never stored.
 If two curators are both working against the same repo, `git pull` before
 checking the dashboard to see each other's committed changes — the

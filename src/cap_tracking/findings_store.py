@@ -54,6 +54,17 @@ def _current_mapping(decs: list[decisions.Decision]) -> tuple[str, str]:
     return "", ""
 
 
+def assignee(decs: list[decisions.Decision]) -> tuple[str, str]:
+    """Who is working on it now, and since when: the latest assign or
+    unassign decision ("" if nobody)."""
+    for d in reversed(decs):
+        if d.action == "assign":
+            return d.get("assigned_to"), d.get("date")
+        if d.action == "unassign":
+            return "", ""
+    return "", ""
+
+
 def _label_as_link(label: dict) -> dict:
     """A PopulationLabel in the flat "cap link" shape rows and the dashboard
     read: joined marker strings, n_cells, rationale, synonyms."""
@@ -206,6 +217,13 @@ def get_row(row_id: str, data_dir: Path = DATA, decisions_path: Path | None = No
         "github_ticket": github_ticket,
         "github_issue_state": github_issue_state,
         "closing_pr": ntr.get("closing_pr", ""),
+        "atlas_id": pop.get("atlas_id", ""),
+        "kind": item.get("kind", ""),
+        "created": item.get("created", ""),
+        "n_labels": str(len(links)),
+        "priority": _latest(decs, "set_priority", "priority"),
+        "assigned_to": assignee(decs)[0],
+        "assigned_since": assignee(decs)[1],
         "last_synced": item.get("last_synced", "") or pop.get("last_synced", ""),
     })
     return row
@@ -214,6 +232,27 @@ def get_row(row_id: str, data_dir: Path = DATA, decisions_path: Path | None = No
 def all_rows(data_dir: Path = DATA, decisions_path: Path | None = None,
              reports_dir: Path = Path("reports")) -> list[dict]:
     return [get_row(row_id, data_dir, decisions_path, reports_dir) for row_id in known_ids(data_dir)]
+
+
+def record_assignment(row_id: str, who: str, to: str | None = None, reason: str = "",
+                      data_dir: Path = DATA, today: str | None = None) -> list[str]:
+    """Record who is working on a work item (`to`), or that nobody is
+    (`to` None). Used by `just assign` and the dashboard, so both record it
+    the same way and through the same checks."""
+    from datetime import date
+
+    from cap_tracking.generated import vocab
+
+    if to and to not in vocab.ASSIGNABLE:
+        return [f"{to!r} can't be assigned work items (assignable: {', '.join(vocab.ASSIGNABLE)})"]
+    if to:
+        fields = {"action": "assign", "assigned_to": to}
+        default = "Taking this on." if who == to else f"Handed to {to}."
+    else:
+        fields = {"action": "unassign"}
+        default = "No longer working on it."
+    return append_decision({"row_id": row_id, "date": today or date.today().isoformat(), "who": who,
+                            "reason": reason.strip() or default, **fields}, data_dir)
 
 
 def append_decision(fields: dict, data_dir: Path = DATA, decisions_path: Path | None = None) -> list[str]:

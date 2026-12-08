@@ -170,6 +170,115 @@ def cmd_add_cl_change(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_assign(args: argparse.Namespace) -> int:
+    """Record who is working on a work item (assign), or that nobody is
+    (unassign). --who defaults to the person assigned: taking it yourself."""
+    if args.row_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    if not args.unassign:
+        args.who = args.who or args.to
+    who = _who(args)
+    if who is None:
+        return 1
+    problems = findings_store.record_assignment(args.row_id, who, None if args.unassign else args.to,
+                                                args.reason or "")
+    if problems:
+        print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    print(f"{args.row_id}: " + (f"unassigned by {who}" if args.unassign else f"assigned to {args.to} by {who}"))
+    return 0
+
+def cmd_set_priority(args: argparse.Namespace) -> int:
+    """A curator's own priority for a work item; it overrides the focus and
+    effort ordering within the item's tier (see ranking.py)."""
+    if args.row_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    who = _who(args)
+    if who is None:
+        return 1
+    if not (args.reason or "").strip():
+        print("ERROR: --reason is required: say why this item should move.", file=sys.stderr)
+        return 1
+    problems = findings_store.append_decision({
+        "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
+        "action": "set_priority", "priority": args.priority, "reason": args.reason.strip(),
+    })
+    if problems:
+        print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    print(f"{args.row_id}: priority {args.priority}, set by {who}")
+    return 0
+
+
+def cmd_focus(args: argparse.Namespace) -> int:
+    """List, add or remove focus areas (data/focus_areas/)."""
+    from cap_tracking import verify
+
+    if args.action == "list":
+        areas = records.load_all("focus_area")
+        if not areas:
+            print("No focus areas.")
+        for fid, a in areas.items():
+            what = f"atlas {a['atlas_id']}" if a.get("atlas_id") else f"{a['cl_id']} {a.get('cl_term', '')} and below"
+            print(f"{fid}: {what} -- {a['reason']} ({a['added_by']}, {a['added_on']})")
+        return 0
+    who = _who(args)
+    if who is None or not args.focus_id:
+        if not args.focus_id:
+            print("ERROR: give the focus area's id, e.g. fibroblast.", file=sys.stderr)
+        return 1
+    path = records.path_for("focus_area", args.focus_id)
+    if args.action == "remove":
+        if not path.exists():
+            print(f"ERROR: no focus area {args.focus_id!r}.", file=sys.stderr)
+            return 1
+        path.unlink()
+        print(f"Focus area removed: {args.focus_id} (by {who}; the file's history is in git)")
+        return 0
+    if bool(args.atlas) == bool(args.cl):
+        print("ERROR: give --atlas ATLAS_ID or --cl CL:nnnnnnn (one of them).", file=sys.stderr)
+        return 1
+    if not (args.reason or "").strip():
+        print("ERROR: --reason is required: why is this a focus now?", file=sys.stderr)
+        return 1
+    area = {"focus_id": args.focus_id, "reason": args.reason.strip(), "added_by": who,
+            "added_on": date.today().isoformat()}
+    if args.atlas:
+        if args.atlas not in records.load_all("atlas"):
+            print(f"ERROR: no atlas {args.atlas!r} under data/atlases/.", file=sys.stderr)
+            return 1
+        area["atlas_id"] = args.atlas
+    else:
+        ols = verify.Ols()
+        check = verify.check_term(ols, args.cl, "claim", None, "--cl")
+        if check.problems:
+            print("ERROR: " + "; ".join(check.problems), file=sys.stderr)
+            return 1
+        area["cl_id"], area["cl_term"] = args.cl, ols.term(args.cl).label
+    try:
+        records.write("focus_area", area)
+    except (ValueError, FileExistsError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    print(f"Focus area added: {args.focus_id} ({area.get('atlas_id') or area['cl_id'] + ' ' + area['cl_term']})")
+    return 0
+
+
+def cmd_set_organoid(args: argparse.Namespace) -> int:
+    """Mark an atlas as an organoid atlas (left out of the ranking), or not."""
+    if args.atlas_id not in records.load_all("atlas"):
+        print(f"ERROR: no atlas {args.atlas_id!r} under data/atlases/.", file=sys.stderr)
+        return 1
+    problems = records.update("atlas", args.atlas_id, organoid=args.value == "yes")
+    if problems:
+        print(f"ERROR: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    print(f"{args.atlas_id}: organoid = {args.value}")
+    return 0
+
+
 def cmd_gen_cap_note(args: argparse.Namespace) -> int:
     row = _row(args.row_id)
     if row is None or not _needs_route(row, CAP_ROUTES):
@@ -478,6 +587,40 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--who", default=None, help="your name (required)")
     p.add_argument("--reason", default=None, help="what the issue changes and why (required)")
     p.set_defaults(func=cmd_add_cl_change)
+
+    p = sub.add_parser(
+        "assign",
+        help="Record who is working on a work item (shown on the dashboard). "
+             "Taking it yourself: assign ID --to NAME. Handing it on: add --who YOUR_NAME.",
+    )
+    p.add_argument("row_id")
+    who_to = p.add_mutually_exclusive_group(required=True)
+    who_to.add_argument("--to", choices=vocab.ASSIGNABLE, help="who is now working on it")
+    who_to.add_argument("--unassign", action="store_true", help="nobody is working on it any more")
+    p.add_argument("--who", default=None, help="who is recording this (default: the person assigned)")
+    p.add_argument("--reason", default=None, help="optional; a default is recorded if left out")
+    p.set_defaults(func=cmd_assign)
+
+    p = sub.add_parser("set-priority", help="A curator's own priority for a work item (ranks it within its tier).")
+    p.add_argument("row_id")
+    p.add_argument("priority", choices=vocab.PRIORITY)
+    p.add_argument("--who", default=None, help="your name (required)")
+    p.add_argument("--reason", default=None, help="why (required)")
+    p.set_defaults(func=cmd_set_priority)
+
+    p = sub.add_parser("focus", help="List, add or remove focus areas: atlases or CL cell types ranked first.")
+    p.add_argument("action", choices=["list", "add", "remove"])
+    p.add_argument("focus_id", nargs="?", help="e.g. fibroblast or kidney")
+    p.add_argument("--atlas", help="the atlas in focus")
+    p.add_argument("--cl", help="the CL term in focus (it and everything under it)")
+    p.add_argument("--who", default=None, help="your name (required to add or remove)")
+    p.add_argument("--reason", default=None, help="why it's a focus (required to add)")
+    p.set_defaults(func=cmd_focus)
+
+    p = sub.add_parser("set-organoid", help="Mark an atlas as an organoid atlas (left out of the ranking), or not.")
+    p.add_argument("atlas_id")
+    p.add_argument("value", choices=["yes", "no"])
+    p.set_defaults(func=cmd_set_organoid)
 
     p = sub.add_parser("gen-cap-note", help="Draft a CAP edit note for a cap_comment/both row.")
     p.add_argument("row_id")

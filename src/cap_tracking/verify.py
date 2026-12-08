@@ -99,6 +99,61 @@ class Ols:
             pass
         return term
 
+    def ancestors(self, curies, fetch=None) -> dict[str, set[str] | None]:
+        """Each CL term's is_a ancestors (CL ids), cached like terms. Missing
+        ones are fetched several at a time. None for a term OLS4 couldn't
+        give (unreachable, or not in OLS4): callers treat that as "unknown",
+        never as "no ancestors"."""
+        fetch = fetch or _fetch_ancestors
+        out, todo = {}, []
+        for c in dict.fromkeys(curies):
+            hit = self._cache.get("anc:" + c)
+            if hit and time.time() - hit["at"] < CACHE_DAYS * 86400:
+                out[c] = set(hit["ancestors"])
+            else:
+                todo.append(c)
+        if todo:
+            from concurrent.futures import ThreadPoolExecutor
+
+            def one(c):
+                try:
+                    return c, fetch(c)
+                except OlsUnreachable:
+                    return c, None
+
+            with ThreadPoolExecutor(max_workers=8) as pool:
+                for c, anc in pool.map(one, todo):
+                    out[c] = anc
+                    if anc is not None:
+                        self._cache["anc:" + c] = {"at": time.time(), "ancestors": sorted(anc)}
+            try:
+                self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+                self.cache_path.write_text(json.dumps(self._cache, indent=1, sort_keys=True))
+            except OSError:
+                pass
+        return out
+
+
+OLS_ANCESTORS = "https://www.ebi.ac.uk/ols4/api/ontologies/cl/terms/{}/ancestors?size=1000"
+
+
+def _fetch_ancestors(curie: str, tries: int = 2) -> set[str]:
+    """A CL term's is_a ancestors from OLS4, as CL ids."""
+    iri = "http://purl.obolibrary.org/obo/" + curie.replace(":", "_")
+    url = OLS_ANCESTORS.format(urllib.parse.quote(urllib.parse.quote(iri, safe=""), safe=""))
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                data = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404 or attempt == tries - 1:
+                raise OlsUnreachable(f"OLS4 answered {e.code}") from e
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            if attempt == tries - 1:
+                raise OlsUnreachable(str(e)) from e
+    return {t["obo_id"] for t in data.get("_embedded", {}).get("terms", []) if str(t.get("obo_id", "")).startswith("CL:")}
+
 
 CL_MASTER = "https://raw.githubusercontent.com/obophenotype/cell-ontology/master/src/ontology/cl-edit.owl"
 CL_MASTER_CACHE = REPO / ".cache" / "cl-edit.owl"

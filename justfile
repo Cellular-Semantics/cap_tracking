@@ -26,6 +26,29 @@ mark-ntr-filed *ARGS:
 add-cl-change *ARGS:
     uv run python -m cap_tracking add-cl-change {{ARGS}}
 
+# Who is working on a work item (shown on the dashboard):
+#   just assign 118_gut_tuft-cells --to Maria            # taking it yourself
+#   just assign 118_gut_tuft-cells --to Maria --who Courtney   # handing it on
+#   just assign 118_gut_tuft-cells --unassign --who Maria
+assign *ARGS:
+    uv run python -m cap_tracking assign {{ARGS}}
+
+# Ranking the to-do list (src/cap_tracking/ranking.py):
+#   just set-priority 118_gut_tuft-cells high --who Courtney --reason "..."
+#   just focus list
+#   just focus add fibroblast --cl CL:0000057 --who Courtney --reason "..."
+#   just focus add kidney --atlas kidney --who Courtney --reason "..."
+#   just focus remove kidney --who Courtney
+#   just set-organoid heoca-lung-organoid yes
+set-priority *ARGS:
+    uv run python -m cap_tracking set-priority {{ARGS}}
+
+focus *ARGS:
+    uv run python -m cap_tracking focus {{ARGS}}
+
+set-organoid *ARGS:
+    uv run python -m cap_tracking set-organoid {{ARGS}}
+
 # CAP manual-edit pipeline (cap_comment / both rows)
 gen-cap-note ROW_ID:
     uv run python -m cap_tracking gen-cap-note {{ROW_ID}}

@@ -42,6 +42,14 @@ and the dashboard shows what's next.
 
 ## Do the work
 
+**Take it first.** So the team can see who's on what, put your name on a
+work item before you start: **Assign to me** in its Details on the
+dashboard, *"assign 118 to me"* to Claude, or
+`just assign 118_gut_tuft-cells --to Maria`. To hand it on, add who's
+handing it over: `--to Courtney --who Maria`. To let it go:
+`just assign 118_gut_tuft-cells --unassign --who Maria`. Each change is
+recorded as a decision.
+
 6. **Check the mapping.** *"Run a mapping check on 118."* Claude finds the
    best CL term with ontology tools and writes an evidence dossier. Most
    CAP edits stop here; a new-term request needs every evidence step.
@@ -71,17 +79,34 @@ and the dashboard shows what's next.
 ## Reading the dashboard
 
 - **To do** tab. Pick a status at the top, and filter by atlas, by issue
-  type (CAP or CL) or sort easiest first.
+  type (CAP or CL), or by **who it's assigned to** (or *Nobody*). An
+  orange name badge shows who has taken a work item.
   - **To do** has two parts. *Needs a decision by curator*: a person must
     decide (blocked work, feedback from outside the team, a check that
     disagrees with the tracker). *Ready to draft*: Claude can prepare the
     CAP note or NTR; you review it before anything goes out.
   - **Waiting**: filed; nothing to do until the CL maintainers act.
   - **Done**: posted, merged, or decided not needed.
+- **Priority** sort (the default) puts quickest wins first:
+  - **Tier A** is every CAP edit; **Tier B** is requests to CL (new terms,
+    CL changes).
+  - Within a tier: your own priority (`just set-priority <id> high --who
+    "Name" --reason "..."`), then **focus areas**, then a term already
+    proposed, then fewest labels to edit, then oldest.
+  - Focus areas are atlases or CL cell types (with everything under them).
+    Now: gut, kidney, ocular surface and fibroblasts. See them with
+    `just focus list`; change them with `just focus add` / `remove`.
+  - Not ranked, shown last: blocked or skipped items, and organoid atlases.
+  - Each card says why it's where it is, e.g. *A · CAP edit · focus: Gut ·
+    term ready · 1 label*. Cell counts and community feedback don't count.
 - **Details** on any row shows its CAP labels, community feedback (with a
   link to the CAP feedback page), decisions and dossier.
 - **Progress** tab: how far each atlas has got.
-- The dashboard only reads. To change anything, use the steps above.
+- The dashboard only reads, except for who is working on what: in a
+  row's **Details**, pick your name, then **Assign to me**, **Hand to**
+  someone, or **Unassign**. That's saved in your copy, so commit and push
+  `data/decisions.jsonl` for the team to see it. To change anything else,
+  use the steps above.
 
 ## Safety checks you don't need to run
 
