@@ -1,0 +1,15 @@
+work_item_id: 202_ocular-surface_limbus-fibroblasts
+population_id: pop-202
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-stromal-fibroblasts.candidates.tsv T003: Dossier
+  017: keratocyte is a corneal stroma cell; these are mostly limbus-sampled, activated limbal stromal
+  fibroblasts (KERA 15%, ALDH3A1 33%). Not accepted here.'
+problem:
+- mis-mapping
+proposed_cl_id: CL:0000057
+proposed_cl_term: fibroblast
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

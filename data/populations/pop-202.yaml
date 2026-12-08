@@ -1,0 +1,30 @@
+population_id: pop-202
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985770'
+  label_name: Limbus Fibroblasts
+  current_cl_id: CL:0002363
+  current_cl_term: keratocyte
+  evidence_markers:
+  - CYTOR
+  - CCK
+  - NQO1
+  - TNFRSF12A
+  - MRPS24
+  - MTHFD2L
+  - FAM107B
+  - FOSL1
+  - IFI27
+  - ALDH3A1
+  canonical_markers:
+  - KERA
+  - ALDH3A1
+  - MME
+  cells: 42132
+  author_rationale: 97.7% corneal stromal stem cells from Lako adult dataset; majorclass annotated by
+    DCN,high expression of KERA
+  author_synonyms: corneal fibroblast, corneal keratocyte
+last_synced: '2026-12-08'
