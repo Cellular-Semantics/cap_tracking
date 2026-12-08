@@ -10,3 +10,5 @@ source_tags:
 - CAS
 created: '2026-11-27'
 last_synced: '2026-12-07'
+new_term_request:
+  issue_url: https://github.com/obophenotype/cell-ontology/issues/3909
