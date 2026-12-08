@@ -130,6 +130,37 @@ def collect(views=None) -> tuple[dict[str, list[Value]], dict[str, list[Value]],
     return enums, subsets, subset_desc
 
 
+FIRST_RANGED_NUMBER = 200  # numbers below this were handed out before per-person ranges
+
+
+def collect_id_ranges(views=None) -> dict[str, tuple[int, int]]:
+    """person -> (first, last) work-item number, from TeamMember's `id_numbers` annotations.
+
+    Ranges must lie in FIRST_RANGED_NUMBER..999 (ids have three digits) and
+    must not overlap, or two people could still pick the same number.
+    """
+    views = views or _views()
+    out: dict[str, tuple[int, int]] = {}
+    for f, sv in views.items():
+        enum = (sv.schema.enums or {}).get("TeamMember")
+        for name, pv in ((enum.permissible_values or {}).items() if enum else []):
+            ann = {k: v.value for k, v in (pv.annotations or {}).items()}
+            if "id_numbers" not in ann:
+                continue
+            m = re.fullmatch(r"(\d+)-(\d+)", str(ann["id_numbers"]).strip())
+            if not m:
+                raise SchemaError(f"{f}: TeamMember {name} id_numbers {ann['id_numbers']!r} should be FIRST-LAST, e.g. 200-499")
+            lo, hi = int(m[1]), int(m[2])
+            if not FIRST_RANGED_NUMBER <= lo <= hi <= 999:
+                raise SchemaError(f"{f}: TeamMember {name} id_numbers {lo}-{hi} must lie within {FIRST_RANGED_NUMBER}-999")
+            out[name] = (lo, hi)
+    spans = sorted((lo, hi, who) for who, (lo, hi) in out.items())
+    for (lo1, hi1, a), (lo2, hi2, b) in zip(spans, spans[1:]):
+        if lo2 <= hi1:
+            raise SchemaError(f"TeamMember id_numbers overlap: {a} {lo1}-{hi1} and {b} {lo2}-{hi2}")
+    return out
+
+
 def collect_cl_slots(views=None) -> dict[str, tuple[str, str | None]]:
     """slot name -> (cl_check level, matching term-name slot or None), from slot annotations."""
     views = views or _views()
@@ -148,7 +179,7 @@ def collect_cl_slots(views=None) -> dict[str, tuple[str, str | None]]:
     return out
 
 
-def render_vocab(enums, subsets, subset_desc, cl_slots=None) -> str:
+def render_vocab(enums, subsets, subset_desc, cl_slots=None, id_ranges=None) -> str:
     lines = [f'"""Allowed values from the LinkML schemas.\n\n{HEADER}\n"""', ""]
     lines.append("# Enums: every allowed value, in schema order.")
     for name, values in enums.items():
@@ -162,6 +193,10 @@ def render_vocab(enums, subsets, subset_desc, cl_slots=None) -> str:
     lines += [f"#   {k}: {v}" for k, v in CL_CHECK_LEVELS.items()]
     lines += ["CL_ID_SLOTS = {"]
     lines += [f"    {k!r}: ({lv!r}, {lb!r})," for k, (lv, lb) in sorted((cl_slots or {}).items())] + ["}"]
+    lines += ["", "", "# Work-item numbers each person may give out when accepting (TeamMember id_numbers):",
+              "# person -> (first, last). Numbers below FIRST_RANGED_NUMBER predate the ranges.",
+              f"FIRST_RANGED_NUMBER = {FIRST_RANGED_NUMBER}", "ID_NUMBER_RANGES = {"]
+    lines += [f"    {k!r}: ({lo}, {hi})," for k, (lo, hi) in sorted((id_ranges or {}).items())] + ["}"]
     return "\n".join(lines) + "\n"
 
 
@@ -209,7 +244,7 @@ def expected() -> dict[Path, str]:
     enums, subsets, subset_desc = collect(views)
     files: dict[Path, str] = {
         OUT / "__init__.py": f'"""{HEADER}"""\n',
-        OUT / "vocab.py": render_vocab(enums, subsets, subset_desc, collect_cl_slots(views)),
+        OUT / "vocab.py": render_vocab(enums, subsets, subset_desc, collect_cl_slots(views), collect_id_ranges(views)),
     }
     for name, schema_file in MODELS:
         files[OUT / name] = render_models(schema_file)
