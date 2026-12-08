@@ -1,0 +1,15 @@
+work_item_id: 200_ocular-surface_fetal-keratocytes
+population_id: pop-200
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-12-07_ocular-surface.candidates.tsv T001: From the HCA exact-CL coverage
+  report (branch cl-coverage-reports, section 4.3, corneal stroma / fibroblast). Mapped to keratocyte;
+  CL has no fetal keratocyte or keratocyte precursor term. CAP rationale pools Lako fetal keratocyte clusters
+  with proliferating progenitors, neural crest, ciliary margin and red blood cell clusters; top markers
+  are generic collagens. Check whether this is one cell type before any new-term request.'
+problem:
+- new-term-needed
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'
