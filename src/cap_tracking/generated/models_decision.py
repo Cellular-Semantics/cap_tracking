@@ -166,6 +166,7 @@ class ActionRoute(str, Enum):
 class TeamMember(str, Enum):
     """
     The curation team: whose CAP feedback the dashboard counts as the team's own. Those in the assignable subset can also be assigned work items. Add or change a person here and run `just generate`.
+A person with an `id_numbers` range (FIRST-LAST) can accept new work items, and `accept` numbers them from that range only, so two people accepting on separate copies of the repo never pick the same number. Ranges must not overlap. Numbers below 200 were handed out before the ranges, in one shared sequence.
     """
     Courtney = "Courtney"
     Maria = "Maria"

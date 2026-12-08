@@ -205,3 +205,12 @@ CL_ID_SLOTS = {
     'other_cap_cl_ids': ('cap_copy', None),
     'proposed_cl_id': ('claim', 'proposed_cl_term'),
 }
+
+
+# Work-item numbers each person may give out when accepting (TeamMember id_numbers):
+# person -> (first, last). Numbers below FIRST_RANGED_NUMBER predate the ranges.
+FIRST_RANGED_NUMBER = 200
+ID_NUMBER_RANGES = {
+    'Courtney': (200, 499),
+    'Maria': (500, 799),
+}

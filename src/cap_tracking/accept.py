@@ -286,6 +286,12 @@ def retire(old: dict, new_ids: list[str], who: str, reason: str, data_dir: Path,
     return done
 
 
+def next_number(who: str, taken: set[int]) -> int | None:
+    """The lowest unused number in who's range (vocab.ID_NUMBER_RANGES), or None if it is full."""
+    lo, hi = vocab.ID_NUMBER_RANGES[who]
+    return next((n for n in range(lo, hi + 1) if n not in taken), None)
+
+
 def run(candidates_file: Path, ids: list[str], who: str, reason: str, yes: bool = False,
         atlas_id: str | None = None, cap=None, ols: verify.Ols | None = None,
         data_dir: Path = records.DATA, today: str | None = None, replaces: str | None = None) -> int:
@@ -297,6 +303,13 @@ def run(candidates_file: Path, ids: list[str], who: str, reason: str, yes: bool 
         return 1
     if yes and not (who and reason):
         print("ERROR: --who and --reason are required to accept (they go in the decisions log).", file=sys.stderr)
+        return 1
+    # Numbers come from the accepting person's own range, so two people
+    # accepting on separate copies of the repo never pick the same one.
+    if who not in vocab.ID_NUMBER_RANGES:
+        print(f"ERROR: --who {who!r} has no range of work-item numbers. Accepting needs one of "
+              f"{', '.join(vocab.ID_NUMBER_RANGES)} (ranges are set in schemas/decision.yaml, TeamMember).",
+              file=sys.stderr)
         return 1
     old = None
     if replaces:
@@ -314,7 +327,12 @@ def run(candidates_file: Path, ids: list[str], who: str, reason: str, yes: bool 
     taken = records.used_numbers(data_dir)
     plans, refused = [], 0
     for cid in ids:
-        number = max(taken | {0}) + 1
+        number = next_number(who, taken)
+        if number is None:
+            lo, hi = vocab.ID_NUMBER_RANGES[who]
+            print(f"ERROR: {who}'s work-item numbers ({lo}-{hi}) are all used. Give them a new range in "
+                  "schemas/decision.yaml (TeamMember id_numbers) and run `just generate`.", file=sys.stderr)
+            return 1
         try:
             p = plan({**cands[cid], "_file": str(candidates_file)}, cap, ols, data_dir, number, today, atlas_id, old)
         except Refused as e:

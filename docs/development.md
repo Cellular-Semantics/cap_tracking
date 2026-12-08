@@ -87,6 +87,11 @@ can't be reached, checks warn and never block. Lookups are cached in
 
 ## Common changes
 
+**Let someone accept work items, or give them more numbers.** Add or
+change `id_numbers: FIRST-LAST` on their TeamMember value in
+`schemas/decision.yaml` and run `just generate`. Ranges lie within
+200–999 and must not overlap; `generate` refuses otherwise.
+
 **Add a field or an allowed value.** Edit the schema. Run `just generate`.
 Use the value from `vocab` in code. Run `just check` and `uv run pytest`.
 

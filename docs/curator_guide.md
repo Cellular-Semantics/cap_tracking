@@ -37,7 +37,10 @@ and the dashboard shows what's next.
    Nothing is added to the tracker yet.
 5. **Choose what to work on.** Read the list, then *"accept T009 and T011"*.
    Claude shows what it would add; confirm with your name and a reason.
-   Each candidate becomes a work item, with CAP's facts pulled live.
+   Each candidate becomes a work item, with CAP's facts pulled live. Its
+   number comes from your own range (Courtney 200–499, Maria 500–799), so
+   two of you can't give out the same number. Still, commit and push new
+   work items soon after accepting them.
    Anything already tracked is refused, with the existing row named.
 
 ## Do the work

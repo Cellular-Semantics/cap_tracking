@@ -85,8 +85,8 @@ def run(tmp_path, data_dir, rows, ids, cap=None, yes=True):
                       data_dir=data_dir, today=TODAY)
 
 
-def next_number(data_dir):
-    return max(records.used_numbers(data_dir)) + 1
+def next_number(data_dir, who="Courtney"):
+    return accept.next_number(who, records.used_numbers(data_dir))
 
 
 def test_a_new_candidate_becomes_a_population_and_a_work_item(tmp_path, data_dir, capsys):
@@ -213,7 +213,7 @@ def replace(tmp_path, data_dir, rows, ids, yes=True, cap=None):
 
 
 def test_replaces_accepts_the_real_labels_and_retires_the_old_item(tmp_path, data_dir, old_item, capsys):
-    n = next_number(data_dir)
+    n = next_number(data_dir, "Maria")
     assert replace(tmp_path, data_dir, two_label_rows(), ["T001", "T002"]) == 0
     items = records.load_all("work_item", data_dir)
     new = [f"{n}_gut_example-a", f"{n + 1}_gut_example-b"]
@@ -270,3 +270,45 @@ def test_the_same_cap_label_twice_in_one_run_is_refused(tmp_path, data_dir, caps
     rows = [candidate(), candidate(id="T010")]
     run(tmp_path, data_dir, rows, ["T009", "T010"])
     assert "same CAP label as T009" in capsys.readouterr().out
+
+
+# Each person numbers new work items from their own range (TeamMember id_numbers in decision.yaml).
+
+def test_new_work_items_are_numbered_from_the_accepters_own_range(tmp_path, data_dir):
+    from cap_tracking.generated import vocab
+
+    n = next_number(data_dir)
+    lo, hi = vocab.ID_NUMBER_RANGES["Courtney"]
+    assert lo <= n <= hi
+    assert run(tmp_path, data_dir, [candidate()], ["T009"]) == 0
+    assert f"{n}_gut_example-cells" in records.load_all("work_item", data_dir)
+
+
+def test_the_next_number_skips_used_ones_and_stops_when_the_range_is_full():
+    from cap_tracking.generated import vocab
+
+    lo, hi = vocab.ID_NUMBER_RANGES["Maria"]
+    assert accept.next_number("Maria", {1, 137, lo, lo + 2}) == lo + 1
+    assert accept.next_number("Maria", set(range(lo, hi + 1))) is None
+
+
+def test_someone_without_a_range_cant_accept_even_in_a_dry_run(tmp_path, data_dir, capsys):
+    f = write_candidates(tmp_path / "c.tsv", [candidate()])
+    for who in ("", "David"):
+        assert accept.run(f, ["T009"], who, "r", yes=False, cap=FakeCap(), ols=ols(tmp_path),
+                          data_dir=data_dir, today=TODAY) == 1
+        assert "has no range of work-item numbers" in capsys.readouterr().err
+
+
+def test_a_decision_accepting_a_number_outside_the_accepters_range_is_a_problem():
+    from cap_tracking.generated import vocab
+
+    c_lo = vocab.ID_NUMBER_RANGES["Courtney"][0]
+    m_lo = vocab.ID_NUMBER_RANGES["Maria"][0]
+    ok = {"row_id": f"{c_lo}_gut_x", "date": TODAY, "who": "Courtney", "action": "accept_candidate", "reason": "r"}
+    assert decisions.number_range_problems(ok) == []
+    assert "outside Courtney's range" in decisions.number_range_problems({**ok, "row_id": f"{m_lo}_gut_x"})[0]
+    assert "no range" in decisions.number_range_problems({**ok, "who": "David"})[0]
+    # Numbers from before the ranges, and other actions, are left alone.
+    assert decisions.number_range_problems({**ok, "row_id": "128_gut_x", "who": "Maria"}) == []
+    assert decisions.number_range_problems({**ok, "row_id": f"{m_lo}_gut_x", "action": "assign"}) == []

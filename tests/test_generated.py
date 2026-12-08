@@ -35,3 +35,13 @@ def test_generated_models_load_the_schema_examples():
         m.WorkItem(**yaml.safe_load(path.read_text()))
     for path in sorted((examples / "atlases").glob("*.yaml")):
         m.Atlas(**yaml.safe_load(path.read_text()))
+
+
+def test_id_number_ranges_come_from_the_schema_and_must_not_overlap():
+    from cap_tracking import generate
+    from cap_tracking.generated import vocab
+
+    assert vocab.ID_NUMBER_RANGES == generate.collect_id_ranges()
+    spans = sorted(vocab.ID_NUMBER_RANGES.values())
+    assert all(a[1] < b[0] for a, b in zip(spans, spans[1:]))
+    assert all(vocab.FIRST_RANGED_NUMBER <= lo <= hi <= 999 for lo, hi in spans)

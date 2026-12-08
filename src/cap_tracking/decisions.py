@@ -14,6 +14,7 @@ findings_store, which can see both.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from functools import cache
 from pathlib import Path
@@ -76,7 +77,27 @@ def validate(fields: dict) -> list[str]:
     for slot in needed:
         if not fields.get(slot):
             problems.append(f"{slot!r} is required when action is {fields.get('action')!r}")
+    problems += number_range_problems(fields)
     return problems
+
+
+def number_range_problems(fields: dict) -> list[str]:
+    """A work item accepted with a number from FIRST_RANGED_NUMBER up must
+    come from its accepter's own range (TeamMember id_numbers), so numbers
+    given out on two copies of the repo can never clash."""
+    from cap_tracking.generated import vocab
+
+    m = re.match(r"(\d{3})_", fields.get("row_id") or "")
+    if fields.get("action") != "accept_candidate" or not m or int(m[1]) < vocab.FIRST_RANGED_NUMBER:
+        return []
+    number, who = int(m[1]), fields.get("who", "")
+    lo, hi = vocab.ID_NUMBER_RANGES.get(who, (None, None))
+    if lo is None:
+        return [f"work item number {number} was accepted by {who!r}, who has no range of work-item numbers "
+                f"({', '.join(f'{k} {a}-{b}' for k, (a, b) in vocab.ID_NUMBER_RANGES.items())})"]
+    if not lo <= number <= hi:
+        return [f"work item number {number} is outside {who}'s range {lo}-{hi}; accept numbers it from there"]
+    return []
 
 
 def parse_line(text: str, line: int) -> Decision:
