@@ -25,11 +25,16 @@ https://orcid.org/0000-0003-2034-601X
 This is a grouping term for the epithelial cells of the corneal limbus, defined by location; the limbal layers have different marker profiles (PMID:35858321), so no single marker set defines it. Proposed children:
 - limbal epithelial stem cell of cornea (CL:4033093), the existing basal stem cell term, which now sits under epithelial fate stem cell (CL:0000036) with no limbal or epithelial grouping above it. The editors may also want to align its label with this one.
 - corneal limbal wing epithelial cell, requested in a companion issue (KRT15+ KRT12+ GJB6+; PMID:35858321).
-- a corneal limbal superficial epithelial cell may follow. van Zyl et al. describe a limbal superficial population (PMID:35858321), and the same atlas has a Limbus_superficial_TDC_like label (https://celltype.info/project/1077/dataset/3580/label/985778).
+- a corneal limbal superficial epithelial cell could follow later. van Zyl et al. describe a limbal superficial population (PMID:35858321). This atlas gives no evidence for it: its Limbus_superficial_TDC_like label (https://celltype.info/project/1077/dataset/3580/label/985778) has the wing profile instead, and is cited in the wing request.
 
 The label says "corneal limbus" because other structures are also called a limbus, for example the spiral limbus of the cochlea (UBERON:0002276), whose epithelium includes the interdental cell of cochlea (CL:0002172). "Corneal limbus" is an exact synonym of UBERON:0006761 corneo-scleral junction in Uberon.
 
-The term is also useful for atlas labels that cover the whole limbal epithelium without splitting it by layer; for example, Limbus_Epi in CAP project 1077 (https://celltype.info/project/1077/dataset/3581/label/986066) is mostly limbal wing cells but includes other limbal cells.
+The term is also needed for limbal labels that don't fit a single layer. In CAP project 1077:
+- Limbus_Epi (https://celltype.info/project/1077/dataset/3581/label/986066) is mostly limbal wing cells but includes other limbal cells.
+- Limbus_suprabasal_eTAC_CorFate (https://celltype.info/project/1077/dataset/3580/label/985771; 28,791 cells) is suprabasal limbal epithelium leaning corneal (KRT12 75%, TP63 5%).
+- Limbus_suprabasal_eTAC_ConjFate (https://celltype.info/project/1077/dataset/3580/label/985773; 29,438 cells) leans conjunctival (IGFBP3 78%, KRT12 25%) and sits between the basal and suprabasal states.
+
+All three come mainly from limbus samples. They map here, not to the wing term or to the stem cell term. The two eTAC labels appear in dataset 3578 as Limbus_Epi-C2 (https://celltype.info/project/1077/dataset/3578/label/985637) and Limbus_Epi-C1 (https://celltype.info/project/1077/dataset/3578/label/985638). Despite "eTAC" in their names, almost none of their cells were cycling (TK1 1.6 to 1.8%, against 23.5% in the atlas's corneal TAC label).
 
 Evidence basis for location/lineage claims:
 - "part of the epithelium of the corneal limbus, where the corneal and conjunctival epithelia meet" — direct (rank 1): single-nucleus RNA-seq of separately dissected corneoscleral tissue with in situ hybridisation, human (PMID:35858321).
