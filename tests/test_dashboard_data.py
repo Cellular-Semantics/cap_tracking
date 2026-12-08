@@ -96,5 +96,5 @@ def test_coverage_table_has_a_row_per_atlas_best_first_and_a_total():
     assert rows[1]["Exact + proposed %"] == 30 and rows[1]["+ better terms %"] == 70
     assert rows[2] == {"Atlas": "All", "Cell sets": 14, "Exact": 6, "Proposed": 1, "Exact + proposed %": 50,
                        "Better term exists": 4, "+ better terms %": 79, "New term: type": 0, "New term: state": 3,
-                       "Not a single type": 0, "Not judged": 0, "Left out": 2}
+                       "Not a single type": 0, "Not judged": 0, "Left out": 2, "With a work item": 0}
     assert queue_data.coverage_table([]) == []

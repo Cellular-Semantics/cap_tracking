@@ -242,6 +242,23 @@ def proposals(data_dir: Path = records.DATA) -> dict[tuple[str, str, str], set[s
     return out
 
 
+def tracked(data_dir: Path = records.DATA) -> set[tuple[str, str, str]]:
+    """(atlas_id, labelset, label name) of every label a work item is about."""
+    pops = records.load_all("population", data_dir)
+    out = set()
+    for item in records.load_all("work_item", data_dir).values():
+        pop = pops.get(item.get("population_id"), {})
+        out |= {(pop.get("atlas_id", ""), lb.get("labelset_name", ""), lb.get("label_name", ""))
+                for lb in pop.get("labels", [])}
+    return out
+
+
+def with_work_item(cov: dict, keys: set) -> int:
+    """In-scope cell sets of one atlas that the tracker has a work item on."""
+    return sum(1 for cs in cov.get("cell_sets", []) if not cs.get("excluded_reason")
+               and (cov["atlas_id"], cs["labelset"], cs["label"]) in keys)
+
+
 # ---- counting ----------------------------------------------------------------
 
 COUNT_KEYS = ("exact", "proposed", "better_term_exists", "need_new_term", "need_new_term_state",

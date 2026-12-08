@@ -451,11 +451,12 @@ def coverage_view(data_dir: Path = records.DATA) -> dict:
         return {}
     atlases = records.load_all("atlas", data_dir)
     props = coverage.proposals(data_dir)
+    keys = coverage.tracked(data_dir)
     per_atlas = []
     judged_by = Counter()
     for aid, cov in covs.items():
         a = atlases.get(aid, {})
-        per_atlas.append({**coverage.count(cov, props),
+        per_atlas.append({**coverage.count(cov, props), "with_work_item": coverage.with_work_item(cov, keys),
                           "name": records.ATLAS_SHORT_NAMES.get(aid, a.get("atlas_name", aid)),
                           "organoid": bool(a.get("organoid")), "swept_on": str(cov.get("swept_on", ""))})
         for cs in cov.get("cell_sets", []):
@@ -479,6 +480,7 @@ def coverage_view(data_dir: Path = records.DATA) -> dict:
 COVERAGE_TABLE_COLUMNS = [
     "Atlas", "Cell sets", "Exact", "Proposed", "Exact + proposed %", "Better term exists",
     "+ better terms %", "New term: type", "New term: state", "Not a single type", "Not judged", "Left out",
+    "With a work item",
 ]
 
 
@@ -492,9 +494,9 @@ def coverage_table(per_atlas: list[dict]) -> list[dict]:
         return dict(zip(COVERAGE_TABLE_COLUMNS, [
             name, n, c["exact"], c["proposed"], pct(ep), c["better_term_exists"],
             pct(ep + c["better_term_exists"]), c["need_new_term"], c["need_new_term_state"],
-            c["not_a_single_type"], c["unjudged"], c["excluded"]]))
+            c["not_a_single_type"], c["unjudged"], c["excluded"], c.get("with_work_item", 0)]))
 
     rows = sorted((row(a["name"], a) for a in per_atlas), key=lambda r: (-r["Exact + proposed %"], r["Atlas"]))
-    keys = ("cell_sets_counted", *coverage.COUNT_KEYS)
-    total = {k: sum(a[k] for a in per_atlas) for k in keys}
+    keys = ("cell_sets_counted", *coverage.COUNT_KEYS, "with_work_item")
+    total = {k: sum(a.get(k, 0) for a in per_atlas) for k in keys}
     return rows + [row("All", total)] if per_atlas else []

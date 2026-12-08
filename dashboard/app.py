@@ -62,7 +62,9 @@ def _pct(part, whole):
 
 def render_coverage(cov: dict):
     """CL coverage of the HCA atlases on CAP: data/coverage/ and data/coverage_snapshots/."""
-    st.subheader("CL coverage of HCA atlases on CAP")
+    st.subheader("CL coverage of every label on CAP")
+    st.caption("Every cell set (label) in the HCA atlases on CAP, from the latest coverage sweep: how many "
+               "have an exact CL term. Counts all labels, whether or not we have a work item on them.")
     if not cov:
         st.caption("No coverage sweep yet. Run `just coverage-sweep`, then the coverage-judge skill.")
         return
@@ -122,6 +124,8 @@ def render_coverage(cov: dict):
             "New term: type": st.column_config.NumberColumn(help="CL lacks a real cell type"),
             "New term: state": st.column_config.NumberColumn(help="A state or subcluster below the level CL models"),
             "Left out": st.column_config.NumberColumn(help="Out of scope, e.g. CELLxGENE cell_type labelsets; not in any count"),
+            "With a work item": st.column_config.NumberColumn(
+                help="Cell sets the tracker has a work item on (matched by labelset and label name)"),
         },
     )
 
@@ -626,7 +630,9 @@ with tab_progress:
 
     render_coverage(data.get("coverage") or {})
 
-    st.subheader("Progress by atlas")
+    st.subheader("Our work items by atlas")
+    st.caption("Only the labels we have opened a work item on, and how far that work has got. "
+               "For every label on CAP, see CL coverage above.")
     legend_html = " &nbsp; ".join(
         f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{STAGE_COLOR[s]};margin-right:4px;vertical-align:-1px;"></span>{STAGE_LABEL[s]}'
         for s in data["stage_order"]

@@ -173,3 +173,19 @@ def write_tsv(path, rows):
         w = csv.DictWriter(fh, fieldnames=coverage.TO_JUDGE_COLUMNS, delimiter="\t")
         w.writeheader()
         w.writerows(rows)
+
+
+def test_cell_sets_with_a_work_item_are_matched_by_labelset_and_label(tmp_path, monkeypatch):
+    data = setup(tmp_path, monkeypatch)
+    (data / "populations" / "pop-001.yaml").write_text(yaml.safe_dump({
+        "population_id": "pop-001", "atlas_id": "eye",
+        "labels": [{"labelset_name": "fine", "label_name": "Schlemm"}]}))
+    (data / "work_items" / "001_eye_schlemm.yaml").write_text(yaml.safe_dump({
+        "work_item_id": "001_eye_schlemm", "population_id": "pop-001", "kind": "mapping_fix"}))
+    keys = coverage.tracked(data)
+    assert keys == {("eye", "fine", "Schlemm")}
+    cov = {"atlas_id": "eye", "cell_sets": [
+        {"labelset": "fine", "label": "Schlemm"}, {"labelset": "fine", "label": "Other"},
+        {"labelset": "other", "label": "Schlemm"},
+        {"labelset": "fine", "label": "Schlemm", "excluded_reason": "x"}]}
+    assert coverage.with_work_item(cov, keys) == 1
