@@ -4,6 +4,8 @@
 # 2. Staged tracker files pass the same format and fact checks as the Claude
 #    Code hook and CI: schemas, CL ids in OLS4, and decisions.jsonl only
 #    appended to. OLS4 unreachable -> a warning, not a block.
+# Python comes from .githooks/py, which is safe to run in the sandbox.
 set -e
-uv run --quiet python -m cap_tracking generate --check
-uv run --quiet python -m cap_tracking check --staged
+py="$(dirname "$0")/py"
+"$py" -m cap_tracking generate --check
+"$py" -m cap_tracking check --staged

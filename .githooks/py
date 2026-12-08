@@ -1,0 +1,18 @@
+#!/bin/sh
+# Runs the project's Python for the git and Claude Code hooks:
+#   .githooks/py -m cap_tracking check --staged
+#
+# In the sandbox ($SANDBOX_NAME set), this folder is the Mac's own folder,
+# so a plain `uv run` there rebuilds the Mac's .venv for Linux and breaks it
+# (it did, 2026-12-07). There, use .venv-sandbox's Python directly and never
+# create or sync an environment. Everywhere else, `uv run` as usual.
+root=$(cd "$(dirname "$0")/.." && pwd)
+if [ -n "$SANDBOX_NAME" ]; then
+  py="$root/${UV_PROJECT_ENVIRONMENT:-.venv-sandbox}/bin/python"
+  if [ ! -x "$py" ]; then
+    echo "No $py in this sandbox, so the checks can't run here. Not building one (that would need PyPI); run them on the Mac." >&2
+    exit 1
+  fi
+  exec "$py" "$@"
+fi
+exec uv run --quiet --project "$root" python "$@"

@@ -1,7 +1,8 @@
 """Every format and fact check on tracker files, in one place.
 
-One entry point for all four places checks run, so they can't drift apart:
+One entry point for every place checks run, so they can't drift apart:
 - the Claude Code hook (.claude/hooks/check_written_file.py), on each edit;
+  and its Bash twin (check_bash_changes.py), on files a shell command changed;
 - the git pre-commit hook (.githooks/pre-commit), on staged files;
 - CI (.github/workflows/test.yml), on what a pull request changes;
 - the weekly CL scan (.github/workflows/cl-scan.yml), on everything.
@@ -251,9 +252,14 @@ def check_append_only(ref: str, new_text: str | None = None, path: Path = DECISI
     Returns the result and the first new line number (1-based), so only new
     lines need fact checks.
     """
-    res = verify.Result()
     old = base_text(path, ref)
     new = new_text if new_text is not None else (REPO / path).read_text()
+    return append_only(old, new, path)
+
+
+def append_only(old: str | None, new: str, path: Path = DECISIONS) -> tuple[verify.Result, int]:
+    """check_append_only against old text in hand (None: the file is new)."""
+    res = verify.Result()
     if old is None:
         return res, 1
     old_lines, new_lines = old.splitlines(), new.splitlines()
