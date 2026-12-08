@@ -39,13 +39,23 @@ jobs:
           uv run python -m cap_tracking sync-cap
           cat "reports/cap_sync/$(date -u +%F).md" >> "$GITHUB_STEP_SUMMARY" || true
 
+      # The same format and fact checks as pre-commit, on what the sync just
+      # changed. This push is the only check those changes get: pre-commit
+      # isn't installed here, and a push made with the workflow's own token
+      # doesn't start test.yml. On a problem this step fails, so nothing is
+      # committed and GitHub emails a failed run. OLS4 down -> warnings only.
+      - name: Check the refreshed records
+        run: |
+          git add data/populations/ data/work_items/ reports/cap_sync/
+          uv run python -m cap_tracking check --staged --github \
+            --summary "$GITHUB_STEP_SUMMARY" --title "Checks on today's sync"
+
       # The day's report and proposals are committed, so a curator sees them
       # after a pull (`just review-proposals`); nothing is decided here.
       - name: Commit refreshed records and the day's proposals
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/populations/ data/work_items/ reports/cap_sync/
           if git diff --cached --quiet; then
             echo "Nothing changed."
           else

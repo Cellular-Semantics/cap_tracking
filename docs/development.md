@@ -1,8 +1,12 @@
 # Developing cap_tracking
 
-How the code, schemas, checks and hooks fit together, and how to change
-them safely. For people and for Claude: `CLAUDE.md` imports this file, so
-Claude reads it every session. Setup for using the tracker is in the README.
+**Development mode**: how the code, schemas, checks and hooks fit
+together, and how to change them safely. For people and for Claude.
+
+`CLAUDE.md` covers curator mode (using the tracker) and the rules for both
+modes. This file is for changing the code, schemas, skills, hooks, tests or
+CI. Claude gets a reminder to read it from `.claude/rules/development.md`,
+which loads when it opens one of those files. Setup is in the README.
 
 ## The one rule: schema first
 
@@ -32,42 +36,53 @@ schemas/*.yaml ──just generate──▶ generated/vocab.py         (allowed 
 | `src/cap_tracking/schemas/` | LinkML schemas: `population.yaml` (atlases, populations), `work_item.yaml`, `decision.yaml`, `evidence_verdict.yaml` (dossier verdicts and the shared `Problem` list). `examples/` are hand-converted records, validated by a test. |
 | `src/cap_tracking/generate.py` | Builds everything in `generated/` and the skill blocks; `--check` fails on drift. |
 | `src/cap_tracking/verify.py` | Fact checks (anti-hallucination): CL ids in OLS4, verdict data paths. |
-| `src/cap_tracking/checks.py` | The one entry point for every check, used by all four places below. |
+| `src/cap_tracking/checks.py` | The one entry point for every check, used everywhere checks run (below). |
 | `src/cap_tracking/records.py` | Reads, validates and writes work items, populations and atlases. |
 | `src/cap_tracking/findings_store.py` | A work item joined with its population, atlas and decisions, as one row (what the dashboard and CLI read). |
 | `src/cap_tracking/accept.py`, `cap_sync.py` | New work items from triage; refreshing records from CAP and GitHub. |
 | `.claude/hooks/check_written_file.py` | Runs `checks` on each file Claude edits. |
+| `.claude/hooks/check_bash_changes.py` | Runs `checks` on tracker files a Bash command of Claude's changed (including the `just` CLI). |
 | `.githooks/pre-commit` | Runs `generate --check` and `checks` on staged files. |
+| `.githooks/py` | The Python both hooks run: `uv run` on the Mac, `.venv-sandbox` in the sandbox. |
 | `.github/workflows/` | `test.yml` (every PR), `cl-scan.yml` (weekly CL scan), `sync-cap.yml` (daily CAP sync). |
 | `data/` | The tracker's records. Changed only through the CLI, never by hand or ad hoc scripts. |
 | `reports/{atlas}/evidence/` | Evidence dossiers, named after a work item id. |
 
-## Checks: one module, four places
+## Checks: one module, run in several places
 
 `cap_tracking.checks` decides what kind of file something is by where it
 lives, then runs:
 
-- **format**: findings, decisions, dossiers and drafts against their
-  schemas; everything generated is current; every decision points at a
-  finding (or one listed in `RETIRED_FINDINGS`);
-- **facts** (`verify.py`): every `CL:nnnnnnn` exists in OLS4; a term we
+- **format**: work items, populations, atlases, decisions, dossiers and
+  drafts against their schemas; everything generated is current; every
+  decision points at a work item, a row a work item `continues`, or one
+  listed in `RETIRED_FINDINGS`;
+- **facts** (`verify.py`): every `CL:nnnnnnn` exists in OLS4 (or, if not
+  yet released, in CL's development file on GitHub: a warning); a term we
   propose isn't obsolete and carries its current name; a verdict's `data:`
-  path exists;
-- **append-only**: `data/decisions.jsonl` only ever grows.
+  path exists (a gitignored raw path that isn't on this copy: a warning);
+- **append-only**: `data/decisions.jsonl` only ever grows, and a merge
+  keeps every line from both sides. With `--since`, the baseline is where
+  the branch split off (`git merge-base`), and only new lines get fact
+  checks.
 
 | Where | Files | Blocks on |
 |---|---|---|
 | Claude Code edit hook | the file just edited (decisions: last line) | problems; warnings shown |
+| Claude Code Bash hook | tracker files the command changed (decisions: append-only, new lines) | problems; warnings shown, and a change to `data/` outside the CLI |
 | pre-commit | staged files (a file with unstaged edits too is stopped: stage or stash them) | problems |
 | CI, every PR | format: everything; facts: files the PR changed | problems |
+| `sync-cap.yml`, daily | files the sync changed, before it commits | problems (nothing is pushed) |
 | `cl-scan.yml`, Mondays | every CL id in the repo | nothing; report only |
 
 How strictly a CL id is checked comes from its schema slot's `cl_check`
 annotation: `claim` (we assert it: must exist, not obsolete, right name),
 `cap_copy` (copied from CAP: warn only, since an old term can be the
 finding), `pending` (not released yet: warn only). Free text in dossiers
-and drafts: the id must exist. If OLS4 can't be reached, checks warn and
-never block. Lookups are cached in `.cache/` for 7 days.
+and drafts: the id must exist. Decisions by `migration` (copied from the
+retired spreadsheet, `MIGRATION_WHO` in `checks.py`) only warn. If OLS4
+can't be reached, checks warn and never block. Lookups are cached in
+`.cache/` for 7 days.
 
 ## Common changes
 
@@ -112,22 +127,27 @@ uv run pytest -q
 
 Enable the pre-commit hook once per clone: `just install-hooks`.
 
-## Working rules for Claude
+## Working rules in development mode
 
-- **Never push** (including a new branch), and never open a PR, unless the
-  user's current message asks for it. Commit locally and say what's
-  unpushed. A plan that mentions pushing is not permission.
-- **Never post to GitHub or edit CAP.** Draft; a curator posts.
-- **Never state a CL term id from memory.** Look it up with OLS4; the
-  checks will catch it if you don't.
-- **CAP pulls:** run `cap-current-dataset` first; report superseded links,
-  don't switch versions silently (see `CLAUDE.md`).
+The rules for both modes (never push unasked, never post to GitHub or edit
+CAP, never a CL id from memory) are in `CLAUDE.md`. In addition:
+
+- **Work on a new branch from `main`.** Don't keep building on a branch
+  after its PR merges: a squash merge (as with #28) leaves it sharing no
+  recent history with `main`.
 - **Two virtual environments.** The Mac uses `.venv`; the sandbox uses
-  `.venv-sandbox` (via `UV_PROJECT_ENVIRONMENT`). Run Python with `uv run`;
-  add dependencies with `uv add`; never `uv sync --active`.
-- **Tests never write into `data/`.** Use `tmp_path`, fakes for OLS4 and
-  CAP (`FakeCap` in `tests/test_migrate_populations.py`), and leave the real
-  files byte-for-byte unchanged.
+  `.venv-sandbox`. The sandbox shares the Mac's folder, so a `uv run` there
+  without `UV_PROJECT_ENVIRONMENT=.venv-sandbox` rebuilds the Mac's `.venv`
+  for Linux and breaks it. Don't rely on that variable being set: the hooks
+  go through `.githooks/py`, which picks the right Python, and in the
+  sandbox you run `.githooks/py -m pytest -q` rather than `uv run`. Add
+  dependencies with `uv add` on the Mac; never `uv sync --active`.
+- **Tests never write into `data/`.** Use `tmp_path`, fakes for OLS4
+  (`tests/test_verify.py`) and CAP (`FakeCap` in `tests/test_cap_sync.py`),
+  and leave the real files byte-for-byte unchanged.
+- **CI runs on Python 3.12 from a fresh clone.** Generated files must not
+  hold anything machine-specific (such as an absolute path), or the drift
+  check fails there.
 
 ## How the tracker got here
 
@@ -138,7 +158,8 @@ is in `data/archive/`, and nothing reads it. The move followed
 `docs/population_schema_open_questions.md`):
 
 - The one-time migration (`migrate_populations.py`, in git history at
-  commit `0221f9e`) read the old findings, pulled every label's facts live
+  commit `0221f9e` on the `step8-population-schema` branch; PR #28 was
+  squash-merged, so that branch holds the step-by-step history) read the old findings, pulled every label's facts live
   from CAP, applied the person-made decisions from the reviewed dry runs,
   and wrote today's records.
 - Where an old row became a work item with a new id (a bundle split into
