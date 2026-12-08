@@ -1,0 +1,14 @@
+work_item_id: 139_ocular-surface_limbus-sclera-fibroblasts-c1
+population_id: pop-139
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-stromal-fibroblasts.candidates.tsv T001: One of
+  the two CAP labels 017 pooled under one name with no ids. Its dossier (mapping, annotation and literature
+  checks, 2026-12-07) finds fibroblast correct: a fibroblast state spanning limbus and sclera. Note C1
+  means different populations in 3578 and 3580.'
+continues:
+- 017_ocular-surface_limbus-sclera-fibroblasts-c1-c2
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

@@ -1,0 +1,52 @@
+population_id: pop-139
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985784'
+  label_name: Limbus/Sclera Fibroblasts - C1
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - MMP3
+  - ISG20
+  - TMEM38B
+  - BASP1
+  - PLIN2
+  - CYP1B1
+  - CD44
+  - SERPINE2
+  - GSTO1
+  - AKR1C1
+  canonical_markers:
+  - FBLN1
+  - GSN
+  - IGFBP5
+  cells: 33033
+  author_rationale: 98.2% StC (Stromal Cells) from Shi dataset; majorclass annotated by DCN,high expression
+    of both MME and FBLN1
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985653'
+  label_name: Limbus/Sclera Fibroblasts - C1
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - FBLN1
+  - IGFBP5
+  - MGP
+  - TIMP3
+  - LGALS1
+  - PRELP
+  - COL1A2
+  - DCN
+  - ID3
+  - VIM
+  cells: 108407
+  author_rationale: 81.1% limbal fibroblasts+100% limbal stroma keratocytes from Lako adult dataset;84.5%
+    fibroblasts I+96.2% fibroblasts II+70% fibroblasts III+68% Limbal stroma+19% myofibroblasts+60% proliferating
+    cells+97.1% proliferating corneal endothelium+11.4% proliferating progenitors+47.9% blood vessels+11.4%
+    red blood cells from Lako fetal dataset; majorclass annotated by DCN; lower expression of KERA
+last_synced: '2026-12-08'
