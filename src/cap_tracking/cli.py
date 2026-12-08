@@ -711,8 +711,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--who", default="", help="the curator accepting them")
     p.add_argument("--reason", default="", help="why they're worth working on")
     p.add_argument("--atlas-id", help="only for a project not yet in any atlas")
+    p.add_argument("--replaces", metavar="WORK_ITEM_ID",
+                   help="retire this work item: the candidates replace it and continue its history")
     p.add_argument("--yes", action="store_true", help="write; without it, show what would be written")
-    p.set_defaults(func=lambda a: accept.run(a.candidates_file, a.ids, a.who, a.reason, yes=a.yes, atlas_id=a.atlas_id))
+    p.set_defaults(func=lambda a: accept.run(a.candidates_file, a.ids, a.who, a.reason, yes=a.yes,
+                                             atlas_id=a.atlas_id, replaces=a.replaces))
 
     p = sub.add_parser(
         "check",
