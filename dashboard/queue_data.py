@@ -76,6 +76,31 @@ def _issue_tags(route):
     }.get(route, [])
 
 
+# Slowest first: the stage a cell set shows when its work items differ.
+CELLSET_STAGE_RANK = {"blocked": 0, "found": 1, "investigated": 2, "fix_filed": 3, "fix_landed": 4,
+                      "no_change_needed": 5}
+
+
+def cellset_stages(row_ids, rows, stage_by_row, data_dir: Path = records.DATA) -> dict:
+    """(atlas name, labelset, label name) -> the stage of its slowest work item.
+
+    A work item covers every label of its population (a bundle covers
+    several). One with no labels on record counts as one cell set of its own.
+    """
+    pops = records.load_all("population", data_dir)
+    items = records.load_all("work_item", data_dir)
+    out: dict[tuple, str] = {}
+    for rid in row_ids:
+        pop = pops.get(items.get(rid, {}).get("population_id"), {})
+        atlas = rows[rid]["atlas"]
+        keys = {(atlas, lb.get("labelset_name", ""), lb.get("label_name", "")) for lb in pop.get("labels", [])}
+        for key in keys or {(atlas, "", rid)}:
+            stage = stage_by_row[rid]
+            if key not in out or CELLSET_STAGE_RANK[stage] < CELLSET_STAGE_RANK[out[key]]:
+                out[key] = stage
+    return out
+
+
 def build():
     # One row per work item (data/work_items/), joined by findings_store.
     data_dir = REPO / "data"
@@ -362,13 +387,17 @@ def build():
 
     stage_by_row = {rid: overall_stage(rid) for rid in row_ids}
 
+    # Progress is counted per cell set (one CAP label per atlas, by labelset
+    # and label name), like the coverage table above it, not per work item:
+    # one cell set can have two work items (a CAP edit and a new-term
+    # request). A cell set is only as far along as its slowest work item.
+    stage_by_cellset = cellset_stages(row_ids, rows, stage_by_row)
     progress_by_atlas = {}
-    for rid in row_ids:
-        atlas = rows[rid]["atlas"]
+    for (atlas, *_), stage in stage_by_cellset.items():
         bucket = progress_by_atlas.setdefault(atlas, {s: 0 for s in STAGE_ORDER})
-        bucket[stage_by_row[rid]] += 1
+        bucket[stage] += 1
 
-    addressed_count = sum(1 for s in stage_by_row.values() if s in ADDRESSED_STAGES)
+    addressed_count = sum(1 for s in stage_by_cellset.values() if s in ADDRESSED_STAGES)
     ntr_merged_count = sum(1 for rid in row_ids if rows[rid]["action_route"] in GITHUB_ROUTES
                             and rows[rid]["github_issue_status"] == "done")
     atlases_started = sum(1 for atlas, counts_ in progress_by_atlas.items()
@@ -376,9 +405,10 @@ def build():
 
     progress_overview = {
         "total_findings": len(row_ids),
+        "total_cell_sets": len(stage_by_cellset),
         "total_atlases": len(progress_by_atlas),
         "addressed_count": addressed_count,
-        "addressed_pct": round(100 * addressed_count / len(row_ids)) if row_ids else 0,
+        "addressed_pct": round(100 * addressed_count / len(stage_by_cellset)) if stage_by_cellset else 0,
         "ntr_merged_count": ntr_merged_count,
         "atlases_started": atlases_started,
     }

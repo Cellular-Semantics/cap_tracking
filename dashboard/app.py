@@ -620,30 +620,31 @@ with tab_todo:
 
 with tab_progress:
     st.title("Progress")
-    st.caption("Each finding is one CAP label that needs a better CL mapping or a new CL term.")
+    st.caption("Everything here is counted in cell sets: one cell-type label on CAP, counted once per atlas "
+               "however many datasets carry it.")
 
     ov = data["progress_overview"]
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        st.metric("Findings", ov["total_findings"])
-        st.caption(f"across {ov['total_atlases']} HCA atlases")
+        st.metric("Cell sets we're working on", ov["total_cell_sets"])
+        st.caption(f"{ov['total_findings']} work items across {ov['total_atlases']} atlases")
     with c2:
         st.metric("Addressed", f"{ov['addressed_count']} ({ov['addressed_pct']}%)")
-        st.caption("fix filed, landed, or not needed")
+        st.caption("cell sets whose work is filed, landed, or not needed")
     with c3:
         st.metric("New CL terms", ov["ntr_merged_count"])
         st.caption("requested by us and now in CL")
     with c4:
         st.metric("Atlases started", f"{ov['atlases_started']} of {ov['total_atlases']}")
-        st.caption("at least one finding worked on")
+        st.caption("at least one cell set worked on")
 
     render_coverage(data.get("coverage") or {})
 
     st.subheader("Our work items by atlas")
     st.caption("Only the cell sets we have opened work on, and how far that work has got. The number beside each "
-               "atlas counts work items, not cell sets: one cell set can have two (a CAP edit and a new-term "
-               "request), so it can be higher than 'Working item in this tracker' above. For every cell set on CAP, "
-               "see CL coverage above.")
+               "atlas counts cell sets, as 'Working item in this tracker' does above. A cell set with two work items "
+               "(a CAP edit and a new-term request) shows the stage of the one less far along. For every cell set "
+               "on CAP, see CL coverage above.")
     legend_html = " &nbsp; ".join(
         f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{STAGE_COLOR[s]};margin-right:4px;vertical-align:-1px;"></span>{STAGE_LABEL[s]}'
         for s in data["stage_order"]

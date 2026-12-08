@@ -99,3 +99,25 @@ def test_coverage_table_has_a_row_per_atlas_best_first_and_a_total():
                        "Need new term": 0, "Subcluster or state": 3, "Mixed or unknown cell type": 0,
                        "Not checked yet": 0, "Out of scope e.g. CxG labels": 2, "Working item in this tracker": 0}
     assert queue_data.coverage_table([]) == []
+
+
+def test_progress_counts_cell_sets_at_the_stage_of_their_slowest_work_item(tmp_path):
+    import yaml
+
+    data = tmp_path / "data"
+    (data / "populations").mkdir(parents=True)
+    (data / "work_items").mkdir()
+    (data / "populations" / "pop-001.yaml").write_text(yaml.safe_dump({
+        "population_id": "pop-001", "atlas_id": "gut",
+        "labels": [{"labelset_name": "fine", "label_name": "A"}, {"labelset_name": "fine", "label_name": "A"}]}))
+    (data / "populations" / "pop-002.yaml").write_text(yaml.safe_dump({
+        "population_id": "pop-002", "atlas_id": "gut", "labels": [{"labelset_name": "fine", "label_name": "B"}]}))
+    items = {"001_cap": "pop-001", "001_ntr": "pop-001", "002": "pop-002", "003": "pop-missing"}
+    for wid, pop in items.items():
+        (data / "work_items" / f"{wid}.yaml").write_text(yaml.safe_dump({"work_item_id": wid, "population_id": pop}))
+    rows = {wid: {"atlas": "Gut"} for wid in items}
+    stages = {"001_cap": "fix_landed", "001_ntr": "investigated", "002": "no_change_needed", "003": "found"}
+
+    out = queue_data.cellset_stages(list(items), rows, stages, data)
+    assert out == {("Gut", "fine", "A"): "investigated", ("Gut", "fine", "B"): "no_change_needed",
+                   ("Gut", "", "003"): "found"}
