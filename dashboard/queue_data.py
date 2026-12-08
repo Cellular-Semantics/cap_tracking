@@ -477,12 +477,12 @@ def coverage_view(data_dir: Path = records.DATA) -> dict:
             "swept_on": max(str(c.get("swept_on", "")) for c in covs.values())}
 
 
-# Plain-English titles: a "label" here is one cell set (a CAP label, counted
-# once per atlas however many datasets carry it).
+# Plain-English titles. A cell set is one CAP label, counted once per atlas
+# however many datasets carry it.
 COVERAGE_TABLE_COLUMNS = [
-    "Atlas", "Labels", "Exact term on CAP", "Exact term proposed", "% with exact term",
+    "Atlas", "Cell sets", "Exact term on CAP", "Exact term proposed", "% with exact term",
     "Fix: better term in CL", "% after fixes", "Need new term", "Subcluster or state",
-    "Mixed or unknown", "Not checked yet", "Out of scope", "In our tracker",
+    "Mixed or unknown cell type", "Not checked yet", "Out of scope e.g. CxG labels", "Working item in this tracker",
 ]
 
 

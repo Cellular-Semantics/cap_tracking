@@ -94,8 +94,8 @@ def test_coverage_table_has_a_row_per_atlas_best_first_and_a_total():
     rows = queue_data.coverage_table(per_atlas)
     assert [r["Atlas"] for r in rows] == ["Breast", "Kidney", "All"]
     assert rows[1]["% with exact term"] == 30 and rows[1]["% after fixes"] == 70
-    assert rows[2] == {"Atlas": "All", "Labels": 14, "Exact term on CAP": 6, "Exact term proposed": 1,
+    assert rows[2] == {"Atlas": "All", "Cell sets": 14, "Exact term on CAP": 6, "Exact term proposed": 1,
                        "% with exact term": 50, "Fix: better term in CL": 4, "% after fixes": 79,
-                       "Need new term": 0, "Subcluster or state": 3, "Mixed or unknown": 0,
-                       "Not checked yet": 0, "Out of scope": 2, "In our tracker": 0}
+                       "Need new term": 0, "Subcluster or state": 3, "Mixed or unknown cell type": 0,
+                       "Not checked yet": 0, "Out of scope e.g. CxG labels": 2, "Working item in this tracker": 0}
     assert queue_data.coverage_table([]) == []
