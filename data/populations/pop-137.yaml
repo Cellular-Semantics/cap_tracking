@@ -1,0 +1,28 @@
+population_id: pop-137
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985638'
+  label_name: Limbus_Epi-C1
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - S100A2
+  - S100A11
+  - SFN
+  - HMGA1
+  - ITGA2
+  - TNFRSF12A
+  - FGFBP1
+  - KRT17
+  - KRT14
+  - RPS19
+  canonical_markers:
+  - KRT14
+  cells: 37332
+  author_rationale: 47.3% LEpC from Shi dataset; 51.1% LPC from Chen dataset; majorclass annotated by
+    KRT5, lower expression of KRT15 compared to LPC cluster
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-08'

@@ -1,0 +1,16 @@
+work_item_id: 137_ocular-surface_limbus-epi-c1
+population_id: pop-137
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T011: Row 023-c1-c2 has
+  no dataset or label ids (labels are in 3578, ids 985638 and 985637 for C2), and its proposal CL:4033093
+  (stem cell) does not fit suprabasal TAC cells. Successor label: Limbus_suprabasal_eTAC_ConjFate.'
+continues:
+- 023_ocular-surface_limbus-epi-c1-c2
+- 023_ocular-surface_limbus-epi-limbus-epi-c1-c2
+problem:
+- new-term-needed
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'
