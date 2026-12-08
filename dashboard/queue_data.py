@@ -477,10 +477,12 @@ def coverage_view(data_dir: Path = records.DATA) -> dict:
             "swept_on": max(str(c.get("swept_on", "")) for c in covs.values())}
 
 
+# Plain-English titles: a "label" here is one cell set (a CAP label, counted
+# once per atlas however many datasets carry it).
 COVERAGE_TABLE_COLUMNS = [
-    "Atlas", "Cell sets", "Exact", "Proposed", "Exact + proposed %", "Better term exists",
-    "+ better terms %", "New term: type", "New term: state", "Not a single type", "Not judged", "Left out",
-    "With a work item",
+    "Atlas", "Labels", "Exact term on CAP", "Exact term proposed", "% with exact term",
+    "Fix: better term in CL", "% after fixes", "Need new term", "Subcluster or state",
+    "Mixed or unknown", "Not checked yet", "Out of scope", "In our tracker",
 ]
 
 
@@ -496,7 +498,7 @@ def coverage_table(per_atlas: list[dict]) -> list[dict]:
             pct(ep + c["better_term_exists"]), c["need_new_term"], c["need_new_term_state"],
             c["not_a_single_type"], c["unjudged"], c["excluded"], c.get("with_work_item", 0)]))
 
-    rows = sorted((row(a["name"], a) for a in per_atlas), key=lambda r: (-r["Exact + proposed %"], r["Atlas"]))
+    rows = sorted((row(a["name"], a) for a in per_atlas), key=lambda r: (-r["% with exact term"], r["Atlas"]))
     keys = ("cell_sets_counted", *coverage.COUNT_KEYS, "with_work_item")
     total = {k: sum(a.get(k, 0) for a in per_atlas) for k in keys}
     return rows + [row("All", total)] if per_atlas else []

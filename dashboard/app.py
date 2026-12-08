@@ -45,11 +45,11 @@ STAGE_LABEL = {
 COVERAGE_PARTS = [  # (count key, label, colour): darkest = best
     ("exact", "Exact CL term", "#1b7a4b"),
     ("proposed", "Proposed by us, not yet on CAP", "#6cc08b"),
-    ("better_term_exists", "Better term exists in CL", "#e8a33d"),
+    ("better_term_exists", "Fix: better term in CL", "#e8a33d"),
     ("need_new_term", "Needs a new CL term", "#4a7fc1"),
-    ("need_new_term_state", "Needs a new term: a state or subcluster", "#a9c4e6"),
-    ("not_a_single_type", "Not a single cell type", "#9a9a9a"),
-    ("unjudged", "Not judged yet", "#e4e4e4"),
+    ("need_new_term_state", "Subcluster or state, no term", "#a9c4e6"),
+    ("not_a_single_type", "Mixed or unknown", "#9a9a9a"),
+    ("unjudged", "Not checked yet", "#e4e4e4"),
 ]
 
 
@@ -60,7 +60,7 @@ def _pct(part, whole):
 def render_coverage(cov: dict):
     """CL coverage of the HCA atlases on CAP: data/coverage/ and data/coverage_snapshots/."""
     st.subheader("CL coverage of every label on CAP")
-    st.caption("Every cell set (label) in the HCA atlases on CAP, from the latest coverage sweep: how many "
+    st.caption("Every cell-type label in the HCA atlases on CAP, from the latest coverage sweep: how many "
                "have an exact CL term. Counts all labels, whether or not we have a work item on them.")
     if not cov:
         st.caption("No coverage sweep yet. Run `just coverage-sweep`, then the coverage-judge skill.")
@@ -73,7 +73,7 @@ def render_coverage(cov: dict):
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         st.metric("Exact CL term", f"{_pct(tot['exact'], n)}%")
-        st.caption(f"{tot['exact']} of {n} cell sets")
+        st.caption(f"{tot['exact']} of {n} labels")
     with c2:
         st.metric("Exact + proposed", f"{_pct(tot['exact'] + tot['proposed'], n)}%")
         st.caption("counting terms we've proposed")
@@ -81,8 +81,8 @@ def render_coverage(cov: dict):
         st.metric("+ better terms applied", f"{_pct(tot['exact'] + tot['proposed'] + tot['better_term_exists'], n)}%")
         st.caption(f"{tot['better_term_exists']} quick mapping fixes")
     with c4:
-        st.metric("Need new CL terms", tot["need_new_term"] + tot["need_new_term_state"])
-        st.caption(f"{tot['need_new_term_state']} of them states or subclusters")
+        st.metric("Need a new CL term", tot["need_new_term"])
+        st.caption(f"plus {tot['need_new_term_state']} subclusters or states")
 
     legend = " &nbsp; ".join(
         f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{col};'
@@ -108,21 +108,30 @@ def render_coverage(cov: dict):
                "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
 
     st.markdown("**Coverage by atlas**")
+    st.caption("Each row is an atlas; each number is a count of its labels (cell-type labels on CAP; a label "
+               "used in several datasets of an atlas counts once). Hover over a column title for more.")
+    num = st.column_config.NumberColumn
+    pct = st.column_config.ProgressColumn
     st.dataframe(
         coverage_table(rows), hide_index=True, width="stretch",
         column_config={
-            "Exact + proposed %": st.column_config.ProgressColumn(
-                "Exact + proposed", format="%d%%", min_value=0, max_value=100,
-                help="Exact now, or exact once a term a work item proposes is on CAP"),
-            "+ better terms %": st.column_config.ProgressColumn(
-                "+ better terms", format="%d%%", min_value=0, max_value=100,
-                help="Also counting cell sets whose exact term already exists in CL (quick mapping fixes)"),
-            "Better term exists": st.column_config.NumberColumn(help="An exact CL term exists; CAP uses a broader or wrong one"),
-            "New term: type": st.column_config.NumberColumn(help="CL lacks a real cell type"),
-            "New term: state": st.column_config.NumberColumn(help="A state or subcluster below the level CL models"),
-            "Left out": st.column_config.NumberColumn(help="Out of scope, e.g. CELLxGENE cell_type labelsets; not in any count"),
-            "With a work item": st.column_config.NumberColumn(
-                help="Cell sets the tracker has a work item on (matched by labelset and label name)"),
+            "Labels": num(help="Cell-type labels in the atlas on CAP, counted once per atlas, out-of-scope ones left out. "
+                               "Every other number is part of this one."),
+            "Exact term on CAP": num(help="CAP maps the label to a CL term that means exactly that cell type"),
+            "Exact term proposed": num(help="Not exact on CAP yet, but one of our work items proposes an exact CL term"),
+            "% with exact term": pct(format="%d%%", min_value=0, max_value=100,
+                                     help="(Exact term on CAP + Exact term proposed) ÷ Labels"),
+            "Fix: better term in CL": num(help="CL already has an exact term, but CAP uses a broader or wrong one: "
+                                                "a quick mapping fix nobody has proposed yet"),
+            "% after fixes": pct(format="%d%%", min_value=0, max_value=100,
+                                 help="The % with an exact term if every 'Fix: better term in CL' were made"),
+            "Need new term": num(help="CL has no term for this cell type, and should"),
+            "Subcluster or state": num(help="No CL term, but it's a subcluster (e.g. 'Fibroblasts APOD+') or a state "
+                                            "(e.g. activated, cycling) that CL may never model"),
+            "Mixed or unknown": num(help="Not one cell type: mixed ('NK/T cells'), unknown or low quality"),
+            "Not checked yet": num(help="Waiting for the coverage-judge skill"),
+            "Out of scope": num(help="Left out of every count, e.g. CELLxGENE cell_type labels, which are CL names already"),
+            "In our tracker": num(help="Labels the tracker has a work item on (matched by labelset and label name)"),
         },
     )
 
