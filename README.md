@@ -146,6 +146,12 @@ the `uv run` form directly.
   drafts and dossiers named after it never go stale. A work item that
   carries on an old tracker row under a new id lists it in `continues`;
   that row's decisions and dossier still apply.
+- **Numbers by person**: `accept` numbers new work items from the
+  accepting person's own range, so two people accepting on separate copies
+  of the repo can't pick the same number. Courtney 200–499, Maria 500–799
+  (set in `schemas/decision.yaml`, TeamMember `id_numbers`). Numbers below
+  200 were handed out before, in one shared sequence. A decision accepting
+  a number outside its accepter's range fails the checks.
 - **Route**: `cap_comment` for a mapping fix, `github_issue` for a new term
   or a CL change, unless a decision sets `blocked` or `skip`.
 - **Status** (CAP edit or NTR) is worked out, never typed: drafted once a
@@ -208,9 +214,12 @@ Neither writes the tracker. A curator then accepts the candidates worth
 working on:
 
 ```sh
-just accept reports/triage/<date>_<atlas>.candidates.tsv T009 T011             # dry run
+just accept reports/triage/<date>_<atlas>.candidates.tsv T009 T011 --who NAME   # dry run
 just accept reports/triage/<date>_<atlas>.candidates.tsv T009 --yes --who NAME --reason "..."
 ```
+
+`--who` is needed for the dry run too: new work items are numbered from that
+person's own range (see "Work item ids and routes").
 
 Each becomes a population and a work item, with CAP's facts pulled live.
 

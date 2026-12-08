@@ -708,7 +708,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("candidates_file", type=Path, help="reports/triage/<date>_<atlas>.candidates.tsv")
     p.add_argument("ids", nargs="+", help="candidate ids, e.g. T009 T011")
-    p.add_argument("--who", default="", help="the curator accepting them")
+    p.add_argument("--who", default="", help="the curator accepting them; needed for a dry run too, since new work items are numbered from their own range")
     p.add_argument("--reason", default="", help="why they're worth working on")
     p.add_argument("--atlas-id", help="only for a project not yet in any atlas")
     p.add_argument("--replaces", metavar="WORK_ITEM_ID",
