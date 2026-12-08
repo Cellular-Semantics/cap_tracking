@@ -133,7 +133,7 @@ WFDC2 14%. For comparison, Conj_superficial is 80/39/68% and
 Corneal_superficial_TDC has KRT24 at 51%. The van Zyl limbal superficial
 markers are absent or low (ENTPD1 0%, RARRES1 4%, BCAS1 14%). TP63 is in
 55% and KRT3 in 38%, which also fits a mid-layer cell. KRT13 is in 56%, so
-some conjunctival signal. No proliferation (MKI67 0%).
+some conjunctival signal. Almost no cells cycling at capture (MKI67 0.3%, TK1 1.7%).
 
 Sampling is mixed: 46% limbus samples, 24% whole-globe ("tunica fibrosa of
 eyeball"), 19% cornea and 11% "ocular surface region". About 16k of these

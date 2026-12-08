@@ -128,9 +128,22 @@ There was no DE against siblings.
 
 **Label lineage (3579 obs):** Limbus_Epi-C1 → 28,169 Limbus_suprabasal_eTAC_ConjFate, 2,840 LSC/LPC; Limbus_Epi-C2 → 25,770 Limbus_suprabasal_eTAC_CorFate, 2,514 Conj_superficial; LPC → 23,141 Limbus_basal_LSC/LPC.
 
-**What the cells are:** limbal epithelium between the basal and suprabasal states, leaning conjunctival, and **not transit amplifying cells** (MKI67 0 to 1%). KRT15 (59 to 61%), KRT19 (59 to 63%), TP63 (25%) and GPHA2 (11 to 13%) all fall between the limbal basal label and the suprabasal labels. KRT12 is low (25 to 31%), so the cells are not committed to the corneal fate. IGFBP3, a conjunctival marker, is high (77 to 78%) while KRT13 is low (20 to 21%): conjunctival-leaning but not differentiated conjunctival epithelium, which fits "ConjFate". PAX6 is lower than in any other limbal or corneal label (46 to 49%). 82 to 90% come from limbus samples. In 3579, 2,840 cells of the old Limbus_Epi-C1 joined Limbus_basal_LSC/LPC.
+**What the cells are:** limbal epithelium between the basal and suprabasal states, leaning conjunctival, and **not cycling like transit amplifying cells** (almost none in cycle at capture: MKI67 0.5% in 3578; 0.2% and TK1 1.6% in its 3579 successor; table below). KRT15 (59 to 61%), KRT19 (59 to 63%), TP63 (25%) and GPHA2 (11 to 13%) all fall between the limbal basal label and the suprabasal labels. KRT12 is low (25 to 31%), so the cells are not committed to the corneal fate. IGFBP3, a conjunctival marker, is high (77 to 78%) while KRT13 is low (20 to 21%): conjunctival-leaning but not differentiated conjunctival epithelium, which fits "ConjFate". PAX6 is lower than in any other limbal or corneal label (46 to 49%). 82 to 90% come from limbus samples. In 3579, 2,840 cells of the old Limbus_Epi-C1 joined Limbus_basal_LSC/LPC.
 
-**Effect on the mapping:** "eTAC" does not hold, because the cells are not dividing. The conjunctival-leaning limbal state is consistent with the label. The requested *corneal limbal wing epithelial cell* does not fit (KRT12 is low). The requested *corneal limbus epithelial cell* covers them.
+**Cell-cycle panel, 3579, % of cells** (a second pull, `3579_cellcycle.csv`; HIST1H4C was not in the var index, so its current symbol H4C3 was used. PCNA and H4C3 are detected broadly and don't separate the labels; MCM2 is low everywhere):
+
+| Label | MKI67 | TOP2A | TK1 | RRM2 | CENPF | UBE2C | CDK1 | BIRC5 | CCNB1 |
+|---|---|---|---|---|---|---|---|---|---|
+| Corneal_basal_lTAC (cycling control) | 23.2 | 25.2 | 23.5 | 18.7 | 24.0 | 24.9 | 23.4 | 24.6 | 21.1 |
+| Limbus_basal_LSC/LPC | 1.8 | 3.0 | 3.6 | 2.5 | 3.6 | 2.5 | 3.0 | 2.5 | 6.7 |
+| Corneal_suprabasal_PMC ("post-mitotic") | 1.8 | 3.1 | 4.7 | 2.4 | 3.1 | 2.4 | 2.5 | 2.6 | 7.2 |
+| Limbus_suprabasal_eTAC_ConjFate | 0.2 | 0.4 | 1.6 | 0.7 | 2.2 | 0.7 | 0.6 | 0.3 | 4.7 |
+| Limbus_suprabasal_eTAC_CorFate | 0.1 | 0.2 | 1.8 | 0.2 | 0.2 | 0.4 | 0.2 | 0.1 | 1.2 |
+| Corneal_superficial_TDC | 0.3 | 0.7 | 1.7 | 1.1 | 0.6 | 0.8 | 0.5 | 0.6 | 2.1 |
+
+TK1 is the TAC marker of the authors' stage-model reference (Li DQ et al. 2021, PMID:33388438). Every G2/M gene puts the eTAC labels below the label the authors call post-mitotic. This is a snapshot: it shows the cells were not in the cycle at capture, not that they cannot divide (for example after injury).
+
+**Effect on the mapping:** "eTAC" is not supported: fewer cells were cycling at capture than in the label the authors call post-mitotic. The conjunctival-leaning limbal state is consistent with the label. The requested *corneal limbal wing epithelial cell* does not fit (KRT12 is low). The requested *corneal limbus epithelial cell* covers them.
 
 ```verdict
 step: annotation-check
@@ -138,7 +151,7 @@ date: 2026-12-08
 verdict: >-
   partly as labelled; conjunctival-leaning limbal epithelium (IGFBP3 high,
   KRT12 and KRT13 low) between basal and suprabasal states, not transit
-  amplifying (MKI67 0 to 1%). Covered by the requested corneal limbus
+  amplifying (almost none cycling at capture: MKI67 0.5% in 3578; 0.2% and TK1 1.6% in its 3579 successor). Covered by the requested corneal limbus
   epithelial cell, not by the wing term.
 confidence: med
 confidence_reason: proliferation and KRT12 contrasts are clear; the conjunctival lean rests on IGFBP3 alone

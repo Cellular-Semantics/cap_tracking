@@ -128,16 +128,29 @@ There was no DE against siblings.
 
 **Label lineage (3579 obs):** Limbus_Epi-C1 → 28,169 Limbus_suprabasal_eTAC_ConjFate, 2,840 LSC/LPC; Limbus_Epi-C2 → 25,770 Limbus_suprabasal_eTAC_CorFate, 2,514 Conj_superficial; LPC → 23,141 Limbus_basal_LSC/LPC.
 
-**What the cells are:** limbal suprabasal epithelium leaning corneal, but **not transit amplifying cells**: no proliferation at all (MKI67 0%, TOP2A 0%), whereas the corneal basal lTAC label is 23% MKI67+. TP63 is nearly absent (5%), so the cells are suprabasal, as the label says. KRT12 is in 68 to 75% ("corneal fate" holds), but KRT15 (36 to 37%) and GJB6 (37 to 39%) are only partly on, so the match to the van Zyl limbal wing profile is partial. There are conjunctival and superficial features too (KRT13 36 to 44%, IGFBP3 67 to 71%, MUC4 33%, KRT24 42%). About 70% come from limbus samples and 30% from cornea samples. In 3579, 2,514 cells of the old Limbus_Epi-C2 became Conj_superficial, the label whose markers and rationale duplicate this one (raised separately).
+**What the cells are:** limbal suprabasal epithelium leaning corneal, but **not cycling like transit amplifying cells**: almost no cells were in the cell cycle at capture (MKI67 0.05% in 3578; 0.1% and TK1 1.8% in its 3579 successor; table below), whereas the corneal basal lTAC label is 23% MKI67+ and 23.5% TK1+. TP63 is nearly absent (5%), so the cells are suprabasal, as the label says. KRT12 is in 68 to 75% ("corneal fate" holds), but KRT15 (36 to 37%) and GJB6 (37 to 39%) are only partly on, so the match to the van Zyl limbal wing profile is partial. There are conjunctival and superficial features too (KRT13 36 to 44%, IGFBP3 67 to 71%, MUC4 33%, KRT24 42%). About 70% come from limbus samples and 30% from cornea samples. In 3579, 2,514 cells of the old Limbus_Epi-C2 became Conj_superficial, the label whose markers and rationale duplicate this one (raised separately).
 
-**Effect on the mapping:** "eTAC" does not hold, because the cells are not dividing. They are limbal suprabasal cells. The requested *corneal limbus epithelial cell* covers them. The requested *corneal limbal wing epithelial cell* fits only in part (KRT15 and GJB6 are lower than its definition), so a separate term is not justified on this evidence.
+**Cell-cycle panel, 3579, % of cells** (a second pull, `3579_cellcycle.csv`; HIST1H4C was not in the var index, so its current symbol H4C3 was used. PCNA and H4C3 are detected broadly and don't separate the labels; MCM2 is low everywhere):
+
+| Label | MKI67 | TOP2A | TK1 | RRM2 | CENPF | UBE2C | CDK1 | BIRC5 | CCNB1 |
+|---|---|---|---|---|---|---|---|---|---|
+| Corneal_basal_lTAC (cycling control) | 23.2 | 25.2 | 23.5 | 18.7 | 24.0 | 24.9 | 23.4 | 24.6 | 21.1 |
+| Limbus_basal_LSC/LPC | 1.8 | 3.0 | 3.6 | 2.5 | 3.6 | 2.5 | 3.0 | 2.5 | 6.7 |
+| Corneal_suprabasal_PMC ("post-mitotic") | 1.8 | 3.1 | 4.7 | 2.4 | 3.1 | 2.4 | 2.5 | 2.6 | 7.2 |
+| Limbus_suprabasal_eTAC_ConjFate | 0.2 | 0.4 | 1.6 | 0.7 | 2.2 | 0.7 | 0.6 | 0.3 | 4.7 |
+| Limbus_suprabasal_eTAC_CorFate | 0.1 | 0.2 | 1.8 | 0.2 | 0.2 | 0.4 | 0.2 | 0.1 | 1.2 |
+| Corneal_superficial_TDC | 0.3 | 0.7 | 1.7 | 1.1 | 0.6 | 0.8 | 0.5 | 0.6 | 2.1 |
+
+TK1 is the TAC marker of the authors' stage-model reference (Li DQ et al. 2021, PMID:33388438). Every G2/M gene puts the eTAC labels below the label the authors call post-mitotic. This is a snapshot: it shows the cells were not in the cycle at capture, not that they cannot divide (for example after injury).
+
+**Effect on the mapping:** "eTAC" is not supported: fewer cells were cycling at capture than in the label the authors call post-mitotic. They are limbal suprabasal cells. The requested *corneal limbus epithelial cell* covers them. The requested *corneal limbal wing epithelial cell* fits only in part (KRT15 and GJB6 are lower than its definition), so a separate term is not justified on this evidence.
 
 ```verdict
 step: annotation-check
 date: 2026-12-08
 verdict: >-
   partly as labelled; limbal suprabasal and KRT12-leaning, but not transit
-  amplifying (MKI67 0%). Covered by the requested corneal limbus
+  amplifying (almost none cycling at capture: MKI67 0.05% in 3578; 0.1% and TK1 1.8% in its 3579 successor). Covered by the requested corneal limbus
   epithelial cell; only a partial fit to the wing term.
 confidence: med
 confidence_reason: proliferation markers are unambiguous; the wing match rests on detection rates in scRNA and snRNA
