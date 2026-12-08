@@ -1,0 +1,35 @@
+population_id: pop-201
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985661'
+  label_name: Fetal Fibroblasts
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - MIR99AHG
+  - PDE3A
+  - NR2F1
+  - CASC15
+  - RARB
+  - GMDS
+  - PIEZO2
+  - SULF1
+  - AKAP12
+  - DACH1
+  cells: 7244
+  author_rationale: 33.9% endothelial progenitors+97.4% limbal fibroblasts+77% mesoderm+10.1% proliferating
+    cells from Lako fetal dataset; majorclass annotated by DCN; mainly from chen_fetal and lako_fetal
+    datasets
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-07'
+    fb_author: Courtney Townend
+    fb_to_term_ids:
+    - CL:2000042
+    fb_comment: Remapped from fibroblast (CL:0000057) to embryonic fibroblast (CL:2000042), its direct
+      subclass. 98% of cells are from 11–23 week fetal donors, and Uberon treats the fetus as a late-stage
+      embryo. Fibroblast identity holds (DCN 95%, COL3A1 99%, PDGFRA 77%; PECAM1/CDH5 ≤1%).
+last_synced: '2026-12-08'
