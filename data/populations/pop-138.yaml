@@ -1,0 +1,28 @@
+population_id: pop-138
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985637'
+  label_name: Limbus_Epi-C2
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - APOBEC3A
+  - TPT1
+  - MAL2
+  - SH3BGRL3
+  - S100A11
+  - C4orf3
+  - PERP
+  - CSTB
+  - SDCBP2
+  - ALDH1A3
+  canonical_markers:
+  - KRT14
+  cells: 30817
+  author_rationale: 50.9% LEpC from Shi dataset; majorclass annotated by KRT5, lower expression of KRT12
+    compared to Epi-PMC cluster
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-08'

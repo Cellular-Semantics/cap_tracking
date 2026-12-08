@@ -1,0 +1,52 @@
+population_id: pop-129
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3579'
+  labelset_name: author_cell_type
+  label_id: '985749'
+  label_name: Corneal_suprabasal_PMC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - VIT
+  - ANGPTL7
+  - MMP28
+  - MOXD1
+  - NTRK2
+  - BCAM
+  - CPVL
+  - HTRA1
+  - SPARC
+  - IGFBP6
+  canonical_markers:
+  - KRT12
+  - KRT3
+  cells: 45660
+  author_rationale: majorclass annotated by KRT5; 97% PMC,61.3% TAC from Chen dataset
+  author_synonyms: epitheliocyte
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985779'
+  label_name: Corneal_suprabasal_PMC
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - VIT
+  - ANGPTL7
+  - MMP28
+  - MOXD1
+  - NTRK2
+  - BCAM
+  - CPVL
+  - HTRA1
+  - SPARC
+  - IGFBP6
+  canonical_markers:
+  - KRT12
+  - KRT3
+  cells: 45660
+  author_rationale: majorclass annotated by KRT5; 97% PMC,61.3% TAC from Chen dataset
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-08'

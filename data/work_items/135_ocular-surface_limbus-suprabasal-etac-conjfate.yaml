@@ -1,0 +1,12 @@
+work_item_id: 135_ocular-surface_limbus-suprabasal-etac-conjfate
+population_id: pop-135
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T008: Limbal suprabasal
+  early transit amplifying cells, conjunctival fate. No CL term. Was old Limbus_Epi-C1 (row 023-c1-c2).'
+problem:
+- new-term-needed
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

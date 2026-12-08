@@ -128,6 +128,11 @@ enums:
           unassign.
       unassign:
         description: Nobody is working on the work item any more.
+      retire:
+        description: >-
+          The work item was replaced by new ones (`just accept --replaces`)
+          and its record removed. row_id is the retired id; the new work
+          items list it in `continues`, so its earlier decisions carry over.
   ActionRoute:
     description: Same five values as today's action_route column.
     permissible_values:

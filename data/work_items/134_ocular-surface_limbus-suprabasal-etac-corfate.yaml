@@ -1,0 +1,14 @@
+work_item_id: 134_ocular-surface_limbus-suprabasal-etac-corfate
+population_id: pop-134
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T007: Limbal suprabasal
+  early transit amplifying cells, corneal fate. CL has no limbal epithelial term other than the stem cell.
+  Was old Limbus_Epi-C2 (row 023-c1-c2). Conj_superficial has the same markers and rationale: likely author
+  copy-paste error, ask authors.'
+problem:
+- new-term-needed
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

@@ -1,0 +1,13 @@
+work_item_id: 136_ocular-surface_limbus-superficial-tdc-like
+population_id: pop-136
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T009: Limbal superficial
+  terminally-differentiated-like cells (92.3% TDC from Chen). No limbal term; CL:0000575 would be wrong
+  tissue. Came from old Epi-TDC, which is why row 021''s corneal proposal is in doubt.'
+problem:
+- new-term-needed
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

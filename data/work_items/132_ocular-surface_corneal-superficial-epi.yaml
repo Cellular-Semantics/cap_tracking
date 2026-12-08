@@ -1,0 +1,13 @@
+work_item_id: 132_ocular-surface_corneal-superficial-epi
+population_id: pop-132
+kind: new_term
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T005: Already mapped to
+  CL:0000575, the most specific term CL has. Kept as a candidate because it is a distinct superficial
+  population (MUC16, low KRT12, high KRT24) that may need a new term; if not, dismiss after mapping-check.'
+problem:
+- new-term-needed
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'
