@@ -1,0 +1,49 @@
+population_id: pop-140
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985796'
+  label_name: Limbus/Sclera Fibroblasts - C2
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - CXCL14
+  - IGFBP7
+  - CCDC80
+  - PDGFRA
+  - ZFP36
+  - ARID5B
+  - IGFBP5
+  - PLA2G2A
+  - GEM
+  - FBLN1
+  canonical_markers:
+  - FBLN1
+  - GSN
+  - IGFBP5
+  cells: 42047
+  author_rationale: 90.2% limbal fibroblasts from Lako adult dataset; majorclass annotated by DCN,high
+    expression of FBLN1
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985636'
+  label_name: Limbus/Sclera Fibroblasts - C2
+  current_cl_id: CL:0000057
+  current_cl_term: fibroblast
+  evidence_markers:
+  - SOD2
+  - FTL
+  - ANXA5
+  - IER3
+  - PTGS2
+  - CXCL8
+  - MMP3
+  - CTSL
+  - MT2A
+  - BASP1
+  cells: 63313
+  author_rationale: 98.8% StC from Shi dataset; majorclass annotated by DCN; low expression of KERA
+last_synced: '2026-12-08'
