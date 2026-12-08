@@ -23,7 +23,7 @@ corneo-scleral junction (UBERON:0006761; exact synonym "corneal limbus") — htt
 https://orcid.org/0000-0003-2034-601X
 
 **Additional notes or concerns**
-Source label: "Limbus_Epi" in the single-nucleus dataset of CAP project 1077 (1,719 nuclei), currently mapped to epithelial cell (CL:0000066). The atlas has no publication yet; an ASTA search for "single cell atlas of the human ocular surface" found none. The authors' rationale cites a 73.9% match to Limbal_Epi-Wing in the "Sanes" reference, which is the van Zyl et al. anterior segment atlas (PMID:35858321).
+Source label: "Limbus_Epi" in the single-nucleus dataset of CAP project 1077 (1,719 nuclei), currently mapped to epithelial cell (CL:0000066): https://celltype.info/project/1077/dataset/3581/label/986066 (dataset: https://celltype.info/project/1077/dataset/3581). The limbal basal stem/progenitor cells of the same dataset are labelled LPC: https://celltype.info/project/1077/dataset/3581/label/986068. The atlas has no publication yet; an ASTA search for "single cell atlas of the human ocular surface" found none. The authors' rationale cites a 73.9% match to Limbal_Epi-Wing in the "Sanes" reference, which is the van Zyl et al. anterior segment atlas (PMID:35858321).
 
 The label says "corneal limbal" because other structures are also called a limbus, for example the spiral limbus of the cochlea (UBERON:0002276), whose epithelium includes the interdental cell of cochlea (CL:0002172).
 
@@ -37,7 +37,7 @@ Evidence basis for location/lineage claims:
 Caveats for reviewers:
 - About a third of the Limbus_Epi nuclei (543) come from central cornea samples and look like corneal wing cells (KRT15 1%, KRT3 82%). The term is proposed for the limbal majority; the atlas authors may want to review the label.
 - A recent preprint also places KRT12-positive suprabasal cells in the limbus, apart from KRT13-positive conjunctival cells, with KRT15 in a subset of limbal suprabasal cells (PMID:42396502; not peer reviewed).
-- Related labels in the same atlas, Limbus_suprabasal_eTAC_CorFate and Limbus_suprabasal_eTAC_ConjFate (datasets 3579/3580), are also limbal suprabasal cells and may belong under this term; they are being reviewed separately. Together with the corneal labels by layer, they suggest a small grid of corneal and limbal epithelial terms by layer.
+- Related labels in the same atlas, Limbus_suprabasal_eTAC_CorFate (https://celltype.info/project/1077/dataset/3580/label/985771) and Limbus_suprabasal_eTAC_ConjFate (https://celltype.info/project/1077/dataset/3580/label/985773), both also in dataset 3579, are also limbal suprabasal cells and may belong under this term; they are being reviewed separately. Together with the corneal labels by layer, they suggest a small grid of corneal and limbal epithelial terms by layer.
 
 **Key references**
 - van Zyl T et al. (2022) Cell atlas of the human ocular anterior segment: tissue-specific and shared cell types. PNAS 119:e2200914119 — PMID:35858321 — evidence: single-nucleus RNA-seq with in situ hybridisation (human) — supports: limbal wing cells as a distinct population, KRT15+ KRT12+ GJB6+; limbal basal cells KRT12− GJB6−; IGFBP3 as a conjunctival marker.
