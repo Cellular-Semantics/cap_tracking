@@ -19,7 +19,7 @@ stratified squamous epithelial cell (CL:0000240) — https://www.ebi.ac.uk/ols4/
 corneo-scleral junction (UBERON:0006761; exact synonym "corneal limbus") — https://www.ebi.ac.uk/ols4/ontologies/uberon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FUBERON_0006761
 
 **Your ORCID**
-[NEEDS CURATOR INPUT]
+https://orcid.org/0000-0003-2034-601X
 
 **Additional notes or concerns**
 This is a grouping term for the epithelial cells of the corneal limbus, defined by location; the limbal layers have different marker profiles (PMID:35858321), so no single marker set defines it. Proposed children:

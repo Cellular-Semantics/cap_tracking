@@ -20,7 +20,7 @@ corneal limbus epithelial cell (new; requested in a companion issue). If that te
 corneo-scleral junction (UBERON:0006761; exact synonym "corneal limbus") — https://www.ebi.ac.uk/ols4/ontologies/uberon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FUBERON_0006761
 
 **Your ORCID**
-[NEEDS CURATOR INPUT]
+https://orcid.org/0000-0003-2034-601X
 
 **Additional notes or concerns**
 Source label: "Limbus_Epi" in the single-nucleus dataset of CAP project 1077 (1,719 nuclei), currently mapped to epithelial cell (CL:0000066). The atlas has no publication yet; an ASTA search for "single cell atlas of the human ocular surface" found none. The authors' rationale cites a 73.9% match to Limbal_Epi-Wing in the "Sanes" reference, which is the van Zyl et al. anterior segment atlas (PMID:35858321).
