@@ -82,3 +82,19 @@ def test_coverage_view_counts_live_and_leaves_organoids_out_of_the_trend(tmp_pat
 
 def test_no_coverage_sweep_yet_shows_nothing(tmp_path):
     assert queue_data.coverage_view(tmp_path / "data") == {}
+
+
+def test_coverage_table_has_a_row_per_atlas_best_first_and_a_total():
+    base = dict.fromkeys(("exact", "proposed", "better_term_exists", "need_new_term", "need_new_term_state",
+                          "not_a_single_type", "unjudged", "excluded"), 0)
+    per_atlas = [
+        {**base, "name": "Kidney", "cell_sets_counted": 10, "exact": 3, "better_term_exists": 4, "need_new_term_state": 3},
+        {**base, "name": "Breast", "cell_sets_counted": 4, "exact": 3, "proposed": 1, "excluded": 2},
+    ]
+    rows = queue_data.coverage_table(per_atlas)
+    assert [r["Atlas"] for r in rows] == ["Breast", "Kidney", "All"]
+    assert rows[1]["Exact + proposed %"] == 30 and rows[1]["+ better terms %"] == 70
+    assert rows[2] == {"Atlas": "All", "Cell sets": 14, "Exact": 6, "Proposed": 1, "Exact + proposed %": 50,
+                       "Better term exists": 4, "+ better terms %": 79, "New term: type": 0, "New term: state": 3,
+                       "Not a single type": 0, "Not judged": 0, "Left out": 2}
+    assert queue_data.coverage_table([]) == []

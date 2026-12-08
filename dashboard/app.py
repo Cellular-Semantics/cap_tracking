@@ -10,7 +10,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from queue_data import build  # noqa: E402
+from queue_data import build, coverage_table  # noqa: E402
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES  # noqa: E402
 from cap_tracking.generated import vocab  # noqa: E402
 from cap_tracking import findings_store  # noqa: E402
@@ -107,6 +107,23 @@ def render_coverage(cov: dict):
     who = ", ".join(f"{k} {v}" for k, v in sorted(cov["judged_by"].items(), key=lambda kv: -kv[1]))
     st.caption(f"% on the right = exact + proposed. Last sweep {cov['swept_on']}. Judged by: {who}. "
                "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
+
+    st.markdown("**Coverage by atlas**")
+    st.dataframe(
+        coverage_table(rows), hide_index=True, width="stretch",
+        column_config={
+            "Exact + proposed %": st.column_config.ProgressColumn(
+                "Exact + proposed", format="%d%%", min_value=0, max_value=100,
+                help="Exact now, or exact once a term a work item proposes is on CAP"),
+            "+ better terms %": st.column_config.ProgressColumn(
+                "+ better terms", format="%d%%", min_value=0, max_value=100,
+                help="Also counting cell sets whose exact term already exists in CL (quick mapping fixes)"),
+            "Better term exists": st.column_config.NumberColumn(help="An exact CL term exists; CAP uses a broader or wrong one"),
+            "New term: type": st.column_config.NumberColumn(help="CL lacks a real cell type"),
+            "New term: state": st.column_config.NumberColumn(help="A state or subcluster below the level CL models"),
+            "Left out": st.column_config.NumberColumn(help="Out of scope, e.g. CELLxGENE cell_type labelsets; not in any count"),
+        },
+    )
 
     scope = "no_organoids" if no_organoids else "all"
     trend = [t for t in cov["trend"] if t["scope"] == scope]

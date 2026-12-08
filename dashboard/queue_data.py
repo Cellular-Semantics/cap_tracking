@@ -474,3 +474,27 @@ def coverage_view(data_dir: Path = records.DATA) -> dict:
             trend.append({"date": sid, "scope": scope, **tot})
     return {"per_atlas": per_atlas, "trend": trend, "judged_by": dict(judged_by),
             "swept_on": max(str(c.get("swept_on", "")) for c in covs.values())}
+
+
+COVERAGE_TABLE_COLUMNS = [
+    "Atlas", "Cell sets", "Exact", "Proposed", "Exact + proposed %", "Better term exists",
+    "+ better terms %", "New term: type", "New term: state", "Not a single type", "Not judged", "Left out",
+]
+
+
+def coverage_table(per_atlas: list[dict]) -> list[dict]:
+    """The report's "Coverage by atlas" table (section 3), one row per atlas
+    and an "All" row, best covered first."""
+    def row(name, c):
+        n = c["cell_sets_counted"]
+        ep = c["exact"] + c["proposed"]
+        pct = lambda x: round(100 * x / n) if n else 0  # noqa: E731
+        return dict(zip(COVERAGE_TABLE_COLUMNS, [
+            name, n, c["exact"], c["proposed"], pct(ep), c["better_term_exists"],
+            pct(ep + c["better_term_exists"]), c["need_new_term"], c["need_new_term_state"],
+            c["not_a_single_type"], c["unjudged"], c["excluded"]]))
+
+    rows = sorted((row(a["name"], a) for a in per_atlas), key=lambda r: (-r["Exact + proposed %"], r["Atlas"]))
+    keys = ("cell_sets_counted", *coverage.COUNT_KEYS)
+    total = {k: sum(a[k] for a in per_atlas) for k in keys}
+    return rows + [row("All", total)] if per_atlas else []
