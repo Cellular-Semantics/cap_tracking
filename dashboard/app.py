@@ -31,9 +31,6 @@ QUAD_META = {
 }
 ROUTE_LABEL = {"cap_comment": "CAP comment", "github_issue": "GitHub issue", "both": "Both",
                "blocked": "Blocked", "skip": "Skip", "(none)": "Unset"}
-NTR_LABEL = {"not_started": "Not started", "drafted": "Drafted",
-             "filed_open": "Filed, open", "filed_closed": "Filed, merged"}
-NTR_ORDER = ["not_started", "drafted", "filed_open", "filed_closed"]
 
 STAGE_COLOR = {
     "fix_landed": "#0aac23", "fix_filed": "#17998f", "no_change_needed": "#8a93a6",
@@ -659,16 +656,5 @@ with tab_progress:
         )
     st.markdown("".join(bar_html), unsafe_allow_html=True)
     st.caption("% on the right = addressed (fix filed, landed, or decided no change was needed).")
-
-    st.subheader("Route")
-    st.bar_chart({ROUTE_LABEL.get(k, k): v for k, v in data["route_counts"].items()}, horizontal=True)
-
-    st.subheader("New-term requests (CL)")
-    st.bar_chart({NTR_LABEL[k]: data["ntr_funnel"].get(k, 0) for k in NTR_ORDER}, horizontal=True)
-    st.caption(f"{data['ntr_total']} findings route through a CL new-term request.")
-
-    st.subheader("Top problem classes")
-    top_classes = dict(list(data["class_counts"].items())[:8])
-    st.bar_chart(top_classes, horizontal=True)
 
 st.caption("Read-only, live read of `data/work_items/`, `data/populations/`, `data/atlases/` + `data/decisions.jsonl`. Nothing here writes back to the repo.")
