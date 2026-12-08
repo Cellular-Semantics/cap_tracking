@@ -82,3 +82,72 @@ class: mis-mapping
 data: none (ontology queries only)
 versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 CL 2026-11-13, Ubergraph CL 2026-06-08; OLS4 embedding models llama-embed-nemotron-8b_pca512, harrier-oss-v1-27b_pca512
 ```
+
+## annotation-check — 2026-12-08
+
+**Question:** is LPC (3578, 3581) a limbal stem/progenitor population, as CL:4033093 would claim, or the whole limbal basal layer? Its 3581 rationale also matches conjunctival basal cells.
+
+**Done (shared by the limbal rows checked today):** `cap-current-dataset` on
+3578 to 3581 (all current, project 1077 v3.0). `cap expression` (cap-client
+0.4.0) by `author_cell_type`, cross-tabulated by `tissue`: 23 markers on
+3579 (scRNA, epithelial subset) and 12 on 3578 (scRNA with fetal). The
+3581 (snRNA) numbers come from the 023 annotation check. Values are the
+percentage of cells with any detection. The obs column `celltype_legency`
+in 3579 links each 3579 label to its 3578 name. Marker meanings follow the
+023 literature check: van Zyl et al. 2022 (PMID:35858321) define limbal
+basal cells as KRT15+ KRT12− GJB6−, limbal wing cells as KRT15+ KRT12+
+GJB6+, limbal superficial cells as BCAS1+ RARRES1+ ENTPD1+, and IGFBP3 as
+conjunctival; GPHA2, CDH19 and FRZB mark the limbal stem/progenitor lobe.
+There was no DE against siblings.
+
+**Reference profiles, 3579, % of cells:**
+
+| Label | n | KRT15 | TP63 | KRT19 | GPHA2 | MKI67 | KRT12 | GJB6 | KRT13 | IGFBP3 | BCAS1 | KRT24 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Limbus_basal_LSC/LPC | 27,508 | 97 | 48 | 87 | 26 | 2 | 51 | 28 | 24 | 45 | 1 | 3 |
+| Limbus_suprabasal_eTAC_CorFate | 28,791 | 36 | 5 | 46 | 1 | 0 | 75 | 39 | 36 | 67 | 14 | 42 |
+| Limbus_suprabasal_eTAC_ConjFate | 29,438 | 59 | 25 | 59 | 13 | 0 | 25 | 34 | 20 | 78 | 2 | 6 |
+| Limbus_superficial_TDC_like | 18,530 | 80 | 55 | 67 | 14 | 0 | 97 | 85 | 56 | 34 | 14 | 14 |
+| Corneal_basal_lTAC | 7,299 | 45 | 71 | 33 | 3 | 23 | 100 | 96 | 13 | 12 | 3 | 16 |
+| Corneal_suprabasal_PMC | 45,660 | 51 | 50 | 44 | 2 | 2 | 99 | 93 | 12 | 16 | 2 | 16 |
+| Corneal_superficial_TDC | 63,553 | 21 | 31 | 29 | 2 | 0 | 99 | 79 | 30 | 26 | 20 | 51 |
+| Conj_basal | 18,732 | 71 | 25 | 97 | 3 | 1 | 50 | 16 | 96 | 65 | 49 | 27 |
+| Conj_superficial | 3,546 | 46 | 9 | 85 | 0 | 0 | 15 | 20 | 86 | 73 | 80 | 39 |
+
+**3578, % of cells:**
+
+| Label | n | KRT15 | TP63 | KRT19 | GPHA2 | MKI67 | KRT12 | GJB6 | KRT13 | IGFBP3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LPC | 28,208 | 94 | 51 | 85 | 25 | 2 | 50 | 25 | 25 | 39 |
+| Limbus_Epi-C1 | 37,332 | 61 | 25 | 63 | 11 | 1 | 31 | 40 | 21 | 77 |
+| Limbus_Epi-C2 | 30,817 | 37 | 5 | 52 | 1 | 0 | 68 | 37 | 44 | 71 |
+| Epi-PMC | 64,378 | 55 | 54 | 48 | 2 | 4 | 99 | 93 | 13 | 21 |
+| Conj-Epi | 23,171 | 70 | 26 | 98 | 2 | 1 | 47 | 17 | 95 | 63 |
+
+**Label lineage (3579 obs):** Limbus_Epi-C1 → 28,169 Limbus_suprabasal_eTAC_ConjFate, 2,840 LSC/LPC; Limbus_Epi-C2 → 25,770 Limbus_suprabasal_eTAC_CorFate, 2,514 Conj_superficial; LPC → 23,141 Limbus_basal_LSC/LPC.
+
+**What the cells are:** limbal basal epithelium, as labelled. KRT15 (94 to 97%) and KRT19 (85 to 87%) are the highest of any label. GJB6 is low (25 to 28%, against 79 to 96% in the corneal labels), the van Zyl limbal basal profile, although KRT12 is in half the cells. Little proliferation (MKI67 2%). GPHA2, a stem/progenitor-lobe marker, is in a quarter of the cells (25 to 26%, the most of any label), so stem and progenitor cells are a subset, not the whole. About two-thirds come from limbus samples and a fifth from cornea samples. Some conjunctival basal signal (KRT13 24 to 25%, IGFBP3 39 to 45%).
+
+**Effect on the mapping:** the cluster is the limbal basal compartment, which holds the stem cells; it is not a pure stem cell population. CL:4033093 limbal epithelial stem cell of cornea is still the closest existing term and matches the label, so a CAP edit to it is reasonable. A *corneal limbal basal epithelial cell* term, alongside the requested wing term, would fit better, and could be added to the corneal limbus requests.
+
+In 3581 (snRNA) LPC shows the same profile (KRT15 89%, KRT19 75%, GJB6 8%, KRT12 26%, MKI67 0%, GPHA2 12%), 86% from limbus samples; conjunctival markers are moderate (KRT13 38%, MUC4 15%), so the 99.6% conjunctival basal match in the rationale is a reference-similarity score, not a conjunctival identity.
+
+```verdict
+step: annotation-check
+date: 2026-12-08
+verdict: >-
+  as labelled; limbal basal epithelium (KRT15+ KRT19+ GJB6-low, little
+  proliferation) with a GPHA2+ stem/progenitor subset. CL:4033093 stands as
+  the closest term, though it names only the stem cells.
+confidence: med
+confidence_reason: consistent across 3578, 3579 and 3581; detection rates only; the stem-cell share is a marker estimate
+assumptions: cap tissue field taken as sampling site
+next: stop
+next_reason: >-
+  a CAP edit to CL:4033093 is defensible now; a corneal limbal basal
+  epithelial cell term could join the corneal limbus requests later
+term: CL:4033093 limbal epithelial stem cell of cornea
+class: mis-mapping
+data: reports/ocular-surface/raw/limbal-annotation-check/3578_panel.csv
+versions: cap-client 0.4.0 (cap expression); CAP project 1077 v3.0, datasets 3578, 3579 (and 3581 via the 023 check)
+```

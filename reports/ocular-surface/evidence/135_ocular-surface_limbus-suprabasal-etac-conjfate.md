@@ -81,3 +81,71 @@ class: new-term-needed
 data: none (ontology queries only)
 versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 CL 2026-11-13, Ubergraph CL 2026-06-08; OLS4 embedding models llama-embed-nemotron-8b_pca512, harrier-oss-v1-27b_pca512
 ```
+
+## annotation-check — 2026-12-08
+
+**Question:** are Limbus_suprabasal_eTAC_ConjFate transit amplifying cells, and are they conjunctival?
+
+**Done (shared by the limbal rows checked today):** `cap-current-dataset` on
+3578 to 3581 (all current, project 1077 v3.0). `cap expression` (cap-client
+0.4.0) by `author_cell_type`, cross-tabulated by `tissue`: 23 markers on
+3579 (scRNA, epithelial subset) and 12 on 3578 (scRNA with fetal). The
+3581 (snRNA) numbers come from the 023 annotation check. Values are the
+percentage of cells with any detection. The obs column `celltype_legency`
+in 3579 links each 3579 label to its 3578 name. Marker meanings follow the
+023 literature check: van Zyl et al. 2022 (PMID:35858321) define limbal
+basal cells as KRT15+ KRT12− GJB6−, limbal wing cells as KRT15+ KRT12+
+GJB6+, limbal superficial cells as BCAS1+ RARRES1+ ENTPD1+, and IGFBP3 as
+conjunctival; GPHA2, CDH19 and FRZB mark the limbal stem/progenitor lobe.
+There was no DE against siblings.
+
+**Reference profiles, 3579, % of cells:**
+
+| Label | n | KRT15 | TP63 | KRT19 | GPHA2 | MKI67 | KRT12 | GJB6 | KRT13 | IGFBP3 | BCAS1 | KRT24 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Limbus_basal_LSC/LPC | 27,508 | 97 | 48 | 87 | 26 | 2 | 51 | 28 | 24 | 45 | 1 | 3 |
+| Limbus_suprabasal_eTAC_CorFate | 28,791 | 36 | 5 | 46 | 1 | 0 | 75 | 39 | 36 | 67 | 14 | 42 |
+| Limbus_suprabasal_eTAC_ConjFate | 29,438 | 59 | 25 | 59 | 13 | 0 | 25 | 34 | 20 | 78 | 2 | 6 |
+| Limbus_superficial_TDC_like | 18,530 | 80 | 55 | 67 | 14 | 0 | 97 | 85 | 56 | 34 | 14 | 14 |
+| Corneal_basal_lTAC | 7,299 | 45 | 71 | 33 | 3 | 23 | 100 | 96 | 13 | 12 | 3 | 16 |
+| Corneal_suprabasal_PMC | 45,660 | 51 | 50 | 44 | 2 | 2 | 99 | 93 | 12 | 16 | 2 | 16 |
+| Corneal_superficial_TDC | 63,553 | 21 | 31 | 29 | 2 | 0 | 99 | 79 | 30 | 26 | 20 | 51 |
+| Conj_basal | 18,732 | 71 | 25 | 97 | 3 | 1 | 50 | 16 | 96 | 65 | 49 | 27 |
+| Conj_superficial | 3,546 | 46 | 9 | 85 | 0 | 0 | 15 | 20 | 86 | 73 | 80 | 39 |
+
+**3578, % of cells:**
+
+| Label | n | KRT15 | TP63 | KRT19 | GPHA2 | MKI67 | KRT12 | GJB6 | KRT13 | IGFBP3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LPC | 28,208 | 94 | 51 | 85 | 25 | 2 | 50 | 25 | 25 | 39 |
+| Limbus_Epi-C1 | 37,332 | 61 | 25 | 63 | 11 | 1 | 31 | 40 | 21 | 77 |
+| Limbus_Epi-C2 | 30,817 | 37 | 5 | 52 | 1 | 0 | 68 | 37 | 44 | 71 |
+| Epi-PMC | 64,378 | 55 | 54 | 48 | 2 | 4 | 99 | 93 | 13 | 21 |
+| Conj-Epi | 23,171 | 70 | 26 | 98 | 2 | 1 | 47 | 17 | 95 | 63 |
+
+**Label lineage (3579 obs):** Limbus_Epi-C1 → 28,169 Limbus_suprabasal_eTAC_ConjFate, 2,840 LSC/LPC; Limbus_Epi-C2 → 25,770 Limbus_suprabasal_eTAC_CorFate, 2,514 Conj_superficial; LPC → 23,141 Limbus_basal_LSC/LPC.
+
+**What the cells are:** limbal epithelium between the basal and suprabasal states, leaning conjunctival, and **not transit amplifying cells** (MKI67 0 to 1%). KRT15 (59 to 61%), KRT19 (59 to 63%), TP63 (25%) and GPHA2 (11 to 13%) all fall between the limbal basal label and the suprabasal labels. KRT12 is low (25 to 31%), so the cells are not committed to the corneal fate. IGFBP3, a conjunctival marker, is high (77 to 78%) while KRT13 is low (20 to 21%): conjunctival-leaning but not differentiated conjunctival epithelium, which fits "ConjFate". PAX6 is lower than in any other limbal or corneal label (46 to 49%). 82 to 90% come from limbus samples. In 3579, 2,840 cells of the old Limbus_Epi-C1 joined Limbus_basal_LSC/LPC.
+
+**Effect on the mapping:** "eTAC" does not hold, because the cells are not dividing. The conjunctival-leaning limbal state is consistent with the label. The requested *corneal limbal wing epithelial cell* does not fit (KRT12 is low). The requested *corneal limbus epithelial cell* covers them.
+
+```verdict
+step: annotation-check
+date: 2026-12-08
+verdict: >-
+  partly as labelled; conjunctival-leaning limbal epithelium (IGFBP3 high,
+  KRT12 and KRT13 low) between basal and suprabasal states, not transit
+  amplifying (MKI67 0 to 1%). Covered by the requested corneal limbus
+  epithelial cell, not by the wing term.
+confidence: med
+confidence_reason: proliferation and KRT12 contrasts are clear; the conjunctival lean rests on IGFBP3 alone
+assumptions: cap tissue field taken as sampling site
+next: stop
+next_reason: >-
+  no separate request; map to corneal limbus epithelial cell once CL adds
+  it (interim CL:0000240). Tell the authors that eTAC is not supported.
+term: none; covered by requested corneal limbus epithelial cell (interim CL:0000240 stratified squamous epithelial cell)
+class: new-term-needed
+data: reports/ocular-surface/raw/limbal-annotation-check/3579_panel.csv
+versions: cap-client 0.4.0 (cap expression); CAP project 1077 v3.0, datasets 3578, 3579 (and 3581 via the 023 check)
+```
