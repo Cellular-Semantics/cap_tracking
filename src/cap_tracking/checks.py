@@ -159,12 +159,12 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
             f"{rel}:{d.line}: {p}" for d in decisions.read_all(full) if d.line >= decisions_from for p in d.problems]
     elif k == "schema_derived":
         res.extend(check_generated())
-    elif k in ("atlas", "population", "work_item"):
+    elif k in ("atlas", "population", "work_item", "focus_area"):
         from cap_tracking import records
 
         res.problems += [f"{rel}: {p}" for p in records.check_file(full, k)]
 
-    if facts and k in ("dossier", "draft", "data_yaml", "atlas", "population", "work_item"):
+    if facts and k in ("dossier", "draft", "data_yaml", "atlas", "population", "work_item", "focus_area"):
         res.extend(verify.check_file(full, ols))
     elif facts and k == "decisions":
         lines = full.read_text().splitlines()

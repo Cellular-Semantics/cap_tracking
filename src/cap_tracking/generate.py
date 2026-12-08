@@ -45,6 +45,7 @@ MODELS = [("models_work_item.py", "work_item.yaml"), ("models_decision.py", "dec
 JSON_SCHEMAS = [
     ("atlas.schema.json", "population.yaml", "Atlas"),
     ("population.schema.json", "population.yaml", "Population"),
+    ("focus_area.schema.json", "population.yaml", "FocusArea"),
     ("work_item.schema.json", "work_item.yaml", "WorkItem"),
     ("decision.schema.json", "decision.yaml", "Decision"),
     ("verdict.schema.json", "evidence_verdict.yaml", "Verdict"),

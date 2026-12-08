@@ -1,0 +1,453 @@
+{
+    "$defs": {
+        "Atlas": {
+            "additionalProperties": false,
+            "description": "One HCA atlas. A short, meaningful-only-as-an-id key that never changes; anything readable about it (display name, CAP ids) is generated and lives alongside the key, never inside it.",
+            "properties": {
+                "atlas_id": {
+                    "description": "Short id set once, e.g. gut. Carries no meaning read back out of it (issue",
+                    "pattern": "^[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "atlas_name": {
+                    "description": "Display name, generated from CAP's own project title.",
+                    "type": "string"
+                },
+                "cap_versions": {
+                    "description": "Every published version of this atlas seen so far, newest last.",
+                    "items": {
+                        "$ref": "#/$defs/CapVersion"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "organoid": {
+                    "description": "An organoid atlas. Left out of the to-do ranking and of coverage counts; its work items still show on the dashboard.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "atlas_id",
+                "atlas_name"
+            ],
+            "title": "Atlas",
+            "type": "object"
+        },
+        "CapVersion": {
+            "additionalProperties": false,
+            "description": "One published version of an atlas on CAP (A4).",
+            "properties": {
+                "dataset_ids": {
+                    "description": "Every dataset id of this atlas version that carries any of its populations' labels.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "project_id": {
+                    "description": "CAP project id. Required on a CapVersion; optional on a PopulationLabel, because some populations are known only by label name until someone looks them up on CAP (docs/tracking_spec.md section 7 point 4, e.g. the reproductive atlas curators' list).",
+                    "type": "string"
+                },
+                "project_version": {
+                    "description": "CAP's own version number for this atlas snapshot.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "publication_date": {
+                    "description": "This dataset's publication date on CAP.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "project_id",
+                "dataset_ids"
+            ],
+            "title": "CapVersion",
+            "type": "object"
+        },
+        "Feedback": {
+            "additionalProperties": false,
+            "description": "One piece of CAP community feedback on one label in one dataset, as sync finds it on CAP: anyone's comment, ours or not. What our own team filed, and whether CAP acted on it, is the work item's CapFeedbackOutput (work_item.yaml), which points back at these by author, date and dataset.",
+            "properties": {
+                "fb_author": {
+                    "description": "Who posted it, as CAP's own display name.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "fb_comment": {
+                    "description": "The feedback's own comment text, if any.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "fb_date": {
+                    "description": "When the feedback was posted.",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "fb_to_term_ids": {
+                    "description": "CL term(s) the feedback proposes, where it's a refine, split or merge.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "fb_type": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/FeedbackType"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "As CAP records it."
+                }
+            },
+            "title": "Feedback",
+            "type": "object"
+        },
+        "FeedbackType": {
+            "description": "The kind of CAP community feedback entry.",
+            "enum": [
+                "agree",
+                "idk",
+                "refine",
+                "split",
+                "merge",
+                "disagree"
+            ],
+            "title": "FeedbackType",
+            "type": "string"
+        },
+        "FocusArea": {
+            "additionalProperties": false,
+            "description": "Something the team is focusing on now: an atlas, or a CL cell type and everything under it. Work items in a focus area rank first within their tier on the to-do list (cap_tracking.ranking). One file per area in data/focus_areas/.",
+            "oneOf": [
+                {
+                    "properties": {
+                        "atlas_id": {}
+                    },
+                    "required": [
+                        "atlas_id"
+                    ]
+                },
+                {
+                    "properties": {
+                        "cl_id": {}
+                    },
+                    "required": [
+                        "cl_id"
+                    ]
+                }
+            ],
+            "properties": {
+                "added_by": {
+                    "description": "Who added the focus area.",
+                    "type": "string"
+                },
+                "added_on": {
+                    "description": "When (YYYY-MM-DD).",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": "string"
+                },
+                "atlas_id": {
+                    "description": "The atlas in focus. Give this or cl_id, not both.",
+                    "pattern": "^[a-z0-9-]+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "cl_id": {
+                    "description": "The CL cell type in focus. Work items whose current or proposed term is this term or sits under it (is_a) are in focus.",
+                    "pattern": "^CL:\\d{7}$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "cl_term": {
+                    "description": "The CL term's current name, as OLS4 gives it.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "focus_id": {
+                    "description": "Short id for a focus area, e.g. fibroblast or kidney. Names its file.",
+                    "pattern": "^[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "reason": {
+                    "description": "Why this is a focus now.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "focus_id",
+                "reason",
+                "added_by",
+                "added_on"
+            ],
+            "title": "FocusArea",
+            "type": "object"
+        },
+        "Population": {
+            "additionalProperties": false,
+            "description": "One distinct CAP cluster, by default -- one population per distinct label_name (Q12, option 2). Bundling several label_names into one population is the deliberate exception, not the default, and must carry bundle_reason saying why (checked in code, not here, the same way Decision's conditionally-required fields are). Holds only what is ours: its key, its atlas, which labels it covers, and why they are bundled. Everything CAP says about those labels is on each PopulationLabel. Carries no decisions and no work of its own -- see work_item.yaml's WorkItem, which references a population by population_id.",
+            "properties": {
+                "atlas_id": {
+                    "description": "Short id set once, e.g. gut. Carries no meaning read back out of it (issue",
+                    "pattern": "^[a-z0-9-]+$",
+                    "type": "string"
+                },
+                "bundle_reason": {
+                    "description": "Why this population bundles more than one distinct label_name under one id, e.g. \"same underlying population, split only by a labelset technicality.\" Required when labels spans more than one label_name (checked in code, not here); absent for the common one-label_name case. Resolved per docs/population_schema_open_questions.md Q12, option 2 -- bundling is the deliberate exception, not the default.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "labels": {
+                    "description": "One entry per dataset and version this population's label(s) appear in.",
+                    "items": {
+                        "$ref": "#/$defs/PopulationLabel"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                },
+                "last_synced": {
+                    "description": "The day this population's labels were last refreshed from CAP.",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "population_id": {
+                    "description": "Local id, set once, meaningless -- carries no atlas/label slug the way today's row_id does. Dossiers and drafts are named after a work_item_id (work_item.yaml), not this id.",
+                    "pattern": "^[a-z0-9-]+$",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "population_id",
+                "atlas_id",
+                "labels"
+            ],
+            "title": "Population",
+            "type": "object"
+        },
+        "PopulationLabel": {
+            "additionalProperties": false,
+            "description": "One CAP label, in one dataset and version, and everything CAP says about it there. Several entries with the same label_name are the same population seen in several datasets (A3, e.g. retina 1153/1154/1156) -- always fine, no bundle_reason needed. Several entries with *different* label_name mean this population bundles more than one label on purpose (section 7 point 3, e.g. VSMC_REN / VSMC_REN+); that's the exception Q12 requires a reason for -- see Population.bundle_reason. A label known only by name (not yet looked up on CAP) has just label_name, plus whatever the curator who raised it supplied, until sync replaces that with CAP's own.",
+            "properties": {
+                "author_rationale": {
+                    "description": "CAP's rationale text for this label.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "author_synonyms": {
+                    "description": "CAP's synonyms for this label.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "canonical_markers": {
+                    "description": "CAP's canonical (shortlist) markers for this label -- the established, curated reference markers for this cell type, distinct from evidence_markers. Never merge the two: a gene can be canonical without this dataset's own evidence supporting it here, or vice versa, and that mismatch is itself a finding a marker review surfaces (docs/tracking_spec.md H3).",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "cells": {
+                    "description": "Cells carrying this label, in this one dataset and version, generated from CAP. Per dataset because the same label's count differs between datasets (10 of today's findings), and can move between syncs with no version bump (CAP reprocessing a dataset in place) -- a per-dataset count is what lets a sync notice that and flag it.",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "current_cl_id": {
+                    "description": "The CL term id CAP currently shows for this label in this dataset.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "current_cl_term": {
+                    "description": "The CL term name that goes with current_cl_id.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "dataset_id": {
+                    "description": "CAP dataset id for one label, where known. One id, never a joined list.",
+                    "pattern": "^\\d+$",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "evidence_markers": {
+                    "description": "CAP's broader marker gene list for this label -- the genes this dataset's own analysis found to support it, distinct from canonical_markers. Kept separate: a marker review (docs/tracking_spec.md section H) checks each of these against this dataset's own DE/detection evidence and the literature, which is a different question from whether a gene is on CAP's canonical shortlist.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "feedback": {
+                    "description": "Every community feedback entry CAP shows on this label in this dataset, one per comment, oldest first. Kept per dataset because CAP files feedback per dataset: the same comment on two datasets is two entries.",
+                    "items": {
+                        "$ref": "#/$defs/Feedback"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "label_id": {
+                    "description": "CAP's own id for this label, where known.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "label_name": {
+                    "description": "The label as CAP (or the curator who raised it) names it, e.g. VSMC_REN.",
+                    "type": "string"
+                },
+                "labelset_name": {
+                    "description": "The CAP labelset this label belongs to, e.g. author_cell_type.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "ontology_assessment": {
+                    "description": "CAP's own ontologyAssessment field for this label, where its curators wrote a note to the ontology (e.g. a proposed parent or synonym term, with DOIs).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "project_id": {
+                    "description": "CAP project id. Required on a CapVersion; optional on a PopulationLabel, because some populations are known only by label name until someone looks them up on CAP (docs/tracking_spec.md section 7 point 4, e.g. the reproductive atlas curators' list).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "label_name"
+            ],
+            "title": "PopulationLabel",
+            "type": "object"
+        }
+    },
+    "$id": "https://w3id.org/cellular-semantics/cap-tracking/population",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "Something the team is focusing on now: an atlas, or a CL cell type and everything under it. Work items in a focus area rank first within their tier on the to-do list (cap_tracking.ranking). One file per area in data/focus_areas/.",
+    "metamodel_version": "1.12.0",
+    "oneOf": [
+        {
+            "properties": {
+                "atlas_id": {}
+            },
+            "required": [
+                "atlas_id"
+            ]
+        },
+        {
+            "properties": {
+                "cl_id": {}
+            },
+            "required": [
+                "cl_id"
+            ]
+        }
+    ],
+    "properties": {
+        "added_by": {
+            "description": "Who added the focus area.",
+            "type": "string"
+        },
+        "added_on": {
+            "description": "When (YYYY-MM-DD).",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "type": "string"
+        },
+        "atlas_id": {
+            "description": "The atlas in focus. Give this or cl_id, not both.",
+            "pattern": "^[a-z0-9-]+$",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "cl_id": {
+            "description": "The CL cell type in focus. Work items whose current or proposed term is this term or sits under it (is_a) are in focus.",
+            "pattern": "^CL:\\d{7}$",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "cl_term": {
+            "description": "The CL term's current name, as OLS4 gives it.",
+            "type": [
+                "string",
+                "null"
+            ]
+        },
+        "focus_id": {
+            "description": "Short id for a focus area, e.g. fibroblast or kidney. Names its file.",
+            "pattern": "^[a-z0-9-]+$",
+            "type": "string"
+        },
+        "reason": {
+            "description": "Why this is a focus now.",
+            "type": "string"
+        }
+    },
+    "required": [
+        "focus_id",
+        "reason",
+        "added_by",
+        "added_on"
+    ],
+    "title": "population",
+    "type": "object",
+    "version": null
+}

@@ -66,3 +66,27 @@ def test_only_assignable_team_members_can_be_assigned(tmp_path, monkeypatch):
     from cap_tracking import findings_store
     assert findings_store.record_assignment(ROW, "Courtney", "David", data_dir=data)
     assert logged(data) == []
+
+
+def test_set_priority_needs_a_reason(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    assert cli.main(["set-priority", ROW, "high", "--who", "Courtney"]) == 1
+    assert cli.main(["set-priority", ROW, "high", "--who", "Courtney", "--reason", "Kidney push"]) == 0
+    [d] = logged(data)
+    assert (d["action"], d["priority"]) == ("set_priority", "high")
+
+
+def test_focus_add_list_remove_an_atlas(tmp_path, monkeypatch, capsys):
+    make(tmp_path, monkeypatch)
+    assert cli.main(["focus", "add", "kidney", "--atlas", "kidney", "--who", "Courtney"]) == 1   # no reason
+    assert cli.main(["focus", "add", "kidney", "--atlas", "nope", "--who", "Courtney", "--reason", "r"]) == 1
+    assert cli.main(["focus", "add", "kidney", "--atlas", "kidney", "--who", "Courtney", "--reason", "r"]) == 0
+    assert records.load_all("focus_area", tmp_path / "data")["kidney"]["atlas_id"] == "kidney"
+    assert cli.main(["focus", "remove", "kidney", "--who", "Courtney"]) == 0
+    assert records.load_all("focus_area", tmp_path / "data") == {}
+
+
+def test_set_organoid(tmp_path, monkeypatch):
+    make(tmp_path, monkeypatch)
+    assert cli.main(["set-organoid", "kidney", "yes"]) == 0
+    assert records.load_all("atlas", tmp_path / "data")["kidney"]["organoid"] is True

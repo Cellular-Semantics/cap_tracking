@@ -406,16 +406,10 @@ with tab_todo:
         # Names from the schema (the assignable subset in decision.yaml).
         assignee_filter = st.selectbox("Assigned to", ["Anyone", *vocab.ASSIGNABLE, "Nobody"])
     with fcol3:
-        sort_mode = st.selectbox("Sort", ["Default", "Easiest first"])
+        # Priority: tiers and focus areas from cap_tracking/ranking.py.
+        sort_mode = st.selectbox("Sort", ["Priority", "Default"])
     with fcol4:
         search = st.text_input("Search row id or label", "")
-
-    def effort_key(item):
-        # Lower sorts first: a proposed mapping already exists (the
-        # investigation is done, only drafting/posting left), and fewer CAP
-        # links to touch -- the real "low-hanging fruit" signal, since
-        # priority has never actually been set on any real row.
-        return (0 if item.get("has_proposed") else 1, item.get("n_links", 0))
 
     def item_matches(item):
         if atlas_filter != "All atlases" and item["atlas"] != atlas_filter:
@@ -449,42 +443,74 @@ with tab_todo:
     else:
         sections = [(None, data["queue"][status])]
 
+    def render_card(item, step=None, show_rank=False):
+        with st.container(border=True):
+            c1, c2, c3 = st.columns([3, 2, 1])
+            with c1:
+                st.markdown(f"**{item['label']}**  \n:gray[{item['atlas']}]")
+            with c2:
+                tag_color = {"cap": "blue", "cl": "violet", "blocked": "red", "skip": "gray"}
+                tags_md = " ".join(f":{tag_color[kind]}-badge[{label}]" for label, kind in item["issue_tags"])
+                if step:
+                    tags_md += f" :gray-badge[{step}]"
+                if item.get("dossier"):
+                    tags_md += " :gray-badge[Dossier]"
+                if item.get("has_proposed"):
+                    tags_md += " :green-badge[Ready]"
+                if item.get("assignee"):
+                    tags_md += f" :orange-badge[:material/person: {item['assignee']}]"
+                st.markdown(tags_md)
+            with c3:
+                if st.button("Details", key=f"detail_{status}_{item['row_id']}_{item['group']}"):
+                    show_detail(item["row_id"])
+            st.markdown(f"{item['reason']}  \n:gray[*{item['source']}*]")
+            if show_rank:
+                st.caption(f":material/sort: {item['rank_reason']}")
+
     any_shown = False
-    for section_title, groups in sections:
-        section_items = sum(len([it for it in g["items"] if item_matches(it)]) for g in groups)
-        if not section_items:
-            continue
-        if section_title:
-            st.subheader(f"{section_title} ({section_items})")
-        for g in groups:
-            shown_items = [it for it in g["items"] if item_matches(it)]
-            if not shown_items:
+    if sort_mode == "Priority" and status == "to_do":
+        # One ranked list across every group (ranking.py): Tier A CAP edits,
+        # then Tier B requests to CL. Each card keeps its step as a tag.
+        # Blocked, skipped and organoid-atlas items aren't ranked: last, folded.
+        step_name = {"Needs a decision by curator": "Needs a decision", "Ready to draft": "Ready to draft"}
+        everything = [(step_name.get(title, title), it) for title, groups in sections
+                      for g in groups for it in g["items"] if item_matches(it)]
+        ranked = sorted([(st_, it) for st_, it in everything if it["ranked"]], key=lambda x: x[1]["rank_key"])
+        unranked = [(st_, it) for st_, it in everything if not it["ranked"]]
+        for tier, title in (("A", "Tier A · CAP edits"), ("B", "Tier B · requests to CL")):
+            tier_items = [(st_, it) for st_, it in ranked if it["rank_key"][0] == tier]
+            if not tier_items:
                 continue
-            if sort_mode == "Easiest first":
-                shown_items = sorted(shown_items, key=effort_key)
             any_shown = True
-            st.markdown(f"**{g['title']}** &nbsp;<span style='color:gray'>{len(shown_items)}</span>", unsafe_allow_html=True)
-            st.caption(g["desc"])
-            for item in shown_items:
-                with st.container(border=True):
-                    c1, c2, c3 = st.columns([3, 2, 1])
-                    with c1:
-                        st.markdown(f"**{item['label']}**  \n:gray[{item['atlas']}]")
-                    with c2:
-                        tag_color = {"cap": "blue", "cl": "violet", "blocked": "red", "skip": "gray"}
-                        tags_md = " ".join(f":{tag_color[kind]}-badge[{label}]" for label, kind in item["issue_tags"])
-                        if item.get("dossier"):
-                            tags_md += " :gray-badge[Dossier]"
-                        if item.get("has_proposed"):
-                            tags_md += " :green-badge[Ready]"
-                        if item.get("assignee"):
-                            tags_md += f" :orange-badge[:material/person: {item['assignee']}]"
-                        st.markdown(tags_md)
-                    with c3:
-                        if st.button("Details", key=f"detail_{status}_{item['row_id']}_{item['group']}"):
-                            show_detail(item["row_id"])
-                    st.markdown(f"{item['reason']}  \n:gray[*{item['source']}*]")
+            st.subheader(f"{title} ({len(tier_items)})")
+            for st_, it in tier_items:
+                render_card(it, step=st_, show_rank=True)
             st.write("")
+        if unranked:
+            any_shown = True
+            with st.expander(f"Not ranked ({len(unranked)}): blocked, skipped, or in an organoid atlas"):
+                for st_, it in unranked:
+                    render_card(it, step=st_, show_rank=True)
+    else:
+        for section_title, groups in sections:
+            section_items = sum(len([it for it in g["items"] if item_matches(it)]) for g in groups)
+            if not section_items:
+                continue
+            if section_title:
+                st.subheader(f"{section_title} ({section_items})")
+            for g in groups:
+                shown_items = [it for it in g["items"] if item_matches(it)]
+                if not shown_items:
+                    continue
+                if sort_mode == "Priority":
+                    shown_items = sorted(shown_items, key=lambda it: (not it["ranked"], it["rank_key"]))
+                any_shown = True
+                st.markdown(f"**{g['title']}** &nbsp;<span style='color:gray'>{len(shown_items)}</span>",
+                            unsafe_allow_html=True)
+                st.caption(g["desc"])
+                for item in shown_items:
+                    render_card(item)
+                st.write("")
 
     if not any_shown:
         st.info("Nothing here matches these filters.")

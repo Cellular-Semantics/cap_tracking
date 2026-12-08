@@ -43,6 +43,11 @@ FIELDNAMES = [
     "closing_pr",
     "assigned_to",
     "assigned_since",
+    "atlas_id",
+    "kind",
+    "created",
+    "n_labels",
+    "priority",
 ]
 
 # Allowed values come from the LinkML schemas via generated/vocab.py; edit the

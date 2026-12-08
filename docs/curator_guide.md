@@ -79,14 +79,26 @@ recorded as a decision.
 ## Reading the dashboard
 
 - **To do** tab. Pick a status at the top, and filter by atlas, by issue
-  type (CAP or CL), by **who it's assigned to** (or *Nobody*), or sort
-  easiest first. An orange name badge shows who has taken a work item.
+  type (CAP or CL), or by **who it's assigned to** (or *Nobody*). An
+  orange name badge shows who has taken a work item.
   - **To do** has two parts. *Needs a decision by curator*: a person must
     decide (blocked work, feedback from outside the team, a check that
     disagrees with the tracker). *Ready to draft*: Claude can prepare the
     CAP note or NTR; you review it before anything goes out.
   - **Waiting**: filed; nothing to do until the CL maintainers act.
   - **Done**: posted, merged, or decided not needed.
+- **Priority** sort (the default) puts quickest wins first:
+  - **Tier A** is every CAP edit; **Tier B** is requests to CL (new terms,
+    CL changes).
+  - Within a tier: your own priority (`just set-priority <id> high --who
+    "Name" --reason "..."`), then **focus areas**, then a term already
+    proposed, then fewest labels to edit, then oldest.
+  - Focus areas are atlases or CL cell types (with everything under them).
+    Now: gut, kidney, ocular surface and fibroblasts. See them with
+    `just focus list`; change them with `just focus add` / `remove`.
+  - Not ranked, shown last: blocked or skipped items, and organoid atlases.
+  - Each card says why it's where it is, e.g. *A · CAP edit · focus: Gut ·
+    term ready · 1 label*. Cell counts and community feedback don't count.
 - **Details** on any row shows its CAP labels, community feedback (with a
   link to the CAP feedback page), decisions and dossier.
 - **Progress** tab: how far each atlas has got.
