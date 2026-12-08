@@ -1,0 +1,17 @@
+work_item_id: 201_ocular-surface_fetal-fibroblasts
+population_id: pop-201
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-07_ocular-surface.candidates.tsv T002: Added by hand 2026-12-07 after
+  a full ladder check (mapping, annotation, literature) at Courtney''s request; triage gave no signal.
+  Mapped to root fibroblast; embryonic fibroblast (CL:2000042) fits (Uberon fetus = late embryo, an embryo).
+  97% fetal cells, NR2F1/FOXC1/PITX2/RARB signature resembling periocular mesenchyme, but timing, ALDH1A2
+  and mixed mural signal argue against a new term from this label. Route: CAP edit.'
+problem:
+- under-specific
+proposed_cl_id: CL:2000042
+proposed_cl_term: embryonic fibroblast
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

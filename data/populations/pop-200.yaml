@@ -1,0 +1,32 @@
+population_id: pop-200
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3578'
+  labelset_name: author_cell_type
+  label_id: '985659'
+  label_name: Fetal Keratocytes
+  current_cl_id: CL:0002363
+  current_cl_term: keratocyte
+  evidence_markers:
+  - COL1A1
+  - COL1A2
+  - COL5A1
+  - COL11A1
+  - SPARC
+  - COL14A1
+  - COL5A2
+  - COL3A1
+  - OGN
+  - THBS2
+  canonical_markers:
+  - KERA
+  cells: 82178
+  author_rationale: 99.8% corneal stroma keratocytes I+98.2% corneal stroma keratocytes II+99.7% corneal
+    stroma keratocytes III+35.2% endothelial progenitors+15.3% fibroblasts I+29.6% fibroblasts III+99.3%
+    keratocytes I+99.6% keratocytes II+99.8% keratocytes III+99.4% keratocytes IV+31.7% Limbal stroma+89.8%
+    neural crest+18.9% proliferating cells+27.1% proliferating epithelial progenitors+80.8% proliferating
+    progenitors+92.5% proliferating progenitors I+97.5% proliferating progenitors II+98.4% proliferating
+    progenitors III+82.9% red blood cells+100% ciliary margin from Lako fetal dataset
+  author_synonyms: corneal fibroblast, corneal keratocyte
+last_synced: '2026-12-08'
