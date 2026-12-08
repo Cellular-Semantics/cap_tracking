@@ -1,0 +1,16 @@
+work_item_id: 128_ocular-surface_corneal-superficial-tdc
+population_id: pop-128
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T001: Corneal superficial
+  terminally differentiated cells (KRT3, KRT12). CL:0000575 has no subtypes, so it is the best existing
+  term; a superficial corneal epithelial cell term may still be wanted (see 022 new-term items). Takes
+  in old Epi-TDC and Epi-TDC/PMC cells.'
+problem:
+- under-specific
+proposed_cl_id: CL:0000575
+proposed_cl_term: corneal epithelial cell
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

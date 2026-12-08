@@ -1,0 +1,15 @@
+work_item_id: 131_ocular-surface_epi-tac
+population_id: pop-131
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-08_ocular-surface-epithelium.candidates.tsv T004: Corneal epithelial
+  transit amplifying cells, snRNA (MKI67, TOP2A; 77.7% K_Epi-TA from Sanes). CL:0000575 is the best existing
+  term; a corneal TAC term may be wanted.'
+problem:
+- under-specific
+proposed_cl_id: CL:0000575
+proposed_cl_term: corneal epithelial cell
+source_tags:
+- triage
+created: '2026-12-08'
+last_synced: '2026-12-08'

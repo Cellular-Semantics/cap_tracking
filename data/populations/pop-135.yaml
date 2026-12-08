@@ -1,0 +1,52 @@
+population_id: pop-135
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3579'
+  labelset_name: author_cell_type
+  label_id: '985747'
+  label_name: Limbus_suprabasal_eTAC_ConjFate
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - PTPRG
+  - MSN
+  - MMP10
+  - SERPINE2
+  - OSMR
+  - FGF13
+  - EMP3
+  - AKR1C1
+  - AKR1C2
+  - ANXA3
+  canonical_markers:
+  - KRT15
+  - S100A2
+  cells: 29438
+  author_rationale: majorclass annotated by KRT5; 46.4% LEpC from Shi dataset
+  author_synonyms: epitheliocyte
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985773'
+  label_name: Limbus_suprabasal_eTAC_ConjFate
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - PTPRG
+  - MSN
+  - MMP10
+  - SERPINE2
+  - OSMR
+  - FGF13
+  - EMP3
+  - AKR1C1
+  - AKR1C2
+  - ANXA3
+  canonical_markers:
+  - KRT15
+  - S100A2
+  cells: 29438
+  author_rationale: majorclass annotated by KRT5; 46.4% LEpC from Shi dataset
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-08'

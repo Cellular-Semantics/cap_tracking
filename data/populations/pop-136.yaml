@@ -1,0 +1,46 @@
+population_id: pop-136
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3579'
+  labelset_name: author_cell_type
+  label_id: '985748'
+  label_name: Limbus_superficial_TDC_like
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - HMOX1
+  - TRIB1
+  - IL36G
+  - C11orf96
+  - HS3ST1
+  - SCGB2A1
+  - MGARP
+  - CDKN2B
+  - GPNMB
+  - TNFRSF12A
+  cells: 18530
+  author_rationale: majorclass annotated by KRT5; 92.3% TDC,26.1% Conj,10.1% LPC from Chen dataset
+  author_synonyms: epitheliocyte
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985778'
+  label_name: Limbus_superficial_TDC_like
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - HMOX1
+  - TRIB1
+  - IL36G
+  - C11orf96
+  - HS3ST1
+  - SCGB2A1
+  - MGARP
+  - CDKN2B
+  - GPNMB
+  - TNFRSF12A
+  cells: 18530
+  author_rationale: majorclass annotated by KRT5; 92.3% TDC,26.1% Conj,10.1% LPC from Chen dataset
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-08'

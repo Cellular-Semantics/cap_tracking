@@ -1,0 +1,50 @@
+population_id: pop-134
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3579'
+  labelset_name: author_cell_type
+  label_id: '985745'
+  label_name: Limbus_suprabasal_eTAC_CorFate
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - TTTY14
+  - ANKRD37
+  - CEACAM6
+  - SPRR1A
+  - C15orf48
+  - TMEM45B
+  - ERO1A
+  - SPRR1B
+  - CD24
+  - NIBAN2
+  canonical_markers:
+  - KRT14
+  cells: 28791
+  author_rationale: majorclass annotated by KRT5; 50.5% LEpC from Shi dataset
+  author_synonyms: epitheliocyte
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985771'
+  label_name: Limbus_suprabasal_eTAC_CorFate
+  current_cl_id: CL:0000066
+  current_cl_term: epithelial cell
+  evidence_markers:
+  - TTTY14
+  - ANKRD37
+  - CEACAM6
+  - SPRR1A
+  - C15orf48
+  - TMEM45B
+  - ERO1A
+  - SPRR1B
+  - CD24
+  - NIBAN2
+  canonical_markers:
+  - KRT14
+  cells: 28791
+  author_rationale: majorclass annotated by KRT5; 50.5% LEpC from Shi dataset
+  author_synonyms: epitheliocyte
+last_synced: '2026-12-08'

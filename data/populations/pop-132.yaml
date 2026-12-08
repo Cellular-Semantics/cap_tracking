@@ -1,0 +1,26 @@
+population_id: pop-132
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986056'
+  label_name: Corneal_Superficial_Epi
+  current_cl_id: CL:0000575
+  current_cl_term: corneal epithelial cell
+  evidence_markers:
+  - MUC16
+  - MACC1
+  - BCAS1
+  - HOPX
+  - SCEL
+  - ADGRF1
+  - LMO7
+  - FAM3D
+  - MUC20
+  - XDH
+  cells: 5330
+  author_rationale: 30.3% K_Epi-Superficial from Sanes dataset; majorclass annotated by PAX6, different
+    from Epi-TDC, low expression of KRT12, high expression of KRT24
+  author_synonyms: epithelial cell of cornea
+last_synced: '2026-12-08'
