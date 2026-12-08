@@ -3,6 +3,8 @@
 import json
 from datetime import date
 
+import pytest
+
 from cap_tracking import cli, records
 
 ROW = "055_kidney_vsmc-ren"
@@ -74,6 +76,34 @@ def test_set_priority_needs_a_reason(tmp_path, monkeypatch):
     assert cli.main(["set-priority", ROW, "high", "--who", "Courtney", "--reason", "Kidney push"]) == 0
     [d] = logged(data)
     assert (d["action"], d["priority"]) == ("set_priority", "high")
+
+
+def test_set_route_needs_a_reason_and_a_known_route(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    assert cli.main(["set-route", ROW, "github_issue", "--who", "Maria"]) == 1
+    with pytest.raises(SystemExit):
+        cli.main(["set-route", ROW, "nowhere", "--who", "Maria", "--reason", "r"])
+    assert cli.main(["set-route", "999_x_y", "github_issue", "--who", "Maria", "--reason", "r"]) == 1
+    assert cli.main(["set-route", ROW, "github_issue", "--who", "Maria", "--reason", "Needs a new CL term"]) == 0
+    [d] = logged(data)
+    assert (d["action"], d["route"], d["who"]) == ("set_route", "github_issue", "Maria")
+
+
+def test_reject_proposal_clears_the_proposed_mapping(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    # Nothing proposed yet: nothing to reject.
+    assert cli.main(["reject-proposal", ROW, "--who", "Maria", "--reason", "wrong"]) == 1
+    assert findings_store.append_decision({"row_id": ROW, "date": "2026-11-27", "who": "migration",
+                                           "action": "accept_proposal", "proposed_cl_id": "CL:0000648",
+                                           "proposed_cl_term": "kidney granular cell", "reason": "imported"},
+                                          data) == []
+    assert findings_store.get_row(ROW, data)["proposed_cl_id"] == "CL:0000648"
+    assert cli.main(["reject-proposal", ROW, "--who", "Maria"]) == 1          # no reason
+    assert cli.main(["reject-proposal", ROW, "--who", "Maria", "--reason", "Basal stem cell term"]) == 0
+    d = logged(data)[-1]
+    assert d["action"] == "reject_proposal" and "CL:0000648" in d["reason"]
+    assert findings_store.get_row(ROW, data)["proposed_cl_id"] == ""
 
 
 def test_focus_add_list_remove_an_atlas(tmp_path, monkeypatch, capsys):

@@ -212,6 +212,60 @@ def cmd_set_priority(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_set_route(args: argparse.Namespace) -> int:
+    """Change how a work item is acted on (a CAP edit, a CL new-term request,
+    both, skip or blocked), recorded as a set_route decision. The latest one
+    overrides the route the work item's kind implies."""
+    if args.row_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    who = _who(args)
+    if who is None:
+        return 1
+    if not (args.reason or "").strip():
+        print("ERROR: --reason is required: say why the route changes.", file=sys.stderr)
+        return 1
+    problems = findings_store.append_decision({
+        "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
+        "action": "set_route", "route": args.route, "reason": args.reason.strip(),
+    })
+    if problems:
+        print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    print(f"{args.row_id}: route {args.route}, set by {who}")
+    return 0
+
+
+def cmd_reject_proposal(args: argparse.Namespace) -> int:
+    """Withdraw a work item's proposed CL mapping, recorded as a
+    reject_proposal decision: the item then shows no proposal until a later
+    accept_proposal or override. The rejected term goes in the reason."""
+    if args.row_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    who = _who(args)
+    if who is None:
+        return 1
+    reason = (args.reason or "").strip()
+    if not reason:
+        print("ERROR: --reason is required: say why the proposed term is wrong.", file=sys.stderr)
+        return 1
+    row = findings_store.get_row(args.row_id)
+    current = row.get("proposed_cl_id", "")
+    if not current:
+        print(f"ERROR: {args.row_id} has no proposed CL mapping to reject.", file=sys.stderr)
+        return 1
+    problems = findings_store.append_decision({
+        "row_id": args.row_id, "date": date.today().isoformat(), "who": who, "action": "reject_proposal",
+        "reason": f"Rejects {current} ({row.get('proposed_cl_term', '')}): {reason}",
+    })
+    if problems:
+        print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    print(f"{args.row_id}: proposal {current} rejected by {who}")
+    return 0
+
+
 def cmd_focus(args: argparse.Namespace) -> int:
     """List, add or remove focus areas (data/focus_areas/)."""
     from cap_tracking import verify
@@ -607,6 +661,21 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--who", default=None, help="your name (required)")
     p.add_argument("--reason", default=None, help="why (required)")
     p.set_defaults(func=cmd_set_priority)
+
+    p = sub.add_parser("set-route", help="Change how a work item is acted on: a CAP edit (cap_comment), "
+                                         "a CL new-term request (github_issue), both, skip or blocked.")
+    p.add_argument("row_id")
+    p.add_argument("route", choices=vocab.ACTION_ROUTE)
+    p.add_argument("--who", default=None, help="your name (required)")
+    p.add_argument("--reason", default=None, help="why (required)")
+    p.set_defaults(func=cmd_set_route)
+
+    p = sub.add_parser("reject-proposal", help="Withdraw a work item's proposed CL mapping (e.g. a stale one "
+                                               "carried over from the spreadsheet).")
+    p.add_argument("row_id")
+    p.add_argument("--who", default=None, help="your name (required)")
+    p.add_argument("--reason", default=None, help="why the proposed term is wrong (required)")
+    p.set_defaults(func=cmd_reject_proposal)
 
     p = sub.add_parser("focus", help="List, add or remove focus areas: atlases or CL cell types ranked first.")
     p.add_argument("action", choices=["list", "add", "remove"])
