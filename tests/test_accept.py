@@ -222,7 +222,8 @@ def test_replaces_accepts_the_real_labels_and_retires_the_old_item(tmp_path, dat
         assert items[wid]["kind"] == "new_term"
     assert OLD not in items
     assert "pop-200-example-a-b" not in records.load_all("population", data_dir)
-    [d] = [d for d in decisions.read_all(data_dir / "decisions.jsonl") if d.action == "retire"]
+    # The copied tracker may hold real retire decisions too; pick out this one.
+    [d] = [d for d in decisions.read_all(data_dir / "decisions.jsonl") if d.action == "retire" and d.row_id == OLD]
     assert (d.row_id, d.get("who")) == (OLD, "Maria") and all(w in d.get("reason") for w in new)
     # The old item's assignment now reads through to the new ones.
     from cap_tracking import findings_store
