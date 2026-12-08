@@ -1,0 +1,16 @@
+atlas_id: pbmc
+atlas_name: Single cell atlas of the human peripheral immune system
+cap_versions:
+- project_id: '1090'
+  dataset_ids:
+  - '3615'
+  - '3616'
+  - '3617'
+  - '3618'
+  - '3619'
+  - '3620'
+  - '3621'
+  - '3622'
+  - '3623'
+  - '3624'
+  - '3625'

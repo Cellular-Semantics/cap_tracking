@@ -1,0 +1,849 @@
+atlas_id: neural-organoids
+project_id: '580'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: annot_level_1
+  label: NC Derivatives
+  dataset_ids:
+  - '1265'
+  cells: 9718
+  cap_cl_id: CL:0011012
+  cap_cl_term: neural crest cell
+  category: not_a_single_type
+  judgement_note: Neural crest derivatives are several cell types, not neural crest cells.
+  judged_cap_cl_id: CL:0011012
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: Astrocyte
+  dataset_ids:
+  - '1265'
+  cells: 48956
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: exact
+  judged_cap_cl_id: CL:0000127
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: annot_level_1
+  label: CP
+  dataset_ids:
+  - '1265'
+  cells: 77315
+  cap_cl_id: CL:0000706
+  cap_cl_term: choroid plexus epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000706
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: NPC
+  dataset_ids:
+  - '1265'
+  cells: 528356
+  cap_cl_id: CL:0011020
+  cap_cl_term: neural progenitor cell
+  category: exact
+  judged_cap_cl_id: CL:0011020
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: OPC
+  dataset_ids:
+  - '1265'
+  cells: 8325
+  cap_cl_id: CL:0002453
+  cap_cl_term: oligodendrocyte precursor cell
+  category: exact
+  judged_cap_cl_id: CL:0002453
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: PSC
+  dataset_ids:
+  - '1265'
+  cells: 2187
+  cap_cl_id: CL:0002248
+  cap_cl_term: pluripotent stem cell
+  category: exact
+  judged_cap_cl_id: CL:0002248
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: Neuroepithelium
+  dataset_ids:
+  - '1265'
+  cells: 90701
+  cap_cl_id: CL:0002259
+  cap_cl_term: neuroepithelial stem cell
+  category: exact
+  judged_cap_cl_id: CL:0002259
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: EC
+  dataset_ids:
+  - '1265'
+  cells: 2451
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: Glioblast
+  dataset_ids:
+  - '1265'
+  cells: 79506
+  cap_cl_id: CL:0000339
+  cap_cl_term: glioblast (sensu Vertebrata)
+  category: exact
+  judged_cap_cl_id: CL:0000339
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: MC
+  dataset_ids:
+  - '1265'
+  cells: 49270
+  cap_cl_id: CL:0008019
+  cap_cl_term: mesenchymal cell
+  category: exact
+  judged_cap_cl_id: CL:0008019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: Microglia
+  dataset_ids:
+  - '1265'
+  cells: 96
+  cap_cl_id: CL:0000129
+  cap_cl_term: microglial cell
+  category: exact
+  judged_cap_cl_id: CL:0000129
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: Neuron
+  dataset_ids:
+  - '1265'
+  cells: 855360
+  cap_cl_id: CL:2000029
+  cap_cl_term: central nervous system neuron
+  category: exact
+  judged_cap_cl_id: CL:2000029
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_1
+  label: IP
+  dataset_ids:
+  - '1265'
+  cells: 15433
+  cap_cl_id: CL:0011020
+  cap_cl_term: neural progenitor cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Intermediate progenitor (NHLH1); CL has no neural intermediate progenitor term.
+  judged_cap_cl_id: CL:0011020
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Dorsal Telencephalic IP
+  dataset_ids:
+  - '1265'
+  cells: 15433
+  cap_cl_id: CL:0011020
+  cap_cl_term: neural progenitor cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Dorsal telencephalic intermediate progenitor (EOMES); CL has no term.
+  judged_cap_cl_id: CL:0011020
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: EC
+  dataset_ids:
+  - '1265'
+  cells: 2451
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Glioblast
+  dataset_ids:
+  - '1265'
+  cells: 79506
+  cap_cl_id: CL:0000339
+  cap_cl_term: glioblast (sensu Vertebrata)
+  category: exact
+  judged_cap_cl_id: CL:0000339
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Microglia
+  dataset_ids:
+  - '1265'
+  cells: 96
+  cap_cl_id: CL:0000129
+  cap_cl_term: microglial cell
+  category: exact
+  judged_cap_cl_id: CL:0000129
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Non-telencephalic Neuron
+  dataset_ids:
+  - '1265'
+  cells: 225272
+  cap_cl_id: CL:0000540
+  cap_cl_term: neuron
+  category: not_a_single_type
+  judgement_note: 'Non-telencephalic neurons: a mix of diencephalic, midbrain and hindbrain neurons.'
+  judged_cap_cl_id: CL:0000540
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Non-telencephalic NPC
+  dataset_ids:
+  - '1265'
+  cells: 257745
+  cap_cl_id: CL:0011020
+  cap_cl_term: neural progenitor cell
+  category: not_a_single_type
+  judgement_note: 'Non-telencephalic NPCs: a mix of regions.'
+  judged_cap_cl_id: CL:0011020
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: OPC
+  dataset_ids:
+  - '1265'
+  cells: 8325
+  cap_cl_id: CL:0002453
+  cap_cl_term: oligodendrocyte precursor cell
+  category: exact
+  judged_cap_cl_id: CL:0002453
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: PSC
+  dataset_ids:
+  - '1265'
+  cells: 2187
+  cap_cl_id: CL:0002248
+  cap_cl_term: pluripotent stem cell
+  category: exact
+  judged_cap_cl_id: CL:0002248
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Ventral Telencephalic Neuron
+  dataset_ids:
+  - '1265'
+  cells: 112006
+  cap_cl_id: CL:0000498
+  cap_cl_term: inhibitory interneuron
+  category: better_term_exists
+  better_cl_id: CL:0020130
+  better_cl_term: telencephalon GABAergic neuron
+  judgement_note: Ventral telencephalic neurons (DLX2 SLC32A1) are telencephalic GABAergic, not only interneurons.
+  judged_cap_cl_id: CL:0000498
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Neuroepithelium
+  dataset_ids:
+  - '1265'
+  cells: 90701
+  cap_cl_id: CL:0002259
+  cap_cl_term: neuroepithelial stem cell
+  category: exact
+  judged_cap_cl_id: CL:0002259
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: NC Derivatives
+  dataset_ids:
+  - '1265'
+  cells: 9718
+  cap_cl_id: CL:0011012
+  cap_cl_term: neural crest cell
+  category: exact
+  judged_cap_cl_id: CL:0011012
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: MC
+  dataset_ids:
+  - '1265'
+  cells: 49270
+  cap_cl_id: CL:0008019
+  cap_cl_term: mesenchymal cell
+  category: exact
+  judged_cap_cl_id: CL:0008019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Dorsal Telencephalic NPC
+  dataset_ids:
+  - '1265'
+  cells: 224111
+  cap_cl_id: CL:1000042
+  cap_cl_term: forebrain neuroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'Dorsal telencephalic NPC (radial glia); forebrain neuroblast is the wrong kind of cell.
+    Closest: forebrain radial glial cell (CL:0013000).'
+  judged_cap_cl_id: CL:1000042
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Dorsal Telencephalic Neuron
+  dataset_ids:
+  - '1265'
+  cells: 518082
+  cap_cl_id: CL:4023111
+  cap_cl_term: cerebral cortex pyramidal neuron
+  category: better_term_exists
+  better_cl_id: CL:0020111
+  better_cl_term: telencephalon glutamatergic neuron
+  judgement_note: Dorsal telencephalic organoid neurons are glutamatergic; pyramidal neuron of cerebral
+    cortex claims more than the label.
+  judged_cap_cl_id: CL:4023111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: CP
+  dataset_ids:
+  - '1265'
+  cells: 77315
+  cap_cl_id: CL:0000706
+  cap_cl_term: choroid plexus epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000706
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: annot_level_2
+  label: Astrocyte
+  dataset_ids:
+  - '1265'
+  cells: 48956
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: exact
+  judged_cap_cl_id: CL:0000127
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: annot_level_2
+  label: Ventral Telencephalic NPC
+  dataset_ids:
+  - '1265'
+  cells: 46500
+  cap_cl_id: CL:0011020
+  cap_cl_term: neural progenitor cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Ventral telencephalic NPC; CL has no ventral forebrain progenitor term.
+  judged_cap_cl_id: CL:0011020
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: cell_type
+  label: hypothalamus cell
+  dataset_ids:
+  - '1265'
+  cells: 1282
+  cap_cl_id: CL:2000030
+  cap_cl_term: hypothalamus cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: immature astrocyte
+  dataset_ids:
+  - '1265'
+  cells: 397
+  cap_cl_id: CL:0002626
+  cap_cl_term: immature astrocyte
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: interneuron
+  dataset_ids:
+  - '1265'
+  cells: 32920
+  cap_cl_id: CL:0000099
+  cap_cl_term: interneuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: L6b glutamatergic cortical neuron
+  dataset_ids:
+  - '1265'
+  cells: 16353
+  cap_cl_id: CL:4023038
+  cap_cl_term: L6b glutamatergic cortical neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: mature astrocyte
+  dataset_ids:
+  - '1265'
+  cells: 1309
+  cap_cl_id: CL:0002627
+  cap_cl_term: mature astrocyte
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: radial glial cell
+  dataset_ids:
+  - '1265'
+  cells: 335549
+  cap_cl_id: CL:0000681
+  cap_cl_term: radial glial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: mesenchymal cell
+  dataset_ids:
+  - '1265'
+  cells: 8214
+  cap_cl_id: CL:0008019
+  cap_cl_term: mesenchymal cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: mesodermal cell
+  dataset_ids:
+  - '1265'
+  cells: 494
+  cap_cl_id: CL:0000222
+  cap_cl_term: mesodermal cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: medial ganglionic eminence derived GABAergic cortical interneuron
+  dataset_ids:
+  - '1265'
+  cells: 6404
+  cap_cl_id: CL:4023069
+  cap_cl_term: medial ganglionic eminence derived GABAergic interneuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: caudal ganglionic eminence derived interneuron
+  dataset_ids:
+  - '1265'
+  cells: 16620
+  cap_cl_id: CL:4023064
+  cap_cl_term: caudal ganglionic eminence derived interneuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: sst GABAergic cortical interneuron
+  dataset_ids:
+  - '1265'
+  cells: 3383
+  cap_cl_id: CL:4023017
+  cap_cl_term: sst GABAergic interneuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: medium spiny neuron
+  dataset_ids:
+  - '1265'
+  cells: 12
+  cap_cl_id: CL:1001474
+  cap_cl_term: medium spiny neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: cerebellar neuron
+  dataset_ids:
+  - '1265'
+  cells: 1209
+  cap_cl_id: CL:1001611
+  cap_cl_term: cerebellar neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: Cajal-Retzius cell
+  dataset_ids:
+  - '1265'
+  cells: 2984
+  cap_cl_id: CL:0000695
+  cap_cl_term: Cajal-Retzius cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: amacrine cell
+  dataset_ids:
+  - '1265'
+  cells: 586
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: astrocyte
+  dataset_ids:
+  - '1265'
+  cells: 66990
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: Bergmann glial cell
+  dataset_ids:
+  - '1265'
+  cells: 399
+  cap_cl_id: CL:0000644
+  cap_cl_term: Bergmann glial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: cerebellar granule cell
+  dataset_ids:
+  - '1265'
+  cells: 2515
+  cap_cl_id: CL:0001031
+  cap_cl_term: cerebellar granule cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: cerebral cortex GABAergic interneuron
+  dataset_ids:
+  - '1265'
+  cells: 4364
+  cap_cl_id: CL:0010011
+  cap_cl_term: cerebral cortex GABAergic interneuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: microglial cell
+  dataset_ids:
+  - '1265'
+  cells: 60
+  cap_cl_id: CL:0000129
+  cap_cl_term: microglial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: midbrain dopaminergic neuron
+  dataset_ids:
+  - '1265'
+  cells: 19760
+  cap_cl_id: CL:2000097
+  cap_cl_term: midbrain dopaminergic neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: Mueller cell
+  dataset_ids:
+  - '1265'
+  cells: 1238
+  cap_cl_id: CL:0000636
+  cap_cl_term: Mueller cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neural cell
+  dataset_ids:
+  - '1265'
+  cells: 12071
+  cap_cl_id: CL:0002319
+  cap_cl_term: neural cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neural crest cell
+  dataset_ids:
+  - '1265'
+  cells: 5689
+  cap_cl_id: CL:0011012
+  cap_cl_term: neural crest cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neural crest derived neuron
+  dataset_ids:
+  - '1265'
+  cells: 419
+  cap_cl_id: CL:0000029
+  cap_cl_term: neural crest derived neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neural progenitor cell
+  dataset_ids:
+  - '1265'
+  cells: 88762
+  cap_cl_id: CL:0011020
+  cap_cl_term: neural progenitor cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neural stem cell
+  dataset_ids:
+  - '1265'
+  cells: 10227
+  cap_cl_id: CL:0000047
+  cap_cl_term: neural stem cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neurectodermal cell
+  dataset_ids:
+  - '1265'
+  cells: 779
+  cap_cl_id: CL:0000133
+  cap_cl_term: neurectodermal cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neuroblast (sensu Vertebrata)
+  dataset_ids:
+  - '1265'
+  cells: 156474
+  cap_cl_id: CL:0000031
+  cap_cl_term: neuroblast (sensu Vertebrata)
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neuroepithelial stem cell
+  dataset_ids:
+  - '1265'
+  cells: 4308
+  cap_cl_id: CL:0002259
+  cap_cl_term: neuroepithelial stem cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neuron
+  dataset_ids:
+  - '1265'
+  cells: 35679
+  cap_cl_id: CL:0000540
+  cap_cl_term: neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neuron of the forebrain
+  dataset_ids:
+  - '1265'
+  cells: 666
+  cap_cl_id: CL:0012001
+  cap_cl_term: neuron of the forebrain
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: neuroplacodal cell
+  dataset_ids:
+  - '1265'
+  cells: 1886
+  cap_cl_id: CL:0000032
+  cap_cl_term: neuroplacodal cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: oligodendrocyte precursor cell
+  dataset_ids:
+  - '1265'
+  cells: 2031
+  cap_cl_id: CL:0002453
+  cap_cl_term: oligodendrocyte precursor cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: pigmented epithelial cell
+  dataset_ids:
+  - '1265'
+  cells: 126
+  cap_cl_id: CL:0000529
+  cap_cl_term: pigmented epithelial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: pluripotent stem cell
+  dataset_ids:
+  - '1265'
+  cells: 2942
+  cap_cl_id: CL:0002248
+  cap_cl_term: pluripotent stem cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: premigratory neural crest cell
+  dataset_ids:
+  - '1265'
+  cells: 322
+  cap_cl_id: CL:0007004
+  cap_cl_term: premigratory neural crest cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: Purkinje cell
+  dataset_ids:
+  - '1265'
+  cells: 1459
+  cap_cl_id: CL:0000121
+  cap_cl_term: Purkinje cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: pyramidal neuron
+  dataset_ids:
+  - '1265'
+  cells: 112685
+  cap_cl_id: CL:0000598
+  cap_cl_term: pyramidal neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: retinal progenitor cell
+  dataset_ids:
+  - '1265'
+  cells: 5149
+  cap_cl_id: CL:0002672
+  cap_cl_term: retinal progenitor cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: stem cell
+  dataset_ids:
+  - '1265'
+  cells: 78
+  cap_cl_id: CL:0000034
+  cap_cl_term: stem cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: unknown
+  dataset_ids:
+  - '1265'
+  cells: 298558
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: central nervous system neuron
+  dataset_ids:
+  - '1265'
+  cells: 25593
+  cap_cl_id: CL:2000029
+  cap_cl_term: central nervous system neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: cerebellum glutamatergic neuron
+  dataset_ids:
+  - '1265'
+  cells: 923
+  cap_cl_id: CL:2000028
+  cap_cl_term: cerebellum glutamatergic neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: GABAergic interneuron
+  dataset_ids:
+  - '1265'
+  cells: 273
+  cap_cl_id: CL:0011005
+  cap_cl_term: GABAergic interneuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: CNS interneuron
+  dataset_ids:
+  - '1265'
+  cells: 9905
+  cap_cl_id: CL:0000099
+  cap_cl_term: interneuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: extratelencephalic-projecting glutamatergic cortical neuron
+  dataset_ids:
+  - '1265'
+  cells: 70109
+  cap_cl_id: CL:4023009
+  cap_cl_term: extratelencephalic-projecting glutamatergic cortical neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: GABAergic neuron
+  dataset_ids:
+  - '1265'
+  cells: 4587
+  cap_cl_id: CL:0000617
+  cap_cl_term: GABAergic neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: cerebral cortex neuron
+  dataset_ids:
+  - '1265'
+  cells: 85869
+  cap_cl_id: CL:0010012
+  cap_cl_term: cerebral cortex neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: cerebral cortex pyramidal neuron
+  dataset_ids:
+  - '1265'
+  cells: 165500
+  cap_cl_id: CL:4023111
+  cap_cl_term: cerebral cortex pyramidal neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: choroid plexus epithelial cell
+  dataset_ids:
+  - '1265'
+  cells: 20197
+  cap_cl_id: CL:0000706
+  cap_cl_term: choroid plexus epithelial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: ciliated cell
+  dataset_ids:
+  - '1265'
+  cells: 188
+  cap_cl_id: CL:0000064
+  cap_cl_term: ciliated cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: endothelial cell
+  dataset_ids:
+  - '1265'
+  cells: 2372
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: epithelial cell
+  dataset_ids:
+  - '1265'
+  cells: 493
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: extracellular matrix secreting cell
+  dataset_ids:
+  - '1265'
+  cells: 1971
+  cap_cl_id: CL:0000327
+  cap_cl_term: extracellular matrix secreting cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: eye photoreceptor cell
+  dataset_ids:
+  - '1265'
+  cells: 1797
+  cap_cl_id: CL:0000287
+  cap_cl_term: eye photoreceptor cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: fibroblast of choroid plexus
+  dataset_ids:
+  - '1265'
+  cells: 2058
+  cap_cl_id: CL:0002549
+  cap_cl_term: fibroblast of choroid plexus
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: forebrain neuroblast
+  dataset_ids:
+  - '1265'
+  cells: 5880
+  cap_cl_id: CL:1000042
+  cap_cl_term: forebrain neuroblast
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: forebrain radial glial cell
+  dataset_ids:
+  - '1265'
+  cells: 11203
+  cap_cl_id: CL:0013000
+  cap_cl_term: forebrain radial glial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: glial cell
+  dataset_ids:
+  - '1265'
+  cells: 26406
+  cap_cl_id: CL:0000125
+  cap_cl_term: glial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: glioblast
+  dataset_ids:
+  - '1265'
+  cells: 8952
+  cap_cl_id: CL:0000030
+  cap_cl_term: glioblast
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: glutamatergic neuron
+  dataset_ids:
+  - '1265'
+  cells: 60046
+  cap_cl_id: CL:0000679
+  cap_cl_term: glutamatergic neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'

@@ -1,0 +1,137 @@
+atlas_id: breast
+project_id: '1035'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: level1_annotation
+  label: Luminal hormone sensing
+  dataset_ids:
+  - '3409'
+  cells: 311651
+  cap_cl_id: CL:4033058
+  cap_cl_term: luminal hormone sensing cell
+  category: exact
+  judgement_note: 'Renamed in CL: luminal hormone-sensing cell of mammary gland; same meaning.'
+  judged_cap_cl_id: CL:4033058
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: Vascular endothelial
+  dataset_ids:
+  - '3409'
+  cells: 277259
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:0000071
+  better_cl_term: blood vessel endothelial cell
+  judgement_note: Vascular (blood vessel) endothelium, sibling of lymphatic endothelial; CL:0000071 has
+    synonym vascular endothelial cell.
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: T-lymphocyte
+  dataset_ids:
+  - '3409'
+  cells: 104710
+  cap_cl_id: CL:0000084
+  cap_cl_term: T cell
+  category: exact
+  judged_cap_cl_id: CL:0000084
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: B-lymphocyte
+  dataset_ids:
+  - '3409'
+  cells: 18283
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: Myeloid
+  dataset_ids:
+  - '3409'
+  cells: 39633
+  cap_cl_id: CL:0000763
+  cap_cl_term: myeloid cell
+  category: exact
+  judged_cap_cl_id: CL:0000763
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: Luminal adaptive secretory precursor
+  dataset_ids:
+  - '3409'
+  cells: 374441
+  cap_cl_id: CL:4033057
+  cap_cl_term: luminal adaptive secretory precursor cell
+  category: exact
+  judgement_note: 'Renamed in CL: ... of mammary gland; same meaning.'
+  judged_cap_cl_id: CL:4033057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: Fibroblast
+  dataset_ids:
+  - '3409'
+  cells: 487909
+  cap_cl_id: CL:0002555
+  cap_cl_term: fibroblast of breast
+  category: exact
+  judgement_note: 'Renamed in CL: fibroblast of mammary gland; same meaning.'
+  judged_cap_cl_id: CL:0002555
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: Perivascular
+  dataset_ids:
+  - '3409'
+  cells: 183923
+  cap_cl_id: CL:4033054
+  cap_cl_term: pericyte
+  category: exact
+  judgement_note: CL:4033054 is now named perivascular cell, which matches the label.
+  judged_cap_cl_id: CL:4033054
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: Basal-myoepithelial
+  dataset_ids:
+  - '3409'
+  cells: 251576
+  cap_cl_id: CL:0002324
+  cap_cl_term: myoepithelial cell
+  category: exact
+  judgement_note: 'Renamed in CL: basal-myoepithelial cell of mammary gland; same meaning.'
+  judged_cap_cl_id: CL:0002324
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: Lactocyte
+  dataset_ids:
+  - '3409'
+  cells: 53711
+  cap_cl_id: CL:0002327
+  cap_cl_term: mammary gland epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:0002325
+  better_cl_term: lactocyte
+  judgement_note: Lactocyte term exists; mammary gland epithelial cell is too broad.
+  judged_cap_cl_id: CL:0002327
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level1_annotation
+  label: Lymphatic endothelial
+  dataset_ids:
+  - '3409'
+  cells: 25409
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'

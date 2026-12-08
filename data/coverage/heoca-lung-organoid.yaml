@@ -1,0 +1,744 @@
+atlas_id: heoca-lung-organoid
+project_id: '604'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: level_2
+  label: goblet cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  - '1375'
+  cells: 92687
+  cap_cl_id: CL:0000160
+  cap_cl_term: goblet cell
+  category: exact
+  judged_cap_cl_id: CL:0000160
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: tuft cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 4076
+  cap_cl_id: CL:0019032
+  cap_cl_term: intestinal tuft cell
+  category: better_term_exists
+  better_cl_id: CL:0019046
+  better_cl_term: intestinal tuft cell
+  judgement_note: CL narrowed CL:0019032 to mature intestinal tuft cell; the general term is now CL:0019046.
+    If these tuft cells are not intestinal, tuft cell CL:0002204 applies.
+  judged_cap_cl_id: CL:0019032
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: enteroendocrine cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 10462
+  cap_cl_id: CL:0000164
+  cap_cl_term: enteroendocrine cell
+  category: exact
+  judged_cap_cl_id: CL:0000164
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: mLTo cells
+  dataset_ids:
+  - '1373'
+  cells: 121
+  cap_cl_id: CL:0008019
+  cap_cl_term: mesenchymal cell
+  category: better_term_exists
+  better_cl_id: CL:0020000
+  better_cl_term: gut mesenchymal lymphoid tissue organizer cell
+  judgement_note: mLTo term exists (gut-specific); assumes intestinal organoid mesenchyme. CAP used mesenchymal
+    cell.
+  judged_cap_cl_id: CL:0008019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: smooth muscle cells (SMC)
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 18336
+  cap_cl_id: CL:0000192
+  cap_cl_term: smooth muscle cell
+  category: exact
+  judged_cap_cl_id: CL:0000192
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: basal cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  - '1375'
+  cells: 77994
+  cap_cl_id: CL:0000646
+  cap_cl_term: basal cell
+  category: exact
+  judged_cap_cl_id: CL:0000646
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: stromal 3 (C7)
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 1843
+  cap_cl_id: CL:0000499
+  cap_cl_term: stromal cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered, marker-named stromal cluster.
+  judged_cap_cl_id: CL:0000499
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: immune
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 290
+  cap_cl_id: CL:0000738
+  cap_cl_term: leukocyte
+  category: exact
+  judged_cap_cl_id: CL:0000738
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: stem cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 380500
+  cap_cl_id: CL:0000034
+  cap_cl_term: stem cell
+  category: exact
+  judged_cap_cl_id: CL:0000034
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: enterocytes
+  dataset_ids:
+  - '1373'
+  - '1374'
+  - '1375'
+  cells: 73729
+  cap_cl_id: CL:0000584
+  cap_cl_term: enterocyte
+  category: exact
+  judged_cap_cl_id: CL:0000584
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: colonocytes
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 31135
+  cap_cl_id: CL:1000347
+  cap_cl_term: colonocyte
+  category: exact
+  judged_cap_cl_id: CL:1000347
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: Microfold cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 13363
+  cap_cl_id: CL:0000682
+  cap_cl_term: M cell of gut
+  category: exact
+  judged_cap_cl_id: CL:0000682
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: paneth cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 584
+  cap_cl_id: CL:0000510
+  cap_cl_term: paneth cell
+  category: exact
+  judged_cap_cl_id: CL:0000510
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: neuron
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 8245
+  cap_cl_id: CL:0000540
+  cap_cl_term: neuron
+  category: exact
+  judged_cap_cl_id: CL:0000540
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: mesothelial cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 7612
+  cap_cl_id: CL:0000077
+  cap_cl_term: mesothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000077
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: pericytes
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 10893
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: exact
+  judged_cap_cl_id: CL:0000669
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: lymphatic endothelium
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 2007
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: cycling stromal cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 20467
+  cap_cl_id: CL:4047001
+  cap_cl_term: cycling stromal cell
+  category: exact
+  judged_cap_cl_id: CL:4047001
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: Interstitial cells of Cajal (ICC)
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 32581
+  cap_cl_id: CL:0002088
+  cap_cl_term: interstitial cell of Cajal
+  category: exact
+  judged_cap_cl_id: CL:0002088
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: mesoderm 1 (HAND1)
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 15779
+  cap_cl_id: CL:0000222
+  cap_cl_term: mesodermal cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered, marker-named mesoderm cluster.
+  judged_cap_cl_id: CL:0000222
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: mesoderm 2 (ZEB2)
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 15473
+  cap_cl_id: CL:0000222
+  cap_cl_term: mesodermal cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered, marker-named mesoderm cluster.
+  judged_cap_cl_id: CL:0000222
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: stromal 2 (NPY)
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 28936
+  cap_cl_id: CL:0000499
+  cap_cl_term: stromal cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered, marker-named stromal cluster.
+  judged_cap_cl_id: CL:0000499
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: schwann cell
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 5427
+  cap_cl_id: CL:0002573
+  cap_cl_term: Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0002573
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: stromal 1 (ADAMDEC1)
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 3785
+  cap_cl_id: CL:0000499
+  cap_cl_term: stromal cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered, marker-named stromal cluster.
+  judged_cap_cl_id: CL:0000499
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: ciliated cells
+  dataset_ids:
+  - '1373'
+  - '1374'
+  - '1375'
+  cells: 12313
+  cap_cl_id: CL:0000064
+  cap_cl_term: ciliated cell
+  category: exact
+  judged_cap_cl_id: CL:0000064
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: cycling endothelial cells
+  dataset_ids:
+  - '1373'
+  cells: 1649
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Cycling endothelial cells; CL has a cycling lymphatic EC term but no general cycling
+    endothelial cell.
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_1
+  label: neural
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 13672
+  cap_cl_id: CL:0002319
+  cap_cl_term: neural cell
+  category: exact
+  judged_cap_cl_id: CL:0002319
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_1
+  label: epithelial
+  dataset_ids:
+  - '1373'
+  - '1374'
+  - '1375'
+  cells: 1179013
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_1
+  label: immune
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 290
+  cap_cl_id: CL:0000738
+  cap_cl_term: leukocyte
+  category: exact
+  judged_cap_cl_id: CL:0000738
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_1
+  label: endothelial
+  dataset_ids:
+  - '1373'
+  - '1374'
+  cells: 3656
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_1
+  label: mesenchymal
+  dataset_ids:
+  - '1373'
+  - '1374'
+  - '1375'
+  cells: 183323
+  cap_cl_id: CL:0008019
+  cap_cl_term: mesenchymal cell
+  category: exact
+  judged_cap_cl_id: CL:0008019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: neck cells
+  dataset_ids:
+  - '1374'
+  cells: 1609
+  cap_cl_id: CL:0002181
+  cap_cl_term: mucous neck cell of gastric gland
+  category: exact
+  judgement_note: Neck cells taken as mucous neck cell of gastric gland.
+  judged_cap_cl_id: CL:0002181
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: alpha cells
+  dataset_ids:
+  - '1374'
+  cells: 34779
+  cap_cl_id: CL:0000171
+  cap_cl_term: pancreatic A cell
+  category: exact
+  judged_cap_cl_id: CL:0000171
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: delta cells
+  dataset_ids:
+  - '1374'
+  cells: 4942
+  cap_cl_id: CL:0000173
+  cap_cl_term: pancreatic D cell
+  category: exact
+  judged_cap_cl_id: CL:0000173
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: luminal cells
+  dataset_ids:
+  - '1374'
+  cells: 2180
+  cap_cl_id: CL:0002340
+  cap_cl_term: luminal cell of prostate epithelium
+  category: exact
+  judgement_note: Assumes prostate organoid luminal cells.
+  judged_cap_cl_id: CL:0002340
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: quiescent cells
+  dataset_ids:
+  - '1374'
+  cells: 847
+  cap_cl_id: CL:0002231
+  cap_cl_term: epithelial cell of prostate
+  category: not_a_single_type
+  judgement_note: 'Quiescent cells: a state only, on prostate epithelial cell.'
+  judged_cap_cl_id: CL:0002231
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: thyrocytes
+  dataset_ids:
+  - '1374'
+  cells: 1592
+  cap_cl_id: CL:0002257
+  cap_cl_term: epithelial cell of thyroid gland
+  category: exact
+  judged_cap_cl_id: CL:0002257
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: neuroendocrine cells
+  dataset_ids:
+  - '1374'
+  - '1375'
+  cells: 27411
+  cap_cl_id: CL:0000165
+  cap_cl_term: neuroendocrine cell
+  category: exact
+  judged_cap_cl_id: CL:0000165
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: stellate cells
+  dataset_ids:
+  - '1374'
+  cells: 26220
+  cap_cl_id: CL:0000632
+  cap_cl_term: hepatic stellate cell
+  category: exact
+  judgement_note: Assumes liver organoid stellate cells.
+  judged_cap_cl_id: CL:0000632
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: chief cells
+  dataset_ids:
+  - '1374'
+  cells: 5839
+  cap_cl_id: CL:0000155
+  cap_cl_term: peptic cell
+  category: exact
+  judged_cap_cl_id: CL:0000155
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: ductal cells
+  dataset_ids:
+  - '1374'
+  cells: 7523
+  cap_cl_id: CL:0002079
+  cap_cl_term: pancreatic ductal cell
+  category: exact
+  judged_cap_cl_id: CL:0002079
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: hepatocytes
+  dataset_ids:
+  - '1374'
+  cells: 11546
+  cap_cl_id: CL:0000182
+  cap_cl_term: hepatocyte
+  category: exact
+  judged_cap_cl_id: CL:0000182
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: biliary cells
+  dataset_ids:
+  - '1374'
+  cells: 62010
+  cap_cl_id: CL:1000488
+  cap_cl_term: cholangiocyte
+  category: exact
+  judged_cap_cl_id: CL:1000488
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: kupffer cells
+  dataset_ids:
+  - '1374'
+  cells: 124
+  cap_cl_id: CL:0000091
+  cap_cl_term: Kupffer cell
+  category: exact
+  judged_cap_cl_id: CL:0000091
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: pit cells
+  dataset_ids:
+  - '1374'
+  cells: 5532
+  cap_cl_id: CL:0002178
+  cap_cl_term: epithelial cell of stomach
+  category: better_term_exists
+  better_cl_id: CL:0002179
+  better_cl_term: foveolar cell of stomach
+  judgement_note: Gastric pit (foveolar) cells, MUC5AC+; epithelial cell of stomach is too broad.
+  judged_cap_cl_id: CL:0002178
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: alveolar type 1 (AT1) cells
+  dataset_ids:
+  - '1374'
+  - '1375'
+  cells: 31548
+  cap_cl_id: CL:4028004
+  cap_cl_term: alveolar type 1 fibroblast cell
+  category: better_term_exists
+  better_cl_id: CL:0002062
+  better_cl_term: pulmonary alveolar type 1 cell
+  judgement_note: 'Copy error: CAP maps AT1 epithelial cells to alveolar type 1 fibroblast cell.'
+  judged_cap_cl_id: CL:4028004
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: acinar cells
+  dataset_ids:
+  - '1374'
+  cells: 10535
+  cap_cl_id: CL:0000622
+  cap_cl_term: acinar cell
+  category: exact
+  judged_cap_cl_id: CL:0000622
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: pancreatic cells
+  dataset_ids:
+  - '1374'
+  cells: 10845
+  cap_cl_id: CL:0002080
+  cap_cl_term: pancreatic centro-acinar cell
+  category: not_a_single_type
+  judgement_note: Generic pancreatic cells (PDX1); not one type. CAP term centro-acinar cell is unsupported.
+  judged_cap_cl_id: CL:0002080
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: club cells
+  dataset_ids:
+  - '1374'
+  - '1375'
+  cells: 64792
+  cap_cl_id: CL:0000158
+  cap_cl_term: club cell
+  category: exact
+  judged_cap_cl_id: CL:0000158
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: level_2
+  label: beta cells
+  dataset_ids:
+  - '1374'
+  cells: 28730
+  cap_cl_id: CL:0000169
+  cap_cl_term: type B pancreatic cell
+  category: exact
+  judged_cap_cl_id: CL:0000169
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: epsilon cells
+  dataset_ids:
+  - '1374'
+  cells: 1107
+  cap_cl_id: CL:0005019
+  cap_cl_term: pancreatic epsilon cell
+  category: exact
+  judged_cap_cl_id: CL:0005019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: BEST4+ epithelial
+  dataset_ids:
+  - '1374'
+  cells: 65
+  cap_cl_id: CL:4030026
+  cap_cl_term: BEST4+ enterocyte
+  category: exact
+  judgement_note: Assumes intestinal organoid; BEST4+ colonocyte (CL:4047052) would apply to colon.
+  judged_cap_cl_id: CL:4030026
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: cardiovascular cells
+  dataset_ids:
+  - '1374'
+  cells: 467
+  cap_cl_id: CL:0002664
+  cap_cl_term: cardioblast
+  category: not_a_single_type
+  judgement_note: Cardiovascular cells is a mixed grouping; cardioblast is not supported at face value.
+  judged_cap_cl_id: CL:0002664
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: airway secretory cells
+  dataset_ids:
+  - '1374'
+  - '1375'
+  cells: 24488
+  cap_cl_id: CL:4052031
+  cap_cl_term: respiratory airway secretory cell
+  category: exact
+  judged_cap_cl_id: CL:4052031
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: alveolar type 2 (AT2) cells
+  dataset_ids:
+  - '1374'
+  - '1375'
+  cells: 100035
+  cap_cl_id: CL:0000322
+  cap_cl_term: pulmonary alveolar epithelial cell
+  other_cap_cl_ids:
+  - CL:0002063
+  category: better_term_exists
+  better_cl_id: CL:0002063
+  better_cl_term: pulmonary alveolar type 2 cell
+  judgement_note: 'AT2 term exists; CAP uses pulmonary alveolar epithelial cell. Datasets disagree: another
+    uses CL:0002063.'
+  judged_cap_cl_id: CL:0000322
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_1
+  label: club cells
+  dataset_ids:
+  - '1375'
+  cells: 1257
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:0000158
+  better_cl_term: club cell
+  judgement_note: Club cells at level_1 mapped to epithelial cell; club cell exists.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: progenitors
+  dataset_ids:
+  - '1375'
+  cells: 44881
+  cap_cl_id: CL:0011026
+  cap_cl_term: progenitor cell
+  category: exact
+  judgement_note: Generic progenitors on the generic progenitor cell term; no markers given.
+  judged_cap_cl_id: CL:0011026
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: level_2
+  label: mesenchymal
+  dataset_ids:
+  - '1375'
+  cells: 1277
+  cap_cl_id: CL:0008019
+  cap_cl_term: mesenchymal cell
+  category: exact
+  judged_cap_cl_id: CL:0008019
+  judged_by: Claude
+  judged_on: '2026-12-08'

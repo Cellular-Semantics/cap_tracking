@@ -1,0 +1,7 @@
+atlas_id: neural-organoids
+atlas_name: An integrated transcriptomic cell atlas of human neural organoids
+organoid: true
+cap_versions:
+- project_id: '580'
+  dataset_ids:
+  - '1265'

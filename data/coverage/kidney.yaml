@@ -1,0 +1,2444 @@
+atlas_id: kidney
+project_id: '1073'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: coarse_annotation
+  label: EC_cap
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 69992
+  cap_cl_id: CL:1001033
+  cap_cl_term: peritubular capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1000892
+  better_cl_term: kidney capillary endothelial cell
+  judgement_note: 'Label is kidney capillary EC in general; CAP''s peritubular capillary term is narrower.
+    Markers EHD3/ITGA8 suggest glomerular capillary: check'
+  judged_cap_cl_id: CL:1001033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Macrophage
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 20956
+  cap_cl_id: CL:0000864
+  cap_cl_term: resident macrophage
+  category: better_term_exists
+  better_cl_id: CL:0000235
+  better_cl_term: macrophage
+  judgement_note: Coarse macrophage group (includes TREM2+/SPP1+ clusters); CAP's tissue-resident macrophage
+    is narrower
+  judged_cap_cl_id: CL:0000864
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: aCNT
+  dataset_ids:
+  - '3564'
+  cells: 889
+  cap_cl_id: CL:1000768
+  cap_cl_term: connecting tubule principal cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has (CNT principal cell). CAP id CL:1000768
+    now means kidney connecting tubule epithelial cell
+  judged_cap_cl_id: CL:1000768
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: cycDCT
+  dataset_ids:
+  - '3564'
+  cells: 140
+  cap_cl_id: CL:1000849
+  cap_cl_term: distal convoluted tubule epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: cycling state of a type CL has
+  judged_cap_cl_id: CL:1000849
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: DTL
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 13456
+  cap_cl_id: CL:1001111
+  cap_cl_term: thin descending limb epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:1001111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: EC-AEA
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 25449
+  cap_cl_id: CL:1000892
+  cap_cl_term: kidney capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1000412
+  better_cl_term: endothelial cell of arteriole
+  judgement_note: Afferent/efferent arteriole endothelium; kidney context. CAP used a capillary term (wrong
+    branch). Kidney-specific afferent (CL:1001096) and efferent (CL:1001099) terms exist but the label
+    merges both
+  judged_cap_cl_id: CL:1000892
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: CNT_ICA
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 7489
+  cap_cl_id: CL:1000849
+  cap_cl_term: connecting tubule Intercalated cell
+  other_cap_cl_ids:
+  - CL:4030019
+  category: better_term_exists
+  better_cl_id: CL:4030020
+  better_cl_term: kidney connecting tubule alpha-intercalated cell
+  judgement_note: 'Connecting tubule alpha-intercalated cell; CAP id is a DCT term (copy error); datasets
+    disagree: also CL:4030019'
+  judged_cap_cl_id: CL:1000849
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: MC
+  dataset_ids:
+  - '3564'
+  cells: 466
+  cap_cl_id: CL:0000650
+  cap_cl_term: mesangial cell
+  category: better_term_exists
+  better_cl_id: CL:1000742
+  better_cl_term: glomerular mesangial cell
+  judgement_note: Kidney MC = glomerular mesangial cell; CAP uses the general mesangial cell term
+  judged_cap_cl_id: CL:0000650
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: EC-lymphatic
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 1415
+  cap_cl_id: CL:0002138
+  cap_cl_term: lymphatic endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: ATL
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 19878
+  cap_cl_id: CL:1001108
+  cap_cl_term: thin ascending limb epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:1001107
+  better_cl_term: kidney loop of Henle thin ascending limb epithelial cell
+  judgement_note: CAP id CL:1001108 now means medullary THICK ascending limb; label is thin ascending
+    limb
+  judged_cap_cl_id: CL:1001108
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Dendritic_Cell
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 6406
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000451
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: aCD_IC
+  dataset_ids:
+  - '3564'
+  cells: 218
+  cap_cl_id: CL:1001432
+  cap_cl_term: kidney collecting duct intercalated cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has (collecting duct intercalated cell)
+  judged_cap_cl_id: CL:1001432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: MD
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3337
+  cap_cl_id: CL:1000850
+  cap_cl_term: macula densa cell
+  category: exact
+  judged_cap_cl_id: CL:1000850
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Interstitial_fibroblasts
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 16879
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:1000692
+  better_cl_term: kidney interstitial fibroblast
+  judgement_note: kidney interstitial fibroblast
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: T_CD8
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 49622
+  cap_cl_id: CL:0000906
+  cap_cl_term: activated CD8-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:0000625
+  better_cl_term: CD8-positive, alpha-beta T cell
+  judgement_note: Coarse CD8 T label; CAP term is the activated state, too narrow
+  judged_cap_cl_id: CL:0000906
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Pericyte
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 17740
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: exact
+  judged_cap_cl_id: CL:0000669
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: dDTL
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 6651
+  cap_cl_id: CL:1001111
+  cap_cl_term: thin descending limb epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: POD_ECMmodulating
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 812
+  cap_cl_id: CL:0000653
+  cap_cl_term: podocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: 'ECM-modulating podocyte cluster: state/subcluster of podocyte'
+  judged_cap_cl_id: CL:0000653
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: cycPT
+  dataset_ids:
+  - '3564'
+  cells: 141
+  cap_cl_id: CL:0002306
+  cap_cl_term: proximal tubule epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: cycling state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Myofibroblast
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 2381
+  cap_cl_id: CL:0000186
+  cap_cl_term: myofibroblast cell
+  category: better_term_exists
+  better_cl_id: CL:1000691
+  better_cl_term: kidney interstitial myofibroblast
+  judgement_note: 'Kidney context: kidney interstitial myofibroblast'
+  judged_cap_cl_id: CL:0000186
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Monocyte
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 20002
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000576
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: T_CD4
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 25230
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: EC-angiogenic
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 1601
+  cap_cl_id: CL:1000892
+  cap_cl_term: kidney capillary endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: angiogenic state of kidney endothelial cell
+  judged_cap_cl_id: CL:1000892
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Plasma_Cell
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3677
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: B_Cell
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 8483
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: aDCT
+  dataset_ids:
+  - '3564'
+  cells: 8142
+  cap_cl_id: CL:1000849
+  cap_cl_term: distal convoluted tubule epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1000849
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: aCD_PC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 15737
+  cap_cl_id: CL:1001431
+  cap_cl_term: principal cell of collecting duct
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001431
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Neural
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 7287
+  cap_cl_id: CL:2000032
+  cap_cl_term: peripheral nervous system neuron
+  category: exact
+  judgement_note: Assumed neuronal; coarse label
+  judged_cap_cl_id: CL:2000032
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Adipocyte
+  dataset_ids:
+  - '3564'
+  cells: 24
+  cap_cl_id: CL:0000136
+  cap_cl_term: adipocyte
+  category: exact
+  judged_cap_cl_id: CL:0000136
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: PTS1/S2
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 165610
+  cap_cl_id: CL:0002306
+  cap_cl_term: proximal tubule epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:1000838
+  better_cl_term: kidney proximal convoluted tubule epithelial cell
+  judgement_note: S1+S2 together make the proximal convoluted tubule
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: TAL
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 58949
+  cap_cl_id: CL:1001106
+  cap_cl_term: thick ascending limb epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:1001106
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: DCT
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 17920
+  cap_cl_id: CL:1000849
+  cap_cl_term: distal convoluted tubule epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:1000849
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: CD_ICB
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 4629
+  cap_cl_id: CL:1001432
+  cap_cl_term: kidney collecting duct intercalated cell
+  category: better_term_exists
+  better_cl_id: CL:4030005
+  better_cl_term: kidney collecting duct beta-intercalated cell
+  judged_cap_cl_id: CL:1001432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: aPT
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 64122
+  cap_cl_id: CL:0002306
+  cap_cl_term: proximal tubule epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: PTS3
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 71580
+  cap_cl_id: CL:0002306
+  cap_cl_term: proximal tubule epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:4030011
+  better_cl_term: epithelial cell of proximal tubule segment 3
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: VSMC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 8977
+  cap_cl_id: CL:0000359
+  cap_cl_term: vascular associated smooth muscle cell
+  category: exact
+  judged_cap_cl_id: CL:0000359
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: PapE
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 10586
+  cap_cl_id: CL:1000550
+  cap_cl_term: kidney papillary duct principal epithelial cell
+  category: exact
+  judgement_note: 'Assumes PapE = papillary duct epithelium; in KPMP naming PapE is papillary tip epithelium,
+    which CL lacks: check'
+  judged_cap_cl_id: CL:1000550
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: EC-VR
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 30079
+  cap_cl_id: CL:1000892
+  cap_cl_term: kidney capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1001036
+  better_cl_term: vasa recta cell
+  judgement_note: vasa recta cell (endothelial); CAP uses general kidney capillary term
+  judged_cap_cl_id: CL:1000892
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: CD_PC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 27532
+  cap_cl_id: CL:1001431
+  cap_cl_term: principal cell of collecting duct
+  category: exact
+  judged_cap_cl_id: CL:1001431
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: aTAL
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 38752
+  cap_cl_id: CL:1001107
+  cap_cl_term: kidney loop of Henle thin ascending limb epithelial cell
+  other_cap_cl_ids:
+  - CL:1001106
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: 'adaptive (a-prefix, KPMP) state of a type CL has (TAL); CAP id here is thin ascending
+    limb (wrong); base type is CL:1001106; datasets disagree: also CL:1001106'
+  judged_cap_cl_id: CL:1001107
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: CD_ICA
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 17733
+  cap_cl_id: CL:1001432
+  cap_cl_term: kidney collecting duct intercalated cell
+  category: better_term_exists
+  better_cl_id: CL:4030015
+  better_cl_term: kidney collecting duct alpha-intercalated cell
+  judged_cap_cl_id: CL:1001432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: dCD_PC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 13003
+  cap_cl_id: CL:1001431
+  cap_cl_term: principal cell of collecting duct
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001431
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: PEC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 8093
+  cap_cl_id: CL:1000452
+  cap_cl_term: parietal epithelial cell of glomerulus
+  category: exact
+  judged_cap_cl_id: CL:1000452
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: POD
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 6973
+  cap_cl_id: CL:0000653
+  cap_cl_term: podocyte
+  category: exact
+  judged_cap_cl_id: CL:0000653
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: CNT_PC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 44363
+  cap_cl_id: CL:1000768
+  cap_cl_term: connecting tubule principal cell
+  category: better_term_exists
+  better_cl_id: CL:4030018
+  better_cl_term: kidney connecting tubule principal cell
+  judgement_note: CAP id CL:1000768 now means kidney connecting tubule epithelial cell (broader)
+  judged_cap_cl_id: CL:1000768
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Perivascular_fibroblasts
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 8316
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'perivascular fibroblast: no CL term found'
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mφ_TREM2+
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3789
+  cap_cl_id: CL:0000864
+  cap_cl_term: resident macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named macrophage subcluster
+  judged_cap_cl_id: CL:0000864
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PapE
+  dataset_ids:
+  - '3564'
+  cells: 923
+  cap_cl_id: CL:1000550
+  cap_cl_term: kidney papillary duct principal epithelial cell
+  category: exact
+  judgement_note: 'Assumes PapE = papillary duct epithelium; in KPMP naming PapE is papillary tip epithelium,
+    which CL lacks: check'
+  judged_cap_cl_id: CL:1000550
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aCD-PC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 15737
+  cap_cl_id: CL:1001431
+  cap_cl_term: principal cell of collecting duct
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001431
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Neuron_peripheral
+  dataset_ids:
+  - '3564'
+  cells: 4
+  cap_cl_id: CL:2000032
+  cap_cl_term: peripheral nervous system neuron
+  category: exact
+  judged_cap_cl_id: CL:2000032
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Norn_cells
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 303
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:0020120
+  better_cl_term: Norn cell
+  judgement_note: Norn cell term now exists (tracker row 056)
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: pDCs
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 539
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000784
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: DTL3
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3689
+  cap_cl_id: CL:1001111
+  cap_cl_term: thin descending limb epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:4030014
+  better_cl_term: kidney loop of Henle long descending thin limb inner medulla epithelial cell
+  judgement_note: 'Assumes KPMP naming: DTL3 = long-loop inner medulla descending thin limb'
+  judged_cap_cl_id: CL:1001111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Adipocytes
+  dataset_ids:
+  - '3564'
+  cells: 24
+  cap_cl_id: CL:0000136
+  cap_cl_term: adipocyte
+  category: exact
+  judged_cap_cl_id: CL:0000136
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: PTS1/S2
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 105583
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: better_term_exists
+  better_cl_id: CL:1000838
+  better_cl_term: kidney proximal convoluted tubule epithelial cell
+  judgement_note: S1+S2 together make the proximal convoluted tubule
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: TAL
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 47657
+  cap_cl_id: CL:1001106
+  cap_cl_term: thick ascending limb epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:1001106
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PTS2
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 38293
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: better_term_exists
+  better_cl_id: CL:4030010
+  better_cl_term: epithelial cell of proximal tubule segment 2
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: DCT2
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3820
+  cap_cl_id: CL:1000849
+  cap_cl_term: distal convoluted tubule epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:4030017
+  better_cl_term: epithelial cell of late distal convoluted tubule
+  judged_cap_cl_id: CL:1000849
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: TAL_medullary
+  dataset_ids:
+  - '3564'
+  cells: 11292
+  cap_cl_id: CL:1001106
+  cap_cl_term: thick ascending limb epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:1001108
+  better_cl_term: kidney loop of Henle medullary thick ascending limb epithelial cell
+  judged_cap_cl_id: CL:1001106
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD-IC-B
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 4629
+  cap_cl_id: CL:1001432
+  cap_cl_term: kidney collecting duct intercalated cell
+  category: better_term_exists
+  better_cl_id: CL:4030005
+  better_cl_term: kidney collecting duct beta-intercalated cell
+  judged_cap_cl_id: CL:1001432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aPTS3
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 21052
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PTS3
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 24266
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: better_term_exists
+  better_cl_id: CL:4030011
+  better_cl_term: epithelial cell of proximal tubule segment 3
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: VSMC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 8977
+  cap_cl_id: CL:0000359
+  cap_cl_term: vascular associated smooth muscle cell
+  category: exact
+  judged_cap_cl_id: CL:0000359
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aDCT
+  dataset_ids:
+  - '3564'
+  cells: 8142
+  cap_cl_id: CL:1000849
+  cap_cl_term: distal convoluted tubule epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1000849
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: EC-DVR
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 9505
+  cap_cl_id: CL:1001033
+  cap_cl_term: peritubular capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1001285
+  better_cl_term: vasa recta descending limb cell
+  judgement_note: descending vasa recta endothelium
+  judged_cap_cl_id: CL:1001033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD-PC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 27532
+  cap_cl_id: CL:1001431
+  cap_cl_term: collecting duct principal cell
+  category: exact
+  judged_cap_cl_id: CL:1001431
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: DCT1
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 14100
+  cap_cl_id: CL:1000849
+  cap_cl_term: distal convoluted tubule epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:4030016
+  better_cl_term: epithelial cell of early distal convoluted tubule
+  judged_cap_cl_id: CL:1000849
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aTAL
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 38752
+  cap_cl_id: CL:1001106
+  cap_cl_term: thick ascending limb epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has (TAL)
+  judged_cap_cl_id: CL:1001106
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD-IC-A
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 17733
+  cap_cl_id: CL:1001432
+  cap_cl_term: kidney collecting duct intercalated cell
+  category: better_term_exists
+  better_cl_id: CL:4030015
+  better_cl_term: kidney collecting duct alpha-intercalated cell
+  judged_cap_cl_id: CL:1001432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: dCD-PC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 13003
+  cap_cl_id: CL:1001431
+  cap_cl_term: collecting duct principal cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001431
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PEC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 8093
+  cap_cl_id: CL:1000452
+  cap_cl_term: parietal epithelial cell of glomerulus
+  category: exact
+  judged_cap_cl_id: CL:1000452
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: POD
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 6973
+  cap_cl_id: CL:0000653
+  cap_cl_term: podocyte
+  category: exact
+  judged_cap_cl_id: CL:0000653
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CNT-PC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 44363
+  cap_cl_id: CL:4030018
+  cap_cl_term: kidney connecting tubule principal cell
+  other_cap_cl_ids:
+  - CL:1000768
+  category: exact
+  judgement_note: 'datasets disagree: also CL:1000768'
+  judged_cap_cl_id: CL:4030018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Perivascular_fibroblasts
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3514
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'perivascular fibroblast: no CL term found'
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: EC-PTC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 30625
+  cap_cl_id: CL:1001033
+  cap_cl_term: peritubular capillary endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:1001033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: EC-Glomerular_cap
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 25914
+  cap_cl_id: CL:1000892
+  cap_cl_term: kidney capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1001005
+  better_cl_term: glomerular capillary endothelial cell
+  judged_cap_cl_id: CL:1000892
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mφ_Resident_LYVE1+
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 7055
+  cap_cl_id: CL:0000864
+  cap_cl_term: resident macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: LYVE1+ resident macrophage subcluster
+  judged_cap_cl_id: CL:0000864
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aPTS1/S2
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 40989
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aCNT-PC
+  dataset_ids:
+  - '3564'
+  cells: 889
+  cap_cl_id: CL:1000768
+  cap_cl_term: connecting tubule principal cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1000768
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: cycDCT
+  dataset_ids:
+  - '3564'
+  cells: 140
+  cap_cl_id: CL:1000849
+  cap_cl_term: distal convoluted tubule epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: cycling state of a type CL has
+  judged_cap_cl_id: CL:1000849
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: DTL1/2
+  dataset_ids:
+  - '3564'
+  cells: 2578
+  cap_cl_id: CL:1001111
+  cap_cl_term: thin descending limb epithelial cell
+  category: exact
+  judgement_note: Merged DTL1+DTL2; parent thin descending limb term fits
+  judged_cap_cl_id: CL:1001111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Fibroblasts_adventitial
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 4802
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:4052030
+  better_cl_term: adventitial fibroblast
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: EC-AEA_SULF1+
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 4263
+  cap_cl_id: CL:1001033
+  cap_cl_term: peritubular capillary endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: SULF1+ subcluster of arteriolar endothelium
+  judged_cap_cl_id: CL:1001033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CNT-IC-A
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 7489
+  cap_cl_id: CL:4030019
+  cap_cl_term: Connecting Tubule Intercalated Cell
+  category: better_term_exists
+  better_cl_id: CL:4030020
+  better_cl_term: kidney connecting tubule alpha-intercalated cell
+  judgement_note: CAP uses connecting tubule intercalated cell; alpha subtype term exists
+  judged_cap_cl_id: CL:4030019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: dEC-PTC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3016
+  cap_cl_id: CL:1001033
+  cap_cl_term: peritubular capillary endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: MC_REN+
+  dataset_ids:
+  - '3564'
+  cells: 295
+  cap_cl_id: CL:0000650
+  cap_cl_term: mesangial cell
+  category: need_new_term
+  new_term_kind: unsure
+  judgement_note: 'REN+ mesangial cells: may be juxtaglomerular/extraglomerular renin cells; no exact
+    term'
+  judged_cap_cl_id: CL:0000650
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: EC-LYM
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 1258
+  cap_cl_id: CL:0002138
+  cap_cl_term: lymphatic endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: ATL
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 19878
+  cap_cl_id: CL:1001108
+  cap_cl_term: thin ascending limb epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:1001107
+  better_cl_term: kidney loop of Henle thin ascending limb epithelial cell
+  judgement_note: CAP id CL:1001108 now means medullary THICK ascending limb; label is thin ascending
+    limb
+  judged_cap_cl_id: CL:1001108
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: DC2
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 5702
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0002399
+  better_cl_term: CD1c-positive myeloid dendritic cell
+  judgement_note: cDC2
+  judged_cap_cl_id: CL:0000451
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aCD-IC-B
+  dataset_ids:
+  - '3564'
+  cells: 218
+  cap_cl_id: CL:1001432
+  cap_cl_term: kidney collecting duct intercalated cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: MC
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 1948
+  cap_cl_id: CL:0000650
+  cap_cl_term: mesangial cell
+  category: better_term_exists
+  better_cl_id: CL:1000742
+  better_cl_term: glomerular mesangial cell
+  judgement_note: Kidney MC = glomerular mesangial cell; CAP uses the general mesangial cell term
+  judged_cap_cl_id: CL:0000650
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: MD
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3337
+  cap_cl_id: CL:1000850
+  cap_cl_term: macula densa cell
+  category: exact
+  judged_cap_cl_id: CL:1000850
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Fibroblasts_NEGR1+
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 8263
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named fibroblast subcluster
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD8_effector
+  dataset_ids:
+  - '3564'
+  cells: 1835
+  cap_cl_id: CL:0000906
+  cap_cl_term: activated CD8-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:0001050
+  better_cl_term: effector CD8-positive, alpha-beta T cell
+  judgement_note: CAP uses activated CD8 term
+  judged_cap_cl_id: CL:0000906
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Pericytes
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 17740
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: exact
+  judged_cap_cl_id: CL:0000669
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: dDTL1/2
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 6651
+  cap_cl_id: CL:1001111
+  cap_cl_term: thin descending limb epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: EC-AEA
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 21186
+  cap_cl_id: CL:1001033
+  cap_cl_term: peritubular capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1000412
+  better_cl_term: endothelial cell of arteriole
+  judgement_note: Afferent/efferent arteriole endothelium; kidney context. CAP used a capillary term (wrong
+    branch). Kidney-specific afferent (CL:1001096) and efferent (CL:1001099) terms exist but the label
+    merges both
+  judged_cap_cl_id: CL:1001033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: EC-AVR
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 20574
+  cap_cl_id: CL:1001033
+  cap_cl_term: peritubular capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1001131
+  better_cl_term: vasa recta ascending limb cell
+  judgement_note: ascending vasa recta endothelium
+  judged_cap_cl_id: CL:1001033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: POD_ECMmodulating
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 812
+  cap_cl_id: CL:0000653
+  cap_cl_term: podocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: 'ECM-modulating podocyte cluster: state/subcluster of podocyte'
+  judged_cap_cl_id: CL:0000653
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: cycPT
+  dataset_ids:
+  - '3564'
+  cells: 141
+  cap_cl_id: CL:0002306
+  cap_cl_term: proximal tubule epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: cycling state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Myofibroblasts
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 2381
+  cap_cl_id: CL:0000186
+  cap_cl_term: myofibroblast cell
+  category: better_term_exists
+  better_cl_id: CL:1000691
+  better_cl_term: kidney interstitial myofibroblast
+  judgement_note: 'Kidney context: kidney interstitial myofibroblast'
+  judged_cap_cl_id: CL:0000186
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Monocytes
+  dataset_ids:
+  - '3564'
+  cells: 2933
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000576
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: CD4_helper
+  dataset_ids:
+  - '3564'
+  cells: 684
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:0000492
+  better_cl_term: CD4-positive helper T cell
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Fibroblasts_INHBA+
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3479
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named fibroblast subcluster
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: EC-angiogenic
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 1601
+  cap_cl_id: CL:1000892
+  cap_cl_term: kidney capillary endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: angiogenic state of kidney endothelial cell
+  judged_cap_cl_id: CL:1000892
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: DC1
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 165
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0002394
+  better_cl_term: CD141-positive myeloid dendritic cell
+  judgement_note: cDC1
+  judged_cap_cl_id: CL:0000451
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Medullary_fibroblasts
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 4066
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:4030022
+  better_cl_term: renal medullary fibroblast
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Plasma cells
+  dataset_ids:
+  - '3564'
+  - '3565'
+  cells: 3677
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: B cells
+  dataset_ids:
+  - '3564'
+  cells: 502
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: ILC
+  dataset_ids:
+  - '3565'
+  cells: 242
+  cap_cl_id: CL:0001065
+  cap_cl_term: innate lymphoid cell
+  category: exact
+  judged_cap_cl_id: CL:0001065
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Monocyte_Macrophage
+  dataset_ids:
+  - '3565'
+  cells: 3059
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: not_a_single_type
+  judgement_note: monocytes and macrophages together
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: dPT
+  dataset_ids:
+  - '3565'
+  cells: 37318
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: EC-venus
+  dataset_ids:
+  - '3565'
+  cells: 10459
+  cap_cl_id: CL:1000892
+  cap_cl_term: kidney capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:0002543
+  better_cl_term: vein endothelial cell
+  judgement_note: venous endothelium, kidney context; CAP used a capillary term
+  judged_cap_cl_id: CL:1000892
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Mast_Cell
+  dataset_ids:
+  - '3565'
+  cells: 3149
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: aATL
+  dataset_ids:
+  - '3565'
+  cells: 5582
+  cap_cl_id: CL:1001108
+  cap_cl_term: thin ascending limb epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has (thin ascending limb). CAP id CL:1001108
+    now means medullary thick ascending limb (wrong); base type is CL:1001107
+  judged_cap_cl_id: CL:1001108
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: NKT
+  dataset_ids:
+  - '3565'
+  cells: 4673
+  cap_cl_id: CL:0000814
+  cap_cl_term: mature NK T cell
+  category: exact
+  judged_cap_cl_id: CL:0000814
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: NK
+  dataset_ids:
+  - '3565'
+  cells: 3230
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: exact
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: PAC
+  dataset_ids:
+  - '3565'
+  cells: 43
+  cap_cl_id: CL:0002064
+  cap_cl_term: pancreatic acinar cell
+  category: exact
+  judgement_note: 'Pancreatic acinar cells in a kidney dataset (43 cells, 3565): likely contamination;
+    taken at face value'
+  judged_cap_cl_id: CL:0002064
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Ciliated_Epithelial
+  dataset_ids:
+  - '3565'
+  cells: 52
+  cap_cl_id: CL:0000067
+  cap_cl_term: ciliated epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000067
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: dPapE
+  dataset_ids:
+  - '3565'
+  cells: 254
+  cap_cl_id: CL:1000550
+  cap_cl_term: kidney papillary duct principal epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1000550
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Platelet
+  dataset_ids:
+  - '3565'
+  cells: 6
+  cap_cl_id: CL:0000233
+  cap_cl_term: platelet
+  category: exact
+  judged_cap_cl_id: CL:0000233
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: coarse_annotation
+  label: T_gd
+  dataset_ids:
+  - '3565'
+  cells: 799
+  cap_cl_id: CL:0000798
+  cap_cl_term: gamma-delta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000798
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Erythroid
+  dataset_ids:
+  - '3565'
+  cells: 3832
+  cap_cl_id: CL:0000232
+  cap_cl_term: erythrocyte
+  category: exact
+  judged_cap_cl_id: CL:0000232
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: VSMC_REN
+  dataset_ids:
+  - '3565'
+  cells: 184
+  cap_cl_id: CL:0000359
+  cap_cl_term: vascular associated smooth muscle cell
+  category: better_term_exists
+  better_cl_id: CL:0019004
+  better_cl_term: renin secreting kidney vascular associated smooth muscle cell
+  judgement_note: Tracker row 055
+  judged_cap_cl_id: CL:0000359
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: dPOD
+  dataset_ids:
+  - '3565'
+  cells: 484
+  cap_cl_id: CL:0000653
+  cap_cl_term: podocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0000653
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: dCD_IC
+  dataset_ids:
+  - '3565'
+  cells: 716
+  cap_cl_id: CL:1001432
+  cap_cl_term: kidney collecting duct intercalated cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: coarse_annotation
+  label: Neutrophil
+  dataset_ids:
+  - '3565'
+  cells: 607
+  cap_cl_id: CL:0000775
+  cap_cl_term: neutrophil
+  category: exact
+  judged_cap_cl_id: CL:0000775
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: dPT
+  dataset_ids:
+  - '3565'
+  cells: 929
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: dPapE
+  dataset_ids:
+  - '3565'
+  cells: 254
+  cap_cl_id: CL:1000550
+  cap_cl_term: kidney papillary duct principal epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1000550
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Neutrophils_activated
+  dataset_ids:
+  - '3565'
+  cells: 359
+  cap_cl_id: CL:0000775
+  cap_cl_term: neutrophil
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: activated neutrophil state
+  judged_cap_cl_id: CL:0000775
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: DTL2
+  dataset_ids:
+  - '3565'
+  cells: 977
+  cap_cl_id: CL:1001111
+  cap_cl_term: thin descending limb epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:4030013
+  better_cl_term: kidney loop of Henle long descending thin limb outer medulla epithelial cell
+  judgement_note: 'Assumes KPMP naming: DTL2 = long-loop outer medulla descending thin limb'
+  judged_cap_cl_id: CL:1001111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: dEC-cap
+  dataset_ids:
+  - '3565'
+  cells: 4
+  cap_cl_id: CL:1000892
+  cap_cl_term: kidney capillary endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1000892
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Bcells_memory
+  dataset_ids:
+  - '3565'
+  cells: 56
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: better_term_exists
+  better_cl_id: CL:0000787
+  better_cl_term: memory B cell
+  judged_cap_cl_id: CL:0000236
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PAC
+  dataset_ids:
+  - '3565'
+  cells: 43
+  cap_cl_id: CL:0002064
+  cap_cl_term: pancreatic acinar cell
+  category: exact
+  judgement_note: 'Pancreatic acinar cells in a kidney dataset (43 cells, 3565): likely contamination;
+    taken at face value'
+  judged_cap_cl_id: CL:0002064
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Ciliated
+  dataset_ids:
+  - '3565'
+  cells: 52
+  cap_cl_id: CL:0000067
+  cap_cl_term: ciliated epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000067
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Reticulocytes
+  dataset_ids:
+  - '3565'
+  cells: 16
+  cap_cl_id: CL:0000558
+  cap_cl_term: reticulocyte
+  category: exact
+  judged_cap_cl_id: CL:0000558
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: Mono_classical_migratory
+  dataset_ids:
+  - '3565'
+  cells: 407
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: migratory classical monocyte state
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: dEC-LYM
+  dataset_ids:
+  - '3565'
+  cells: 157
+  cap_cl_id: CL:0002138
+  cap_cl_term: lymphatic endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Fibroblasts_cortex
+  dataset_ids:
+  - '3565'
+  cells: 768
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:4030025
+  better_cl_term: renal cortical fibroblast
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PapE1
+  dataset_ids:
+  - '3565'
+  cells: 7240
+  cap_cl_id: CL:1000550
+  cap_cl_term: kidney papillary duct principal epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: numbered papillary epithelium subcluster
+  judged_cap_cl_id: CL:1000550
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Platelets
+  dataset_ids:
+  - '3565'
+  cells: 6
+  cap_cl_id: CL:0000233
+  cap_cl_term: platelet
+  category: exact
+  judged_cap_cl_id: CL:0000233
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: gdT cells
+  dataset_ids:
+  - '3565'
+  cells: 799
+  cap_cl_id: CL:0000798
+  cap_cl_term: gamma-delta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000798
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD8_activated_exhausted
+  dataset_ids:
+  - '3565'
+  cells: 263
+  cap_cl_id: CL:0000906
+  cap_cl_term: activated CD8-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:0020031
+  better_cl_term: CD8-positive exhausted alpha-beta T cell
+  judged_cap_cl_id: CL:0000906
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: RBC
+  dataset_ids:
+  - '3565'
+  cells: 3816
+  cap_cl_id: CL:0000232
+  cap_cl_term: erythrocyte
+  category: exact
+  judged_cap_cl_id: CL:0000232
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD8_cycling
+  dataset_ids:
+  - '3565'
+  cells: 281
+  cap_cl_id: CL:0000906
+  cap_cl_term: activated CD8-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:4033074
+  better_cl_term: cycling CD8-positive, alpha-beta T cell
+  judged_cap_cl_id: CL:0000906
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mast cells
+  dataset_ids:
+  - '3565'
+  cells: 518
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: CD8_activated_cytotoxic
+  dataset_ids:
+  - '3565'
+  cells: 270
+  cap_cl_id: CL:0000906
+  cap_cl_term: activated CD8-positive, alpha-beta T cell
+  category: exact
+  judgement_note: activated (cytotoxic) CD8 T; CAP activated CD8 term fits
+  judged_cap_cl_id: CL:0000906
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PapE2
+  dataset_ids:
+  - '3565'
+  cells: 2423
+  cap_cl_id: CL:1000550
+  cap_cl_term: kidney papillary duct principal epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: numbered papillary epithelium subcluster
+  judged_cap_cl_id: CL:1000550
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: VSMC_REN+
+  dataset_ids:
+  - '3565'
+  cells: 184
+  cap_cl_id: CL:0000359
+  cap_cl_term: vascular associated smooth muscle cell
+  category: better_term_exists
+  better_cl_id: CL:0019004
+  better_cl_term: renin secreting kidney vascular associated smooth muscle cell
+  judgement_note: Tracker row 055
+  judged_cap_cl_id: CL:0000359
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: NK_CD56bright_CD16-
+  dataset_ids:
+  - '3565'
+  cells: 1142
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: better_term_exists
+  better_cl_id: CL:0000938
+  better_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Bcells_activated
+  dataset_ids:
+  - '3565'
+  cells: 5164
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: activated B cell state
+  judged_cap_cl_id: CL:0000236
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: dPOD
+  dataset_ids:
+  - '3565'
+  cells: 484
+  cap_cl_id: CL:0000653
+  cap_cl_term: podocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0000653
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: dCD-ICB
+  dataset_ids:
+  - '3565'
+  cells: 716
+  cap_cl_id: CL:1001432
+  cap_cl_term: kidney collecting duct intercalated cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1001432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: NK_CD56dim_CD16+
+  dataset_ids:
+  - '3565'
+  cells: 966
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: better_term_exists
+  better_cl_id: CL:0000939
+  better_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Neutrophils
+  dataset_ids:
+  - '3565'
+  cells: 248
+  cap_cl_id: CL:0000775
+  cap_cl_term: neutrophil
+  category: exact
+  judged_cap_cl_id: CL:0000775
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: ILC3
+  dataset_ids:
+  - '3565'
+  cells: 242
+  cap_cl_id: CL:0001065
+  cap_cl_term: innate lymphoid cell
+  category: better_term_exists
+  better_cl_id: CL:0001071
+  better_cl_term: group 3 innate lymphoid cell
+  judged_cap_cl_id: CL:0001065
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mono-Mφ
+  dataset_ids:
+  - '3565'
+  cells: 3059
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: not_a_single_type
+  judgement_note: monocytes and macrophages together
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: dPTS1/S2
+  dataset_ids:
+  - '3565'
+  cells: 36389
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PTS2/S3
+  dataset_ids:
+  - '3565'
+  cells: 47314
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: exact
+  judgement_note: Merged S2+S3 (convoluted and straight); general proximal tubule term fits
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Schwann cells
+  dataset_ids:
+  - '3565'
+  cells: 334
+  cap_cl_id: CL:0002573
+  cap_cl_term: Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0002573
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: fine_annotation
+  label: dEC-venous
+  dataset_ids:
+  - '3565'
+  cells: 10459
+  cap_cl_id: CL:1000892
+  cap_cl_term: kidney capillary endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: degenerative (d-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:1000892
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mast cells_activated
+  dataset_ids:
+  - '3565'
+  cells: 854
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: activated mast cell state
+  judged_cap_cl_id: CL:0000097
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Tregs
+  dataset_ids:
+  - '3565'
+  cells: 1688
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  category: exact
+  judged_cap_cl_id: CL:0000815
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mφ_Resident
+  dataset_ids:
+  - '3565'
+  cells: 2748
+  cap_cl_id: CL:0000864
+  cap_cl_term: resident macrophage
+  category: better_term_exists
+  better_cl_id: CL:1000698
+  better_cl_term: kidney resident macrophage
+  judged_cap_cl_id: CL:0000864
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD4_activated_helper
+  dataset_ids:
+  - '3565'
+  cells: 3739
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: activated CD4 helper state
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mono_non-classical_CD16+
+  dataset_ids:
+  - '3565'
+  cells: 8969
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: better_term_exists
+  better_cl_id: CL:0000875
+  better_cl_term: non-classical monocyte
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: DTL1
+  dataset_ids:
+  - '3565'
+  cells: 6212
+  cap_cl_id: CL:1001111
+  cap_cl_term: thin descending limb epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:4030012
+  better_cl_term: kidney loop of Henle short descending thin limb epithelial cell
+  judgement_note: 'Assumes KPMP naming: DTL1 = short-loop descending thin limb'
+  judged_cap_cl_id: CL:1001111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD8_activated_resident
+  dataset_ids:
+  - '3565'
+  cells: 2630
+  cap_cl_id: CL:0000906
+  cap_cl_term: activated CD8-positive, alpha-beta T cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: activated tissue-resident memory CD8 T; CL has no CD8 TRM term
+  judged_cap_cl_id: CL:0000906
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD4_central_memory
+  dataset_ids:
+  - '3565'
+  cells: 2451
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:0000904
+  better_cl_term: central memory CD4-positive, alpha-beta T cell
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aATL_CCL2+
+  dataset_ids:
+  - '3565'
+  cells: 5582
+  cap_cl_id: CL:1001108
+  cap_cl_term: thin ascending limb epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has (thin ascending limb). CAP id CL:1001108
+    now means medullary thick ascending limb (wrong); base type is CL:1001107
+  judged_cap_cl_id: CL:1001108
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mono_non-classical_activated
+  dataset_ids:
+  - '3565'
+  cells: 465
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: activated non-classical monocyte state
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD8_effector_cytoxic
+  dataset_ids:
+  - '3565'
+  cells: 33607
+  cap_cl_id: CL:0000906
+  cap_cl_term: activated CD8-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:0001050
+  better_cl_term: effector CD8-positive, alpha-beta T cell
+  judgement_note: CAP uses activated CD8 term
+  judged_cap_cl_id: CL:0000906
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD8_memory_resident
+  dataset_ids:
+  - '3565'
+  cells: 10736
+  cap_cl_id: CL:0000906
+  cap_cl_term: activated CD8-positive, alpha-beta T cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: tissue-resident memory CD8 T; no CL term found
+  judged_cap_cl_id: CL:0000906
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Neuron
+  dataset_ids:
+  - '3565'
+  cells: 6949
+  cap_cl_id: CL:2000032
+  cap_cl_term: peripheral nervous system neuron
+  category: exact
+  judged_cap_cl_id: CL:2000032
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mono_classical_activated
+  dataset_ids:
+  - '3565'
+  cells: 2773
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: activated classical monocyte state
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: PTS1
+  dataset_ids:
+  - '3565'
+  cells: 21734
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: better_term_exists
+  better_cl_id: CL:4030009
+  better_cl_term: epithelial cell of proximal tubule segment 1
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: cycEC-PTC
+  dataset_ids:
+  - '3565'
+  cells: 10433
+  cap_cl_id: CL:1001033
+  cap_cl_term: peritubular capillary endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: cycling state of a type CL has
+  judged_cap_cl_id: CL:1001033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: NK_CD56bright_CD16+
+  dataset_ids:
+  - '3565'
+  cells: 1122
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'CD56bright CD16+ NK: no CL term'
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: CD4_memory_resident
+  dataset_ids:
+  - '3565'
+  cells: 16668
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: tissue-resident memory CD4 T; no CL term found
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Bcells_naive
+  dataset_ids:
+  - '3565'
+  cells: 2761
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: better_term_exists
+  better_cl_id: CL:0000788
+  better_cl_term: naive B cell
+  judged_cap_cl_id: CL:0000236
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: NKT
+  dataset_ids:
+  - '3565'
+  cells: 4673
+  cap_cl_id: CL:0000814
+  cap_cl_term: mature NK T cell
+  category: exact
+  judged_cap_cl_id: CL:0000814
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: aPT
+  dataset_ids:
+  - '3565'
+  cells: 2081
+  cap_cl_id: CL:0002306
+  cap_cl_term: epithelial cell of proximal tubule
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: adaptive (a-prefix, KPMP) state of a type CL has
+  judged_cap_cl_id: CL:0002306
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mφ_SPP1+
+  dataset_ids:
+  - '3565'
+  cells: 7364
+  cap_cl_id: CL:0000864
+  cap_cl_term: resident macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named macrophage subcluster
+  judged_cap_cl_id: CL:0000864
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: fine_annotation
+  label: Mono_classical_CD14+
+  dataset_ids:
+  - '3565'
+  cells: 4455
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: better_term_exists
+  better_cl_id: CL:0000860
+  better_cl_term: classical monocyte
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'

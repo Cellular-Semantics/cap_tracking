@@ -1,0 +1,841 @@
+atlas_id: adipose
+project_id: '1089'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: lvl3_cell_types
+  label: TENM2⁺ ASPCs
+  dataset_ids:
+  - '3605'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 3863
+  cap_cl_id: CL:0009099
+  cap_cl_term: fibro/adipogenic progenitor cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named ASPC subcluster of fibro/adipogenic progenitor cell.
+  judged_cap_cl_id: CL:0009099
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: DPP4⁺ ASPCs
+  dataset_ids:
+  - '3605'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 190108
+  cap_cl_id: CL:0009099
+  cap_cl_term: fibro/adipogenic progenitor cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named ASPC subcluster (DPP4+ interstitial progenitor-like); CL has no DPP4+ progenitor
+    term.
+  judged_cap_cl_id: CL:0009099
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: PPARG⁺ ASPCs
+  dataset_ids:
+  - '3605'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 414060
+  cap_cl_id: CL:0009099
+  cap_cl_term: fibro/adipogenic progenitor cell
+  category: better_term_exists
+  better_cl_id: CL:0002334
+  better_cl_term: preadipocyte
+  judgement_note: PPARG+ ASPCs are committed preadipocytes; preadipocyte is the exact term.
+  judged_cap_cl_id: CL:0009099
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: IGFBP2⁺ ASPCs
+  dataset_ids:
+  - '3605'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 19425
+  cap_cl_id: CL:0009099
+  cap_cl_term: fibro/adipogenic progenitor cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named ASPC subcluster.
+  judged_cap_cl_id: CL:0009099
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: EPHA3⁺ ASPCs
+  dataset_ids:
+  - '3605'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 48273
+  cap_cl_id: CL:0009099
+  cap_cl_term: fibro/adipogenic progenitor cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named ASPC subcluster.
+  judged_cap_cl_id: CL:0009099
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl2_cell_types
+  label: ASPCs
+  dataset_ids:
+  - '3605'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 675729
+  cap_cl_id: CL:0009099
+  cap_cl_term: fibro/adipogenic progenitor cell
+  category: exact
+  judged_cap_cl_id: CL:0009099
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Memory CD4⁺ T cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 18499
+  cap_cl_id: CL:0000897
+  cap_cl_term: CD4-positive, alpha-beta memory T cell
+  category: exact
+  judged_cap_cl_id: CL:0000897
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: CD56⁺CD16⁻ Immature NK cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 1161
+  cap_cl_id: CL:0000914
+  cap_cl_term: immature NK T cell
+  category: better_term_exists
+  better_cl_id: CL:0000823
+  better_cl_term: immature natural killer cell
+  judgement_note: CAP maps to immature NK T cell, a different type; the label is an immature NK cell.
+  judged_cap_cl_id: CL:0000914
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: ILC3
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 738
+  cap_cl_id: CL:0001071
+  cap_cl_term: group 3 innate lymphoid cell
+  category: exact
+  judged_cap_cl_id: CL:0001071
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Proliferating T cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 717
+  cap_cl_id: CL:4033069
+  cap_cl_term: cycling T cell
+  category: exact
+  judged_cap_cl_id: CL:4033069
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: CD56⁺CD16⁻ NK cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 4300
+  cap_cl_id: CL:0000938
+  cap_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  category: exact
+  judged_cap_cl_id: CL:0000938
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: CD56⁺CD16⁺ NK cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 17860
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  category: exact
+  judged_cap_cl_id: CL:0000939
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Cytotoxic CD8⁺ T cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 15748
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  category: exact
+  judged_cap_cl_id: CL:0000794
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: CD8⁺ T cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 25299
+  cap_cl_id: CL:0000625
+  cap_cl_term: CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000625
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Treg cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 4238
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  category: exact
+  judged_cap_cl_id: CL:0000815
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Mucosal-associated invariant T cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 9353
+  cap_cl_id: CL:0000940
+  cap_cl_term: mucosal-associated invariant T cell
+  category: exact
+  judged_cap_cl_id: CL:0000940
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: B cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 8028
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: Plasma cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 1179
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: CD4⁺ T cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 41145
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl2_cell_types
+  label: B cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 9207
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl2_cell_types
+  label: T & NK cells
+  dataset_ids:
+  - '3606'
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 139058
+  cap_cl_id: CL:0000542
+  cap_cl_term: lymphocyte
+  category: not_a_single_type
+  judgement_note: Mix of T and NK cells; lymphocyte is a grouping term.
+  judged_cap_cl_id: CL:0000542
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Pericytes
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3611'
+  - '3614'
+  cells: 73785
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: exact
+  judged_cap_cl_id: CL:0000669
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: Lymphatic ECs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3611'
+  - '3614'
+  cells: 31131
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: SMCs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3611'
+  - '3614'
+  cells: 56601
+  cap_cl_id: CL:0000192
+  cap_cl_term: smooth muscle cell
+  category: exact
+  judged_cap_cl_id: CL:0000192
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Venous ECs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3611'
+  - '3614'
+  cells: 182511
+  cap_cl_id: CL:0002543
+  cap_cl_term: vein endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002543
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Schwann cells
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 488
+  cap_cl_id: CL:0002573
+  cap_cl_term: Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0002573
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: Arterial ECs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3611'
+  - '3614'
+  cells: 99444
+  cap_cl_id: CL:1000413
+  cap_cl_term: endothelial cell of artery
+  category: exact
+  judged_cap_cl_id: CL:1000413
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Inflammatory macrophages
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 5304
+  cap_cl_id: CL:0000863
+  cap_cl_term: M1 macrophage
+  category: exact
+  judgement_note: Inflammatory macrophages taken as M1 macrophage.
+  judged_cap_cl_id: CL:0000863
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Capillary ECs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3611'
+  - '3614'
+  cells: 189042
+  cap_cl_id: CL:0002144
+  cap_cl_term: capillary endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002144
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Adipocytes
+  dataset_ids:
+  - '3607'
+  - '3608'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 748062
+  cap_cl_id: CL:0000136
+  cap_cl_term: adipocyte
+  category: exact
+  judged_cap_cl_id: CL:0000136
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: Mast cells
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 29339
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: cDC2B
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 8884
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: cDC2B subset; CL has no cDC2A/B split. CD1c-positive myeloid dendritic cell (CL:0002399)
+    is closer than dendritic cell.
+  judged_cap_cl_id: CL:0000451
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: CD14⁺CD16⁺ Monocytes
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 6950
+  cap_cl_id: CL:0002397
+  cap_cl_term: CD14-positive, CD16-positive monocyte
+  category: exact
+  judged_cap_cl_id: CL:0002397
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: pDC
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 711
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000784
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: cDC1
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 2258
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0002394
+  better_cl_term: CD141-positive myeloid dendritic cell
+  judgement_note: cDC1 (XCR1 CLEC9A) is the CD141+ myeloid DC term; conventional dendritic cell is too
+    broad.
+  judged_cap_cl_id: CL:0000990
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: CD14⁺CD16⁻ Monocytes
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 16065
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0002057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Activated DCs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 2175
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0000841
+  better_cl_term: mature conventional dendritic cell
+  judgement_note: CCR7 LAMP3 FSCN1 activated DCs are mature cDCs; dendritic cell is too broad.
+  judged_cap_cl_id: CL:0000451
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: CD14⁺S100A8/9⁺ Monocytes
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 4410
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: S100A8/9-high monocyte state; monocyte is too broad and CL has no such term.
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: PVMs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 407869
+  cap_cl_id: CL:0000881
+  cap_cl_term: perivascular macrophage
+  category: exact
+  judged_cap_cl_id: CL:0000881
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: LAMs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 53879
+  cap_cl_id: CL:4033086
+  cap_cl_term: lipid-associated macrophage
+  category: exact
+  judged_cap_cl_id: CL:4033086
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Proliferating DCs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 189
+  cap_cl_id: CL:4033070
+  cap_cl_term: cycling dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:4033070
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Proliferating macrophages
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 6306
+  cap_cl_id: CL:4033076
+  cap_cl_term: cycling macrophage
+  category: exact
+  judged_cap_cl_id: CL:4033076
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl3_cell_types
+  label: Neutrophils
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 756
+  cap_cl_id: CL:0000775
+  cap_cl_term: neutrophil
+  category: exact
+  judged_cap_cl_id: CL:0000775
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: Mesothelial cells
+  dataset_ids:
+  - '3607'
+  - '3612'
+  - '3614'
+  cells: 355119
+  cap_cl_id: CL:0000077
+  cap_cl_term: mesothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000077
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl3_cell_types
+  label: Peripheral neurons
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 5222
+  cap_cl_id: CL:0000095
+  cap_cl_term: neuron associated cell
+  category: better_term_exists
+  better_cl_id: CL:2000032
+  better_cl_term: peripheral nervous system neuron
+  judgement_note: neuron associated cell is a non-neuronal grouping; the label is PNS neurons.
+  judged_cap_cl_id: CL:0000095
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl2_cell_types
+  label: ECs
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3611'
+  - '3614'
+  cells: 502128
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl2_cell_types
+  label: Mast cells
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 29339
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl2_cell_types
+  label: Dendritic cells
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 14217
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000451
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl2_cell_types
+  label: Macrophages & Monocytes
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3613'
+  - '3614'
+  cells: 501539
+  cap_cl_id: CL:0000766
+  cap_cl_term: myeloid leukocyte
+  category: not_a_single_type
+  judgement_note: Mix of macrophages and monocytes; myeloid leukocyte is a grouping term.
+  judged_cap_cl_id: CL:0000766
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: lvl2_cell_types
+  label: Mesothelial cells
+  dataset_ids:
+  - '3607'
+  - '3612'
+  - '3614'
+  cells: 355119
+  cap_cl_id: CL:0000077
+  cap_cl_term: mesothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000077
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl2_cell_types
+  label: Neuron-associated cells
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 5710
+  cap_cl_id: CL:0000095
+  cap_cl_term: neuron associated cell
+  category: exact
+  judged_cap_cl_id: CL:0000095
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl2_cell_types
+  label: Mural cells
+  dataset_ids:
+  - '3607'
+  - '3609'
+  - '3610'
+  - '3611'
+  - '3614'
+  cells: 130386
+  cap_cl_id: CL:0008034
+  cap_cl_term: mural cell
+  category: exact
+  judged_cap_cl_id: CL:0008034
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: lvl2_cell_types
+  label: Adipocytes
+  dataset_ids:
+  - '3607'
+  - '3608'
+  - '3609'
+  - '3610'
+  - '3614'
+  cells: 748062
+  cap_cl_id: CL:0000136
+  cap_cl_term: adipocyte
+  category: exact
+  judged_cap_cl_id: CL:0000136
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name

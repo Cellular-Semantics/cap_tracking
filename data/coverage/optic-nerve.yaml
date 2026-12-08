@@ -1,0 +1,1086 @@
+atlas_id: optic-nerve
+project_id: '1080'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: author_cell_type
+  label: Astro_retina_NLGN1+
+  dataset_ids:
+  - '3588'
+  - '3591'
+  cells: 5988
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of retinal astrocyte (CL:4033015); CAP uses generic astrocyte.
+  judged_cap_cl_id: CL:0000127
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Astro_ON
+  dataset_ids:
+  - '3588'
+  - '3591'
+  cells: 287522
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Optic nerve astrocyte; CL has retinal astrocyte but no optic nerve astrocyte term.
+  judged_cap_cl_id: CL:0000127
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Astro_ON_AFF3+
+  dataset_ids:
+  - '3588'
+  - '3591'
+  cells: 4126
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of optic nerve astrocytes, which CL also lacks.
+  judged_cap_cl_id: CL:0000127
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Astro_ONONH
+  dataset_ids:
+  - '3588'
+  - '3591'
+  cells: 137534
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Astrocytes of optic nerve and optic nerve head; no CL term (retinal astrocyte is part
+    of retina only).
+  judged_cap_cl_id: CL:0000127
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Astro_retina
+  dataset_ids:
+  - '3588'
+  - '3591'
+  cells: 29692
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: better_term_exists
+  better_cl_id: CL:4033015
+  better_cl_term: retinal astrocyte
+  judgement_note: Retinal astrocyte term exists; CAP uses generic astrocyte.
+  judged_cap_cl_id: CL:0000127
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Astro_ONH
+  dataset_ids:
+  - '3588'
+  - '3591'
+  cells: 82560
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Optic nerve head astrocyte; no CL term. Retinal astrocyte (CL:4033015) definition mentions
+    support of ONH axons but is part of retina.
+  judged_cap_cl_id: CL:0000127
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibro_dura
+  dataset_ids:
+  - '3589'
+  - '3591'
+  cells: 53770
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Dura mater fibroblast; no CL term found.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibro_lamina_cribrosa
+  dataset_ids:
+  - '3589'
+  - '3591'
+  cells: 7348
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Lamina cribrosa fibroblast; no CL term found.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibro_arachnoid
+  dataset_ids:
+  - '3589'
+  - '3591'
+  cells: 64736
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'Arachnoid fibroblast; no exact term. Closest: mesothelial fibroblast of the leptomeninx
+    (CL:4023058, pia + arachnoid) and arachnoid barrier cell (CL:4023097, not a fibroblast).'
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibro_perivascular
+  dataset_ids:
+  - '3589'
+  - '3591'
+  cells: 7196
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Perivascular fibroblast; no CL term found.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibro_pia
+  dataset_ids:
+  - '3589'
+  - '3591'
+  cells: 51578
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'Pial fibroblast; no exact term. Closer than fibroblast: mesothelial fibroblast of the
+    leptomeninx (CL:4023058), which spans pia and arachnoid.'
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibro_x
+  dataset_ids:
+  - '3589'
+  - '3591'
+  cells: 4260
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: not_a_single_type
+  judgement_note: Unspecified fibroblast cluster ("x"); not a defined type.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibro_RPEchoroid
+  dataset_ids:
+  - '3589'
+  - '3591'
+  cells: 18850
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:2000070
+  better_cl_term: optic choroid fibroblast
+  judgement_note: Choroid fibroblast term exists; CAP uses generic fibroblast.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibro_sclera
+  dataset_ids:
+  - '3589'
+  - '3591'
+  cells: 30112
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:0000347
+  better_cl_term: scleral cell
+  judgement_note: Scleral cell (a cell of the sclera) is more specific than fibroblast; no scleral fibroblast
+    term. Follows the earlier sweep convention.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Venule_dysfunction
+  dataset_ids:
+  - '3590'
+  - '3591'
+  cells: 1220
+  cap_cl_id: CL:1000414
+  cap_cl_term: endothelial cell of venule
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Dysfunctional/stressed venular endothelium; a state of endothelial cell of venule.
+  judged_cap_cl_id: CL:1000414
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Venule_POSTN+
+  dataset_ids:
+  - '3590'
+  - '3591'
+  cells: 6732
+  cap_cl_id: CL:1000414
+  cap_cl_term: endothelial cell of venule
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of venular endothelium.
+  judged_cap_cl_id: CL:1000414
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Artery/Arteriole
+  dataset_ids:
+  - '3590'
+  - '3591'
+  cells: 13160
+  cap_cl_id: CL:0000071
+  cap_cl_term: blood vessel endothelial cell
+  category: not_a_single_type
+  judgement_note: Spans two sibling CL terms (endothelial cell of artery CL:1000413, endothelial cell
+    of arteriole CL:1000412); CAP uses their shared parent. No single term.
+  judged_cap_cl_id: CL:0000071
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Venule_postcapillary
+  dataset_ids:
+  - '3590'
+  - '3591'
+  cells: 3558
+  cap_cl_id: CL:1000414
+  cap_cl_term: endothelial cell of venule
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Postcapillary venule endothelium; no CL term (HEV endothelium CL:0002652 is lymphoid-specific).
+  judged_cap_cl_id: CL:1000414
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Capillary_fenestrated
+  dataset_ids:
+  - '3590'
+  - '3591'
+  cells: 4014
+  cap_cl_id: CL:0000666
+  cap_cl_term: fenestrated endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000666
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Capillary
+  dataset_ids:
+  - '3590'
+  - '3591'
+  cells: 22222
+  cap_cl_id: CL:0002144
+  cap_cl_term: capillary endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002144
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Vein/Venule
+  dataset_ids:
+  - '3590'
+  - '3591'
+  cells: 18962
+  cap_cl_id: CL:0000071
+  cap_cl_term: blood vessel endothelial cell
+  category: not_a_single_type
+  judgement_note: Spans vein endothelial cell (CL:0002543) and endothelial cell of venule (CL:1000414),
+    which are separate CL terms; CAP uses their shared parent.
+  judged_cap_cl_id: CL:0000071
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: MG_reactive
+  dataset_ids:
+  - '3591'
+  cells: 1684
+  cap_cl_id: CL:0000636
+  cap_cl_term: Mueller cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Reactive state of Mueller cell.
+  judged_cap_cl_id: CL:0000636
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: MG
+  dataset_ids:
+  - '3591'
+  cells: 14407
+  cap_cl_id: CL:0000636
+  cap_cl_term: Mueller cell
+  category: exact
+  judged_cap_cl_id: CL:0000636
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Macrophage_RRM2+
+  dataset_ids:
+  - '3591'
+  cells: 285
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named macrophage subcluster (RRM2 suggests cycling; cycling macrophage CL:4033076
+    exists but label is taken at face value).
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Macrophage_JUN+
+  dataset_ids:
+  - '3591'
+  cells: 187
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named macrophage subcluster.
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Macrophage_RORA+
+  dataset_ids:
+  - '3591'
+  cells: 444
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named macrophage subcluster.
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Macrophage
+  dataset_ids:
+  - '3591'
+  cells: 8329
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: exact
+  judged_cap_cl_id: CL:0000235
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Macrophage_VCAN+
+  dataset_ids:
+  - '3591'
+  cells: 556
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named macrophage subcluster.
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: B_cell_activated
+  dataset_ids:
+  - '3591'
+  cells: 68
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Activated B cell; CL has no activated B cell term.
+  judged_cap_cl_id: CL:0000236
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Dendritic_cell
+  dataset_ids:
+  - '3591'
+  cells: 65
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000451
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: NK_cell
+  dataset_ids:
+  - '3591'
+  cells: 382
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: exact
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Mast_cell
+  dataset_ids:
+  - '3591'
+  cells: 169
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: B_cell
+  dataset_ids:
+  - '3591'
+  cells: 341
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: T_cell
+  dataset_ids:
+  - '3591'
+  cells: 2916
+  cap_cl_id: CL:0000084
+  cap_cl_term: T cell
+  category: exact
+  judged_cap_cl_id: CL:0000084
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Cone_S
+  dataset_ids:
+  - '3591'
+  cells: 303
+  cap_cl_id: CL:0003050
+  cap_cl_term: S cone cell
+  category: exact
+  judged_cap_cl_id: CL:0003050
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Cone_ML
+  dataset_ids:
+  - '3591'
+  cells: 4024
+  cap_cl_id: CL:0003048
+  cap_cl_term: L cone cell
+  category: not_a_single_type
+  judgement_note: L and M cones together (CL has separate L cone CL:0003048 and M cone CL:0003049); CAP
+    maps to L cone only.
+  judged_cap_cl_id: CL:0003048
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: H2
+  dataset_ids:
+  - '3591'
+  cells: 639
+  cap_cl_id: CL:0004218
+  cap_cl_term: H2 horizontal cell
+  category: exact
+  judged_cap_cl_id: CL:0004218
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: H1
+  dataset_ids:
+  - '3591'
+  cells: 4158
+  cap_cl_id: CL:0004217
+  cap_cl_term: H1 horizontal cell
+  category: exact
+  judged_cap_cl_id: CL:0004217
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pigmented_cell_2
+  dataset_ids:
+  - '3591'
+  cells: 509
+  cap_cl_id: CL:0000529
+  cap_cl_term: pigmented epithelial cell
+  category: need_new_term
+  new_term_kind: unsure
+  judgement_note: Unresolved pigmented cell cluster (could be RPE, ciliary or iris pigment epithelium);
+    cannot tell at step 2.
+  judged_cap_cl_id: CL:0000529
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pigmented_cell_1
+  dataset_ids:
+  - '3591'
+  cells: 2218
+  cap_cl_id: CL:0000529
+  cap_cl_term: pigmented epithelial cell
+  category: need_new_term
+  new_term_kind: unsure
+  judgement_note: Unresolved pigmented cell cluster (could be RPE, ciliary or iris pigment epithelium);
+    cannot tell at step 2.
+  judged_cap_cl_id: CL:0000529
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_2
+  dataset_ids:
+  - '3591'
+  cells: 733
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered RPE subcluster.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_1
+  dataset_ids:
+  - '3591'
+  cells: 7817
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered RPE subcluster.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Both
+  dataset_ids:
+  - '3591'
+  cells: 586
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  excluded_reason: amacrine cells in the optic nerve atlas are out of scope for the coming work
+- labelset: author_cell_type
+  label: Glycinergic
+  dataset_ids:
+  - '3591'
+  cells: 4121
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  excluded_reason: amacrine cells in the optic nerve atlas are out of scope for the coming work
+- labelset: author_cell_type
+  label: GABAergic
+  dataset_ids:
+  - '3591'
+  cells: 6294
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  excluded_reason: amacrine cells in the optic nerve atlas are out of scope for the coming work
+- labelset: author_cell_type
+  label: Pericyte_CFH+
+  dataset_ids:
+  - '3591'
+  cells: 2462
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named pericyte subcluster.
+  judged_cap_cl_id: CL:0000669
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: vascularSMC_SLC7A2+
+  dataset_ids:
+  - '3591'
+  cells: 2257
+  cap_cl_id: CL:0019018
+  cap_cl_term: blood vessel smooth muscle cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named vascular SMC subcluster.
+  judged_cap_cl_id: CL:0019018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: vascularSMC_SORBS2+
+  dataset_ids:
+  - '3591'
+  cells: 7849
+  cap_cl_id: CL:0019018
+  cap_cl_term: blood vessel smooth muscle cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named vascular SMC subcluster.
+  judged_cap_cl_id: CL:0019018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pericyte_PDE7B+
+  dataset_ids:
+  - '3591'
+  cells: 4673
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named pericyte subcluster.
+  judged_cap_cl_id: CL:0000669
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OPC_RNF220+
+  dataset_ids:
+  - '3591'
+  cells: 926
+  cap_cl_id: CL:0002453
+  cap_cl_term: oligodendrocyte precursor cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named OPC subcluster.
+  judged_cap_cl_id: CL:0002453
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OPC_LAMA2+
+  dataset_ids:
+  - '3591'
+  cells: 254
+  cap_cl_id: CL:0002453
+  cap_cl_term: oligodendrocyte precursor cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named OPC subcluster.
+  judged_cap_cl_id: CL:0002453
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OPC_GPR17+
+  dataset_ids:
+  - '3591'
+  cells: 463
+  cap_cl_id: CL:0002453
+  cap_cl_term: oligodendrocyte precursor cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named OPC subcluster. GPR17 marks committed oligodendrocyte precursors (CL:4023059);
+    worth a step-3 check.
+  judged_cap_cl_id: CL:0002453
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OPC
+  dataset_ids:
+  - '3591'
+  cells: 17289
+  cap_cl_id: CL:0002453
+  cap_cl_term: oligodendrocyte precursor cell
+  category: exact
+  judged_cap_cl_id: CL:0002453
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: BB
+  dataset_ids:
+  - '3591'
+  cells: 103
+  cap_cl_id: CL:4033019
+  cap_cl_term: ON-blue cone bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:4033019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OFFx
+  dataset_ids:
+  - '3591'
+  cells: 420
+  cap_cl_id: CL:4033036
+  cap_cl_term: OFFx cell
+  category: exact
+  judged_cap_cl_id: CL:4033036
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB4b
+  dataset_ids:
+  - '3591'
+  cells: 357
+  cap_cl_id: CL:4033031
+  cap_cl_term: diffuse bipolar 4 cell
+  category: better_term_exists
+  better_cl_id: CL:4033096
+  better_cl_term: diffuse bipolar 4b cell
+  judgement_note: CAP uses the parent diffuse bipolar 4 cell.
+  judged_cap_cl_id: CL:4033031
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB1
+  dataset_ids:
+  - '3591'
+  cells: 1672
+  cap_cl_id: CL:4033027
+  cap_cl_term: diffuse bipolar 1 cell
+  category: exact
+  judged_cap_cl_id: CL:4033027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB4a
+  dataset_ids:
+  - '3591'
+  cells: 2117
+  cap_cl_id: CL:4033031
+  cap_cl_term: diffuse bipolar 4 cell
+  category: better_term_exists
+  better_cl_id: CL:4033095
+  better_cl_term: diffuse bipolar 4a cell
+  judgement_note: CAP uses the parent diffuse bipolar 4 cell.
+  judged_cap_cl_id: CL:4033031
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB3a
+  dataset_ids:
+  - '3591'
+  cells: 1639
+  cap_cl_id: CL:4033029
+  cap_cl_term: diffuse bipolar 3a cell
+  category: exact
+  judged_cap_cl_id: CL:4033029
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: GB
+  dataset_ids:
+  - '3591'
+  cells: 988
+  cap_cl_id: CL:4033035
+  cap_cl_term: giant bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:4033035
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB5
+  dataset_ids:
+  - '3591'
+  cells: 2075
+  cap_cl_id: CL:0004215
+  cap_cl_term: type 5a cone bipolar cell
+  category: better_term_exists
+  better_cl_id: CL:4033085
+  better_cl_term: diffuse bipolar 5 cell
+  judgement_note: CAP uses type 5a cone bipolar cell (mouse-based type 5 split); primate DB5 term exists.
+  judged_cap_cl_id: CL:0004215
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB3b
+  dataset_ids:
+  - '3591'
+  cells: 1812
+  cap_cl_id: CL:4033033
+  cap_cl_term: flat midget bipolar cell
+  category: better_term_exists
+  better_cl_id: CL:4033030
+  better_cl_term: diffuse bipolar 3b cell
+  judgement_note: 'Copy error on CAP: mapped to flat midget bipolar cell.'
+  judged_cap_cl_id: CL:4033033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: IMB
+  dataset_ids:
+  - '3591'
+  cells: 4735
+  cap_cl_id: CL:4033034
+  cap_cl_term: invaginating midget bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:4033034
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: FMB
+  dataset_ids:
+  - '3591'
+  cells: 4994
+  cap_cl_id: CL:4033033
+  cap_cl_term: flat midget bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:4033033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB6
+  dataset_ids:
+  - '3591'
+  cells: 757
+  cap_cl_id: CL:4033032
+  cap_cl_term: diffuse bipolar 6 cell
+  category: exact
+  judged_cap_cl_id: CL:4033032
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RB
+  dataset_ids:
+  - '3591'
+  cells: 8293
+  cap_cl_id: CL:0000751
+  cap_cl_term: rod bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:0000751
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB2
+  dataset_ids:
+  - '3591'
+  cells: 3456
+  cap_cl_id: CL:4033028
+  cap_cl_term: diffuse bipolar 2 cell
+  category: exact
+  judged_cap_cl_id: CL:4033028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OLIGO_LRRC7-hi
+  dataset_ids:
+  - '3591'
+  - '3592'
+  cells: 169182
+  cap_cl_id: CL:0000128
+  cap_cl_term: oligodendrocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named oligodendrocyte subcluster.
+  judged_cap_cl_id: CL:0000128
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OLIGO_non_specific
+  dataset_ids:
+  - '3591'
+  - '3592'
+  cells: 57742
+  cap_cl_id: CL:0000128
+  cap_cl_term: oligodendrocyte
+  category: exact
+  judgement_note: Residual oligodendrocyte cluster without a marker; oligodendrocyte fits at type level.
+  judged_cap_cl_id: CL:0000128
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OLIGO_RBFOX1-hi
+  dataset_ids:
+  - '3591'
+  - '3592'
+  cells: 197042
+  cap_cl_id: CL:0000128
+  cap_cl_term: oligodendrocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named oligodendrocyte subcluster.
+  judged_cap_cl_id: CL:0000128
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OLIGO_SVEP1-hi
+  dataset_ids:
+  - '3591'
+  - '3592'
+  cells: 124432
+  cap_cl_id: CL:0000128
+  cap_cl_term: oligodendrocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named oligodendrocyte subcluster.
+  judged_cap_cl_id: CL:0000128
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OLIGO_NAV2-hi
+  dataset_ids:
+  - '3591'
+  - '3592'
+  cells: 7682
+  cap_cl_id: CL:0000128
+  cap_cl_term: oligodendrocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named oligodendrocyte subcluster.
+  judged_cap_cl_id: CL:0000128
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Adipocyte
+  dataset_ids:
+  - '3591'
+  cells: 551
+  cap_cl_id: CL:0000136
+  cap_cl_term: adipocyte
+  category: exact
+  judged_cap_cl_id: CL:0000136
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Rod
+  dataset_ids:
+  - '3591'
+  cells: 60655
+  cap_cl_id: CL:0000604
+  cap_cl_term: retinal rod cell
+  category: exact
+  judged_cap_cl_id: CL:0000604
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Melanocyte
+  dataset_ids:
+  - '3591'
+  cells: 8286
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: exact
+  judged_cap_cl_id: CL:0000148
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Schwann_cell_myelinating
+  dataset_ids:
+  - '3591'
+  cells: 408
+  cap_cl_id: CL:0000218
+  cap_cl_term: myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0000218
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann_cell_nonmyelinating
+  dataset_ids:
+  - '3591'
+  cells: 1703
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RGC_PG_ON
+  dataset_ids:
+  - '3591'
+  cells: 109
+  cap_cl_id: CL:4023189
+  cap_cl_term: parasol ganglion cell of retina
+  category: better_term_exists
+  better_cl_id: CL:4033052
+  better_cl_term: ON parasol ganglion cell
+  judgement_note: CAP uses parent parasol ganglion cell of retina.
+  judged_cap_cl_id: CL:4023189
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RGC_MG_ON
+  dataset_ids:
+  - '3591'
+  cells: 897
+  cap_cl_id: CL:4023188
+  cap_cl_term: midget ganglion cell of retina
+  category: better_term_exists
+  better_cl_id: CL:4033046
+  better_cl_term: ON midget ganglion cell
+  judgement_note: CAP uses parent midget ganglion cell of retina.
+  judged_cap_cl_id: CL:4023188
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RGC_PG_OFF
+  dataset_ids:
+  - '3591'
+  cells: 120
+  cap_cl_id: CL:4023189
+  cap_cl_term: parasol ganglion cell of retina
+  category: better_term_exists
+  better_cl_id: CL:4033051
+  better_cl_term: OFF parasol ganglion cell
+  judgement_note: CAP uses parent parasol ganglion cell of retina.
+  judged_cap_cl_id: CL:4023189
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RGC_other
+  dataset_ids:
+  - '3591'
+  cells: 506
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  category: not_a_single_type
+  judgement_note: Remaining RGC types grouped together.
+  judged_cap_cl_id: CL:0000740
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RGC_MG_OFF
+  dataset_ids:
+  - '3591'
+  cells: 1896
+  cap_cl_id: CL:4023188
+  cap_cl_term: midget ganglion cell of retina
+  category: better_term_exists
+  better_cl_id: CL:4033047
+  better_cl_term: OFF midget ganglion cell
+  judgement_note: CAP uses parent midget ganglion cell of retina.
+  judged_cap_cl_id: CL:4023188
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Microglia_CENPP+
+  dataset_ids:
+  - '3591'
+  cells: 660
+  cap_cl_id: CL:0000129
+  cap_cl_term: microglial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named microglia subcluster.
+  judged_cap_cl_id: CL:0000129
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Microglia_RBMS3+
+  dataset_ids:
+  - '3591'
+  cells: 542
+  cap_cl_id: CL:0000129
+  cap_cl_term: microglial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named microglia subcluster.
+  judged_cap_cl_id: CL:0000129
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Microglia
+  dataset_ids:
+  - '3591'
+  cells: 46860
+  cap_cl_id: CL:0000129
+  cap_cl_term: microglial cell
+  category: exact
+  judged_cap_cl_id: CL:0000129
+  judged_by: Claude
+  judged_on: '2026-12-08'

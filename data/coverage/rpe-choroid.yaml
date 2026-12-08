@@ -1,0 +1,1235 @@
+atlas_id: rpe-choroid
+project_id: '1091'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: author_cell_type
+  label: RPE_PLS1
+  dataset_ids:
+  - '3629'
+  cells: 5308
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann_nonmyelinating
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 28735
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Postcapillary_venules_lowqual
+  dataset_ids:
+  - '3629'
+  cells: 15652
+  cap_cl_id: CL:1000414
+  cap_cl_term: endothelial cell of venule
+  category: not_a_single_type
+  judgement_note: Low-quality cluster / two cell types in one label.
+  judged_cap_cl_id: CL:1000414
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_Fetal
+  dataset_ids:
+  - '3629'
+  cells: 3361
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Fetal RPE; RPE term not stage-specific.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fenestrated_capillary
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 37712
+  cap_cl_id: CL:0000666
+  cap_cl_term: fenestrated endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000666
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_Fetal_NR2F1_TOP2A
+  dataset_ids:
+  - '3629'
+  cells: 7
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Fetal marker-named subcluster; parent term not stage-specific.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_Fetal_GRHL2
+  dataset_ids:
+  - '3629'
+  cells: 10
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Fetal marker-named subcluster; parent term not stage-specific.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_EYA4
+  dataset_ids:
+  - '3629'
+  cells: 5368
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Arteriole
+  dataset_ids:
+  - '3629'
+  - '3631'
+  - '3633'
+  - '3634'
+  cells: 48878
+  cap_cl_id: CL:1000412
+  cap_cl_term: endothelial cell of arteriole
+  category: exact
+  judged_cap_cl_id: CL:1000412
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann_myelinating
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 1702
+  cap_cl_id: CL:0000218
+  cap_cl_term: myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0000218
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_Fetal_TAFA2
+  dataset_ids:
+  - '3629'
+  cells: 4
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Fetal marker-named subcluster; parent term not stage-specific.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: T_cells
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 43757
+  cap_cl_id: CL:0000084
+  cap_cl_term: T cell
+  category: exact
+  judged_cap_cl_id: CL:0000084
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Macrophages
+  dataset_ids:
+  - '3629'
+  - '3634'
+  cells: 94838
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: exact
+  judged_cap_cl_id: CL:0000235
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Mast_cells
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 2901
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: NK_cells_GNLY
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 6901
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Plasma_cells
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 4303
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Monocytes_KYNU
+  dataset_ids:
+  - '3629'
+  cells: 9079
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: NK_cells_ADAMTS17
+  dataset_ids:
+  - '3629'
+  cells: 3029
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Dendritic_cells
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 618
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000451
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: B_cells
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 10693
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Monocytes_classical
+  dataset_ids:
+  - '3629'
+  cells: 1083
+  cap_cl_id: CL:0000860
+  cap_cl_term: classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000860
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Megakaryocytes/platelets
+  dataset_ids:
+  - '3629'
+  cells: 87
+  cap_cl_id: CL:0000233
+  cap_cl_term: platelet
+  category: not_a_single_type
+  judgement_note: Low-quality cluster / two cell types in one label.
+  judged_cap_cl_id: CL:0000233
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Postcapillary_venules
+  dataset_ids:
+  - '3629'
+  cells: 35364
+  cap_cl_id: CL:1000414
+  cap_cl_term: endothelial cell of venule
+  category: exact
+  judged_cap_cl_id: CL:1000414
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fenestrated_capillary_fetal
+  dataset_ids:
+  - '3629'
+  cells: 143
+  cap_cl_id: CL:0000666
+  cap_cl_term: fenestrated endothelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Differs from its term only by being fetal.
+  judged_cap_cl_id: CL:0000666
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Venules
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 20203
+  cap_cl_id: CL:1000414
+  cap_cl_term: endothelial cell of venule
+  category: exact
+  judged_cap_cl_id: CL:1000414
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Artery
+  dataset_ids:
+  - '3629'
+  cells: 2044
+  cap_cl_id: CL:1000413
+  cap_cl_term: endothelial cell of artery
+  category: exact
+  judged_cap_cl_id: CL:1000413
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann_nonmyelinating_Fetal
+  dataset_ids:
+  - '3629'
+  cells: 26
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Fetal non-myelinating Schwann cell (26 cells).
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_SMOC2
+  dataset_ids:
+  - '3629'
+  cells: 87917
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Smooth_muscle_cells_DGKI
+  dataset_ids:
+  - '3629'
+  cells: 1782
+  cap_cl_id: CL:0019018
+  cap_cl_term: blood vessel smooth muscle cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has. Same cluster annotated in 3629 and 3632/3634.
+  judged_cap_cl_id: CL:0019018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_COL25A1
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 152658
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 117285
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Melanocytes
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 131086
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: exact
+  judged_cap_cl_id: CL:0000148
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Pericytes
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 21129
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: exact
+  judged_cap_cl_id: CL:0000669
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Fibroblasts_Fetal_NR2F1
+  dataset_ids:
+  - '3629'
+  cells: 800
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Fetal marker-named subcluster; parent term not stage-specific.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_Fetal_RERG
+  dataset_ids:
+  - '3629'
+  cells: 9
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Fetal marker-named subcluster; parent term not stage-specific.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Smooth_muscle_cells
+  dataset_ids:
+  - '3629'
+  - '3631'
+  cells: 17431
+  cap_cl_id: CL:0019018
+  cap_cl_term: blood vessel smooth muscle cell
+  category: exact
+  judgement_note: Choroid vascular smooth muscle; blood vessel smooth muscle cell fits.
+  judged_cap_cl_id: CL:0019018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_TENM4+
+  dataset_ids:
+  - '3630'
+  - '3634'
+  cells: 14086
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_INSYN2B+
+  dataset_ids:
+  - '3630'
+  - '3634'
+  cells: 58348
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_LGI1+
+  dataset_ids:
+  - '3630'
+  - '3634'
+  cells: 46420
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_TUBA1A+
+  dataset_ids:
+  - '3630'
+  - '3634'
+  cells: 10932
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_CST3+
+  dataset_ids:
+  - '3630'
+  - '3634'
+  cells: 8702
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Monocytes_FCN1
+  dataset_ids:
+  - '3631'
+  cells: 4500
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Macrophages_MRC1
+  dataset_ids:
+  - '3631'
+  cells: 9845
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_Fetal_HMX1
+  dataset_ids:
+  - '3631'
+  cells: 232
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Fetal marker-named subcluster; parent term not stage-specific.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_CDK2AP2
+  dataset_ids:
+  - '3631'
+  cells: 1951
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE_Fetal_KCND2
+  dataset_ids:
+  - '3631'
+  cells: 2545
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Fetal marker-named subcluster; parent term not stage-specific.
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_PTPRD
+  dataset_ids:
+  - '3631'
+  cells: 2057
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_PI16
+  dataset_ids:
+  - '3631'
+  cells: 14946
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts_CCL2
+  dataset_ids:
+  - '3631'
+  cells: 5128
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Monocytes_ADGRG3
+  dataset_ids:
+  - '3631'
+  cells: 657
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Macrophages_PLTP
+  dataset_ids:
+  - '3631'
+  cells: 4891
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: NK_cells_XCL1
+  dataset_ids:
+  - '3631'
+  cells: 2605
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts TRDN+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 78312
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts ZMAT4+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 8324
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts WDR45B+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 26908
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pericytes ADAMTS2+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 16160
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000669
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts SOX6+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 1088
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pericytes CPM+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 11378
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000669
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Vascular smooth muscle cells
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 20030
+  cap_cl_id: CL:0019018
+  cap_cl_term: blood vessel smooth muscle cell
+  other_cap_cl_ids:
+  - CL:0000359
+  category: exact
+  judgement_note: Other datasets use CL:0000359; CAP term judged.
+  judged_cap_cl_id: CL:0019018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Smooth muscle cells DGKI+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 3596
+  cap_cl_id: CL:0019018
+  cap_cl_term: blood vessel smooth muscle cell
+  other_cap_cl_ids:
+  - CL:0000192
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has. Same cluster annotated in 3629 and 3632/3634.
+    Other datasets use CL:0000192.
+  judged_cap_cl_id: CL:0019018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts C3+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 4134
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts LPL+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 89798
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts APOD+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 3772
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts IL6+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 12076
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts MEDAG+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 29526
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts PI16+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 115988
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fibroblasts FGF7+
+  dataset_ids:
+  - '3632'
+  - '3634'
+  cells: 4878
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Arterial
+  dataset_ids:
+  - '3633'
+  - '3634'
+  cells: 35806
+  cap_cl_id: CL:1000413
+  cap_cl_term: endothelial cell of artery
+  category: exact
+  judged_cap_cl_id: CL:1000413
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fenestrated capillary
+  dataset_ids:
+  - '3633'
+  - '3634'
+  cells: 62032
+  cap_cl_id: CL:0000666
+  cap_cl_term: fenestrated endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000666
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Venule
+  dataset_ids:
+  - '3633'
+  - '3634'
+  cells: 51052
+  cap_cl_id: CL:1000414
+  cap_cl_term: endothelial cell of venule
+  category: exact
+  judged_cap_cl_id: CL:1000414
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Vein
+  dataset_ids:
+  - '3633'
+  - '3634'
+  cells: 34440
+  cap_cl_id: CL:0002543
+  cap_cl_term: vein endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002543
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Helper T cells
+  dataset_ids:
+  - '3634'
+  cells: 8749
+  cap_cl_id: CL:0000912
+  cap_cl_term: helper T cell
+  category: exact
+  judged_cap_cl_id: CL:0000912
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: NK cells CD16-
+  dataset_ids:
+  - '3634'
+  cells: 2912
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: better_term_exists
+  better_cl_id: CL:0000938
+  better_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  judgement_note: CD16- NK; CL term is CD16-negative CD56-bright (human-named; species ignored).
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Regulatory T cells
+  dataset_ids:
+  - '3634'
+  cells: 649
+  cap_cl_id: CL:0000084
+  cap_cl_term: T cell
+  category: better_term_exists
+  better_cl_id: CL:0000815
+  better_cl_term: regulatory T cell
+  judgement_note: CAP uses T cell.
+  judged_cap_cl_id: CL:0000084
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Macrophages proliferating
+  dataset_ids:
+  - '3634'
+  cells: 987
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: better_term_exists
+  better_cl_id: CL:4033076
+  better_cl_term: cycling macrophage
+  judgement_note: CL has cycling macrophage.
+  judged_cap_cl_id: CL:0000235
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: T cells TOP2A+
+  dataset_ids:
+  - '3634'
+  cells: 462
+  cap_cl_id: CL:0000084
+  cap_cl_term: T cell
+  category: better_term_exists
+  better_cl_id: CL:4033069
+  better_cl_term: cycling T cell
+  judgement_note: Proliferating (TOP2A+) T cells; CL has cycling T cell.
+  judged_cap_cl_id: CL:0000084
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DC
+  dataset_ids:
+  - '3634'
+  cells: 412
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000451
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: ILC
+  dataset_ids:
+  - '3634'
+  cells: 110
+  cap_cl_id: CL:0001065
+  cap_cl_term: innate lymphoid cell
+  category: exact
+  judged_cap_cl_id: CL:0001065
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: pDC
+  dataset_ids:
+  - '3634'
+  cells: 40
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000784
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Melanocytes CADPS2+
+  dataset_ids:
+  - '3634'
+  cells: 21396
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has. Parent could be uveal melanocyte (CL:4030000).
+  judged_cap_cl_id: CL:0000148
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Melanocytes PTPN1+
+  dataset_ids:
+  - '3634'
+  cells: 17450
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has. Parent could be uveal melanocyte (CL:4030000).
+  judged_cap_cl_id: CL:0000148
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Melanocytes PDGFD+
+  dataset_ids:
+  - '3634'
+  cells: 22905
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has. Parent could be uveal melanocyte (CL:4030000).
+  judged_cap_cl_id: CL:0000148
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann cells nonmyelinating
+  dataset_ids:
+  - '3634'
+  cells: 19217
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann cells nonmyelinating SETBP1+
+  dataset_ids:
+  - '3634'
+  cells: 628
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann cells myelinating
+  dataset_ids:
+  - '3634'
+  cells: 1322
+  cap_cl_id: CL:0000218
+  cap_cl_term: myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0000218
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann cells nonmyelinating CTNND2+
+  dataset_ids:
+  - '3634'
+  cells: 253
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named subcluster of a type CL has.
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Repair-like Schwann cells
+  dataset_ids:
+  - '3634'
+  cells: 205
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Repair (injury) state of Schwann cell.
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Mast cells
+  dataset_ids:
+  - '3634'
+  cells: 1536
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Plasma cells
+  dataset_ids:
+  - '3634'
+  cells: 2375
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: B cells
+  dataset_ids:
+  - '3634'
+  cells: 7317
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Megakaryocytes
+  dataset_ids:
+  - '3634'
+  cells: 62
+  cap_cl_id: CL:0000556
+  cap_cl_term: megakaryocyte
+  category: exact
+  judged_cap_cl_id: CL:0000556
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Non-classical Monocytes
+  dataset_ids:
+  - '3634'
+  cells: 4748
+  cap_cl_id: CL:0000875
+  cap_cl_term: non-classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000875
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Cytotoxic T cells
+  dataset_ids:
+  - '3634'
+  cells: 18457
+  cap_cl_id: CL:0000910
+  cap_cl_term: cytotoxic T cell
+  category: exact
+  judged_cap_cl_id: CL:0000910
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Classic Monocytes
+  dataset_ids:
+  - '3634'
+  cells: 1010
+  cap_cl_id: CL:0000860
+  cap_cl_term: classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000860
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: NK cells CD16+
+  dataset_ids:
+  - '3634'
+  cells: 3753
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: better_term_exists
+  better_cl_id: CL:0000939
+  better_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  judgement_note: CD16+ NK; CL term is CD16-positive CD56-dim (human-named; species ignored).
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
