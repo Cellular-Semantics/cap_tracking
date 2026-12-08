@@ -174,3 +174,98 @@ def test_accepted_records_pass_the_repo_checks(tmp_path, data_dir):
             assert records.check_file(p, kind) == [], p
             r = verify.check_file(p, ols(tmp_path))
             assert r.problems == [], r.problems
+
+
+# --replaces: new work items take over from one that was wrong (two labels in one, no CAP ids).
+
+OLD = "200_gut_example-a-b"
+
+
+def two_labels_cap():
+    return FakeCap(labels={("hgca_celltype_v1", "Example A"): {"id": 952201, "name": "Example A",
+                                                                "ontology_term_id": "CL:0000066"},
+                           ("hgca_celltype_v1", "Example B"): {"id": 952202, "name": "Example B",
+                                                                "ontology_term_id": "CL:0000066"}})
+
+
+def two_label_rows(status="tracked-needs-update", tracker_rows=OLD):
+    kw = dict(class_="new-term-needed", proposed_id="", proposed_term="", status=status, tracker_rows=tracker_rows)
+    return [candidate(id="T001", label="Example A", **kw), candidate(id="T002", label="Example B", **kw)]
+
+
+@pytest.fixture
+def old_item(data_dir):
+    """A bundled work item like 023-c1-c2: one population, a combined name, no CAP ids."""
+    records.write("population", {"population_id": "pop-200-example-a-b", "atlas_id": "gut",
+                                 "labels": [{"label_name": "Example A/B", "current_cl_id": "CL:0000066"}]}, data_dir)
+    records.write("work_item", {"work_item_id": OLD, "population_id": "pop-200-example-a-b", "kind": "mapping_fix",
+                                "found_by": "triage", "continues": ["150_gut_older-row"], "source_tags": ["CAS"],
+                                "created": "2026-11-27"}, data_dir)
+    decisions.append({"row_id": OLD, "date": "2026-12-01", "who": "Maria", "action": "assign",
+                      "assigned_to": "Maria", "reason": "Taking it on."}, data_dir / "decisions.jsonl")
+    return OLD
+
+
+def replace(tmp_path, data_dir, rows, ids, yes=True, cap=None):
+    f = write_candidates(tmp_path / "c.tsv", rows)
+    return accept.run(f, ids, "Maria", "One item per CAP label.", yes=yes, cap=cap or two_labels_cap(),
+                      ols=ols(tmp_path), data_dir=data_dir, today=TODAY, replaces=OLD)
+
+
+def test_replaces_accepts_the_real_labels_and_retires_the_old_item(tmp_path, data_dir, old_item, capsys):
+    n = next_number(data_dir)
+    assert replace(tmp_path, data_dir, two_label_rows(), ["T001", "T002"]) == 0
+    items = records.load_all("work_item", data_dir)
+    new = [f"{n}_gut_example-a", f"{n + 1}_gut_example-b"]
+    for wid in new:
+        assert items[wid]["continues"] == [OLD, "150_gut_older-row"]
+        assert items[wid]["kind"] == "new_term"
+    assert OLD not in items
+    assert "pop-200-example-a-b" not in records.load_all("population", data_dir)
+    [d] = [d for d in decisions.read_all(data_dir / "decisions.jsonl") if d.action == "retire"]
+    assert (d.row_id, d.get("who")) == (OLD, "Maria") and all(w in d.get("reason") for w in new)
+    # The old item's assignment now reads through to the new ones.
+    from cap_tracking import findings_store
+    decs = [x for x in decisions.read_all(data_dir / "decisions.jsonl") if x.row_id in (new[0], *items[new[0]]["continues"])]
+    assert findings_store.assignee(decs)[0] == "Maria"
+
+
+def test_replaces_writes_nothing_if_any_candidate_is_refused(tmp_path, data_dir, old_item, capsys):
+    before = files(data_dir)
+    cap = FakeCap(labels={("hgca_celltype_v1", "Example A"): two_labels_cap().labels[("hgca_celltype_v1", "Example A")]})
+    assert replace(tmp_path, data_dir, two_label_rows(), ["T001", "T002"], cap=cap) == 1
+    assert files(data_dir) == before
+    assert "Nothing written" in capsys.readouterr().out
+
+
+def test_replaces_refuses_a_candidate_tracked_under_another_row(tmp_path, data_dir, old_item, capsys):
+    before = files(data_dir)
+    replace(tmp_path, data_dir, two_label_rows(tracker_rows="070_gut_mid-villus-enterocytes"), ["T001", "T002"])
+    assert "not 200_gut_example-a-b" in capsys.readouterr().out
+    assert files(data_dir) == before
+
+
+def test_replaces_dry_run_writes_nothing(tmp_path, data_dir, old_item, capsys):
+    before = files(data_dir)
+    assert replace(tmp_path, data_dir, two_label_rows(), ["T001", "T002"], yes=False) == 0
+    assert files(data_dir) == before
+    assert "Replaces 200_gut_example-a-b" in capsys.readouterr().out
+
+
+def test_replaces_keeps_a_population_another_work_item_still_uses(tmp_path, data_dir, old_item):
+    records.write("work_item", {"work_item_id": "200_gut_example-a-b-new-term", "population_id": "pop-200-example-a-b",
+                                "kind": "new_term", "found_by": "triage", "source_tags": ["CAS"],
+                                "created": "2026-11-27"}, data_dir)
+    assert replace(tmp_path, data_dir, two_label_rows(), ["T001", "T002"]) == 0
+    assert "pop-200-example-a-b" in records.load_all("population", data_dir)
+
+
+def test_replaces_an_unknown_work_item_is_an_error(tmp_path, data_dir, capsys):
+    assert replace(tmp_path, data_dir, two_label_rows(), ["T001", "T002"]) == 1
+    assert "no work item" in capsys.readouterr().err
+
+
+def test_the_same_cap_label_twice_in_one_run_is_refused(tmp_path, data_dir, capsys):
+    rows = [candidate(), candidate(id="T010")]
+    run(tmp_path, data_dir, rows, ["T009", "T010"])
+    assert "same CAP label as T009" in capsys.readouterr().out

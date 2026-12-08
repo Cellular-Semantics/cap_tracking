@@ -156,7 +156,7 @@ written. Example lines for the row above:
 | `row_id` | yes | Which finding this decision is about |
 | `date` | yes | `YYYY-MM-DD` |
 | `who` | yes | A person's name, or `agent:<skill>` for an agent-proposed decision a person accepted |
-| `action` | yes | `add_finding`, `set_route`, `accept_proposal`, `reject_proposal`, `override`, `set_priority`, `file_ntr` or `mark_cap_done` |
+| `action` | yes | One of the `DecisionAction` values in `src/cap_tracking/schemas/decision.yaml`, which says what each means |
 | `route` | only on `set_route` | `cap_comment`, `skip`, `github_issue`, `blocked` or `both` |
 | `proposed_cl_id` / `proposed_cl_term` | only on `accept_proposal` / `override` | The mapping being accepted |
 | `priority` | only on `set_priority` | `low`, `med` or `high` |

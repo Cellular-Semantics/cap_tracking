@@ -20,7 +20,18 @@ For each candidate this:
    (and adds the dataset to data/atlases/<atlas>.yaml), validated against
    the schemas, and records an accept_candidate decision.
 
-Without --yes nothing is written: it shows what it would do.
+Without --yes nothing is written: it shows what it would do. Every candidate
+is planned and checked before any is written.
+
+Replacing a work item (--replaces OLD_ID): when an existing work item is
+wrong in a way only new ones can fix (e.g. one item for two CAP labels,
+with no CAP ids), accept the candidates for the real labels with
+--replaces. Candidates triage marked tracked under OLD_ID are then allowed.
+Each new work item lists OLD_ID (and whatever OLD_ID continued) in
+`continues`, so its decisions, assignment and dossier carry over. Once all
+are written, OLD_ID's work item is removed, and its population too if no
+other work item uses it, and a retire decision is recorded. If any
+candidate is refused, nothing is written.
 """
 
 from __future__ import annotations
@@ -115,15 +126,24 @@ def already_tracked(project_id: str, labelset: str, name: str, label_ids: set[st
 
 
 def plan(candidate: dict, cap, ols: verify.Ols, data_dir: Path, number: int, today: str,
-         atlas_id: str | None = None) -> Plan:
-    """Everything accepting this candidate would write, checked, or Refused."""
+         atlas_id: str | None = None, replaces: dict | None = None) -> Plan:
+    """Everything accepting this candidate would write, checked, or Refused.
+
+    `replaces` is the work item the candidate replaces (accept --replaces):
+    a candidate triage found tracked under that item may then be accepted,
+    and the new work item continues it."""
     cid, name, labelset = candidate["id"], candidate["label"], candidate["labelset"]
     status = candidate.get("status", "")
-    if status in REFUSE_STATUS:
+    old_id = replaces["work_item_id"] if replaces else None
+    if old_id and status in ("tracked", "tracked-needs-update"):
+        if old_id not in _datasets(candidate.get("tracker_rows", "")):
+            raise Refused(f"{cid} {name!r}: triage found it tracked under {candidate.get('tracker_rows') or 'no row'}, "
+                          f"not {old_id}")
+    elif status in REFUSE_STATUS:
         rows = candidate.get("tracker_rows") or "none named"
         raise Refused(f"{cid} {name!r}: {REFUSE_STATUS[status]} (rows: {rows}). "
                       + (f"Triage's note: {candidate['notes']}" if candidate.get("notes") else ""))
-    if status != "new":
+    elif status != "new":
         raise Refused(f"{cid} {name!r}: status {status!r}; only 'new' candidates can be accepted")
 
     project = candidate["project_id"]
@@ -147,7 +167,8 @@ def plan(candidate: dict, cap, ols: verify.Ols, data_dir: Path, number: int, tod
             warnings.append(f"dataset {dataset}: couldn't read feedback ({fb_error})")
         labels.append(label_from_cap(project, dataset, ls, lab, fb))
 
-    hits = already_tracked(project, labelset, name, {lb["label_id"] for lb in labels}, data_dir)
+    hits = [h for h in already_tracked(project, labelset, name, {lb["label_id"] for lb in labels}, data_dir)
+            if h != old_id]
     if hits:
         raise Refused(f"{cid} {name!r}: already tracked as {', '.join(hits)}")
 
@@ -168,6 +189,9 @@ def plan(candidate: dict, cap, ols: verify.Ols, data_dir: Path, number: int, tod
             "found_by": "triage",
             "found_note": f"{candidate['_file']} {cid}" + (f": {candidate['notes']}" if candidate.get("notes") else ""),
             "created": today, "last_synced": today, "source_tags": ["triage"]}
+    if replaces:
+        # The old item's own `continues` too, so no older decisions are orphaned.
+        item["continues"] = list(dict.fromkeys([old_id, *replaces.get("continues", [])]))
     if cls in vocab.PROBLEM:
         item["problem"] = [cls]
     elif cls:
@@ -237,9 +261,34 @@ def describe(p: Plan) -> str:
     return "\n".join(out)
 
 
+def retire(old: dict, new_ids: list[str], who: str, reason: str, data_dir: Path, today: str) -> list[str]:
+    """Remove a replaced work item, and its population if no other work item
+    uses it, and record a retire decision. The new items already list it in
+    `continues`, so its decisions and dossier stay attached to them."""
+    old_id, pop_id = old["work_item_id"], old.get("population_id")
+    decision = {"row_id": old_id, "date": today, "who": who, "action": "retire",
+                "reason": f"{reason} Replaced by {', '.join(new_ids)}."}
+    problems = decisions.validate(decision)
+    if problems:
+        raise Refused("retire decision would not be valid: " + "; ".join(problems))
+    done = []
+    records.path_for("work_item", old_id, data_dir).unlink()
+    done.append(f"removed {records.path_for('work_item', old_id, data_dir)}")
+    users = [w for w, item in records.load_all("work_item", data_dir).items() if item.get("population_id") == pop_id]
+    pop_path = records.path_for("population", pop_id, data_dir)
+    if users:
+        done.append(f"kept {pop_path}: still used by {', '.join(users)}")
+    elif pop_path.exists():
+        pop_path.unlink()
+        done.append(f"removed {pop_path}")
+    decisions.append(decision, data_dir / "decisions.jsonl")
+    done.append(f"recorded: {old_id} retired by {who}")
+    return done
+
+
 def run(candidates_file: Path, ids: list[str], who: str, reason: str, yes: bool = False,
         atlas_id: str | None = None, cap=None, ols: verify.Ols | None = None,
-        data_dir: Path = records.DATA, today: str | None = None) -> int:
+        data_dir: Path = records.DATA, today: str | None = None, replaces: str | None = None) -> int:
     today = today or date.today().isoformat()
     cands = read_candidates(candidates_file)
     missing = [i for i in ids if i not in cands]
@@ -249,29 +298,77 @@ def run(candidates_file: Path, ids: list[str], who: str, reason: str, yes: bool 
     if yes and not (who and reason):
         print("ERROR: --who and --reason are required to accept (they go in the decisions log).", file=sys.stderr)
         return 1
+    old = None
+    if replaces:
+        old = records.load_all("work_item", data_dir).get(replaces)
+        if not old:
+            print(f"ERROR: no work item {replaces!r} to replace under {data_dir / 'work_items'}.", file=sys.stderr)
+            return 1
     if cap is None:
         from cap_tracking import cap_sync
 
         cap = cap_sync.Cap(cap_sync.load_resolver())
     ols = ols or verify.Ols()
 
+    # Plan every candidate before writing any, so a replacement is all or nothing.
     taken = records.used_numbers(data_dir)
-    refused = 0
+    plans, refused = [], 0
     for cid in ids:
         number = max(taken | {0}) + 1
         try:
-            p = plan({**cands[cid], "_file": str(candidates_file)}, cap, ols, data_dir, number, today, atlas_id)
+            p = plan({**cands[cid], "_file": str(candidates_file)}, cap, ols, data_dir, number, today, atlas_id, old)
         except Refused as e:
             print(f"REFUSED {e}")
             refused += 1
             continue
+        label_ids = {lb["label_id"] for lb in p.population["labels"]}
+        twin = next((q for q in plans if label_ids & {lb["label_id"] for lb in q.population["labels"]}), None)
+        if twin:
+            print(f"REFUSED {cid} {p.candidate['label']!r}: same CAP label as {twin.candidate['id']} in this run")
+            refused += 1
+            continue
         print(describe(p))
-        if yes:
-            for path in write_plan(p, who, reason, data_dir, today):
-                print(f"    wrote {path}")
-            taken.add(number)
-        else:
-            taken.add(number)  # so a dry run of several shows the numbers they'd really get
+        plans.append(p)
+        taken.add(number)  # so several candidates (or a dry run of them) get the numbers they'd really get
+    if old:
+        print(f"Replaces {replaces}: its work item is removed, and its population "
+              f"{old.get('population_id')} too if nothing else uses it.")
+        if refused:
+            print(f"\nNothing written: {refused} candidate(s) refused, and a replacement must accept them all.")
+            return 1
     if not yes:
         print("\nDry run: nothing written. Add --yes --who NAME --reason TEXT to accept.")
+        return 1 if refused and refused == len(ids) else 0
+
+    for p in plans:  # validate them all before writing any
+        for kind, data in (("population", p.population), ("work_item", p.work_item)):
+            problems = records.validate(kind, data)
+            if problems:
+                print(f"ERROR: nothing written: {p.candidate['id']} {kind} would not be valid: "
+                      f"{'; '.join(problems)}", file=sys.stderr)
+                return 1
+    for p in plans:
+        # Each plan was made before the earlier ones wrote the atlas; pick up their datasets.
+        current = records.load_all("atlas", data_dir).get(p.atlas["atlas_id"])
+        if current:
+            p.atlas = _merge_datasets(current, p.atlas)
+        for path in write_plan(p, who, reason, data_dir, today):
+            print(f"    wrote {path}")
+    if old:
+        for line in retire(old, [p.work_item["work_item_id"] for p in plans], who, reason, data_dir, today):
+            print(f"    {line}")
     return 1 if refused and refused == len(ids) else 0
+
+
+def _merge_datasets(current: dict, planned: dict) -> dict:
+    """The atlas as it is on disk now, plus any dataset the plan added."""
+    out = dict(current)
+    versions = [dict(v, dataset_ids=list(v.get("dataset_ids", []))) for v in current.get("cap_versions", [])]
+    for pv in planned.get("cap_versions", []):
+        v = next((v for v in versions if v["project_id"] == pv["project_id"]), None)
+        if v is None:
+            versions.append(dict(pv, dataset_ids=list(pv.get("dataset_ids", []))))
+            continue
+        v["dataset_ids"] += [d for d in pv.get("dataset_ids", []) if d not in v["dataset_ids"]]
+    out["cap_versions"] = versions
+    return out

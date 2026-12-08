@@ -214,6 +214,19 @@ just accept reports/triage/<date>_<atlas>.candidates.tsv T009 --yes --who NAME -
 
 Each becomes a population and a work item, with CAP's facts pulled live.
 
+When an existing work item is wrong in a way only new ones can fix (for
+example, one item for two CAP labels, with no CAP ids), accept the
+candidates for the real labels in its place:
+
+```sh
+just accept reports/triage/<date>_<atlas>.candidates.tsv T011 T012 --replaces OLD_ID --yes --who NAME --reason "..."
+```
+
+The new work items continue the old one (`continues`), so its decisions,
+assignment and dossier carry over. The old work item is removed, with its
+population if nothing else uses it, and a `retire` decision is recorded. If
+any candidate is refused, nothing is written.
+
 ### Evidence files (analysis)
 
 ```sh

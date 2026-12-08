@@ -146,6 +146,10 @@ class DecisionAction(str, Enum):
     """
     Nobody is working on the work item any more.
     """
+    retire = "retire"
+    """
+    The work item was replaced by new ones (`just accept --replaces`) and its record removed. row_id is the retired id; the new work items list it in `continues`, so its earlier decisions carry over.
+    """
 
 
 class ActionRoute(str, Enum):

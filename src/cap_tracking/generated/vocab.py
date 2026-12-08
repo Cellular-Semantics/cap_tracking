@@ -53,6 +53,7 @@ DECISION_ACTION = (
     'mark_cap_done',
     'assign',
     'unassign',
+    'retire',
 )
 
 ACTION_ROUTE = (
