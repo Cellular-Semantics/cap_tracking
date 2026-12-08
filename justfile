@@ -26,6 +26,17 @@ mark-ntr-filed *ARGS:
 add-cl-change *ARGS:
     uv run python -m cap_tracking add-cl-change {{ARGS}}
 
+# How a work item is acted on, when its kind's default is wrong:
+#   just set-route 023_ocular-surface_limbus-epi github_issue --who Maria --reason "..."
+#   (routes: cap_comment, github_issue, both, skip, blocked)
+set-route *ARGS:
+    uv run python -m cap_tracking set-route {{ARGS}}
+
+# Withdraw a work item's proposed CL term (e.g. a stale one from the spreadsheet):
+#   just reject-proposal 023_ocular-surface_limbus-epi --who Maria --reason "..."
+reject-proposal *ARGS:
+    uv run python -m cap_tracking reject-proposal {{ARGS}}
+
 # Who is working on a work item (shown on the dashboard):
 #   just assign 118_gut_tuft-cells --to Maria            # taking it yourself
 #   just assign 118_gut_tuft-cells --to Maria --who Courtney   # handing it on
