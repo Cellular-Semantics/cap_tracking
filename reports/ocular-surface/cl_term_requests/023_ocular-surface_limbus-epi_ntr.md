@@ -1,22 +1,23 @@
-# CL new term request: limbal wing epithelial cell
+# CL new term request: corneal limbal wing epithelial cell
 
-*Drafted from work item `023_ocular-surface_limbus-epi` (data/work_items/) — atlas: Ocular surface, project_id: 1077 (Single cell atlas of the human ocular surface v3.0, labelset author_cell_type, dataset 3581, label Limbus_Epi). Evidence dossier: `reports/ocular-surface/evidence/023_ocular-surface_limbus-epi.md`.*
+*Drafted from work item `023_ocular-surface_limbus-epi` (data/work_items/) — atlas: Ocular surface, project_id: 1077 (Single cell atlas of the human ocular surface v3.0, labelset author_cell_type, dataset 3581, label Limbus_Epi). Evidence dossier: `reports/ocular-surface/evidence/023_ocular-surface_limbus-epi.md`. Companion request for the parent term: `023_ocular-surface_limbus-epi-parent-term_ntr.md`.*
 
 **Preferred term label**
-limbal wing epithelial cell
+corneal limbal wing epithelial cell
 
 **Synonyms** (add reference(s), please)
 - limbal wing cell (exact) — PMID:35858321
+- limbal wing epithelial cell (exact) — PMID:35858321
 - suprabasal limbal epithelial cell (exact) — PMID:2424919
 
 **Definition** (free text, with reference(s), please. PubMed ID format is PMID:XXXXXX)
-A stratified squamous epithelial cell that is located in the suprabasal (wing) layers of the limbal epithelium, at the corneo-scleral junction where the corneal and conjunctival epithelia meet. This cell lies above the limbal basal layer, which holds the limbal epithelial stem cells, and below the limbal superficial cells. In humans, this cell type is characterised by co-expression of KRT15 with the corneal keratin KRT12 and with GJB6, which distinguishes it from limbal basal cells (KRT12-negative, GJB6-negative) and from conjunctival wing cells (KRT13-positive) (PMID:35858321). Expression of corneal-type keratin in suprabasal but not basal limbal cells marks this layer as more differentiated than the limbal basal layer (PMID:2424919).
+A corneal limbus epithelial cell that is located in the suprabasal (wing) layers of the epithelium of the corneal limbus, above the limbal basal layer that holds the limbal epithelial stem cells and below the limbal superficial cells. In humans, this cell type is characterised by co-expression of KRT15 with the corneal keratin KRT12 and with GJB6, which distinguishes it from limbal basal cells (KRT12-negative, GJB6-negative) and from conjunctival wing cells (KRT13-positive) (PMID:35858321). Expression of corneal-type keratin in suprabasal but not basal limbal cells marks this layer as more differentiated than the limbal basal layer (PMID:2424919).
 
 **Parent cell type term** (check the hierarchy here https://www.ebi.ac.uk/ols4/ontologies/cl)
-stratified squamous epithelial cell (CL:0000240) — https://www.ebi.ac.uk/ols4/ontologies/cl/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCL_0000240
+corneal limbus epithelial cell (new; requested in a companion issue). If that term is not added: stratified squamous epithelial cell (CL:0000240) — https://www.ebi.ac.uk/ols4/ontologies/cl/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCL_0000240
 
 **Anatomical structure where the cell type is found** (check Uberon for anatomical structures: https://www.ebi.ac.uk/ols4/ontologies/uberon)
-corneo-scleral junction (UBERON:0006761) — https://www.ebi.ac.uk/ols4/ontologies/uberon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FUBERON_0006761
+corneo-scleral junction (UBERON:0006761; exact synonym "corneal limbus") — https://www.ebi.ac.uk/ols4/ontologies/uberon/classes/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FUBERON_0006761
 
 **Your ORCID**
 [NEEDS CURATOR INPUT]
@@ -24,11 +25,13 @@ corneo-scleral junction (UBERON:0006761) — https://www.ebi.ac.uk/ols4/ontologi
 **Additional notes or concerns**
 Source label: "Limbus_Epi" in the single-nucleus dataset of CAP project 1077 (1,719 nuclei), currently mapped to epithelial cell (CL:0000066). The atlas has no publication yet; an ASTA search for "single cell atlas of the human ocular surface" found none. The authors' rationale cites a 73.9% match to Limbal_Epi-Wing in the "Sanes" reference, which is the van Zyl et al. anterior segment atlas (PMID:35858321).
 
-CL has no limbal epithelial cell term other than limbal epithelial stem cell of cornea (CL:4033093), which is defined as basal-layer stem cells. Those are KRT12-negative (PMID:35858321) and are labelled separately in this atlas (LPC), so CL:4033093 does not fit this population. Uberon has no limbal epithelium term, so the anatomy given is the corneo-scleral junction.
+The label says "corneal limbal" because other structures are also called a limbus, for example the spiral limbus of the cochlea (UBERON:0002276), whose epithelium includes the interdental cell of cochlea (CL:0002172).
+
+CL has no limbal epithelial cell term other than limbal epithelial stem cell of cornea (CL:4033093), which is defined as basal-layer stem cells. Those are KRT12-negative (PMID:35858321) and are labelled separately in this atlas (LPC), so CL:4033093 does not fit this population. The companion request proposes corneal limbus epithelial cell as a parent for this term and for CL:4033093.
 
 Evidence basis for location/lineage claims:
-- "located in the suprabasal (wing) layers of the limbal epithelium" — direct (rank 1): in situ hybridisation of KRT12 and other markers on human corneoscleral tissue, human (PMID:35858321); immunostaining of a corneal keratin (AE5), rabbit (PMID:2424919).
-- "above the limbal basal layer, which holds the limbal epithelial stem cells" — direct (rank 1) for the stem cell location: keratin immunostaining, rabbit (PMID:2424919). That limbal wing cells derive from the limbal basal cells is not stated in the definition; it is the accepted limbal stem cell model but rests on inference for human limbus.
+- "located in the suprabasal (wing) layers of the epithelium of the corneal limbus" — direct (rank 1): in situ hybridisation of KRT12 and other markers on human corneoscleral tissue, human (PMID:35858321); immunostaining of a corneal keratin (AE5), rabbit (PMID:2424919).
+- "above the limbal basal layer that holds the limbal epithelial stem cells" — direct (rank 1) for the stem cell location: keratin immunostaining, rabbit (PMID:2424919). That limbal wing cells derive from the limbal basal cells is not stated in the definition; it is the accepted limbal stem cell model but rests on inference for human limbus.
 - Marker profile in this atlas (nuclei from limbus samples, n = 1,176): KRT15 58%, KRT12 97%, GJB6 68%, IGFBP3 7%, KRT13 21%. Limbal basal/progenitor label (LPC): KRT12 26%, GJB6 8%. Detection rates from CAP expression, project 1077 dataset 3581.
 
 Caveats for reviewers:

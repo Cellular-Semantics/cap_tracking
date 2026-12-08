@@ -21,8 +21,10 @@ limbal wing (suprabasal) cells. The stem cells are labelled separately in
 this dataset as LPC. The tracker's proposal will be corrected separately.
 
 This is an interim fix. CL has no limbal epithelial cell term. A new-term
-request for "limbal wing epithelial cell" is drafted in
-`reports/ocular-surface/cl_term_requests/023_ocular-surface_limbus-epi_ntr.md`.
+request for "corneal limbal wing epithelial cell" is drafted in
+`reports/ocular-surface/cl_term_requests/023_ocular-surface_limbus-epi_ntr.md`,
+with its parent "corneal limbus epithelial cell" in
+`023_ocular-surface_limbus-epi-parent-term_ntr.md` (same folder).
 Once CL adds it, the label should be remapped to the new term.
 
 ## Why
