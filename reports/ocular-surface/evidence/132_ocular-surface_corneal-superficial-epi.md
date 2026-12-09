@@ -168,3 +168,88 @@ data: >-
   reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel.csv; reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel2.csv; reports/ocular-surface/raw/limbal-annotation-check/3579_panel.csv
 versions: cap-client 0.4.0 (cap expression); CAP project 1077 v3.0, datasets 3578, 3579, 3581
 ```
+
+## literature-check — 2026-12-09
+
+**Question:** do published human studies describe a superficial corneal
+epithelial cell with the profile the annotation check found (KRT24 and BCAS1
+high, KRT12 and KRT3 lower than the layers beneath, KRT5 and TP63 low)? Do
+they explain the KRT4 (43%) and KRT19 (62%) seen in these nuclei? And is
+the cell described clearly enough for a new CL term?
+
+**Sources.** Semantic Scholar snippet search (Asta MCP). I read every passage
+quoted below myself and confirmed each PMID and DOI in PubMed.
+
+| Claim | Source | What it says |
+|---|---|---|
+| The "Sanes" reference in the rationale defines a corneal superficial cell type, with these markers | van Zyl et al. 2022, PNAS, PMID:35858321, doi:10.1073/pnas.2200914119 | Corneal epithelium splits into basal, transit amplifying, wing and superficial cells. "The superficial-most squamous epithelial cells were characterized by the expression of multiple keratins (KRT4, KRT24, KRT78) and mucins (MUC4, MUC16, MUC21, MUC22), as well as BCAS1". "BCAS1 expression was limited to the superficial epithelial layer in the cornea". "MUC16 was the predominant mucin expressed by superficial corneal cells, whereas MUC4 was the predominant mucin expressed by the limbal and conjunctival counterparts". "superficial cells of all three regions expressed KRT4 and BCAS1". Wing cells have "higher levels of KRT3". This is the atlas behind the label's "30.3% K_Epi-Superficial". |
+| KRT24 marks the outermost corneal layer in situ, and not the limbus | Ligocki et al. 2021, Sci Rep, PMID:34381080, doi:10.1038/s41598-021-94933-8 | RNAscope: KRT24 is "expressed within the superficial-most epithelial layers", with "a few positive cells in the superficial layer of the peripheral cornea, but no staining in the limbus". |
+| K24 protein is a corneal epithelial keratin | Ehrlich et al. 2019, Sci Rep, PMID:31358806, doi:10.1038/s41598-019-47422-y | RT-PCR, western blot and immunofluorescence: "K24 is highly expressed in the epithelium of the cornea whereas its expression levels are significantly lower in other stratified epithelia". |
+| An independent human atlas finds the same superficial cell, in both scRNA and snRNA | Zhao et al. 2025, IOVS, PMID:41060151, doi:10.1167/iovs.66.13.11 | Central corneal epithelium splits into "corneal superficial cells (CSfC, KRT24+, MUC16+, and MUC4+), corneal suprabasal cells ... and corneal basal cells". KRT24 and MUC16 were higher in snRNA-seq than in scRNA-seq. |
+| KRT19 reaches into the peripheral cornea, but rarely the centre | Ramírez-Miranda et al. 2011, Mol Vis, PMID:21738394 | Immunostaining: "K19 was observed in all layers of the epithelium in the limbus, and the expression extended to the mid-peripheral cornea, although the intensity ... toward the center of the cornea decreased. Only occasionally, the central corneal epithelial cells expressed K19." K13, not K19, is the specific conjunctival marker. |
+
+**Our data against the literature** (3581, percentage of nuclei, from the
+annotation check): KRT24 87% and BCAS1 94%, against 40% and 33% in Epi-TDC.
+KRT3 30% against 85%; KRT5 41% against 93%. KRT4 43%, KRT13 11%, MUC4 31%.
+- **KRT24, BCAS1 and KRT4** match van Zyl's superficial-most corneal cells.
+  KRT4 is a superficial marker in all three regions, so it doesn't point to
+  conjunctiva; KRT13 (11%) and the cornea-sample origin (95%) rule that out.
+- **Lower KRT3** fits: van Zyl puts KRT3's peak in the wing cells, below.
+- **Lower KRT5 and TP63** fit cells further from the basal layer.
+- **KRT19 (62%)** is not explained by a central-cornea superficial cell.
+  Ramírez-Miranda finds K19 in peripheral corneal epithelium, so these
+  nuclei probably include peripheral cornea. The snRNA rationale does not
+  say where on the cornea the samples were taken.
+- **MUC4 (31%)** is the limbal and conjunctival superficial mucin in van
+  Zyl. With KRT19, it suggests some limbus-adjacent cells. MUC16, the
+  corneal one, was not measured (CAP's expression endpoint failed on
+  2026-12-09).
+
+**Conclusion.** The literature supports a distinct superficial corneal
+epithelial cell. Two independent human single-cell atlases describe it, one
+of them the authors' own reference, with in situ support for KRT24. CL has
+no term for it (mapping-check). That justifies a new-term request, for
+example "superficial corneal epithelial cell" (synonym "corneal superficial
+squamous cell"):
+
+- parent: CL:0000575 corneal epithelial cell
+- located in: UBERON:0001772 corneal epithelium (Uberon has no term for
+  its superficial layer)
+- definition along the lines of: a corneal epithelial cell of the outermost
+  layers of the corneal epithelium, facing the tear film; flattened, and
+  expressing KRT24, BCAS1 and the membrane mucin MUC16, with less KRT3 than
+  the wing cells below (PMID:35858321, PMID:34381080, PMID:41060151)
+
+The request should name two open points. First, 132 is snRNA only and its
+KRT19 and MUC4 suggest some peripheral or limbus-adjacent nuclei. Second, it
+would be the third corneal-surface request, beside CL #3908 and #3909, and
+should link to them. 128 Corneal_superficial_TDC is not a clean example:
+its KRT24 (51%) and BCAS1 (20%) suggest it mixes wing and superficial cells.
+
+Until a term exists, the current CL:0000575 corneal epithelial cell stays.
+
+```verdict
+step: literature-check
+date: 2026-12-09
+verdict: >-
+  new-term-needed; two human single-cell atlases (van Zyl 2022, Zhao 2025)
+  and in situ data (Ligocki 2021) define a superficial corneal epithelial
+  cell (KRT24+ BCAS1+ MUC16+ KRT4+, less KRT3), and Corneal_Superficial_Epi
+  matches it. Keep CL:0000575 meanwhile.
+confidence: med
+confidence_reason: >-
+  peer-reviewed human sources agree on the markers and one is the authors'
+  own reference; our match uses snRNA detection rates only, MUC16 was not
+  measured, and KRT19 and MUC4 point to some peripheral or limbus-adjacent
+  nuclei
+assumptions: annotation per annotation-check of 2026-12-09; cap tissue field taken as sampling site
+next: stop
+next_reason: >-
+  all four steps done; ready for a new-term request draft (parent
+  CL:0000575, part of UBERON:0001772) for a person to post
+term: none; proposed new term superficial corneal epithelial cell (current CL:0000575 corneal epithelial cell stays meanwhile)
+class: new-term-needed
+data: >-
+  reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel.csv; reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel2.csv
+versions: Semantic Scholar via Asta MCP and PubMed E-utilities, 2026-12-09; cap-client 0.4.0 panels from 2026-12-08
+```
