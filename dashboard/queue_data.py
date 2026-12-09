@@ -46,6 +46,14 @@ def waiting_on_cl(r: dict) -> bool:
             and r.get("github_issue_state", "") in ("open", ""))
 
 
+def needs_feedback_confirmation(r: dict, has_feedback: bool) -> bool:
+    """CAP feedback found by the sync that the tracker doesn't record yet,
+    on a work item that has a CAP step. Feedback is cached on the population,
+    so a new-term item sharing a label with a mapping fix sees the same
+    feedback; it has no CAP step to confirm, so it isn't asked."""
+    return has_feedback and r["action_route"] in CAP_ROUTES and r["feedback_filed"] != "yes"
+
+
 def decisions_by_row(decisions_all: list, continued: dict[str, list[str]]) -> dict[str, list[dict]]:
     """Each work item's decisions, its own and those of the old rows it
     continues, in the log's order. "Latest" has to mean latest in the log:
@@ -275,7 +283,7 @@ def build():
         if rid in seen:
             continue
         fb = newest_actionable_feedback(rid)
-        if fb and rows[rid]["feedback_filed"] != "yes":
+        if needs_feedback_confirmation(rows[rid], bool(fb)):
             author = fb.get("fb_author") or "Unknown"
             add(needs_you, rid, "Confirm: feedback found on CAP",
                 "The CAP sync found feedback we filed that the sheet does not record. Accept the update as a batch.",

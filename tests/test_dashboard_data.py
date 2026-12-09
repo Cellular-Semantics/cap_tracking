@@ -140,6 +140,17 @@ def _row(status, state, route="github_issue"):
     return {"action_route": route, "github_issue_status": status, "github_issue_state": state}
 
 
+def test_only_items_with_a_cap_step_are_asked_to_confirm_cap_feedback():
+    # A new-term item shares its population (and so its CAP feedback) with
+    # the label's mapping fix; it has no CAP step, so it waits on CL instead.
+    fix = {"action_route": "cap_comment", "feedback_filed": "no"}
+    ntr = {"action_route": "github_issue", "feedback_filed": "no"}
+    assert queue_data.needs_feedback_confirmation(fix, True)
+    assert not queue_data.needs_feedback_confirmation(ntr, True)
+    assert not queue_data.needs_feedback_confirmation(fix, False)
+    assert not queue_data.needs_feedback_confirmation({**fix, "feedback_filed": "yes"}, True)
+
+
 def test_a_filed_request_waits_on_cl_even_before_its_state_is_synced():
     assert queue_data.waiting_on_cl(_row("filed", "open"))
     assert queue_data.waiting_on_cl(_row("filed", ""))           # filed since the last sync
