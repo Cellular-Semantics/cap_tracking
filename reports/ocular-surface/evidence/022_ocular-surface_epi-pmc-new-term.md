@@ -162,3 +162,23 @@ data: >-
   reports/ocular-surface/raw/limbal-annotation-check/3579_panel.csv; reports/ocular-surface/raw/limbal-annotation-check/3579_cellcycle.csv; reports/ocular-surface/raw/limbal-annotation-check/3578_panel.csv; reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel.csv; reports/ocular-surface/raw/epi-stages/3579_obs.tsv
 versions: cap-client 0.4.0 (cap expression); CAP project 1077 v3.0, datasets 3578, 3579, 3581
 ```
+
+## Retired — 2026-12-09
+
+Maria retired this work item on 2026-12-09 (`just retire`; the reason is the
+`retire` decision in `data/decisions.jsonl`). Why:
+
+- The annotation-check above found that Epi-PMC is not a cell type CL should
+  add. "PMC" (post-mitotic cell) is a stage in one model of corneal renewal.
+  The label holds the lower corneal epithelium, basal and wing cells together.
+- In datasets 3579/3580 the authors split the same cells into
+  Corneal_basal_lTAC (row 130) and Corneal_suprabasal_PMC (row 129). That
+  split follows cell cycling (MKI67, TK1 around 23% against 2 to 5%), not
+  layer keratins.
+- Corneal basal or wing epithelial cell terms may still be worth requesting.
+  If so, base the request on 129 and 130, the cleaner labels, after checking
+  COL17A1 and ITGB4 (CAP's expression endpoint failed on 2026-12-09). Those
+  rows are mapping fixes, so a request would need new-term items for them
+  (through triage and `just accept`).
+- The mapping fix for the same label, `022_ocular-surface_epi-pmc` (CAP edit
+  to CL:0000575), stays.
