@@ -148,6 +148,14 @@ generate-check:
 check *ARGS:
     uv run python -m cap_tracking check {{ARGS}}
 
+# GitHub says your pull request has conflicts (usually decisions.jsonl, when
+# someone else's decisions reached main first): bring main in, keep every
+# decision from both sides, commit the merge, run CI's checks. Never pushes;
+# any other conflicting file is left to you.
+#   just update-branch
+update-branch *ARGS:
+    uv run python -m cap_tracking update-branch {{ARGS}}
+
 # One-off per clone: use the repo's git hooks (.githooks/), e.g. the drift check before each commit.
 install-hooks:
     git config core.hooksPath .githooks

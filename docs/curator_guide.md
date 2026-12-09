@@ -167,6 +167,22 @@ checks warn rather than block, so work isn't held up.
 What they can't do: they check facts, not judgement. Whether a term really
 fits a label is still for the mapping check and for you.
 
+## If GitHub says your pull request has conflicts
+
+It is usually `data/decisions.jsonl`: someone else's decisions reached
+`main` first, and both of you added lines at its end. Nothing clashes, but
+GitHub can't tell. On your branch, run:
+
+```sh
+just update-branch
+```
+
+(or ask Claude to *"update my branch"*). It brings `main` in, keeps every
+decision from both sides (main's first), commits the merge and runs the
+same checks as the pull request. Then `git push`. It never pushes for you,
+and if any other file conflicts it stops, changes nothing and names the
+files, so a real conflict is never hidden.
+
 ## If something looks wrong
 
 Don't edit files under `data/` by hand. Ask Claude what happened, or record
