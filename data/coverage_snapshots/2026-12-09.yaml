@@ -84,9 +84,9 @@ atlas_counts:
 - atlas_id: ocular-surface
   cell_sets_counted: 60
   exact: 19
-  proposed: 13
+  proposed: 15
   better_term_exists: 1
-  need_new_term: 13
+  need_new_term: 11
   need_new_term_state: 4
   not_a_single_type: 10
   unjudged: 0
