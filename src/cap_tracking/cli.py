@@ -266,6 +266,31 @@ def cmd_reject_proposal(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_retire(args: argparse.Namespace) -> int:
+    """Retire a work item that needs no further action and has no
+    replacement: remove its record (and its population, if nothing else uses
+    it) and record a retire decision. Its decisions and dossier stay. To
+    replace an item with new ones, use `accept --replaces` instead."""
+    if args.row_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    who = _who(args)
+    if who is None:
+        return 1
+    reason = (args.reason or "").strip()
+    if not reason:
+        print("ERROR: --reason is required: say why the work item is no longer needed.", file=sys.stderr)
+        return 1
+    old = records.load_all("work_item", findings_store.DATA)[args.row_id]
+    try:
+        done = accept.retire(old, [], who, reason, findings_store.DATA, date.today().isoformat())
+    except accept.Refused as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    print("\n".join(done))
+    return 0
+
+
 def cmd_focus(args: argparse.Namespace) -> int:
     """List, add or remove focus areas (data/focus_areas/)."""
     from cap_tracking import verify
@@ -676,6 +701,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--who", default=None, help="your name (required)")
     p.add_argument("--reason", default=None, help="why the proposed term is wrong (required)")
     p.set_defaults(func=cmd_reject_proposal)
+
+    p = sub.add_parser("retire", help="Retire a work item that needs no further action and has no "
+                                      "replacement (to replace it, use accept --replaces).")
+    p.add_argument("row_id")
+    p.add_argument("--who", default=None, help="your name (required)")
+    p.add_argument("--reason", default=None, help="why it is no longer needed (required)")
+    p.set_defaults(func=cmd_retire)
 
     p = sub.add_parser("focus", help="List, add or remove focus areas: atlases or CL cell types ranked first.")
     p.add_argument("action", choices=["list", "add", "remove"])

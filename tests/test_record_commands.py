@@ -106,6 +106,31 @@ def test_reject_proposal_clears_the_proposed_mapping(tmp_path, monkeypatch):
     assert findings_store.get_row(ROW, data)["proposed_cl_id"] == ""
 
 
+def test_retire_removes_the_item_and_records_why(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import checks
+    assert cli.main(["retire", "999_nowhere_x", "--who", "Maria", "--reason", "r"]) == 1   # unknown item
+    assert cli.main(["retire", ROW, "--who", "Maria"]) == 1                                # no reason
+    assert (data / "work_items" / f"{ROW}.yaml").exists()
+    assert cli.main(["retire", ROW, "--who", "Maria", "--reason", "Folded into another request."]) == 0
+    assert not (data / "work_items" / f"{ROW}.yaml").exists()
+    assert not (data / "populations" / "pop-055.yaml").exists()      # nothing else used it
+    [d] = logged(data)
+    assert (d["action"], d["who"], d["reason"]) == ("retire", "Maria", "Folded into another request.")
+    # The retire decision keeps the row known, so the log still checks clean.
+    monkeypatch.setattr(checks, "REPO", tmp_path)
+    assert checks.check_references().problems == []
+
+
+def test_retire_keeps_a_population_another_item_uses(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    records.write("work_item", {"work_item_id": "055_kidney_vsmc-ren-new-term", "population_id": "pop-055",
+                                "kind": "new_term", "created": "2026-11-27"}, data)
+    assert cli.main(["retire", "055_kidney_vsmc-ren-new-term", "--who", "Maria", "--reason", "r"]) == 0
+    assert (data / "populations" / "pop-055.yaml").exists()
+    assert (data / "work_items" / f"{ROW}.yaml").exists()
+
+
 def test_focus_add_list_remove_an_atlas(tmp_path, monkeypatch, capsys):
     make(tmp_path, monkeypatch)
     assert cli.main(["focus", "add", "kidney", "--atlas", "kidney", "--who", "Courtney"]) == 1   # no reason

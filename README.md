@@ -236,6 +236,16 @@ assignment and dossier carry over. The old work item is removed, with its
 population if nothing else uses it, and a `retire` decision is recorded. If
 any candidate is refused, nothing is written.
 
+When a work item needs no further action and nothing replaces it (for
+example, a new-term item folded into another request), retire it on its own:
+
+```sh
+just retire WORK_ITEM_ID --who NAME --reason "..."
+```
+
+Its record (and its population, if nothing else uses it) is removed and a
+`retire` decision is recorded. Its earlier decisions and dossier stay.
+
 ### Evidence files (analysis)
 
 ```sh
