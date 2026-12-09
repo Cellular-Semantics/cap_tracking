@@ -27,4 +27,12 @@ labels:
   author_rationale: 77.7% K_Epi-TA from Sanes datasets; majorclass annotated by PAX6; from Epi-TAC, Epi-PMC,
     Epi-TDC/PMC, to Epi-TDC, KRT3 expression increases; high expression of MKI67, RRM2
   author_synonyms: epitheliocyte
-last_synced: '2026-12-08'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until closer matching
+      term is available (''transit amplifying cell of corneal epithelium'': https://github.com/obophenotype/cell-ontology/issues/3917).'
+last_synced: '2026-12-09'

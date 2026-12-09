@@ -182,3 +182,14 @@ Maria retired this work item on 2026-12-09 (`just retire`; the reason is the
   (through triage and `just accept`).
 - The mapping fix for the same label, `022_ocular-surface_epi-pmc` (CAP edit
   to CL:0000575), stays.
+
+## Correction — 2026-12-09
+
+The annotation-check above, and the retirement note, say Epi-PMC holds basal
+and wing cells together. Basal markers pulled later the same day show it is
+the corneal **basal** layer (3581: COL17A1 99%, LAMA3 88%, NTRK2 82%; its
+3578 cells became two basal labels in 3580). See the 2026-12-09
+annotation-check in `022_ocular-surface_epi-pmc.md`. The retirement still
+stands: no "post-mitotic" term is warranted. But a **corneal basal epithelial
+cell** term is now better supported than the retirement note suggested,
+with Epi-PMC (3581) as a clean example.
