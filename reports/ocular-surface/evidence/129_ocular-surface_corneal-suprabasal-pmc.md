@@ -80,3 +80,86 @@ class: under-specific
 data: none (ontology queries only)
 versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 CL 2026-11-13, Ubergraph CL 2026-06-08; OLS4 embedding model llama-embed-nemotron-8b_pca512
 ```
+
+## annotation-check — 2026-12-09
+
+**Question:** is Corneal_suprabasal_PMC (3579/3580, 45,660 cells) suprabasal
+(wing) epithelium, as its name says?
+
+**Done (shared by the corneal follow-up checks of 2026-12-09):** CAP's
+expression endpoint worked again by the afternoon for 3580 and 3581, but
+not for 3579. `cap-current-dataset`: 3579, 3580 and 3581 current (v3.0).
+`cap expression` (cap-client 0.4.0):
+- 3580 (scRNA, all cells; carries the same corneal labels as 3579), 12
+  genes for the four corneal and limbal basal-to-superficial labels, with
+  per-cell values (`reports/ocular-surface/raw/corneal-annotation-check/3580_basal_percell.csv`). A cell counts as dividing if MKI67, TOP2A or
+  TK1 is detected at all.
+- 3581 (snRNA), 10 genes, by `tissue` and `study` (`reports/ocular-surface/raw/corneal-annotation-check/3581_muc_basal_panel.csv`).
+Values are the percentage of cells with any detection. Basal markers: LAMA3
+(van Zyl et al. 2022, PMID:35858321: "basal cells of all three regions
+expressed LAMA3"; corneal basal cells "strongly NTRK2 positive"), COL17A1,
+ITGB4, ITGA6.
+
+**3580, % of cells:**
+
+| Label | n | dividing | COL17A1 | LAMA3 | ITGB4 | ITGA6 | TP63 | KRT14 | KRT3 | GJB6 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Corneal_basal_lTAC | 7,301 | 31 | 99 | 82 | 68 | 92 | 71 | 95 | 62 | 96 |
+| — not dividing | 5,015 | 0 | 99 | 84 | 64 | 92 | 70 | 95 | 59 | 96 |
+| Corneal_suprabasal_PMC | 45,660 | 7 | 99 | 81 | 61 | 91 | 50 | 94 | 58 | 93 |
+| — not dividing | 42,501 | 0 | 99 | 80 | 60 | 90 | 49 | 94 | 57 | 93 |
+| Corneal_superficial_TDC | 63,553 | 2 | 74 | 19 | 29 | 48 | 31 | 55 | 82 | 79 |
+| Limbus_basal_LSC/LPC | 27,508 | 5 | 90 | 59 | 50 | 58 | 48 | 99 | 3 | 28 |
+
+**3581, % of nuclei** (NTRK2 from the 2026-12-08 panel):
+
+| Label | n | COL17A1 | LAMA3 | ITGB4 | NTRK2 | MUC16 | MUC4 | MUC20 | KRT24 | BCAS1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Epi-TAC | 1,770 | 95 | 72 | 70 | 58 | 15 | 1 | 13 | 20 | 5 |
+| Epi-PMC | 23,875 | 99 | 88 | 78 | 82 | 12 | 1 | 13 | 20 | 5 |
+| Epi-TDC | 50,366 | 65 | 17 | 36 | 14 | 65 | 3 | 38 | 40 | 33 |
+| Corneal_Superficial_Epi | 5,330 | 17 | 6 | 10 | 5 | 100 | 31 | 89 | 87 | 94 |
+| Conj-Epi | 1,958 | 4 | 5 | 27 | 2 | 54 | 93 | 91 | 4 | 94 |
+
+**Layers this shows:**
+- scRNA (3579/3580): Corneal_basal_lTAC and Corneal_suprabasal_PMC are both
+  the corneal basal layer (COL17A1 99%, LAMA3 about 80%). They differ in how
+  many cells are dividing (31% against 7%), not in basal markers, even among
+  their non-dividing cells. Corneal_superficial_TDC holds the wing and
+  superficial cells (LAMA3 19%, KRT3 82%).
+- snRNA (3581): Epi-TAC (basal, dividing), Epi-PMC (basal, not dividing;
+  NTRK2 82%), Epi-TDC (mostly wing, with some superficial cells: MUC16 65%,
+  KRT24 40%), Corneal_Superficial_Epi (superficial: MUC16 100%, basal
+  markers under 20%).
+
+**What the cells are:** corneal **basal** cells, not suprabasal. COL17A1
+99%, LAMA3 81%, ITGA6 91% and ITGB4 61%, the same as Corneal_basal_lTAC and
+far above Corneal_superficial_TDC (LAMA3 19%). Only 7% are dividing. The
+same cells in 3578 were most of Epi-PMC, whose snRNA counterpart in 3581 is
+also basal (LAMA3 88%, NTRK2 82%) and matched the Sanes "K_Epi-Basal"
+cluster at 95.3% in the authors' rationale.
+
+**Effect on the mapping:** none; CL:0000575 corneal epithelial cell stays
+(CL has no corneal basal term). The label name is worth raising with the
+authors: "suprabasal" does not fit the markers.
+
+```verdict
+step: annotation-check
+date: 2026-12-09
+verdict: >-
+  not as labelled: these are corneal basal cells (COL17A1 99%, LAMA3 81%, ITGA6 91%), not suprabasal; 7% dividing. CL:0000575 still fits.
+confidence: med
+confidence_reason: >-
+  four basal markers agree, and match the snRNA Epi-PMC (LAMA3 88%) and the authors' Sanes basal match; detection rates only, no in situ data in this atlas
+assumptions: >-
+  cap tissue field taken as sampling site; van Zyl marker definitions apply to this atlas
+next: stop
+next_reason: >-
+  CAP edit to CL:0000575 as drafted; tell the authors the label is basal, not suprabasal. A corneal basal epithelial cell term would be finer (CL has none)
+term: CL:0000575 corneal epithelial cell
+class: under-specific
+data: >-
+  reports/ocular-surface/raw/corneal-annotation-check/3580_basal_panel.csv; reports/ocular-surface/raw/corneal-annotation-check/3580_basal_percell.csv; reports/ocular-surface/raw/corneal-annotation-check/3581_muc_basal_panel.csv
+versions: >-
+  cap-client 0.4.0 (cap expression, 2026-12-09); CAP project 1077 v3.0, datasets 3580 and 3581 (3579 still failed on 2026-12-09, so 3580, which carries the same corneal labels, was used)
+```
