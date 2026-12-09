@@ -140,6 +140,27 @@ def test_add_new_term_puts_a_new_term_item_on_the_same_population(tmp_path, monk
     assert cli.main(["add-new-term", new, "--who", "Maria", "--reason", "r"]) == 1            # is a new_term
 
 
+def test_add_new_term_can_assign_the_new_item(tmp_path, monkeypatch, capsys):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    new = f"{ROW}-new-term"
+    # An unknown assignee is refused before anything is written.
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r", "--assign", "Nobody"]) == 1
+    assert not (data / "work_items" / f"{new}.yaml").exists() and logged(data) == []
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r", "--assign", "Maria"]) == 0
+    assert [d["action"] for d in logged(data)] == ["add_finding", "assign"]
+    assert findings_store.get_row(new, data)["assigned_to"] == "Maria"
+
+
+def test_add_new_term_without_assign_says_it_is_unassigned(tmp_path, monkeypatch, capsys):
+    make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    assert findings_store.record_assignment(ROW, "Maria", "Maria") == []
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r"]) == 0
+    out = capsys.readouterr().out
+    assert "Not assigned" in out and f"{ROW} is assigned to Maria" in out
+
+
 def test_retire_removes_the_item_and_records_why(tmp_path, monkeypatch):
     data = make(tmp_path, monkeypatch)
     from cap_tracking import checks

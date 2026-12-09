@@ -27,7 +27,7 @@ add-cl-change *ARGS:
     uv run python -m cap_tracking add-cl-change {{ARGS}}
 
 # A label already tracked as a mapping fix needs a new CL term too: add a new_term item on its population:
-#   just add-new-term 131_ocular-surface_epi-tac --who Maria --reason "..."
+#   just add-new-term 131_ocular-surface_epi-tac --who Maria --reason "..." [--assign Maria]
 add-new-term *ARGS:
     uv run python -m cap_tracking add-new-term {{ARGS}}
 
