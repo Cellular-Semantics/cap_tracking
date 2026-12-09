@@ -106,6 +106,24 @@ def test_reject_proposal_clears_the_proposed_mapping(tmp_path, monkeypatch):
     assert findings_store.get_row(ROW, data)["proposed_cl_id"] == ""
 
 
+def test_accept_proposal_takes_the_name_from_ols(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store, verify
+    terms = {"CL:0000575": verify.Term("CL:0000575", exists=True, label="corneal epithelial cell"),
+             "CL:0000001": verify.Term("CL:0000001", exists=True, label="old cell", obsolete=True)}
+    fake = verify.Ols(cache=tmp_path / "c.json", fetch=lambda c: terms.get(c, verify.Term(c, exists=False)))
+    monkeypatch.setattr(cli.verify, "Ols", lambda: fake)
+    assert cli.main(["accept-proposal", ROW, "CL:0000575", "--who", "Maria"]) == 1             # no reason
+    assert cli.main(["accept-proposal", ROW, "CL:9999999", "--who", "Maria", "--reason", "r"]) == 1  # not in CL
+    assert cli.main(["accept-proposal", ROW, "CL:0000001", "--who", "Maria", "--reason", "r"]) == 1  # obsolete
+    assert logged(data) == []
+    assert cli.main(["accept-proposal", ROW, "CL:0000575", "--who", "Maria", "--reason", "mapping-check"]) == 0
+    [d] = logged(data)
+    assert (d["action"], d["proposed_cl_id"], d["proposed_cl_term"]) == (
+        "accept_proposal", "CL:0000575", "corneal epithelial cell")
+    assert findings_store.get_row(ROW, data)["proposed_cl_id"] == "CL:0000575"
+
+
 def test_retire_removes_the_item_and_records_why(tmp_path, monkeypatch):
     data = make(tmp_path, monkeypatch)
     from cap_tracking import checks
