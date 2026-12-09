@@ -25,6 +25,19 @@ labels:
     limbal stem/progenitor cells+58.6% proliferating epithelial progenitors from Lako fetal dataset;99.4%
     PMC+64.5% TAC from Chen dataset
   author_synonyms: epitheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
+      term is available (''corneal basal epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3919).
+
+
+      NB: In datasets 3579/3580 these cells are labelled Corneal_suprabasal_PMC and Corneal_basal_lTAC.
+      Both carry basal markers there (LAMA3 81–82%, NTRK2 79%, COL17A1 99%), so "suprabasal" does not
+      fit.'
 - project_id: '1077'
   dataset_id: '3581'
   labelset_name: author_cell_type
@@ -47,4 +60,12 @@ labels:
   author_rationale: 95.3% K_Epi-Basal+21.3% K_Epi-TA from Sanes datasets; majorclass annotated by PAX6;
     from Epi-TAC, Epi-PMC, Epi-TDC/PMC, to Epi-TDC, KRT3 expression increases
   author_synonyms: epitheliocyte
-last_synced: '2026-12-08'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
+      term is available (''corneal basal epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3919).'
+last_synced: '2026-12-09'
