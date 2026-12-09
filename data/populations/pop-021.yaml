@@ -25,6 +25,17 @@ labels:
     superficial epithelium+99.5% corneal suprabasal epithelial cells+99.5% limbal superficial epithelium+94.7%
     limbal suprabasal epithelial cells from Lako adult dataset; 26.1% Conj+88.5% TDC from Chen dataset
   author_synonyms: epitheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: "Suggest changing ontology mapping to 'corneal epithelial cell'. \n\nNB: The cornea-sample\
+      \ cells (about 60%) have the corneal profile (KRT15 and KRT19 low). The limbus-sample and Chen limbal\
+      \ cells (about 28%) have the limbal wing profile. The Lako whole-surface cells sit between the two.\
+      \ So alternatively could map to CL:0000240 'stratified squamous epithelial cell', which would be\
+      \ true of the whole cluster but throws away the cornea context for about 70% of cells."
 - project_id: '1077'
   dataset_id: '3581'
   labelset_name: author_cell_type
@@ -47,4 +58,11 @@ labels:
   author_rationale: 63.4% K_Epi-Superficial+90.1% K_Epi-Wing+21.7% Limbal_Epi-Wing from Sanes datasets;
     majorclass annotated by PAX6; from Epi-TAC, Epi-PMC, Epi-TDC/PMC, to Epi-TDC, KRT3 expression increases
   author_synonyms: epitheliocyte
-last_synced: '2026-12-08'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: Suggest changing ontology mapping to 'corneal epithelial cell'
+last_synced: '2026-12-09'
