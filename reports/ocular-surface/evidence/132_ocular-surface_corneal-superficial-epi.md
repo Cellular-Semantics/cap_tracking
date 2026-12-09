@@ -79,3 +79,92 @@ class: new-term-needed
 data: none (ontology queries only)
 versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 CL 2026-11-13, Ubergraph CL 2026-06-08; OLS4 embedding model llama-embed-nemotron-8b_pca512
 ```
+
+## annotation-check — 2026-12-09
+
+**Question:** are Corneal_Superficial_Epi nuclei (3581, snRNA, 5,330) corneal
+superficial cells, or limbal or conjunctival superficial cells (BCAS1 is in
+the top markers; KRT12 is low)?
+
+**Done (shared by the three corneal rows checked today):** `cap-current-dataset`
+on 3578 and 3581 (both current, project 1077 v3.0). No new expression could
+be pulled: on 2026-12-09 `cap expression` (cap-client 0.4.0) failed for every
+gene on 3578, 3579 and 3581, including KRT15 on 3581, which worked on
+2026-12-08 (logs in `reports/ocular-surface/raw/corneal-annotation-check/`). So this check reuses the panels pulled on
+2026-12-08 for the limbal rows: 12 markers on 3578 by `tissue`, 23 markers and
+a cell-cycle panel on 3579, and 20 markers on 3581 by `tissue` and `study`.
+It also reads the 3579 obs table (`celltype_legency` links each v3 label to
+its 3578 name; `published_annotation` holds the source papers' labels).
+Values are the percentage of cells with any detection. There was no DE
+against siblings. Not checked because the pull failed: COL17A1, ITGB4 and
+MUC16 in any dataset; RARRES1, ENTPD1 and KRT24 in 3578 and 3581.
+Marker meanings follow the 023 literature check (van Zyl et al. 2022,
+PMID:35858321): limbal basal KRT15+ KRT12− GJB6−, limbal wing KRT15+ KRT12+
+GJB6+, limbal superficial BCAS1+ RARRES1+ ENTPD1+; KRT13, KRT4 and MUC4 mark
+conjunctiva.
+
+**Where the nuclei come from:** 5,078 (95%) from cornea samples (chen_snrna
+3,092, sanes_cornea 2,003), 235 from corneo-scleral junction and 17 from
+sclera. The scRNA datasets (3578, 3579, 3580) have no matching label.
+
+**3581, % of nuclei:**
+
+| Label | n | KRT12 | KRT3 | KRT24 | BCAS1 | KRT15 | KRT19 | KRT13 | KRT4 | MUC4 | KRT5 | TP63 | KRT14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Corneal_Superficial_Epi** | 5,330 | 63 | 30 | 87 | 94 | 20 | 62 | 11 | 43 | 31 | 41 | 20 | 7 |
+| — cornea samples | 5,078 | 65 | 31 | 87 | 94 | 19 | 61 | 10 | 42 | 29 | 41 | 19 | 7 |
+| — corneo-scleral junction | 235 | 28 | 6 | 91 | 97 | 44 | 80 | 18 | 70 | 63 | 45 | 47 | 6 |
+| Epi-TDC | 50,366 | 96 | 85 | 40 | 33 | 2 | 5 | 2 | 11 | 3 | 93 | 83 | 8 |
+| Epi-PMC | 23,875 | 98 | 62 | 20 | 5 | 4 | 5 | 1 | 4 | 1 | 98 | 95 | 33 |
+| Limbus_Epi | 1,719 | 97 | 55 | 15 | 38 | 40 | 37 | 18 | 7 | 3 | 100 | 97 | 31 |
+| LPC | 3,111 | 26 | 5 | 3 | 12 | 89 | 75 | 38 | 12 | 15 | 85 | 88 | 74 |
+| Conj-Epi | 1,958 | 11 | 3 | 4 | 94 | 74 | 100 | 94 | 92 | 93 | 55 | 15 | 3 |
+
+In scRNA (3579), BCAS1 is in 80% of Conj_superficial and 20% of
+Corneal_superficial_TDC, but only 14% of Limbus_superficial_TDC_like.
+RARRES1 and ENTPD1 are at 0 to 4% in every corneal and limbal label there,
+so they would not have separated these groups.
+
+**What the cells are:**
+- **Corneal, not limbal.** 95% come from cornea samples, and KRT15 (20%) is
+  far below LPC (89%) and the limbus-sample Limbus_Epi nuclei (58%). BCAS1
+  does not point to limbus here: in this atlas it is high in conjunctival and
+  corneal superficial cells and low in limbal ones.
+- **Not conjunctival.** KRT13 is in 11%, against 94% in Conj-Epi; MUC4 31%
+  against 93%.
+- **A distinct outer layer.** Against Epi-TDC: KRT24 87% vs 40%, BCAS1 94% vs
+  33%, and lower KRT12 (63% vs 96%), KRT3 (30% vs 85%), KRT5 (41% vs 93%)
+  and TP63 (20% vs 83%). Losing the basal-type genes KRT5 and TP63 and
+  gaining KRT24 fits the outermost, desquamating squamous cells. This is the
+  authors' own reading ("different from Epi-TDC, low KRT12, high KRT24").
+- **Unexplained:** KRT19 in 62% (Epi-TDC 5%) and KRT4 in 43%, both higher
+  than in any other corneal label. These could be a conjunctival or
+  peripheral-cornea contribution, or part of the superficial program.
+  MUC16, the usual apical marker of the surface, was not checked.
+
+**Effect on the mapping:** the label holds. These are superficial corneal
+epithelial cells, distinct from Epi-TDC. CL:0000575 stays as the current
+term, and a superficial corneal epithelial cell term would fit. The
+mapping-check's concern that the cells might be limbal or conjunctival is
+not borne out.
+
+```verdict
+step: annotation-check
+date: 2026-12-09
+verdict: >-
+  as labelled; 95% of nuclei come from cornea samples and they are not limbal (KRT15 20%) or conjunctival (KRT13 11%); a distinct KRT24+ BCAS1+ KRT12-low outer corneal layer, set apart from Epi-TDC
+confidence: med
+confidence_reason: >-
+  sample origin and several markers agree; snRNA only, with no scRNA counterpart; KRT19 62% and KRT4 43% are unexplained, and MUC16 was not checked
+assumptions: >-
+  cap tissue field taken as sampling site; van Zyl marker definitions apply to this atlas
+next: literature-check
+next_reason: >-
+  a new-term request needs every step; find published markers for superficial corneal epithelial cells (KRT24, MUC16, BCAS1) and whether KRT19 is expected there
+term: >-
+  none; proposed new term superficial corneal epithelial cell (current CL:0000575 corneal epithelial cell stays meanwhile)
+class: new-term-needed
+data: >-
+  reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel.csv; reports/ocular-surface/raw/023_ocular-surface_limbus-epi/3581_expression_panel2.csv; reports/ocular-surface/raw/limbal-annotation-check/3579_panel.csv
+versions: cap-client 0.4.0 (cap expression); CAP project 1077 v3.0, datasets 3578, 3579, 3581
+```
