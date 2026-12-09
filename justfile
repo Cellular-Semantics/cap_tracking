@@ -37,6 +37,11 @@ set-route *ARGS:
 reject-proposal *ARGS:
     uv run python -m cap_tracking reject-proposal {{ARGS}}
 
+# Record a proposed CL term for a work item (e.g. from its mapping-check); the name comes from OLS4:
+#   just accept-proposal 022_ocular-surface_epi-pmc CL:0000575 --who Maria --reason "..."
+accept-proposal *ARGS:
+    uv run python -m cap_tracking accept-proposal {{ARGS}}
+
 # Retire a work item that needs no further action and has no replacement
 # (to replace it with new items, use `accept ... --replaces` instead):
 #   just retire 022_ocular-surface_epi-tdc-pmc-new-term --who Maria --reason "..."

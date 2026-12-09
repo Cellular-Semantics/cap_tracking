@@ -27,6 +27,7 @@ from cap_tracking import (
     ntr_render,
     schema,
     triage,
+    verify,
 )
 from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
@@ -264,6 +265,42 @@ def cmd_reject_proposal(args: argparse.Namespace) -> int:
         print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
         return 1
     print(f"{args.row_id}: proposal {current} rejected by {who}")
+    return 0
+
+
+def cmd_accept_proposal(args: argparse.Namespace) -> int:
+    """Record a proposed CL mapping for a work item (e.g. the term a
+    mapping-check dossier settled on), as an accept_proposal decision. The
+    term's name is read from OLS4, never typed in, and an unknown or obsolete
+    id is refused."""
+    if args.row_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    who = _who(args)
+    if who is None:
+        return 1
+    reason = (args.reason or "").strip()
+    if not reason:
+        print("ERROR: --reason is required: say where the proposed term comes from.", file=sys.stderr)
+        return 1
+    ols = verify.Ols()
+    try:
+        term = ols.term(args.cl_id)
+    except verify.OlsUnreachable as e:
+        print(f"ERROR: couldn't check {args.cl_id} in OLS4 ({e}); nothing recorded.", file=sys.stderr)
+        return 1
+    check = verify.check_term(ols, args.cl_id, "claim", None, "proposed term")
+    if check.problems or not term.label:
+        print("ERROR: " + "; ".join(check.problems or [f"{args.cl_id} has no name in OLS4"]), file=sys.stderr)
+        return 1
+    problems = findings_store.append_decision({
+        "row_id": args.row_id, "date": date.today().isoformat(), "who": who, "action": "accept_proposal",
+        "proposed_cl_id": args.cl_id, "proposed_cl_term": term.label, "reason": reason,
+    })
+    if problems:
+        print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    print(f"{args.row_id}: proposal {args.cl_id} {term.label}, accepted by {who}")
     return 0
 
 
@@ -702,6 +739,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--who", default=None, help="your name (required)")
     p.add_argument("--reason", default=None, help="why the proposed term is wrong (required)")
     p.set_defaults(func=cmd_reject_proposal)
+
+    p = sub.add_parser("accept-proposal", help="Record a proposed CL mapping for a work item (e.g. the term "
+                                               "its mapping-check settled on); the name is read from OLS4.")
+    p.add_argument("row_id")
+    p.add_argument("cl_id", help="the CL id, e.g. CL:0000575")
+    p.add_argument("--who", default=None, help="your name (required)")
+    p.add_argument("--reason", default=None, help="where the term comes from, e.g. a dossier (required)")
+    p.set_defaults(func=cmd_accept_proposal)
 
     p = sub.add_parser("retire", help="Retire a work item that needs no further action and has no "
                                       "replacement (to replace it, use accept --replaces).")
