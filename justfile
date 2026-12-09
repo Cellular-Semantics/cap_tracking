@@ -26,6 +26,11 @@ mark-ntr-filed *ARGS:
 add-cl-change *ARGS:
     uv run python -m cap_tracking add-cl-change {{ARGS}}
 
+# A label already tracked as a mapping fix needs a new CL term too: add a new_term item on its population:
+#   just add-new-term 131_ocular-surface_epi-tac --who Maria --reason "..."
+add-new-term *ARGS:
+    uv run python -m cap_tracking add-new-term {{ARGS}}
+
 # How a work item is acted on, when its kind's default is wrong:
 #   just set-route 023_ocular-surface_limbus-epi github_issue --who Maria --reason "..."
 #   (routes: cap_comment, github_issue, both, skip, blocked)

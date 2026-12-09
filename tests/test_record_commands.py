@@ -124,6 +124,22 @@ def test_accept_proposal_takes_the_name_from_ols(tmp_path, monkeypatch):
     assert findings_store.get_row(ROW, data)["proposed_cl_id"] == "CL:0000575"
 
 
+def test_add_new_term_puts_a_new_term_item_on_the_same_population(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    assert cli.main(["add-new-term", ROW, "--who", "Maria"]) == 1                              # no reason
+    assert cli.main(["add-new-term", "999_nowhere_x", "--who", "Maria", "--reason", "r"]) == 1  # unknown
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "Needs a kidney term."]) == 0
+    new = f"{ROW}-new-term"
+    item = records.load_all("work_item", data)[new]
+    assert (item["kind"], item["population_id"]) == ("new_term", "pop-055")
+    assert findings_store.get_row(new, data)["action_route"] == "github_issue"
+    [d] = logged(data)
+    assert (d["row_id"], d["action"], d["who"]) == (new, "add_finding", "Maria")
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "again"]) == 1        # already exists
+    assert cli.main(["add-new-term", new, "--who", "Maria", "--reason", "r"]) == 1            # is a new_term
+
+
 def test_retire_removes_the_item_and_records_why(tmp_path, monkeypatch):
     data = make(tmp_path, monkeypatch)
     from cap_tracking import checks
