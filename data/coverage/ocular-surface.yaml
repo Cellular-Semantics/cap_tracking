@@ -745,10 +745,12 @@ cell_sets:
   cap_cl_term: corneal endothelial cell
   category: need_new_term
   new_term_kind: state
-  judgement_note: 'State of corneal endothelial cell, not a new type; no CAP edit. C1 and C2 come from
-    the same studies, tissues, source cluster (K_Endo) and all 30 samples; C2 has lower RNA complexity
-    (median genes 1892 vs 2508, UMIs 3406 vs 5409), so the split looks like quality or depth. Checked
-    on obs only: CAP DE and expression were down on 2026-12-09.'
+  judgement_note: State of corneal endothelial cell, not a new type; no CAP edit. C1 and C2 come from
+    the same studies, tissues, source cluster (K_Endo) and all 30 samples. Both express the authors' markers
+    in nearly every cell (POU6F2, COL4A3 99-100%; CA12 95-98%). C2 vs C1 differences are small (logFC
+    under 1; top gene SLC4A11, an endothelial marker); C1 vs C2 top genes are rare, low-score genes. C2
+    has lower RNA complexity (median genes 1892 vs 2508, UMIs 3406 vs 5409), so the split looks like depth
+    or quality. CAP obs, DE and expression, 2026-12-09.
   judged_cap_cl_id: CL:0000132
   judged_by: Courtney
   judged_on: '2026-12-09'
@@ -761,10 +763,12 @@ cell_sets:
   cap_cl_term: corneal endothelial cell
   category: need_new_term
   new_term_kind: state
-  judgement_note: 'State of corneal endothelial cell, not a new type; no CAP edit. C1 and C2 come from
-    the same studies, tissues, source cluster (K_Endo) and all 30 samples; C2 has lower RNA complexity
-    (median genes 1892 vs 2508, UMIs 3406 vs 5409), so the split looks like quality or depth. Checked
-    on obs only: CAP DE and expression were down on 2026-12-09.'
+  judgement_note: State of corneal endothelial cell, not a new type; no CAP edit. C1 and C2 come from
+    the same studies, tissues, source cluster (K_Endo) and all 30 samples. Both express the authors' markers
+    in nearly every cell (POU6F2, COL4A3 99-100%; CA12 95-98%). C2 vs C1 differences are small (logFC
+    under 1; top gene SLC4A11, an endothelial marker); C1 vs C2 top genes are rare, low-score genes. C2
+    has lower RNA complexity (median genes 1892 vs 2508, UMIs 3406 vs 5409), so the split looks like depth
+    or quality. CAP obs, DE and expression, 2026-12-09.
   judged_cap_cl_id: CL:0000132
   judged_by: Courtney
   judged_on: '2026-12-09'
