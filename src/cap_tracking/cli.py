@@ -27,6 +27,7 @@ from cap_tracking import (
     ntr_render,
     schema,
     triage,
+    update_branch,
     verify,
 )
 from cap_tracking.generated import vocab
@@ -899,6 +900,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--title", default="Tracker checks", help="heading for --summary")
     p.add_argument("--warn-only", action="store_true", help="always exit 0 (report only)")
     p.set_defaults(func=checks.main)
+
+    p = sub.add_parser(
+        "update-branch",
+        help="Bring the latest base branch (default origin/main) into this branch: decisions from both sides "
+             "kept, base's first; any other conflict left to you. Commits the merge, runs CI's checks, never pushes.",
+    )
+    p.add_argument("base", nargs="?", default="origin/main", help="the branch to bring in (default origin/main)")
+    p.set_defaults(func=lambda a: update_branch.run(a.base))
 
     p = sub.add_parser(
         "generate",
