@@ -24,4 +24,4 @@ labels:
   cells: 2993
   author_rationale: Tuft cells are rare in single cell data, these often have POU2F3 in gene lists but
     LRMP is a more distinct marker
-last_synced: '2026-12-07'
+last_synced: '2026-12-08'

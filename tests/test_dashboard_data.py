@@ -121,3 +121,28 @@ def test_progress_counts_cell_sets_at_the_stage_of_their_slowest_work_item(tmp_p
     out = queue_data.cellset_stages(list(items), rows, stages, data)
     assert out == {("Gut", "fine", "A"): "investigated", ("Gut", "fine", "B"): "no_change_needed",
                    ("Gut", "", "003"): "found"}
+
+
+class _Dec:
+    def __init__(self, row_id, who, line):
+        self.row_id, self.fields = row_id, {"row_id": row_id, "who": who, "action": "accept_proposal", "line": line}
+
+
+def test_decisions_keep_the_logs_order_across_continued_rows():
+    # The old row's migration backfill (line 37) came before the person's
+    # decision on the new work item (line 253); grouping by row id put it last.
+    decs = [_Dec("023_old", "migration", 37), _Dec("023_new", "Maria", 253)]
+    got = queue_data.decisions_by_row(decs, {"023_new": ["023_new", "023_old"]})["023_new"]
+    assert [d["who"] for d in got] == ["migration", "Maria"]
+
+
+def _row(status, state, route="github_issue"):
+    return {"action_route": route, "github_issue_status": status, "github_issue_state": state}
+
+
+def test_a_filed_request_waits_on_cl_even_before_its_state_is_synced():
+    assert queue_data.waiting_on_cl(_row("filed", "open"))
+    assert queue_data.waiting_on_cl(_row("filed", ""))           # filed since the last sync
+    assert not queue_data.waiting_on_cl(_row("done", "closed"))
+    assert not queue_data.waiting_on_cl(_row("drafted", ""))
+    assert not queue_data.waiting_on_cl(_row("filed", "", route="cap_comment"))
