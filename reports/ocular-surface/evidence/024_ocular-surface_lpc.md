@@ -151,3 +151,24 @@ class: mis-mapping
 data: reports/ocular-surface/raw/limbal-annotation-check/3578_panel.csv
 versions: cap-client 0.4.0 (cap expression); CAP project 1077 v3.0, datasets 3578, 3579 (and 3581 via the 023 check)
 ```
+
+## Retired — 2026-12-09
+
+Maria retired this work item on 2026-12-09 (`just retire`; the reason is the
+`retire` decision in `data/decisions.jsonl`). Why:
+
+- The annotation-check above found that this cluster is the whole limbal
+  basal layer (KRT15+ KRT19+ GJB6-low, few dividing cells). The GPHA2+
+  stem/progenitor subset is only a minority (GPHA2 25% in 3578, 12% in 3581). CL:4033093 limbal epithelial stem
+  cell of cornea names only that subset.
+- Maria decided to map the label to **corneal limbus epithelial cell**
+  instead: CL #3908, added with a temporary id in CL PR #3912. That
+  is the same term the limbal eTAC labels (134, 135, 137, 138) wait for, and
+  #3912 places CL:4033093 under it.
+- The request is now tracked on `024_ocular-surface_lpc-new-term`, a new-term item with #3908 and PR
+  #3912 recorded, so it shows as waiting on CL.
+- The CAP edit (from progenitor cell, CL:0011026) waits for the term's
+  definitive id. The CAP note drafted for CL:4033093 was removed.
+- An earlier `set_route both` on this item had no effect (a mapping fix's
+  route comes from its kind) and was corrected with `set_route cap_comment`
+  before retiring.

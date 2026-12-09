@@ -1,0 +1,14 @@
+work_item_id: 024_ocular-surface_lpc-new-term
+population_id: pop-024
+kind: new_term
+found_by: by_hand
+found_note: 'Map this cluster to corneal limbus epithelial cell (CL #3908, in CL PR #3912), like 134/135/137/138.
+  Annotation-check: limbal basal epithelium (KRT15+ KRT19+ GJB6-low) with a GPHA2+ stem/progenitor subset
+  of about a quarter of cells, so the stem-cell term CL:4033093 names only part of it. Evidence: reports/ocular-surface/evidence/024_ocular-surface_lpc.md'
+problem:
+- new-term-needed
+source_tags: []
+created: '2026-12-09'
+new_term_request:
+  issue_url: https://github.com/obophenotype/cell-ontology/issues/3908
+  closing_pr: https://github.com/obophenotype/cell-ontology/pull/3912
