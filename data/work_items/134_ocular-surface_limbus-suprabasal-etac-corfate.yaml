@@ -15,3 +15,4 @@ last_synced: '2026-12-08'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3908
   github_issue_state: open
+  closing_pr: https://github.com/obophenotype/cell-ontology/pull/3912
