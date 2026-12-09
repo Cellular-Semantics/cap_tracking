@@ -160,3 +160,78 @@ data: >-
 versions: >-
   cap-client 0.4.0 (cap expression, 2026-12-09); CAP project 1077 v3.0, datasets 3580 and 3581 (3579 still failed on 2026-12-09, so 3580, which carries the same corneal labels, was used)
 ```
+
+## literature-check — 2026-12-09
+
+**Question:** is the corneal basal epithelial cell a described cell type,
+with markers that fit Epi-PMC (3581) and the two basal scRNA labels (129,
+130), and clearly enough for a new CL term? CL has no basal, wing or
+superficial subtype of CL:0000575 (mapping-checks of 2026-12-09).
+
+**Sources.** Semantic Scholar snippet search (Asta MCP). I read every passage
+below myself and confirmed each PMID in PubMed.
+
+| Claim | Source | What it says |
+|---|---|---|
+| The corneal epithelium has one basal layer of columnar cells, attached to the basement membrane by hemidesmosomes, that is the source of wing and superficial cells | Sridhar 2018, Indian J Ophthalmol, PMID:29380756 (review) | "The deepest cell layer of the epithelium is the basal layer, which compromises the single cell layer of epithelium approximately 20 µ tall. Besides the stem cells and transient amplifying cells, basal cells are the only corneal epithelial cells capable of mitosis. They are the source of wing and superficial cells." "The basal cells are attached to the underlying basement membrane by a hemidesmosomal system." |
+| A human single-cell atlas defines corneal basal cells, apart from transit amplifying cells, with LAMA3 and NTRK2 | van Zyl et al. 2022, PNAS, PMID:35858321 | Committed basal cells are marked "by an enriched expression of extracellular matrix (ECM) and adhesion-related genes including LAMA3"; transit amplifying cells "were distinguished from committed basal cells" by proliferation genes. "basal cells of all three regions expressed LAMA3"; "corneal basal epithelial cells were strongly NTRK2 positive". |
+| Basal corneal clusters, with in situ location | Ligocki et al. 2021, Sci Rep, PMID:34381080 | Basal clusters Epi-B1 (cell-cycle genes, "likely transiently amplifying cells") and Epi-B2; RNAscope of WNT10A shows "staining in basal cells beginning within the limbal region, continuing into the periphery, and extending into the central cornea". KRT3 RNAscope shows "no staining in basal cells". |
+| Further basal markers | Català et al. 2021, Sci Rep, PMID:34741068 | Uses "basal corneal epithelial cell markers connexin 26 (GJB2), connexin 30 (GJB6), and integrin β4 (ITGB4)". |
+| Corneal basal cells as transit amplifying cells (the classic model) | Schermer et al. 1986, PMID:2424919 | Corneal basal cells "correspond to 'transient amplifying cells'". |
+
+**Our data against the literature** (annotation-check above; 3580 and 3581
+panels of 2026-12-09):
+- Epi-PMC (3581): LAMA3 88%, NTRK2 82%, COL17A1 99%, ITGB4 78%, MKI67 0%;
+  the wing-type Epi-TDC has LAMA3 17%, NTRK2 14%.
+- Corneal_suprabasal_PMC (129) and Corneal_basal_lTAC (130) in 3580: NTRK2
+  79% each, LAMA3 81–82%, COL17A1 99%; Corneal_superficial_TDC NTRK2 15%,
+  LAMA3 19%.
+- These are van Zyl's corneal basal markers (LAMA3, NTRK2) and the
+  hemidesmosome genes of a basal layer (COL17A1, ITGB4, ITGA6).
+
+**One open point.** Li DQ et al. 2021 (PMID:33388438) placed HTRA1+ cells,
+their "PMC", in suprabasal layers by RNAscope. In this atlas HTRA1 is in
+87–88% of both basal labels (3580) and 40% of the wing/superficial label, and
+the atlas named its PMC label after a 97–99% match to Li DQ's PMC. So either
+HTRA1 is also expressed in basal cells, or the label transfer moved basal
+cells onto "PMC". The basal markers settle the layer for this atlas; the
+mismatch should go in a request's notes and the note to the authors.
+
+**Conclusion.** The literature supports a corneal basal epithelial cell: the
+single basal layer of the corneal epithelium on its basement membrane, the
+source of the wing and superficial cells, marked in human by LAMA3 and NTRK2
+(van Zyl) with in situ support for its location (Ligocki). CL has no term
+for it. That justifies a new-term request, for example "corneal basal
+epithelial cell":
+- parent: CL:0000575 corneal epithelial cell
+- located in: UBERON:0001772 corneal epithelium (basal layer; Uberon has no
+  term for it)
+- relation to CL #3917: transit amplifying cell of corneal epithelium would
+  be a subtype (the dividing basal cells); van Zyl separates "committed basal
+  cells" from transit amplifying cells within the basal layer.
+- examples: Epi-PMC (3581, clean, not dividing); supporting: 129 and 130
+  (3579/3580), and Epi-TAC (131) as the dividing subset.
+
+```verdict
+step: literature-check
+date: 2026-12-09
+verdict: >-
+  new-term-needed; the corneal basal epithelial cell is a described cell
+  type (Sridhar 2018; van Zyl 2022, LAMA3 and NTRK2; Ligocki 2021 in situ),
+  and Epi-PMC (3581) matches it (LAMA3 88%, NTRK2 82%, not dividing).
+  Propose corneal basal epithelial cell under CL:0000575, with CL #3917 as
+  a subtype. Interim CAP edit CL:0000575 stands.
+confidence: med
+confidence_reason: >-
+  histology, two single-cell atlases and in situ data agree on the layer and
+  its markers; the Li DQ HTRA1 placement is unexplained, and our data are
+  detection rates only
+assumptions: annotation per annotation-check of 2026-12-09; cap tissue field taken as sampling site
+next: stop
+next_reason: all four steps done; ready for a new-term work item and request draft, for a person to post
+term: none; proposed new term corneal basal epithelial cell (interim CL:0000575 corneal epithelial cell)
+class: new-term-needed
+data: >-
+  reports/ocular-surface/raw/corneal-annotation-check/3581_muc_basal_panel.csv; reports/ocular-surface/raw/corneal-annotation-check/3580_basal_panel.csv; reports/ocular-surface/raw/corneal-annotation-check/3580_htra1_panel.csv
+versions: Semantic Scholar via Asta MCP and PubMed E-utilities, 2026-12-09; cap-client 0.4.0 panels of 2026-12-09
+```

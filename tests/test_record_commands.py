@@ -152,6 +152,19 @@ def test_add_new_term_can_assign_the_new_item(tmp_path, monkeypatch, capsys):
     assert findings_store.get_row(new, data)["assigned_to"] == "Maria"
 
 
+def test_add_new_term_refuses_a_retired_id_and_takes_a_suffix(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    old = f"{ROW}-new-term"
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r"]) == 0
+    assert cli.main(["retire", old, "--who", "Maria", "--reason", "No term needed."]) == 0
+    # The same id again would pick up the retired item's history: refused.
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r2"]) == 1
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r2", "--suffix", "Bad Suffix"]) == 1
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r2", "--suffix", "basal-term"]) == 0
+    assert f"{ROW}-basal-term" in findings_store.work_item_ids(data)
+
+
 def test_add_new_term_without_assign_says_it_is_unassigned(tmp_path, monkeypatch, capsys):
     make(tmp_path, monkeypatch)
     from cap_tracking import findings_store

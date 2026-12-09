@@ -182,10 +182,12 @@ just add-cl-change WORK_ITEM_ID ISSUE_URL [PR_URL] --who NAME --reason "..."
 When a label already tracked as a mapping fix turns out to need a new CL
 term as well, add a new-term work item on the same population (`accept`
 refuses a label that is already tracked). It gets the id
-`WORK_ITEM_ID-new-term` and an `add_finding` decision:
+`WORK_ITEM_ID-new-term` (or `WORK_ITEM_ID-SUFFIX` with `--suffix`) and an
+`add_finding` decision. An id used before, such as a retired item's, is
+refused, so its old decisions can't attach to the new item:
 
 ```sh
-just add-new-term WORK_ITEM_ID --who NAME --reason "..." [--assign NAME]
+just add-new-term WORK_ITEM_ID --who NAME --reason "..." [--assign NAME] [--suffix SUFFIX]
 ```
 
 This repo never posts to GitHub; there is no command that creates issues or
