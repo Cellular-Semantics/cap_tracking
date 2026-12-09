@@ -1,0 +1,28 @@
+population_id: pop-203
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985775'
+  label_name: Venule_postCapillary
+  current_cl_id: CL:0002144
+  current_cl_term: capillary endothelial cell
+  evidence_markers:
+  - MMP1
+  - PGF
+  - F2RL3
+  - SLC7A11
+  - SERPINE1
+  - CDH13
+  - THBS1
+  - RAI14
+  - HMOX1
+  - EIF4EBP1
+  canonical_markers:
+  - RGCC
+  - STC1
+  cells: 5407
+  author_rationale: 80.4% VEnC from Shi dataset; majorclass annotated by PECAM1,celltype annotated by
+    RGCC
+last_synced: '2026-12-09'

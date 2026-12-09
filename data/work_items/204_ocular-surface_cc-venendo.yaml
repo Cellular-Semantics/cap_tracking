@@ -1,0 +1,20 @@
+work_item_id: 204_ocular-surface_cc-venendo
+population_id: pop-204
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-09_ocular-surface-vascular-endothelium.candidates.tsv T002: Venous-tree
+  endothelium: van Zyl et al. 2022 (doi:10.1073/pnas.2200914119) define CC_VenEndo as endothelium of collector
+  channels, aqueous veins and scleral venous plexus (AQP1, POSTN, COL15A1, ACKR1, SELE). In 3581 only
+  this cluster has ACKR1/SELP/SELE; vs Vascular Endothelium its top genes are SELE, SELP, POSTN. In 3578
+  it also holds most of 3580''s venules (Venule_Sclera, Venule_postCapillary), so vein endothelial cell
+  (CL:0002543) would misfile the venules; no CL term spans vein and venule. No collector-channel term:
+  not justified while the cluster is mostly ordinary venous endothelium.'
+problem:
+- under-specific
+proposed_cl_id: CL:0000071
+proposed_cl_term: blood vessel endothelial cell
+evidence: 'triage signals: label name; expression; literature'
+source_tags:
+- triage
+created: '2026-12-09'
+last_synced: '2026-12-09'

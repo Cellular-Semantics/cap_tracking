@@ -1,0 +1,18 @@
+work_item_id: 203_ocular-surface_venule-postcapillary
+population_id: pop-203
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-09_ocular-surface-vascular-endothelium.candidates.tsv T001: Venous
+  side, not capillary: ACKR1 27%, SELE 35%, NR2F2 36%, no arterial markers (GJA5 0%, SEMA3G 0.2%); 98%
+  of its cells sit in 3578''s venous cluster CC_VenEndo. Strongly activated (MMP1 72%, SERPINE1 81%).
+  RGCC (the authors'' marker) is as common in Artery, so does not argue for capillary; CA4 absent. Sibling
+  Venule_Sclera is already CL:1000414. Expression read from 3578 per cell (CAP services fail for 3580).'
+problem:
+- mis-mapping
+proposed_cl_id: CL:1000414
+proposed_cl_term: endothelial cell of venule
+evidence: 'triage signals: label name; expression'
+source_tags:
+- triage
+created: '2026-12-09'
+last_synced: '2026-12-09'
