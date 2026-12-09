@@ -1,0 +1,18 @@
+work_item_id: 205_ocular-surface_capillary
+population_id: pop-205
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-09_ocular-surface-vascular-endothelium.candidates.tsv T003: Mapped
+  to the same term and canonical markers (HEY1, IGFBP3) as its sibling Artery, which looks like a copy.
+  Expression is between artery and venule: arterial markers lower than Artery (HEY1 27% vs 62%, IGFBP3
+  38% vs 65%), ACKR1 low (12%); its cells split between 3578''s arterial-capillary cluster (2,449) and
+  venous cluster (2,873). Face value: capillary endothelial cell.'
+problem:
+- mis-mapping
+proposed_cl_id: CL:0002144
+proposed_cl_term: capillary endothelial cell
+evidence: 'triage signals: label name; same term and markers as sibling Artery'
+source_tags:
+- triage
+created: '2026-12-09'
+last_synced: '2026-12-09'
