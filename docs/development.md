@@ -65,7 +65,12 @@ lives, then runs:
 - **append-only**: `data/decisions.jsonl` only ever grows, and a merge
   keeps every line from both sides. With `--since`, the baseline is where
   the branch split off (`git merge-base`), and only new lines get fact
-  checks.
+  checks. After main has been merged into a branch, that baseline is main's
+  tip, so main's log must be an untouched start of the branch's. The merge
+  driver in `merge_decisions.py` (`.gitattributes`, registered by `just
+  install-hooks`) makes a merge put the incoming side's new lines first,
+  so merging main into a branch does this. Git's `union` merge, used
+  before, put the branch's lines first and CI failed (PR #39).
 
 | Where | Files | Blocks on |
 |---|---|---|
@@ -131,7 +136,8 @@ just check         # format + facts on every tracker file (--no-facts: offline)
 uv run pytest -q
 ```
 
-Enable the pre-commit hook once per clone: `just install-hooks`.
+Enable the pre-commit hook and the decisions merge rule once per clone:
+`just install-hooks`.
 
 ## Working rules in development mode
 

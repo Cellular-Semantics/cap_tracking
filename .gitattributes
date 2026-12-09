@@ -1,4 +1,8 @@
-# Two people appending decisions at the same time: keep both sides' new lines
-# instead of a merge conflict. checks.check_merge_append_only still makes
-# sure no line from either side is lost or changed.
-data/decisions.jsonl merge=union
+# Two people appending decisions at the same time: keep both sides' new lines,
+# the incoming side's first, so merging main into a branch keeps main's log as
+# the start (what CI checks). The driver is registered per clone by
+# `just install-hooks`; see src/cap_tracking/merge_decisions.py. Without it,
+# git falls back to a normal merge and shows a conflict. checks.
+# check_merge_append_only still makes sure no line from either side is lost
+# or changed.
+data/decisions.jsonl merge=decisions

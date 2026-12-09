@@ -94,8 +94,12 @@ Needs [`uv`](https://docs.astral.sh/uv/), `git` and Claude Code.
 
    See [Literature search (ASTA)](#literature-search-asta) for getting a key.
 
-3. **If you'll change code, schemas or checks**, run `just install-hooks` once
-   and read [docs/development.md](docs/development.md).
+3. **Run `just install-hooks` once per clone** (everyone). It turns on the
+   commit hook and the merge rule for `data/decisions.jsonl`, which keeps
+   main's decisions first when you merge main into a branch (CI checks
+   this). Without it, such a merge stops with a conflict in that file.
+   **If you'll change code, schemas or checks**, also read
+   [docs/development.md](docs/development.md).
 
 ## The tracker
 
@@ -303,6 +307,11 @@ this once per clone:
 ```sh
 just install-hooks
 ```
+
+It also registers the merge rule for `data/decisions.jsonl`
+(`src/cap_tracking/merge_decisions.py`): when two branches have both added
+decisions, the incoming side's new lines go first, so merging main into a
+branch keeps main's log as the start.
 
 The Claude Code hook needs nothing: it's on for everyone who opens the repo
 in Claude Code. Run every check yourself at any time with `just check`

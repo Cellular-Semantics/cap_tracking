@@ -132,9 +132,12 @@ generate-check:
 check *ARGS:
     uv run python -m cap_tracking check {{ARGS}}
 
-# One-off per clone: use the repo's git hooks (.githooks/), e.g. the drift check before each commit.
+# One-off per clone: use the repo's git hooks (.githooks/), e.g. the drift check before each commit,
+# and the merge rule for decisions.jsonl (the incoming side's new lines first; see .gitattributes).
 install-hooks:
     git config core.hooksPath .githooks
+    git config merge.decisions.name "decisions.jsonl: incoming side's lines first"
+    git config merge.decisions.driver ".githooks/py -m cap_tracking.merge_decisions %O %A %B"
 
 # Audit
 status:

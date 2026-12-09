@@ -123,7 +123,9 @@ them; they run by themselves.
    told what to fix.
 2. **The commit hook** runs every time anyone, person or Claude, saves
    work to git. It catches the same problems in files edited by hand.
-   (Turn it on once per copy of the repo with `just install-hooks`.)
+   (Turn it on once per copy of the repo with `just install-hooks`. That
+   also sets how git merges the decisions log, so merging main into your
+   branch keeps main's decisions first, as CI checks.)
 
 Both check the same things:
 - **Every CL term id** (`CL:nnnnnnn`) is looked up in OLS4, which has the
