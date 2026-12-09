@@ -23,6 +23,13 @@ labels:
   author_rationale: all from chen_cornea and chen_limbus, show the status between PMC and TDC; majorclass
     annotated by KRT5; from Epi-PMC, Epi-TDC/PMC, to Epi-TDC, KRT3 and KRT12 expression increase
   author_synonyms: epitheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: Suggest changing ontology mapping to 'corneal epithelial cell'
 - project_id: '1077'
   dataset_id: '3581'
   labelset_name: author_cell_type
@@ -48,4 +55,11 @@ labels:
     we should keep this cluster; majorclass annotated by PAX6; from Epi-TAC, Epi-PMC, Epi-TDC/PMC, to
     Epi-TDC, KRT3 expression increases
   author_synonyms: epitheliocyte
-last_synced: '2026-12-08'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: Suggest changing ontology mapping to 'corneal epithelial cell'
+last_synced: '2026-12-09'
