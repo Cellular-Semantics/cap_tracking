@@ -52,3 +52,28 @@ def test_a_merged_ntr_counts_as_filed_and_closed():
     assert queue_data.ntr_stage({"github_issue_status": "filed"}) == "filed_open"
     assert queue_data.ntr_stage({"github_issue_status": "drafted"}) == "drafted"
     assert queue_data.ntr_stage({"github_issue_status": "not_started"}) == "not_started"
+
+
+class _Dec:
+    def __init__(self, row_id, who, line):
+        self.row_id, self.fields = row_id, {"row_id": row_id, "who": who, "action": "accept_proposal", "line": line}
+
+
+def test_decisions_keep_the_logs_order_across_continued_rows():
+    # The old row's migration backfill (line 37) came before the person's
+    # decision on the new work item (line 253); grouping by row id put it last.
+    decs = [_Dec("023_old", "migration", 37), _Dec("023_new", "Maria", 253)]
+    got = queue_data.decisions_by_row(decs, {"023_new": ["023_new", "023_old"]})["023_new"]
+    assert [d["who"] for d in got] == ["migration", "Maria"]
+
+
+def _row(status, state, route="github_issue"):
+    return {"action_route": route, "github_issue_status": status, "github_issue_state": state}
+
+
+def test_a_filed_request_waits_on_cl_even_before_its_state_is_synced():
+    assert queue_data.waiting_on_cl(_row("filed", "open"))
+    assert queue_data.waiting_on_cl(_row("filed", ""))           # filed since the last sync
+    assert not queue_data.waiting_on_cl(_row("done", "closed"))
+    assert not queue_data.waiting_on_cl(_row("drafted", ""))
+    assert not queue_data.waiting_on_cl(_row("filed", "", route="cap_comment"))
