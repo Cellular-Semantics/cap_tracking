@@ -130,9 +130,10 @@ enums:
         description: Nobody is working on the work item any more.
       retire:
         description: >-
-          The work item was replaced by new ones (`just accept --replaces`)
-          and its record removed. row_id is the retired id; the new work
-          items list it in `continues`, so its earlier decisions carry over.
+          The work item was retired and its record removed: replaced by new
+          ones (`just accept --replaces`), whose `continues` lists it, or
+          retired on its own (`just retire`). row_id is the retired id; its
+          earlier decisions stay attached to it.
   ActionRoute:
     description: Same five values as today's action_route column.
     permissible_values:

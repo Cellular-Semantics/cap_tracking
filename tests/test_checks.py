@@ -167,3 +167,18 @@ def test_a_focus_area_with_a_wrong_term_name_is_stopped(tmp_path):
     assert any("smooth muscle cell" in p for p in checks.check_file(f, ols).problems)
     f.write_text("focus_id: fibroblast\nreason: r\nadded_by: Courtney\nadded_on: '2026-12-07'\n")
     assert checks.check_file(f, ols).problems  # neither atlas_id nor cl_id
+
+
+def test_only_the_new_lines_are_fact_checked_when_they_sit_between_old_ones(tmp_path):
+    """After a union merge a branch's decisions can come before main's; --since
+    passes their line numbers as a set and only those lines get fact checks."""
+    ols = verify.Ols(cache=tmp_path / "c.json",
+                     fetch=lambda c: verify.Term(c, True, "juxtaglomerular granular cell"))
+    log = tmp_path / "data" / "decisions.jsonl"
+    log.parent.mkdir()
+    wrong = {"row_id": "055_kidney_vsmc-ren", "date": "2026-11-27", "who": "Courtney", "action": "accept_proposal",
+             "proposed_cl_id": "CL:0000648", "proposed_cl_term": "kidney granular cell", "reason": "r"}
+    log.write_text(json.dumps(wrong) + "\n" + json.dumps(wrong) + "\n" + json.dumps(wrong) + "\n")
+    res = checks.check_file(log, ols, decisions_from={2})
+    flagged = [p for p in res.problems if "kidney granular cell" in p]
+    assert flagged and all("line 2" in p for p in flagged)

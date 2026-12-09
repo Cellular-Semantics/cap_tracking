@@ -64,9 +64,14 @@ lives, then runs:
   propose isn't obsolete and carries its current name; a verdict's `data:`
   path exists (a gitignored raw path that isn't on this copy: a warning);
 - **append-only**: `data/decisions.jsonl` only ever grows, and a merge
-  keeps every line from both sides. With `--since`, the baseline is where
-  the branch split off (`git merge-base`), and only new lines get fact
-  checks.
+  keeps every line from both sides. A commit adds lines at the end. With
+  `--since` (CI), the baseline is where the branch split off (`git
+  merge-base`); every baseline line must still be there, unchanged and in
+  order, but the branch's new lines may sit between them, as git's union
+  merge leaves them when a branch merges main in. Only new lines get fact
+  checks. `just update-branch` (`update_branch.py`) merges main in with
+  main's lines first, and is what to run when GitHub reports a conflict on
+  the log.
 
 | Where | Files | Blocks on |
 |---|---|---|

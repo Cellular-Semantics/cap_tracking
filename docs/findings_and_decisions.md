@@ -30,7 +30,9 @@ term, overriding a verdict. It is never edited once written, only added to.
 Splitting them this way is what makes both diffable and mergeable: two
 people working on different findings touch different files; two people
 adding decisions both just add a line, which Git combines without a
-conflict in the ordinary case.
+conflict in the ordinary case (`.gitattributes`: union). GitHub doesn't
+follow that rule and shows a conflict on the pull request; `just
+update-branch` clears it.
 
 ## Findings
 

@@ -1,0 +1,15 @@
+work_item_id: 131_ocular-surface_epi-tac-new-term
+population_id: pop-131
+kind: new_term
+found_by: by_hand
+found_note: 'Epi-TAC (3581) needs a corneal transit amplifying cell term, under CL:0009010 transit amplifying
+  cell and CL:0000575 corneal epithelial cell, as CL has for gut (CL:4047017). Working label: transit
+  amplifying cell of corneal epithelium. All four checks are in reports/ocular-surface/evidence/131_ocular-surface_epi-tac.md
+  (literature-check 2026-12-09). 130 Corneal_basal_lTAC is supporting evidence only. The mapping fix 131
+  (CAP edit to CL:0000575) stays as the interim.'
+problem:
+- new-term-needed
+source_tags: []
+created: '2026-12-09'
+new_term_request:
+  issue_url: https://github.com/obophenotype/cell-ontology/issues/3917

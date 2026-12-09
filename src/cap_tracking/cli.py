@@ -27,6 +27,7 @@ from cap_tracking import (
     ntr_render,
     schema,
     triage,
+    update_branch,
     verify,
 )
 from cap_tracking.generated import vocab
@@ -110,6 +111,57 @@ def cmd_mark_ntr_filed(args: argparse.Namespace) -> int:
         if problems:
             print(f"WARNING: work item not updated: {problems}", file=sys.stderr)
     print(f"Decision recorded: {args.row_id} file_ntr by {who}")
+    return 0
+
+
+def cmd_add_new_term(args: argparse.Namespace) -> int:
+    """A new_term work item on an existing work item's population, for when a
+    label already tracked as a mapping fix turns out to need a new CL term
+    (accept refuses a label that is already tracked). The new item takes the
+    id <work item>-new-term and is recorded as an add_finding decision."""
+    who = _who(args)
+    reason = (args.reason or "").strip()
+    if who is None:
+        return 1
+    if not reason:
+        print("ERROR: --reason is required: say which term is needed and where the evidence is.", file=sys.stderr)
+        return 1
+    if args.work_item_id not in findings_store.work_item_ids():
+        print(f"ERROR: no work item {args.work_item_id!r} under data/work_items/.", file=sys.stderr)
+        return 1
+    new_id = f"{args.work_item_id}-new-term"
+    if new_id in findings_store.work_item_ids():
+        print(f"ERROR: {new_id} already exists.", file=sys.stderr)
+        return 1
+    base = yaml.safe_load(records.path_for("work_item", args.work_item_id).read_text())
+    if base.get("kind") == "new_term":
+        print(f"ERROR: {args.work_item_id} is already a new_term work item.", file=sys.stderr)
+        return 1
+    today = date.today().isoformat()
+    item = {
+        "work_item_id": new_id, "population_id": base["population_id"], "kind": "new_term",
+        "found_by": "by_hand", "found_note": reason, "problem": ["new-term-needed"],
+        "source_tags": [], "created": today,
+    }
+    decision = {"row_id": new_id, "date": today, "who": who, "action": "add_finding", "reason": reason}
+    # Check both before writing either, so a failure never leaves a work item
+    # with no decision behind it.
+    problems = records.validate("work_item", item) + decisions.validate(decision)
+    if problems:
+        print(f"ERROR: nothing written: {'; '.join(problems)}", file=sys.stderr)
+        return 1
+    try:
+        records.write("work_item", item)
+    except (ValueError, FileExistsError) as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    problems = findings_store.append_decision(decision)
+    if problems:
+        print(f"ERROR: work item written but decision not recorded: {problems}", file=sys.stderr)
+        return 1
+    print(f"Work item added: {new_id} (new_term, population {base['population_id']})")
+    print(f"Decision recorded: {new_id} add_finding by {who}")
+    print(f"Next: just gen-ntr {new_id}")
     return 0
 
 
@@ -706,6 +758,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_add_cl_change)
 
     p = sub.add_parser(
+        "add-new-term",
+        help="Add a new_term work item on the same population as WORK_ITEM_ID, for a label already "
+             "tracked as a mapping fix that turns out to need a new CL term.",
+    )
+    p.add_argument("work_item_id", help="the existing work item for the label")
+    p.add_argument("--who", default=None, help="your name (required)")
+    p.add_argument("--reason", default=None, help="which term is needed and where the evidence is (required)")
+    p.set_defaults(func=cmd_add_new_term)
+
+    p = sub.add_parser(
         "assign",
         help="Record who is working on a work item (shown on the dashboard). "
              "Taking it yourself: assign ID --to NAME. Handing it on: add --who YOUR_NAME.",
@@ -899,6 +961,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--title", default="Tracker checks", help="heading for --summary")
     p.add_argument("--warn-only", action="store_true", help="always exit 0 (report only)")
     p.set_defaults(func=checks.main)
+
+    p = sub.add_parser(
+        "update-branch",
+        help="Bring the latest base branch (default origin/main) into this branch: decisions from both sides "
+             "kept, base's first; any other conflict left to you. Commits the merge, runs CI's checks, never pushes.",
+    )
+    p.add_argument("base", nargs="?", default="origin/main", help="the branch to bring in (default origin/main)")
+    p.set_defaults(func=lambda a: update_branch.run(a.base))
 
     p = sub.add_parser(
         "generate",
