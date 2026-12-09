@@ -8,7 +8,7 @@ from pathlib import Path
 from cap_tracking import decisions as dec_mod
 from cap_tracking import evidence
 from cap_tracking import findings_store
-from cap_tracking import ranking, verify
+from cap_tracking import coverage, ranking, records, verify
 from cap_tracking.generated import vocab
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
 
@@ -95,6 +95,31 @@ def _issue_tags(route):
         "blocked": [("Blocked", "blocked")],
         "skip": [("Skip", "skip")],
     }.get(route, [])
+
+
+# Slowest first: the stage a cell set shows when its work items differ.
+CELLSET_STAGE_RANK = {"blocked": 0, "found": 1, "investigated": 2, "fix_filed": 3, "fix_landed": 4,
+                      "no_change_needed": 5}
+
+
+def cellset_stages(row_ids, rows, stage_by_row, data_dir: Path = records.DATA) -> dict:
+    """(atlas name, labelset, label name) -> the stage of its slowest work item.
+
+    A work item covers every label of its population (a bundle covers
+    several). One with no labels on record counts as one cell set of its own.
+    """
+    pops = records.load_all("population", data_dir)
+    items = records.load_all("work_item", data_dir)
+    out: dict[tuple, str] = {}
+    for rid in row_ids:
+        pop = pops.get(items.get(rid, {}).get("population_id"), {})
+        atlas = rows[rid]["atlas"]
+        keys = {(atlas, lb.get("labelset_name", ""), lb.get("label_name", "")) for lb in pop.get("labels", [])}
+        for key in keys or {(atlas, "", rid)}:
+            stage = stage_by_row[rid]
+            if key not in out or CELLSET_STAGE_RANK[stage] < CELLSET_STAGE_RANK[out[key]]:
+                out[key] = stage
+    return out
 
 
 def build():
@@ -382,13 +407,17 @@ def build():
 
     stage_by_row = {rid: overall_stage(rid) for rid in row_ids}
 
+    # Progress is counted per cell set (one CAP label per atlas, by labelset
+    # and label name), like the coverage table above it, not per work item:
+    # one cell set can have two work items (a CAP edit and a new-term
+    # request). A cell set is only as far along as its slowest work item.
+    stage_by_cellset = cellset_stages(row_ids, rows, stage_by_row)
     progress_by_atlas = {}
-    for rid in row_ids:
-        atlas = rows[rid]["atlas"]
+    for (atlas, *_), stage in stage_by_cellset.items():
         bucket = progress_by_atlas.setdefault(atlas, {s: 0 for s in STAGE_ORDER})
-        bucket[stage_by_row[rid]] += 1
+        bucket[stage] += 1
 
-    addressed_count = sum(1 for s in stage_by_row.values() if s in ADDRESSED_STAGES)
+    addressed_count = sum(1 for s in stage_by_cellset.values() if s in ADDRESSED_STAGES)
     ntr_merged_count = sum(1 for rid in row_ids if rows[rid]["action_route"] in GITHUB_ROUTES
                             and rows[rid]["github_issue_status"] == "done")
     atlases_started = sum(1 for atlas, counts_ in progress_by_atlas.items()
@@ -396,9 +425,10 @@ def build():
 
     progress_overview = {
         "total_findings": len(row_ids),
+        "total_cell_sets": len(stage_by_cellset),
         "total_atlases": len(progress_by_atlas),
         "addressed_count": addressed_count,
-        "addressed_pct": round(100 * addressed_count / len(row_ids)) if row_ids else 0,
+        "addressed_pct": round(100 * addressed_count / len(stage_by_cellset)) if stage_by_cellset else 0,
         "ntr_merged_count": ntr_merged_count,
         "atlases_started": atlases_started,
     }
@@ -456,4 +486,69 @@ def build():
         "progress_overview": progress_overview,
         "stage_order": STAGE_ORDER,
         "addressed_stages": ADDRESSED_STAGES,
+        "coverage": coverage_view(),
     }
+
+
+def coverage_view(data_dir: Path = records.DATA) -> dict:
+    """CL coverage of the HCA atlases on CAP (data/coverage/), for the Progress tab.
+
+    Counts are worked out live, so a work item proposing a term counts as
+    proposed straight away; the trend comes from the saved snapshots.
+    """
+    covs = records.load_all("coverage", data_dir)
+    if not covs:
+        return {}
+    atlases = records.load_all("atlas", data_dir)
+    props = coverage.proposals(data_dir)
+    keys = coverage.tracked(data_dir)
+    per_atlas = []
+    judged_by = Counter()
+    for aid, cov in covs.items():
+        a = atlases.get(aid, {})
+        per_atlas.append({**coverage.count(cov, props), "with_work_item": coverage.with_work_item(cov, keys),
+                          "name": records.ATLAS_SHORT_NAMES.get(aid, a.get("atlas_name", aid)),
+                          "organoid": bool(a.get("organoid")), "swept_on": str(cov.get("swept_on", ""))})
+        for cs in cov.get("cell_sets", []):
+            if cs.get("category") and not cs.get("excluded_reason"):
+                who = cs.get("judged_by", "")
+                judged_by["rule" if who == "rule" else "a curator" if who.lower() in TEAM_NAMES else who or "?"] += 1
+    snaps = records.load_all("coverage_snapshot", data_dir)
+    trend = []
+    for sid, snap in sorted(snaps.items()):
+        organoid = {c["atlas_id"] for c in snap.get("atlas_counts", []) if atlases.get(c["atlas_id"], {}).get("organoid")}
+        for scope, keep in (("all", lambda c: True), ("no_organoids", lambda c: c["atlas_id"] not in organoid)):
+            tot = Counter()
+            for c in snap.get("atlas_counts", []):
+                if keep(c):
+                    tot.update({k: c.get(k, 0) for k in ("cell_sets_counted", *coverage.COUNT_KEYS)})
+            trend.append({"date": sid, "scope": scope, **tot})
+    return {"per_atlas": per_atlas, "trend": trend, "judged_by": dict(judged_by),
+            "swept_on": max(str(c.get("swept_on", "")) for c in covs.values())}
+
+
+# Plain-English titles. A cell set is one CAP label, counted once per atlas
+# however many datasets carry it.
+COVERAGE_TABLE_COLUMNS = [
+    "Atlas", "Cell sets", "Exact term on CAP", "Exact term proposed", "% with exact term",
+    "Fix: better term in CL", "% after fixes", "Need new term", "Subcluster or state",
+    "Mixed or unknown cell type", "Not checked yet", "Out of scope e.g. CxG labels", "Working item in this tracker",
+]
+
+
+def coverage_table(per_atlas: list[dict]) -> list[dict]:
+    """The report's "Coverage by atlas" table (section 3), one row per atlas
+    and an "All" row, best covered first."""
+    def row(name, c):
+        n = c["cell_sets_counted"]
+        ep = c["exact"] + c["proposed"]
+        pct = lambda x: round(100 * x / n) if n else 0  # noqa: E731
+        return dict(zip(COVERAGE_TABLE_COLUMNS, [
+            name, n, c["exact"], c["proposed"], pct(ep), c["better_term_exists"],
+            pct(ep + c["better_term_exists"]), c["need_new_term"], c["need_new_term_state"],
+            c["not_a_single_type"], c["unjudged"], c["excluded"], c.get("with_work_item", 0)]))
+
+    rows = sorted((row(a["name"], a) for a in per_atlas), key=lambda r: (-r["% with exact term"], r["Atlas"]))
+    keys = ("cell_sets_counted", *coverage.COUNT_KEYS, "with_work_item")
+    total = {k: sum(a.get(k, 0) for a in per_atlas) for k in keys}
+    return rows + [row("All", total)] if per_atlas else []

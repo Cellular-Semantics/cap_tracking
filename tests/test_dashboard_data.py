@@ -54,6 +54,75 @@ def test_a_merged_ntr_counts_as_filed_and_closed():
     assert queue_data.ntr_stage({"github_issue_status": "not_started"}) == "not_started"
 
 
+def test_coverage_view_counts_live_and_leaves_organoids_out_of_the_trend(tmp_path):
+    from cap_tracking import records
+
+    data = tmp_path / "data"
+    for aid, organoid in (("eye", False), ("gut-organoid", True)):
+        records.write("atlas", {"atlas_id": aid, "atlas_name": aid, "organoid": organoid,
+                                "cap_versions": [{"project_id": aid, "dataset_ids": ["1"]}]}, data)
+        records.write("coverage", {"atlas_id": aid, "project_id": aid, "swept_on": "2026-12-08", "cell_sets": [
+            {"labelset": "a", "label": "x", "dataset_ids": ["1"], "category": "exact", "judged_by": "rule"},
+            {"labelset": "a", "label": "y", "dataset_ids": ["1"], "category": "not_a_single_type",
+             "judged_by": "Claude"},
+        ]}, data)
+    records.write("coverage_snapshot", {"snapshot_id": "2026-12-08", "taken_on": "2026-12-08", "atlas_counts": [
+        {"atlas_id": "eye", "cell_sets_counted": 2, "exact": 1},
+        {"atlas_id": "gut-organoid", "cell_sets_counted": 2, "exact": 2}]}, data)
+    (data / "work_items").mkdir()
+    (data / "populations").mkdir()
+    (data / "decisions.jsonl").write_text("")
+
+    view = queue_data.coverage_view(data)
+    assert {a["atlas_id"]: a["organoid"] for a in view["per_atlas"]} == {"eye": False, "gut-organoid": True}
+    assert view["judged_by"] == {"rule": 2, "Claude": 2}
+    trend = {t["scope"]: (t["exact"], t["cell_sets_counted"]) for t in view["trend"]}
+    assert trend == {"all": (3, 4), "no_organoids": (1, 2)}
+
+
+def test_no_coverage_sweep_yet_shows_nothing(tmp_path):
+    assert queue_data.coverage_view(tmp_path / "data") == {}
+
+
+def test_coverage_table_has_a_row_per_atlas_best_first_and_a_total():
+    base = dict.fromkeys(("exact", "proposed", "better_term_exists", "need_new_term", "need_new_term_state",
+                          "not_a_single_type", "unjudged", "excluded"), 0)
+    per_atlas = [
+        {**base, "name": "Kidney", "cell_sets_counted": 10, "exact": 3, "better_term_exists": 4, "need_new_term_state": 3},
+        {**base, "name": "Breast", "cell_sets_counted": 4, "exact": 3, "proposed": 1, "excluded": 2},
+    ]
+    rows = queue_data.coverage_table(per_atlas)
+    assert [r["Atlas"] for r in rows] == ["Breast", "Kidney", "All"]
+    assert rows[1]["% with exact term"] == 30 and rows[1]["% after fixes"] == 70
+    assert rows[2] == {"Atlas": "All", "Cell sets": 14, "Exact term on CAP": 6, "Exact term proposed": 1,
+                       "% with exact term": 50, "Fix: better term in CL": 4, "% after fixes": 79,
+                       "Need new term": 0, "Subcluster or state": 3, "Mixed or unknown cell type": 0,
+                       "Not checked yet": 0, "Out of scope e.g. CxG labels": 2, "Working item in this tracker": 0}
+    assert queue_data.coverage_table([]) == []
+
+
+def test_progress_counts_cell_sets_at_the_stage_of_their_slowest_work_item(tmp_path):
+    import yaml
+
+    data = tmp_path / "data"
+    (data / "populations").mkdir(parents=True)
+    (data / "work_items").mkdir()
+    (data / "populations" / "pop-001.yaml").write_text(yaml.safe_dump({
+        "population_id": "pop-001", "atlas_id": "gut",
+        "labels": [{"labelset_name": "fine", "label_name": "A"}, {"labelset_name": "fine", "label_name": "A"}]}))
+    (data / "populations" / "pop-002.yaml").write_text(yaml.safe_dump({
+        "population_id": "pop-002", "atlas_id": "gut", "labels": [{"labelset_name": "fine", "label_name": "B"}]}))
+    items = {"001_cap": "pop-001", "001_ntr": "pop-001", "002": "pop-002", "003": "pop-missing"}
+    for wid, pop in items.items():
+        (data / "work_items" / f"{wid}.yaml").write_text(yaml.safe_dump({"work_item_id": wid, "population_id": pop}))
+    rows = {wid: {"atlas": "Gut"} for wid in items}
+    stages = {"001_cap": "fix_landed", "001_ntr": "investigated", "002": "no_change_needed", "003": "found"}
+
+    out = queue_data.cellset_stages(list(items), rows, stages, data)
+    assert out == {("Gut", "fine", "A"): "investigated", ("Gut", "fine", "B"): "no_change_needed",
+                   ("Gut", "", "003"): "found"}
+
+
 class _Dec:
     def __init__(self, row_id, who, line):
         self.row_id, self.fields = row_id, {"row_id": row_id, "who": who, "action": "accept_proposal", "line": line}

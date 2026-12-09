@@ -1,0 +1,734 @@
+atlas_id: hlca-core
+project_id: '684'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: ann_finest_level
+  label: Multiciliated (nasal)
+  dataset_ids:
+  - '1780'
+  cells: 4869
+  cap_cl_id: CL:0005012
+  cap_cl_term: multiciliated epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'Nasal multiciliated cell: CL has no nasal term; respiratory tract multiciliated cell
+    (CL:4030034) is the closest.'
+  judged_cap_cl_id: CL:0005012
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: DC2
+  dataset_ids:
+  - '1780'
+  cells: 9133
+  cap_cl_id: CL:0002399
+  cap_cl_term: CD1c-positive myeloid dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0002399
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: T cells proliferating
+  dataset_ids:
+  - '1780'
+  cells: 500
+  cap_cl_id: CL:4033069
+  cap_cl_term: cycling T cell
+  category: exact
+  judged_cap_cl_id: CL:4033069
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: EC venous pulmonary
+  dataset_ids:
+  - '1780'
+  cells: 6418
+  cap_cl_id: CL:0002543
+  cap_cl_term: vein endothelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Pulmonary-circulation venous endothelial cell; CL has only vein endothelial cell.
+  judged_cap_cl_id: CL:0002543
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: EC arterial
+  dataset_ids:
+  - '1780'
+  cells: 7391
+  cap_cl_id: CL:1001568
+  cap_cl_term: pulmonary artery endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:1001568
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: B cells
+  dataset_ids:
+  - '1780'
+  cells: 4511
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: ann_finest_level
+  label: Alveolar macrophages
+  dataset_ids:
+  - '1780'
+  cells: 68487
+  cap_cl_id: CL:0000583
+  cap_cl_term: alveolar macrophage
+  category: exact
+  judged_cap_cl_id: CL:0000583
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: ann_finest_level
+  label: AT2
+  dataset_ids:
+  - '1780'
+  cells: 61429
+  cap_cl_id: CL:0002063
+  cap_cl_term: pulmonary alveolar type 2 cell
+  category: exact
+  judged_cap_cl_id: CL:0002063
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Alveolar Mph CCL3+
+  dataset_ids:
+  - '1780'
+  cells: 8065
+  cap_cl_id: CL:4033041
+  cap_cl_term: CCL3-positive alveolar macrophage
+  category: exact
+  judged_cap_cl_id: CL:4033041
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Suprabasal
+  dataset_ids:
+  - '1780'
+  cells: 41158
+  cap_cl_id: CL:4033048
+  cap_cl_term: respiratory tract suprabasal cell
+  category: exact
+  judged_cap_cl_id: CL:4033048
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Basal resting
+  dataset_ids:
+  - '1780'
+  cells: 38955
+  cap_cl_id: CL:0000646
+  cap_cl_term: basal cell
+  category: better_term_exists
+  better_cl_id: CL:0002633
+  better_cl_term: respiratory basal cell
+  judgement_note: Airway basal cells; basal cell is too broad. Resting is a state of this type.
+  judged_cap_cl_id: CL:0000646
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: CD8 T cells
+  dataset_ids:
+  - '1780'
+  cells: 29074
+  cap_cl_id: CL:0000625
+  cap_cl_term: CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000625
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Peribronchial fibroblasts
+  dataset_ids:
+  - '1780'
+  cells: 1573
+  cap_cl_id: CL:2000093
+  cap_cl_term: bronchus fibroblast of lung
+  category: exact
+  judged_cap_cl_id: CL:2000093
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: CD4 T cells
+  dataset_ids:
+  - '1780'
+  cells: 21285
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: AT1
+  dataset_ids:
+  - '1780'
+  cells: 7937
+  cap_cl_id: CL:0002062
+  cap_cl_term: pulmonary alveolar type 1 cell
+  category: exact
+  judged_cap_cl_id: CL:0002062
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Multiciliated (non-nasal)
+  dataset_ids:
+  - '1780'
+  cells: 35225
+  cap_cl_id: CL:0002145
+  cap_cl_term: multiciliated columnar cell of tracheobronchial tree
+  category: exact
+  judged_cap_cl_id: CL:0002145
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Plasma cells
+  dataset_ids:
+  - '1780'
+  cells: 1773
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: ann_finest_level
+  label: Hillock-like
+  dataset_ids:
+  - '1780'
+  cells: 4600
+  cap_cl_id: CL:4030023
+  cap_cl_term: respiratory tract hillock cell
+  category: exact
+  judged_cap_cl_id: CL:4030023
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Goblet (nasal)
+  dataset_ids:
+  - '1780'
+  cells: 35833
+  cap_cl_id: CL:0002480
+  cap_cl_term: nasal mucosa goblet cell
+  category: exact
+  judged_cap_cl_id: CL:0002480
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Club (nasal)
+  dataset_ids:
+  - '1780'
+  cells: 26068
+  cap_cl_id: CL:0000158
+  cap_cl_term: club cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'Nasal club cell: CL club cell is defined as bronchiolar; no nasal term.'
+  judged_cap_cl_id: CL:0000158
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Neuroendocrine
+  dataset_ids:
+  - '1780'
+  cells: 159
+  cap_cl_id: CL:1000223
+  cap_cl_term: pulmonary neuroendocrine cell
+  category: exact
+  judgement_note: 'Renamed in CL: pulmonary neuroendocrine cell; same meaning.'
+  judged_cap_cl_id: CL:1000223
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Migratory DCs
+  dataset_ids:
+  - '1780'
+  cells: 312
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:4047054
+  better_cl_term: migratory dendritic cell
+  judgement_note: Migratory DC term exists; dendritic cell is too broad.
+  judged_cap_cl_id: CL:0000451
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Lymphatic EC proliferating
+  dataset_ids:
+  - '1780'
+  cells: 28
+  cap_cl_id: CL:4033079
+  cap_cl_term: cycling endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:4033079
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Hematopoietic stem cells
+  dataset_ids:
+  - '1780'
+  cells: 60
+  cap_cl_id: CL:0000037
+  cap_cl_term: hematopoietic stem cell
+  category: exact
+  judged_cap_cl_id: CL:0000037
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: ann_finest_level
+  label: Subpleural fibroblasts
+  dataset_ids:
+  - '1780'
+  cells: 276
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:4052029
+  better_cl_term: subpleural fibroblast
+  judgement_note: Subpleural fibroblast term exists; fibroblast is too broad.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Plasmacytoid DCs
+  dataset_ids:
+  - '1780'
+  cells: 552
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000784
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Tuft
+  dataset_ids:
+  - '1780'
+  cells: 165
+  cap_cl_id: CL:0002204
+  cap_cl_term: tuft cell
+  category: exact
+  judged_cap_cl_id: CL:0002204
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Deuterosomal
+  dataset_ids:
+  - '1780'
+  cells: 1004
+  cap_cl_id: CL:4033044
+  cap_cl_term: deuterosomal cell
+  category: exact
+  judged_cap_cl_id: CL:4033044
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Smooth muscle FAM83D+
+  dataset_ids:
+  - '1780'
+  cells: 335
+  cap_cl_id: CL:0000192
+  cap_cl_term: smooth muscle cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Marker-named smooth muscle subcluster.
+  judged_cap_cl_id: CL:0000192
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Alveolar Mph MT-positive
+  dataset_ids:
+  - '1780'
+  cells: 1203
+  cap_cl_id: CL:4033042
+  cap_cl_term: metallothionein-positive alveolar macrophage
+  category: exact
+  judged_cap_cl_id: CL:4033042
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Ionocyte
+  dataset_ids:
+  - '1780'
+  cells: 561
+  cap_cl_id: CL:0017000
+  cap_cl_term: pulmonary ionocyte
+  category: exact
+  judged_cap_cl_id: CL:0017000
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: SMG serous (nasal)
+  dataset_ids:
+  - '1780'
+  cells: 1472
+  cap_cl_id: CL:4042016
+  cap_cl_term: nasal serous secreting cell
+  category: exact
+  judged_cap_cl_id: CL:4042016
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Mesothelium
+  dataset_ids:
+  - '1780'
+  cells: 230
+  cap_cl_id: CL:0000077
+  cap_cl_term: mesothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1000491
+  better_cl_term: mesothelial cell of pleura
+  judgement_note: Lung mesothelium is pleural; mesothelial cell is broader.
+  judged_cap_cl_id: CL:0000077
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: SMG duct
+  dataset_ids:
+  - '1780'
+  cells: 1274
+  cap_cl_id: CL:0000622
+  cap_cl_term: acinar cell
+  category: better_term_exists
+  better_cl_id: CL:4033023
+  better_cl_term: airway submucosal gland collecting duct epithelial cell
+  judgement_note: 'Copy error: SMG duct mapped to acinar cell.'
+  judged_cap_cl_id: CL:0000622
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: AT0
+  dataset_ids:
+  - '1780'
+  cells: 1440
+  cap_cl_id: CL:0000322
+  cap_cl_term: pulmonary alveolar epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: AT0 (alveolar type 0) cells; CL has no term.
+  judged_cap_cl_id: CL:0000322
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Pericytes
+  dataset_ids:
+  - '1780'
+  cells: 3032
+  cap_cl_id: CL:0009089
+  cap_cl_term: lung pericyte
+  category: exact
+  judged_cap_cl_id: CL:0009089
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Goblet (subsegmental)
+  dataset_ids:
+  - '1780'
+  cells: 968
+  cap_cl_id: CL:0019003
+  cap_cl_term: tracheobronchial goblet cell
+  category: exact
+  judged_cap_cl_id: CL:0019003
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: AT2 proliferating
+  dataset_ids:
+  - '1780'
+  cells: 976
+  cap_cl_id: CL:4033080
+  cap_cl_term: cycling pulmonary alveolar type 2 cell
+  category: exact
+  judged_cap_cl_id: CL:4033080
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: SMG mucous
+  dataset_ids:
+  - '1780'
+  cells: 537
+  cap_cl_id: CL:0000319
+  cap_cl_term: mucus secreting cell
+  category: better_term_exists
+  better_cl_id: CL:4033022
+  better_cl_term: mucus secreting cell of bronchus submucosal gland
+  judgement_note: SMG mucous cell term exists; mucus secreting cell is too broad. Label is not split nasal/bronchial.
+  judged_cap_cl_id: CL:0000319
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Interstitial Mph perivascular
+  dataset_ids:
+  - '1780'
+  cells: 4805
+  cap_cl_id: CL:4030031
+  cap_cl_term: interstitial cell
+  category: better_term_exists
+  better_cl_id: CL:4033043
+  better_cl_term: lung interstitial macrophage
+  judgement_note: 'Copy error: mapped to interstitial cell. Perivascular is a subset of lung interstitial
+    macrophage.'
+  judged_cap_cl_id: CL:4030031
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Mast cells
+  dataset_ids:
+  - '1780'
+  cells: 6623
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: ann_finest_level
+  label: SM activated stress response
+  dataset_ids:
+  - '1780'
+  cells: 556
+  cap_cl_id: CL:0000192
+  cap_cl_term: smooth muscle cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Activated stress-response state of smooth muscle.
+  judged_cap_cl_id: CL:0000192
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Classical monocytes
+  dataset_ids:
+  - '1780'
+  cells: 17695
+  cap_cl_id: CL:0000860
+  cap_cl_term: classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000860
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: ann_finest_level
+  label: DC1
+  dataset_ids:
+  - '1780'
+  cells: 322
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0002394
+  better_cl_term: CD141-positive myeloid dendritic cell
+  judgement_note: DC1 (CLEC9A XCR1) is the CD141+ myeloid DC term; conventional dendritic cell is too
+    broad.
+  judged_cap_cl_id: CL:0000990
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Lymphatic EC differentiating
+  dataset_ids:
+  - '1780'
+  cells: 566
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Differentiating lymphatic EC state.
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Goblet (bronchial)
+  dataset_ids:
+  - '1780'
+  cells: 1670
+  cap_cl_id: CL:1000312
+  cap_cl_term: bronchial goblet cell
+  category: exact
+  judged_cap_cl_id: CL:1000312
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: NK cells
+  dataset_ids:
+  - '1780'
+  cells: 16978
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: exact
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Alveolar fibroblasts
+  dataset_ids:
+  - '1780'
+  cells: 5182
+  cap_cl_id: CL:4028004
+  cap_cl_term: alveolar type 1 fibroblast cell
+  category: exact
+  judgement_note: Alveolar fibroblasts taken as AF1 (alveolar type 1 fibroblast cell).
+  judged_cap_cl_id: CL:4028004
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Smooth muscle
+  dataset_ids:
+  - '1780'
+  cells: 2996
+  cap_cl_id: CL:0019019
+  cap_cl_term: tracheobronchial smooth muscle cell
+  category: exact
+  judgement_note: Airway smooth muscle in lung context.
+  judged_cap_cl_id: CL:0019019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: pre-TB secretory
+  dataset_ids:
+  - '1780'
+  cells: 4393
+  cap_cl_id: CL:0000151
+  cap_cl_term: secretory cell
+  category: better_term_exists
+  better_cl_id: CL:4052031
+  better_cl_term: respiratory airway secretory cell
+  judgement_note: 'pre-TB secretory (SCGB3A2+ SFTPB+) taken as the RAS cell; secretory cell is too broad.
+    Unsure: needs confirming.'
+  judged_cap_cl_id: CL:0000151
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: EC aerocyte capillary
+  dataset_ids:
+  - '1780'
+  cells: 7157
+  cap_cl_id: CL:4028003
+  cap_cl_term: alveolar capillary type 2 endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:4028003
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Lymphatic EC mature
+  dataset_ids:
+  - '1780'
+  cells: 4001
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Adventitial fibroblasts
+  dataset_ids:
+  - '1780'
+  cells: 10321
+  cap_cl_id: CL:4028006
+  cap_cl_term: alveolar adventitial fibroblast
+  category: exact
+  judged_cap_cl_id: CL:4028006
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: EC general capillary
+  dataset_ids:
+  - '1780'
+  cells: 16048
+  cap_cl_id: CL:4028002
+  cap_cl_term: alveolar capillary type 1 endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:4028002
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Non-classical monocytes
+  dataset_ids:
+  - '1780'
+  cells: 8834
+  cap_cl_id: CL:0000875
+  cap_cl_term: non-classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000875
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: ann_finest_level
+  label: EC venous systemic
+  dataset_ids:
+  - '1780'
+  cells: 6557
+  cap_cl_id: CL:0002543
+  cap_cl_term: vein endothelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Systemic (bronchial circulation) venous endothelial cell; CL has only vein endothelial
+    cell.
+  judged_cap_cl_id: CL:0002543
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: SMG serous (bronchial)
+  dataset_ids:
+  - '1780'
+  cells: 1417
+  cap_cl_id: CL:0019001
+  cap_cl_term: tracheobronchial serous cell
+  category: exact
+  judged_cap_cl_id: CL:0019001
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Club (non-nasal)
+  dataset_ids:
+  - '1780'
+  cells: 9955
+  cap_cl_id: CL:0000158
+  cap_cl_term: club cell
+  category: exact
+  judged_cap_cl_id: CL:0000158
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Alveolar Mph proliferating
+  dataset_ids:
+  - '1780'
+  cells: 1061
+  cap_cl_id: CL:4033077
+  cap_cl_term: cycling alveolar macrophage
+  category: exact
+  judged_cap_cl_id: CL:4033077
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Monocyte-derived Mph
+  dataset_ids:
+  - '1780'
+  cells: 28223
+  cap_cl_id: CL:0000861
+  cap_cl_term: elicited macrophage
+  category: exact
+  judgement_note: elicited macrophage is defined as monocyte-derived.
+  judged_cap_cl_id: CL:0000861
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: ann_finest_level
+  label: Myofibroblasts
+  dataset_ids:
+  - '1780'
+  cells: 716
+  cap_cl_id: CL:0000186
+  cap_cl_term: myofibroblast cell
+  category: exact
+  judged_cap_cl_id: CL:0000186
+  judged_by: Claude
+  judged_on: '2026-12-08'

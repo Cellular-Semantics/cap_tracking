@@ -1,0 +1,6 @@
+atlas_id: breast
+atlas_name: Towards an anatomically resolved transcriptomic atlas of the human breast
+cap_versions:
+- project_id: '1035'
+  dataset_ids:
+  - '3409'

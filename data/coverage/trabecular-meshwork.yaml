@@ -1,0 +1,261 @@
+atlas_id: trabecular-meshwork
+project_id: '1078'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: author_cell_type
+  label: CB_PCE
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 266733
+  cap_cl_id: CL:0002303
+  cap_cl_term: pigmented ciliary epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002303
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann-my
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 6153
+  cap_cl_id: CL:0000218
+  cap_cl_term: myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0000218
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pericyte1
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 10047
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered pericyte subcluster.
+  judged_cap_cl_id: CL:0000669
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pericyte2
+  dataset_ids:
+  - '3582'
+  cells: 6507
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered pericyte subcluster.
+  judged_cap_cl_id: CL:0000669
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann-nmy
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 171612
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Uveal_Melanocyte
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 91420
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: better_term_exists
+  better_cl_id: CL:4030000
+  better_cl_term: uveal melanocyte
+  judgement_note: CAP uses generic melanocyte.
+  judged_cap_cl_id: CL:0000148
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: B Cell
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 4056
+  cap_cl_id: CL:0000236
+  cap_cl_term: B cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Mast Cell
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 3104
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Macrophage
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 73356
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: exact
+  judged_cap_cl_id: CL:0000235
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: NK/T Cell
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 29335
+  cap_cl_id: CL:0000542
+  cap_cl_term: lymphocyte
+  category: not_a_single_type
+  judgement_note: Mix of NK and T cells; CAP maps to lymphocyte.
+  judged_cap_cl_id: CL:0000542
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schlemm_Endothelium
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 1261
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:4033097
+  better_cl_term: Schlemm's canal endothelial cell
+  judgement_note: CAP uses generic endothelial cell.
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Vascular_Endothelium
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 50913
+  cap_cl_id: CL:0000071
+  cap_cl_term: blood vessel endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000071
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Ciliary_Muscle
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 236818
+  cap_cl_id: CL:1000443
+  cap_cl_term: ciliary muscle cell
+  category: exact
+  judged_cap_cl_id: CL:1000443
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: CB_NPCE_2
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 11370
+  cap_cl_id: CL:0002304
+  cap_cl_term: non-pigmented ciliary epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered non-pigmented ciliary epithelial subcluster.
+  judged_cap_cl_id: CL:0002304
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: CB_NPCE_1
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 155131
+  cap_cl_id: CL:0002304
+  cap_cl_term: non-pigmented ciliary epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered non-pigmented ciliary epithelial subcluster.
+  judged_cap_cl_id: CL:0002304
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: BeamB
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 14212
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:7770006
+  better_cl_term: beam B cell
+  judgement_note: CAP uses fibroblast; CL now has beam B cell (trabecular meshwork cell branch).
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: BeamA
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 61596
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:7770003
+  better_cl_term: beam A cell
+  judgement_note: CAP uses fibroblast; CL now has beam A cell (trabecular meshwork cell branch).
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: JCT
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 36444
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:7770002
+  better_cl_term: juxtacanalicular tissue cell
+  judgement_note: CAP uses fibroblast; CL now has juxtacanalicular tissue cell (trabecular meshwork cell
+    branch).
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: CB_Fibro
+  dataset_ids:
+  - '3582'
+  - '3583'
+  cells: 205177
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Ciliary body fibroblast; no CL term found in OLS4 (tracked as new-term request 004).
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'

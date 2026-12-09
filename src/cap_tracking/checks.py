@@ -27,6 +27,8 @@ from cap_tracking import verify
 
 REPO = Path(__file__).resolve().parents[2]
 DECISIONS = Path("data/decisions.jsonl")
+# Every kind of one-file-per-record tracker record (records.KINDS).
+RECORD_KINDS = ("atlas", "population", "work_item", "focus_area", "coverage", "coverage_snapshot")
 # The `who` of decisions the 2026-12-03 migration copied from the retired
 # spreadsheet. Their CL-id fact checks warn rather than block (check_file).
 MIGRATION_WHO = "migration"
@@ -160,12 +162,12 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
             f"{rel}:{d.line}: {p}" for d in decisions.read_all(full) if d.line >= decisions_from for p in d.problems]
     elif k == "schema_derived":
         res.extend(check_generated())
-    elif k in ("atlas", "population", "work_item", "focus_area"):
+    elif k in RECORD_KINDS:
         from cap_tracking import records
 
         res.problems += [f"{rel}: {p}" for p in records.check_file(full, k)]
 
-    if facts and k in ("dossier", "draft", "data_yaml", "atlas", "population", "work_item", "focus_area"):
+    if facts and k in ("dossier", "draft", "data_yaml", *RECORD_KINDS):
         res.extend(verify.check_file(full, ols))
     elif facts and k == "decisions":
         lines = full.read_text().splitlines()

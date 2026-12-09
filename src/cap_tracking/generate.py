@@ -34,12 +34,13 @@ SCHEMAS = PKG / "schemas"
 OUT = PKG / "generated"
 
 # Schema files with their own enums, in a fixed order so output is stable.
-SCHEMA_FILES = ["evidence_verdict.yaml", "decision.yaml", "population.yaml", "work_item.yaml"]
+SCHEMA_FILES = ["evidence_verdict.yaml", "decision.yaml", "population.yaml", "work_item.yaml", "coverage.yaml"]
 
 # (output name, schema file): one Pydantic module per schema a program loads.
 # work_item.yaml imports population and evidence_verdict, so its module has
 # Atlas, Population, WorkItem and Verdict together.
-MODELS = [("models_work_item.py", "work_item.yaml"), ("models_decision.py", "decision.yaml")]
+MODELS = [("models_work_item.py", "work_item.yaml"), ("models_decision.py", "decision.yaml"),
+          ("models_coverage.py", "coverage.yaml")]
 
 # (output name, schema file, top class): one JSON Schema per kind of file.
 JSON_SCHEMAS = [
@@ -49,6 +50,8 @@ JSON_SCHEMAS = [
     ("work_item.schema.json", "work_item.yaml", "WorkItem"),
     ("decision.schema.json", "decision.yaml", "Decision"),
     ("verdict.schema.json", "evidence_verdict.yaml", "Verdict"),
+    ("coverage.schema.json", "coverage.yaml", "AtlasCoverage"),
+    ("coverage_snapshot.schema.json", "coverage.yaml", "CoverageSnapshot"),
 ]
 
 # Markdown files that may hold generated blocks.

@@ -122,6 +122,19 @@ GITHUB_ISSUE_STATE = (
     'closed',
 )
 
+COVERAGE_CATEGORY = (
+    'exact',
+    'better_term_exists',
+    'need_new_term',
+    'not_a_single_type',
+)
+
+NEW_TERM_KIND = (
+    'type',
+    'state',
+    'unsure',
+)
+
 
 # Subsets: named slices of values, declared in the schemas with in_subset.
 
@@ -137,6 +150,14 @@ ACTIONABLE_FEEDBACK = (
 ASSIGNABLE = (
     'Courtney',  # TeamMember
     'Maria',  # TeamMember
+)
+
+# The categories a coverage judgement can give a cell set.
+COVERAGE_CATEGORIES = (
+    'exact',  # CoverageCategory
+    'better_term_exists',  # CoverageCategory
+    'need_new_term',  # CoverageCategory
+    'not_a_single_type',  # CoverageCategory
 )
 
 # The classes the mapping-check skill (step 2) may give a row. Their descriptions are the skill's own classification table, generated into .claude/skills/mapping-check/SKILL.md by `just generate`.
@@ -160,6 +181,13 @@ NEEDS_GITHUB_ISSUE = (
     'both',  # ActionRoute
 )
 
+# For a cell set that needs a new term, what kind of gap it is.
+NEW_TERM_KINDS = (
+    'type',  # NewTermKind
+    'state',  # NewTermKind
+    'unsure',  # NewTermKind
+)
+
 
 # Slots holding CL term ids: slot -> (how strictly to check, slot with the term's name).
 # From each slot's cl_check / cl_label_slot annotations; levels:
@@ -167,11 +195,14 @@ NEEDS_GITHUB_ISSUE = (
 #   cap_copy: copied from CAP: a missing or obsolete term is reported, never blocked (it may be the finding)
 #   pending: a term we expect to exist soon: missing is reported, not blocked (e.g. not yet in a CL release)
 CL_ID_SLOTS = {
+    'better_cl_id': ('claim', 'better_cl_term'),
+    'cap_cl_id': ('cap_copy', 'cap_cl_term'),
     'cl_id': ('claim', 'cl_term'),
     'cl_term_id': ('claim', None),
     'current_cl_id': ('cap_copy', 'current_cl_term'),
     'fb_to_term_ids': ('cap_copy', None),
     'new_cl_id': ('pending', None),
+    'other_cap_cl_ids': ('cap_copy', None),
     'proposed_cl_id': ('claim', 'proposed_cl_term'),
 }
 

@@ -10,7 +10,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from queue_data import build, waiting_on_cl  # noqa: E402
+from queue_data import build, coverage_table, waiting_on_cl  # noqa: E402
 from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES  # noqa: E402
 from cap_tracking.generated import vocab  # noqa: E402
 from cap_tracking import findings_store  # noqa: E402
@@ -31,9 +31,6 @@ QUAD_META = {
 }
 ROUTE_LABEL = {"cap_comment": "CAP comment", "github_issue": "GitHub issue", "both": "Both",
                "blocked": "Blocked", "skip": "Skip", "(none)": "Unset"}
-NTR_LABEL = {"not_started": "Not started", "drafted": "Drafted",
-             "filed_open": "Filed, open", "filed_closed": "Filed, merged"}
-NTR_ORDER = ["not_started", "drafted", "filed_open", "filed_closed"]
 
 STAGE_COLOR = {
     "fix_landed": "#0aac23", "fix_filed": "#17998f", "no_change_needed": "#8a93a6",
@@ -43,6 +40,112 @@ STAGE_LABEL = {
     "fix_landed": "Fix landed", "fix_filed": "Fix filed", "no_change_needed": "No change needed",
     "investigated": "Investigated", "found": "Found", "blocked": "Blocked",
 }
+
+
+COVERAGE_PARTS = [  # (count key, label, colour): darkest = best
+    ("exact", "Exact CL term", "#1b7a4b"),
+    ("proposed", "Proposed by us, not yet on CAP", "#6cc08b"),
+    ("better_term_exists", "Fix: better term in CL", "#e8a33d"),
+    ("need_new_term", "Needs a new CL term", "#4a7fc1"),
+    ("need_new_term_state", "Subcluster or state, no term", "#a9c4e6"),
+    ("not_a_single_type", "Mixed or unknown cell type", "#9a9a9a"),
+    ("unjudged", "Not checked yet", "#e4e4e4"),
+]
+
+
+def _pct(part, whole):
+    return round(100 * part / whole) if whole else 0
+
+
+def render_coverage(cov: dict):
+    """CL coverage of the HCA atlases on CAP: data/coverage/ and data/coverage_snapshots/."""
+    st.subheader("CL coverage of every label on CAP")
+    st.caption("Every cell set in the HCA atlases on CAP, from the latest coverage sweep: how many have an exact "
+               "CL term. A cell set is one cell-type label, counted once per atlas however many datasets carry it. "
+               "Counts every cell set, whether or not we have a work item on it.")
+    if not cov:
+        st.caption("No coverage sweep yet. Run `just coverage-sweep`, then the coverage-judge skill.")
+        return
+    no_organoids = st.toggle("Leave out organoid atlases", value=True, key="cov_no_organoids",
+                             help="The 7-month plan counts primary-tissue atlases only.")
+    rows = [a for a in cov["per_atlas"] if not (no_organoids and a["organoid"])]
+    tot = {k: sum(a[k] for a in rows) for k, *_ in COVERAGE_PARTS}
+    n = sum(a["cell_sets_counted"] for a in rows)
+    c1, c2, c3, c4 = st.columns(4)
+    with c1:
+        st.metric("Exact CL term", f"{_pct(tot['exact'], n)}%")
+        st.caption(f"{tot['exact']} of {n} cell sets")
+    with c2:
+        st.metric("Exact + proposed", f"{_pct(tot['exact'] + tot['proposed'], n)}%")
+        st.caption("counting terms we've proposed")
+    with c3:
+        st.metric("+ better terms applied", f"{_pct(tot['exact'] + tot['proposed'] + tot['better_term_exists'], n)}%")
+        st.caption(f"{tot['better_term_exists']} quick mapping fixes")
+    with c4:
+        st.metric("Need a new CL term", tot["need_new_term"])
+        st.caption(f"plus {tot['need_new_term_state']} subclusters or states")
+
+    legend = " &nbsp; ".join(
+        f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{col};'
+        f'margin-right:4px;vertical-align:-1px;"></span>{label}' for _, label, col in COVERAGE_PARTS)
+    st.markdown(f'<div style="font-size:0.78rem;color:gray;margin-bottom:10px;">{legend}</div>', unsafe_allow_html=True)
+    bars = []
+    for a in sorted(rows, key=lambda a: -_pct(a["exact"] + a["proposed"], a["cell_sets_counted"])):
+        total = a["cell_sets_counted"]
+        segs = "".join(
+            f'<div style="width:{100 * a[k] / total:.2f}%;background:{col};" title="{label}: {a[k]}"></div>'
+            for k, label, col in COVERAGE_PARTS if total and a[k])
+        bars.append(
+            '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
+            f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" '
+            f'title="{a["name"]}">{a["name"]} <span style="color:gray;">({total})</span></div>'
+            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
+            f'background:rgba(128,128,128,0.2);gap:1px;min-width:0;">{segs}</div>'
+            f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
+            f'{_pct(a["exact"] + a["proposed"], total)}%</div></div>')
+    st.markdown("".join(bars), unsafe_allow_html=True)
+    who = ", ".join(f"{k} {v}" for k, v in sorted(cov["judged_by"].items(), key=lambda kv: -kv[1]))
+    st.caption(f"% on the right = exact + proposed. Last sweep {cov['swept_on']}. Judged by: {who}. "
+               "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
+
+    st.markdown("**Coverage by atlas**")
+    st.caption("Each row is an atlas; each number is a count of its cell sets. The columns from 'Exact term on "
+               "CAP' to 'Not checked yet' add up to 'Cell sets'. Hover over a column title for more.")
+    num = st.column_config.NumberColumn
+    pct = st.column_config.ProgressColumn
+    st.dataframe(
+        coverage_table(rows), hide_index=True, width="stretch",
+        column_config={
+            "Cell sets": num(help="Cell-type labels in the atlas on CAP, each counted once per atlas however many "
+                                  "datasets carry it; out-of-scope ones left out"),
+            "Exact term on CAP": num(help="CAP maps the label to a CL term that means exactly that cell type"),
+            "Exact term proposed": num(help="Not exact on CAP yet, but one of our work items proposes an exact CL term"),
+            "% with exact term": pct(format="%d%%", min_value=0, max_value=100,
+                                     help="(Exact term on CAP + Exact term proposed) ÷ Labels"),
+            "Fix: better term in CL": num(help="CL already has an exact term, but CAP uses a broader or wrong one: "
+                                                "a quick mapping fix nobody has proposed yet"),
+            "% after fixes": pct(format="%d%%", min_value=0, max_value=100,
+                                 help="The % with an exact term if every 'Fix: better term in CL' were made"),
+            "Need new term": num(help="CL has no term for this cell type, and should"),
+            "Subcluster or state": num(help="No CL term, but it's a subcluster (e.g. 'Fibroblasts APOD+') or a state "
+                                            "(e.g. activated, cycling) that CL may never model"),
+            "Mixed or unknown cell type": num(help="Not one cell type: mixed ('NK/T cells'), unknown or low quality"),
+            "Not checked yet": num(help="Waiting for the coverage-judge skill"),
+            "Out of scope e.g. CxG labels": num(help="Left out of every count, e.g. CELLxGENE cell_type labels, which are CL names already"),
+            "Working item in this tracker": num(
+                help="Cell sets with at least one work item in this tracker (matched by labelset and label name). "
+                     "Counts cell sets, not work items: one cell set can have two (a CAP edit and a new-term request)."),
+        },
+    )
+
+    scope = "no_organoids" if no_organoids else "all"
+    trend = [t for t in cov["trend"] if t["scope"] == scope]
+    if len(trend) > 1:
+        st.markdown("**Coverage over time**")
+        st.line_chart({
+            "Exact": {t["date"]: _pct(t["exact"], t["cell_sets_counted"]) for t in trend},
+            "Exact + proposed": {t["date"]: _pct(t["exact"] + t["proposed"], t["cell_sets_counted"]) for t in trend},
+        })
 
 
 @st.cache_data(ttl=60)
@@ -521,24 +624,31 @@ with tab_todo:
 
 with tab_progress:
     st.title("Progress")
-    st.caption("Each finding is one CAP label that needs a better CL mapping or a new CL term.")
+    st.caption("Everything here is counted in cell sets: one cell-type label on CAP, counted once per atlas "
+               "however many datasets carry it.")
 
     ov = data["progress_overview"]
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        st.metric("Findings", ov["total_findings"])
-        st.caption(f"across {ov['total_atlases']} HCA atlases")
+        st.metric("Cell sets we're working on", ov["total_cell_sets"])
+        st.caption(f"{ov['total_findings']} work items across {ov['total_atlases']} atlases")
     with c2:
         st.metric("Addressed", f"{ov['addressed_count']} ({ov['addressed_pct']}%)")
-        st.caption("fix filed, landed, or not needed")
+        st.caption("cell sets whose work is filed, landed, or not needed")
     with c3:
         st.metric("New CL terms", ov["ntr_merged_count"])
         st.caption("requested by us and now in CL")
     with c4:
         st.metric("Atlases started", f"{ov['atlases_started']} of {ov['total_atlases']}")
-        st.caption("at least one finding worked on")
+        st.caption("at least one cell set worked on")
 
-    st.subheader("Progress by atlas")
+    render_coverage(data.get("coverage") or {})
+
+    st.subheader("Our work items by atlas")
+    st.caption("Only the cell sets we have opened work on, and how far that work has got. The number beside each "
+               "atlas counts cell sets, as 'Working item in this tracker' does above. A cell set with two work items "
+               "(a CAP edit and a new-term request) shows the stage of the one less far along. For every cell set "
+               "on CAP, see CL coverage above.")
     legend_html = " &nbsp; ".join(
         f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{STAGE_COLOR[s]};margin-right:4px;vertical-align:-1px;"></span>{STAGE_LABEL[s]}'
         for s in data["stage_order"]
@@ -565,16 +675,5 @@ with tab_progress:
         )
     st.markdown("".join(bar_html), unsafe_allow_html=True)
     st.caption("% on the right = addressed (fix filed, landed, or decided no change was needed).")
-
-    st.subheader("Route")
-    st.bar_chart({ROUTE_LABEL.get(k, k): v for k, v in data["route_counts"].items()}, horizontal=True)
-
-    st.subheader("New-term requests (CL)")
-    st.bar_chart({NTR_LABEL[k]: data["ntr_funnel"].get(k, 0) for k in NTR_ORDER}, horizontal=True)
-    st.caption(f"{data['ntr_total']} findings route through a CL new-term request.")
-
-    st.subheader("Top problem classes")
-    top_classes = dict(list(data["class_counts"].items())[:8])
-    st.bar_chart(top_classes, horizontal=True)
 
 st.caption("Read-only, live read of `data/work_items/`, `data/populations/`, `data/atlases/` + `data/decisions.jsonl`. Nothing here writes back to the repo.")

@@ -1,0 +1,1222 @@
+atlas_id: gut
+project_id: '1070'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: hgca_celltype_v1
+  label: Homeostatic Macrophages
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 11226
+  cap_cl_id: CL:0000864
+  cap_cl_term: tissue-resident macrophage
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: FOLR2+ homeostatic subset of tissue-resident macrophage; no CL term
+  judged_cap_cl_id: CL:0000864
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Follicular Dendritic Cells (fDC)
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 286
+  cap_cl_id: CL:0000442
+  cap_cl_term: follicular dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000442
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Nonclassical Monocytes
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 500
+  cap_cl_id: CL:0000875
+  cap_cl_term: non-classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000875
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Eosinophils
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 32
+  cap_cl_id: CL:0000771
+  cap_cl_term: eosinophil
+  category: exact
+  judged_cap_cl_id: CL:0000771
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: 'Monocyte Derived Dendritic Cells
+
+    (MO DC)'
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 992
+  cap_cl_id: CL:0011031
+  cap_cl_term: monocyte-derived dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0011031
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Tolerogenic cDC2
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 632
+  cap_cl_id: CL:0002465
+  cap_cl_term: CD11b-positive dendritic cell
+  category: need_new_term
+  new_term_kind: unsure
+  judgement_note: RORgt+ tolerogenic cDC2 (PRDM16); no CL term; may be a distinct RORgt+ APC lineage
+  judged_cap_cl_id: CL:0002465
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Mast Cells
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 35404
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: Cycling Macrophages
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 2272
+  cap_cl_id: CL:4033076
+  cap_cl_term: cycling macrophage
+  category: exact
+  judged_cap_cl_id: CL:4033076
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: M0 Macrophages
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 24614
+  cap_cl_id: CL:0020017
+  cap_cl_term: M0 macrophage
+  category: exact
+  judged_cap_cl_id: CL:0020017
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: cDC2
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 9584
+  cap_cl_id: CL:0002465
+  cap_cl_term: CD11b-positive dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0002399
+  better_cl_term: CD1c-positive myeloid dendritic cell
+  judgement_note: CD1C+ cDC2; CD11b-positive DC is broader
+  judged_cap_cl_id: CL:0002465
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Follicle Associated Resident Macrophages
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 1804
+  cap_cl_id: CL:0000864
+  cap_cl_term: tissue-resident macrophage
+  category: need_new_term
+  new_term_kind: unsure
+  judgement_note: location-defined resident macrophage subset; no CL term
+  judged_cap_cl_id: CL:0000864
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: cDC1
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 2104
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0002394
+  better_cl_term: CD141-positive myeloid dendritic cell
+  judgement_note: CLEC9A/XCR1 cDC1; conventional DC is broader
+  judged_cap_cl_id: CL:0000990
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: migDC
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 692
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:4047054
+  better_cl_term: migratory dendritic cell
+  judgement_note: exact term exists; CAP uses dendritic cell
+  judged_cap_cl_id: CL:0000451
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Classical Monocytes
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 6932
+  cap_cl_id: CL:0000860
+  cap_cl_term: classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000860
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: Perivascular Resident Macrophages
+  dataset_ids:
+  - '3544'
+  - '3548'
+  cells: 3020
+  cap_cl_id: CL:0000881
+  cap_cl_term: perivascular macrophage
+  category: exact
+  judged_cap_cl_id: CL:0000881
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Interstitial Cells of Cajal (ICC)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 26
+  cap_cl_id: CL:0002088
+  cap_cl_term: interstitial cell of Cajal
+  category: exact
+  judged_cap_cl_id: CL:0002088
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Marginal Reticular Cells (MRC)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 566
+  cap_cl_id: CL:0009103
+  cap_cl_term: lymph node marginal reticular cell
+  category: exact
+  judgement_note: lymph node tissue in gut atlas
+  judged_cap_cl_id: CL:0009103
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Myofibroblasts
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 3512
+  cap_cl_id: CL:0000186
+  cap_cl_term: myofibroblast cell
+  category: exact
+  judged_cap_cl_id: CL:0000186
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Lamina propria Fibroblasts (S1)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 32654
+  cap_cl_id: CL:4047023
+  cap_cl_term: intestinal lamina propria fibroblast
+  category: exact
+  judged_cap_cl_id: CL:4047023
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Venular Endothelial
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 5590
+  cap_cl_id: CL:0002543
+  cap_cl_term: vein endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1000414
+  better_cl_term: endothelial cell of venule
+  judgement_note: ACKR1/SELP venular EC; vein EC is broader
+  judged_cap_cl_id: CL:0002543
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Capillary Endothelial
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 1644
+  cap_cl_id: CL:0002144
+  cap_cl_term: capillary endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002144
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Crypt Bottom Fibroblasts (S2A)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 8410
+  cap_cl_id: CL:4052008
+  cap_cl_term: crypt-bottom fibroblast
+  category: exact
+  judged_cap_cl_id: CL:4052008
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Crypt Top Fibroblasts (S2B)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 5672
+  cap_cl_id: CL:4052009
+  cap_cl_term: crypt-top fibroblast
+  category: exact
+  judged_cap_cl_id: CL:4052009
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Post Arteriole Capillary Endothelial (PAC)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 10872
+  cap_cl_id: CL:4047029
+  cap_cl_term: post-arteriole capillary cell
+  category: exact
+  judged_cap_cl_id: CL:4047029
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Submucosal Fibroblasts (S3)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 10408
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: better_term_exists
+  better_cl_id: CL:0020123
+  better_cl_term: submucosal gut fibroblast
+  judgement_note: new CL term from our request (row 072)
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Glia
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 5208
+  cap_cl_id: CL:0000125
+  cap_cl_term: glial cell
+  category: better_term_exists
+  better_cl_id: CL:4040002
+  better_cl_term: enteroglial cell
+  judgement_note: Glia in the gut atlas are enteric glia; CL has enteroglial cell. Reviewed by the lead
+    session.
+  judged_cap_cl_id: CL:0000125
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Secretory Pericytes
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 408
+  cap_cl_id: CL:4047032
+  cap_cl_term: secretory pericyte
+  category: exact
+  judged_cap_cl_id: CL:4047032
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: Contractile Pericytes
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 2626
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: sibling of angiogenic pericyte (CL:4047012); no contractile pericyte term
+  judged_cap_cl_id: CL:0000669
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Angiogenic Pericytes
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 1782
+  cap_cl_id: CL:4047012
+  cap_cl_term: angiogenic pericyte
+  category: exact
+  judged_cap_cl_id: CL:4047012
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: Smooth Muscle Cells (SMC)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 1412
+  cap_cl_id: CL:0000192
+  cap_cl_term: smooth muscle cell
+  category: exact
+  judged_cap_cl_id: CL:0000192
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Medullary Sinus Endothelial
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 1670
+  cap_cl_id: CL:0009110
+  cap_cl_term: lymphatic endothelial cell of medulla ceiling
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: CAP's term is the medulla ceiling lymphatic endothelial cell, a different cell; CL has
+    no medullary sinus lymphatic endothelial term (OLS4 search). Reviewed by the lead session.
+  judged_cap_cl_id: CL:0009110
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Arteriolar Endothelial
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 2068
+  cap_cl_id: CL:4047012
+  cap_cl_term: angiogenic pericyte
+  category: better_term_exists
+  better_cl_id: CL:1000412
+  better_cl_term: endothelial cell of arteriole
+  judgement_note: 'copy error on CAP: mapped to angiogenic pericyte'
+  judged_cap_cl_id: CL:4047012
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Lymphatic Endothelial
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 1554
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Fibroblastic Reticular Cells (FRC)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 522
+  cap_cl_id: CL:0009101
+  cap_cl_term: fibroblastic reticular cell
+  category: exact
+  judged_cap_cl_id: CL:0009101
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Pre Venule Capillary Endothelial (PVC)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 1086
+  cap_cl_id: CL:4047030
+  cap_cl_term: pre-venule capillary cell
+  category: exact
+  judged_cap_cl_id: CL:4047030
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Muscularis Propria Fibroblasts
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 4838
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: no muscularis propria fibroblast term
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Mesenchymal Lymphoid Tissue Organizer Cells (mLTo Cells)
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 324
+  cap_cl_id: CL:0020000
+  cap_cl_term: gut mesenchymal lymphoid tissue organizer cell
+  category: exact
+  judged_cap_cl_id: CL:0020000
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Adipocytes
+  dataset_ids:
+  - '3545'
+  - '3548'
+  cells: 1180
+  cap_cl_id: CL:0000136
+  cap_cl_term: adipocyte
+  category: exact
+  judged_cap_cl_id: CL:0000136
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: EEC S
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 354
+  cap_cl_id: CL:0002281
+  cap_cl_term: type S enteroendocrine cell
+  category: exact
+  judged_cap_cl_id: CL:0002281
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Brunners Gland Cells
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 494
+  cap_cl_id: CL:1001589
+  cap_cl_term: duodenum secretory cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: duodenum secretory cell is a broad grouping; no Brunner gland cell term
+  judged_cap_cl_id: CL:1001589
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Foveolar Cells
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 238
+  cap_cl_id: CL:0002179
+  cap_cl_term: foveolar cell of stomach
+  category: exact
+  judged_cap_cl_id: CL:0002179
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Neutrophils
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 502
+  cap_cl_id: CL:0000775
+  cap_cl_term: neutrophil
+  category: exact
+  judged_cap_cl_id: CL:0000775
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: Transiently Amplifying Cells (TA)
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 36598
+  cap_cl_id: CL:0000510
+  cap_cl_term: paneth cell
+  category: better_term_exists
+  better_cl_id: CL:4047017
+  better_cl_term: transit amplifying cell of gut
+  judgement_note: 'copy error on CAP: mapped to paneth cell'
+  judged_cap_cl_id: CL:0000510
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Lower Crypt Colonocytes
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 42398
+  cap_cl_id: CL:4047018
+  cap_cl_term: early colonocyte
+  category: exact
+  judgement_note: CL:4047018 renamed lower crypt colonocyte
+  judged_cap_cl_id: CL:4047018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Colonocyte Progenitors
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 27218
+  cap_cl_id: CL:4047018
+  cap_cl_term: early colonocyte
+  category: better_term_exists
+  better_cl_id: CL:0019039
+  better_cl_term: colonocyte progenitor cell
+  judgement_note: new CL term from our request (row 066)
+  judged_cap_cl_id: CL:4047018
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Goblet Cells
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 40618
+  cap_cl_id: CL:0000160
+  cap_cl_term: goblet cell
+  category: exact
+  judged_cap_cl_id: CL:0000160
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: Crypt Top Colonocytes
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 36150
+  cap_cl_id: CL:1000347
+  cap_cl_term: colonocyte
+  category: exact
+  judgement_note: CL:1000347 now means crypt top colonocyte; CAP name stale
+  judged_cap_cl_id: CL:1000347
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Mid Crypt Colonocytes
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 10862
+  cap_cl_id: CL:1000347
+  cap_cl_term: colonocyte
+  category: better_term_exists
+  better_cl_id: CL:0019042
+  better_cl_term: mid crypt colonocyte
+  judgement_note: CL:1000347 now means crypt top colonocyte; new term from row 068
+  judged_cap_cl_id: CL:1000347
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: BEST4 Colonocytes
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 12308
+  cap_cl_id: CL:4047052
+  cap_cl_term: BEST4+ colonocyte
+  category: exact
+  judged_cap_cl_id: CL:4047052
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Mature Goblet Cells
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 34838
+  cap_cl_id: CL:0000160
+  cap_cl_term: goblet cell
+  category: exact
+  judged_cap_cl_id: CL:0000160
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Enterocyte Progenitors
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 25178
+  cap_cl_id: CL:4047019
+  cap_cl_term: early enterocyte
+  category: better_term_exists
+  better_cl_id: CL:0019037
+  better_cl_term: enterocyte progenitor cell
+  judgement_note: new CL term from our request (row 069)
+  judged_cap_cl_id: CL:4047019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Tuft Cells
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 5986
+  cap_cl_id: CL:0002204
+  cap_cl_term: tuft cell
+  category: exact
+  judged_cap_cl_id: CL:0002204
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: Secretory Progenitors
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 9750
+  cap_cl_id: CL:1100001
+  cap_cl_term: secretory epithelial cell
+  category: better_term_exists
+  better_cl_id: CL:0019044
+  better_cl_term: gut secretory progenitor cell
+  judgement_note: new CL term from our request (row 071)
+  judged_cap_cl_id: CL:1100001
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Intestinal Stem Cells (ISC)
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 19434
+  cap_cl_id: CL:0002250
+  cap_cl_term: intestinal crypt stem cell
+  category: exact
+  judged_cap_cl_id: CL:0002250
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: EEC L
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 946
+  cap_cl_id: CL:0002279
+  cap_cl_term: type L enteroendocrine cell
+  category: exact
+  judged_cap_cl_id: CL:0002279
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: EEC Progenitors
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 1092
+  cap_cl_id: CL:4052006
+  cap_cl_term: intestinal enteroendocrine progenitor
+  category: exact
+  judged_cap_cl_id: CL:4052006
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Tuft Progenitors
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 1372
+  cap_cl_id: CL:0002204
+  cap_cl_term: tuft cell
+  category: better_term_exists
+  better_cl_id: CL:0019047
+  better_cl_term: immature intestinal tuft cell
+  judgement_note: POU2F3+STMN1+ immature tuft cell
+  judged_cap_cl_id: CL:0002204
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Enteroendocrine Cells (EEC)
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 390
+  cap_cl_id: CL:0000164
+  cap_cl_term: enteroendocrine cell
+  category: exact
+  judged_cap_cl_id: CL:0000164
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Microfold Cells (M Cells)
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 460
+  cap_cl_id: CL:0000682
+  cap_cl_term: M cell of gut
+  category: exact
+  judged_cap_cl_id: CL:0000682
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Villus Tip Enterocytes
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 125716
+  cap_cl_id: CL:0000584
+  cap_cl_term: enterocyte
+  category: better_term_exists
+  better_cl_id: CL:1000334
+  better_cl_term: villus tip enterocyte
+  judgement_note: CL:0000584 now mature enterocyte; exact villus tip term exists
+  judged_cap_cl_id: CL:0000584
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: EEC Enterochromaffin (EC)
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 1912
+  cap_cl_id: CL:0000577
+  cap_cl_term: type EC enteroendocrine cell
+  category: exact
+  judged_cap_cl_id: CL:0000577
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Mid Villus Enterocytes
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 61238
+  cap_cl_id: CL:0000584
+  cap_cl_term: enterocyte
+  category: better_term_exists
+  better_cl_id: CL:0019041
+  better_cl_term: mid villus enterocyte
+  judgement_note: CL:0000584 now mature enterocyte; new term from row 070
+  judged_cap_cl_id: CL:0000584
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: EEC N
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 1186
+  cap_cl_id: CL:0002280
+  cap_cl_term: type N enteroendocrine cell
+  category: exact
+  judged_cap_cl_id: CL:0002280
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: BEST4 Enterocytes
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 5382
+  cap_cl_id: CL:4030026
+  cap_cl_term: BEST4+ enterocyte
+  category: exact
+  judged_cap_cl_id: CL:4030026
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Lower Villus Enterocytes
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 36298
+  cap_cl_id: CL:4047019
+  cap_cl_term: early enterocyte
+  category: exact
+  judgement_note: CL:4047019 renamed lower villus enterocyte
+  judged_cap_cl_id: CL:4047019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Paneth Cells
+  dataset_ids:
+  - '3546'
+  - '3548'
+  cells: 936
+  cap_cl_id: CL:0000510
+  cap_cl_term: paneth cell
+  category: exact
+  judged_cap_cl_id: CL:0000510
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: CD4 tTreg
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 21174
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: no thymus-derived Treg term
+  judged_cap_cl_id: CL:0000815
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: pDC
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 266
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000784
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD8 Memory Exhausted
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 2418
+  cap_cl_id: CL:0011025
+  cap_cl_term: exhausted T cell
+  category: better_term_exists
+  better_cl_id: CL:0020031
+  better_cl_term: CD8-positive exhausted alpha-beta T cell
+  judgement_note: CD8 exhausted term exists
+  judged_cap_cl_id: CL:0011025
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD4 pTreg
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 9616
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: no peripherally induced Treg term
+  judged_cap_cl_id: CL:0000815
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Plasma IGG
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 3454
+  cap_cl_id: CL:0000985
+  cap_cl_term: IgG plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000985
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Plasma Cells
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 76166
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: GC B Light Zone (GC B LZ)
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 13964
+  cap_cl_id: CL:0009111
+  cap_cl_term: centrocyte
+  category: exact
+  judged_cap_cl_id: CL:0009111
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: GC B Dark Zone (GC B DZ)
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 21496
+  cap_cl_id: CL:0009112
+  cap_cl_term: centroblast
+  category: exact
+  judged_cap_cl_id: CL:0009112
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Gamma Delta T Cells
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 5892
+  cap_cl_id: CL:0000798
+  cap_cl_term: gamma-delta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000798
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: hgca_celltype_v1
+  label: CD4 Tr1
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 3756
+  cap_cl_id: CL:0000901
+  cap_cl_term: Tr1 cell
+  category: exact
+  judged_cap_cl_id: CL:0000901
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD8 Naive
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 8292
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000900
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD4 Naive
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 32832
+  cap_cl_id: CL:0000898
+  cap_cl_term: naive T cell
+  category: better_term_exists
+  better_cl_id: CL:0000895
+  better_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  judgement_note: naive T cell is broader
+  judged_cap_cl_id: CL:0000898
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: ILC3
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 8900
+  cap_cl_id: CL:0001078
+  cap_cl_term: group 3 innate lymphoid cell, human
+  category: exact
+  judged_cap_cl_id: CL:0001078
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD4 Tfh
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 49664
+  cap_cl_id: CL:0002038
+  cap_cl_term: T follicular helper cell
+  category: exact
+  judged_cap_cl_id: CL:0002038
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: MAIT Cells
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 5950
+  cap_cl_id: CL:0000940
+  cap_cl_term: mucosal-associated invariant T cell
+  category: exact
+  judged_cap_cl_id: CL:0000940
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD4 Th17
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 90436
+  cap_cl_id: CL:0000899
+  cap_cl_term: T-helper 17 cell
+  category: exact
+  judged_cap_cl_id: CL:0000899
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD8 Effector Memory
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 24526
+  cap_cl_id: CL:0001062
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell, terminally differentiated
+  category: better_term_exists
+  better_cl_id: CL:0000913
+  better_cl_term: effector memory CD8-positive, alpha-beta T cell
+  judgement_note: CAP uses TEMRA (terminally differentiated), narrower than label; GZMK+ EM
+  judged_cap_cl_id: CL:0001062
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD8 TRM
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 260162
+  cap_cl_id: CL:0002128
+  cap_cl_term: Tc17 cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: CAP Tc17 cell is wrong; CL has only lung resident memory CD8 terms
+  judged_cap_cl_id: CL:0002128
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: NKT Cells
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 34228
+  cap_cl_id: CL:0000814
+  cap_cl_term: mature NK T cell
+  category: exact
+  judged_cap_cl_id: CL:0000814
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD8 Circulating Effector Memory
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 36942
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000913
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD4 Memory
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 111792
+  cap_cl_id: CL:0000897
+  cap_cl_term: CD4-positive, alpha-beta memory T cell
+  category: exact
+  judged_cap_cl_id: CL:0000897
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD8 IEL
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 82286
+  cap_cl_id: CL:0002496
+  cap_cl_term: intraepithelial lymphocyte
+  category: better_term_exists
+  better_cl_id: CL:0000796
+  better_cl_term: CD8-alpha-beta-positive, alpha-beta intraepithelial T cell
+  judgement_note: intraepithelial lymphocyte is broader
+  judged_cap_cl_id: CL:0002496
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Memory B
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 91204
+  cap_cl_id: CL:0000787
+  cap_cl_term: memory B cell
+  category: exact
+  judged_cap_cl_id: CL:0000787
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: CD4 Tfr
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 4814
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  category: better_term_exists
+  better_cl_id: CL:0009113
+  better_cl_term: T follicular regulatory cell
+  judgement_note: regulatory T cell is broader
+  judged_cap_cl_id: CL:0000815
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Naive B
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 67796
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  category: exact
+  judged_cap_cl_id: CL:0000788
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: NK Cells
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 13024
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: exact
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: hgca_celltype_v1
+  label: Plasma IGA
+  dataset_ids:
+  - '3547'
+  - '3548'
+  cells: 63750
+  cap_cl_id: CL:0000987
+  cap_cl_term: IgA plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000987
+  judged_by: Claude
+  judged_on: '2026-12-08'

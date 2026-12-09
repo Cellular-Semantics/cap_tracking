@@ -1,0 +1,2023 @@
+atlas_id: retina
+project_id: '544'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: cell_type
+  label: retinal cone cell
+  dataset_ids:
+  - '1152'
+  cells: 5811
+  cap_cl_id: CL:0000573
+  cap_cl_term: retinal cone cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: retinal ganglion cell
+  dataset_ids:
+  - '1152'
+  cells: 641
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: retinal pigment epithelial cell
+  dataset_ids:
+  - '1152'
+  cells: 1619
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: retinal rod cell
+  dataset_ids:
+  - '1152'
+  cells: 89279
+  cap_cl_id: CL:0000604
+  cap_cl_term: retinal rod cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: rod bipolar cell
+  dataset_ids:
+  - '1152'
+  - '1157'
+  cells: 28726
+  cap_cl_id: CL:0000751
+  cap_cl_term: rod bipolar cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: S cone cell
+  dataset_ids:
+  - '1152'
+  cells: 361
+  cap_cl_id: CL:0003050
+  cap_cl_term: S cone cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: starburst amacrine cell
+  dataset_ids:
+  - '1152'
+  cells: 986
+  cap_cl_id: CL:0004232
+  cap_cl_term: starburst amacrine cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: midget ganglion cell of retina
+  dataset_ids:
+  - '1152'
+  cells: 10103
+  cap_cl_id: CL:4023188
+  cap_cl_term: midget ganglion cell of retina
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: H2 horizontal cell
+  dataset_ids:
+  - '1152'
+  cells: 1858
+  cap_cl_id: CL:0004218
+  cap_cl_term: H2 horizontal cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: Mueller cell
+  dataset_ids:
+  - '1152'
+  cells: 47245
+  cap_cl_id: CL:0000636
+  cap_cl_term: Mueller cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: parasol ganglion cell of retina
+  dataset_ids:
+  - '1152'
+  cells: 446
+  cap_cl_id: CL:4023189
+  cap_cl_term: parasol ganglion cell of retina
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: retinal bipolar neuron
+  dataset_ids:
+  - '1152'
+  cells: 58425
+  cap_cl_id: CL:0000748
+  cap_cl_term: retinal bipolar neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: amacrine cell
+  dataset_ids:
+  - '1152'
+  cells: 1500
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: astrocyte
+  dataset_ids:
+  - '1152'
+  cells: 2434
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: GABAergic amacrine cell
+  dataset_ids:
+  - '1152'
+  cells: 12412
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: glycinergic amacrine cell
+  dataset_ids:
+  - '1152'
+  cells: 9745
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: H1 horizontal cell
+  dataset_ids:
+  - '1152'
+  cells: 5455
+  cap_cl_id: CL:0004217
+  cap_cl_term: H1 horizontal cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: microglial cell
+  dataset_ids:
+  - '1152'
+  cells: 3084
+  cap_cl_id: CL:0000129
+  cap_cl_term: microglial cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: author_cell_type
+  label: MG_OFF
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 400804
+  cap_cl_id: CL:4023188
+  cap_cl_term: midget ganglion cell of retina
+  category: better_term_exists
+  better_cl_id: CL:4033047
+  better_cl_term: OFF midget ganglion cell
+  judgement_note: CL has the OFF subtype under CAP's midget ganglion cell term.
+  judged_cap_cl_id: CL:4023188
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: PG_ON
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 12368
+  cap_cl_id: CL:4023189
+  cap_cl_term: parasol ganglion cell of retina
+  category: better_term_exists
+  better_cl_id: CL:4033052
+  better_cl_term: ON parasol ganglion cell
+  judgement_note: CL has the ON subtype under CAP's parasol ganglion cell term.
+  judged_cap_cl_id: CL:4023189
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: ipRGC
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 2584
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  category: better_term_exists
+  better_cl_id: CL:0020014
+  better_cl_term: intrinsically photosensitive retinal ganglion cell
+  judgement_note: CAP uses the generic retinal ganglion cell term; CL has the ipRGC term under it.
+  judged_cap_cl_id: CL:0000740
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HRGC10
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 4618
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered RGC cluster on generic retinal ganglion cell; below the level CL models.
+  judged_cap_cl_id: CL:0000740
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: PG_OFF
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 20208
+  cap_cl_id: CL:4023189
+  cap_cl_term: parasol ganglion cell of retina
+  category: better_term_exists
+  better_cl_id: CL:4033051
+  better_cl_term: OFF parasol ganglion cell
+  judgement_note: CL has the OFF subtype under CAP's parasol ganglion cell term.
+  judged_cap_cl_id: CL:4023189
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HRGC11
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 3738
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered RGC cluster on generic retinal ganglion cell; below the level CL models.
+  judged_cap_cl_id: CL:0000740
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HRGC3
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 16356
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered RGC cluster on generic retinal ganglion cell; below the level CL models.
+  judged_cap_cl_id: CL:0000740
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HRGC4
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 16070
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered RGC cluster on generic retinal ganglion cell; below the level CL models.
+  judged_cap_cl_id: CL:0000740
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HRGC5
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 13314
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered RGC cluster on generic retinal ganglion cell; below the level CL models.
+  judged_cap_cl_id: CL:0000740
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HRGC9
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 5780
+  cap_cl_id: CL:0000740
+  cap_cl_term: retinal ganglion cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered RGC cluster on generic retinal ganglion cell; below the level CL models.
+  judged_cap_cl_id: CL:0000740
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: MG_ON
+  dataset_ids:
+  - '1153'
+  - '1156'
+  cells: 303370
+  cap_cl_id: CL:4023188
+  cap_cl_term: midget ganglion cell of retina
+  category: better_term_exists
+  better_cl_id: CL:4033046
+  better_cl_term: ON midget ganglion cell
+  judgement_note: CL has the ON subtype under CAP's midget ganglion cell term.
+  judged_cap_cl_id: CL:4023188
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB3b
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 73020
+  cap_cl_id: CL:4033030
+  cap_cl_term: diffuse bipolar 3b cell
+  category: exact
+  judged_cap_cl_id: CL:4033030
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RB
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 216761
+  cap_cl_id: CL:0000751
+  cap_cl_term: rod bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:0000751
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: BB
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 6044
+  cap_cl_id: CL:4033019
+  cap_cl_term: ON-blue cone bipolar cell
+  category: exact
+  judgement_note: Blue bipolar = ON-blue cone bipolar cell.
+  judged_cap_cl_id: CL:4033019
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB4a
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 92808
+  cap_cl_id: CL:4033031
+  cap_cl_term: diffuse bipolar 4 cell
+  category: better_term_exists
+  better_cl_id: CL:4033095
+  better_cl_term: diffuse bipolar 4a cell
+  judgement_note: CL now has DB4a (not a child of diffuse bipolar 4 cell); CAP uses DB4.
+  judged_cap_cl_id: CL:4033031
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB4b
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 9805
+  cap_cl_id: CL:4033031
+  cap_cl_term: diffuse bipolar 4 cell
+  category: better_term_exists
+  better_cl_id: CL:4033096
+  better_cl_term: diffuse bipolar 4b cell
+  judgement_note: CL now has DB4b (not a child of diffuse bipolar 4 cell); CAP uses DB4.
+  judged_cap_cl_id: CL:4033031
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB5
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 109468
+  cap_cl_id: CL:0004215
+  cap_cl_term: type 5a cone bipolar cell
+  category: better_term_exists
+  better_cl_id: CL:4033085
+  better_cl_term: diffuse bipolar 5 cell
+  judgement_note: CAP uses type 5a cone bipolar cell (a mouse type under type 5 cone bipolar cell sensu
+    Mus); CL has the primate diffuse bipolar 5 cell.
+  judged_cap_cl_id: CL:0004215
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: IMB
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 228793
+  cap_cl_id: CL:4033034
+  cap_cl_term: invaginating midget bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:4033034
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB1
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 103856
+  cap_cl_id: CL:4033027
+  cap_cl_term: diffuse bipolar 1 cell
+  category: exact
+  judged_cap_cl_id: CL:4033027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OFFx
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 31797
+  cap_cl_id: CL:4033036
+  cap_cl_term: OFFx cell
+  category: exact
+  judged_cap_cl_id: CL:4033036
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: FMB
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 301471
+  cap_cl_id: CL:4033033
+  cap_cl_term: flat midget bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:4033033
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB2
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 141888
+  cap_cl_id: CL:4033028
+  cap_cl_term: diffuse bipolar 2 cell
+  category: exact
+  judged_cap_cl_id: CL:4033028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: GB
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 52916
+  cap_cl_id: CL:4033035
+  cap_cl_term: giant bipolar cell
+  category: exact
+  judged_cap_cl_id: CL:4033035
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB6
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 39010
+  cap_cl_id: CL:4033032
+  cap_cl_term: diffuse bipolar 6 cell
+  category: exact
+  judged_cap_cl_id: CL:4033032
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DB3a
+  dataset_ids:
+  - '1154'
+  - '1156'
+  - '1157'
+  cells: 47167
+  cap_cl_id: CL:4033029
+  cap_cl_term: diffuse bipolar 3a cell
+  category: exact
+  judged_cap_cl_id: CL:4033029
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC40
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 6190
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC34
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 8444
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC35
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 7744
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC38
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 7628
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC39
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 6280
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC4
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 76994
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC54
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 2388
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC55
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 2314
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC56
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 2266
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC57
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 2238
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC59
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1980
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC6
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 53444
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC60
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1752
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC62
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1728
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC63
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1354
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC64
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1336
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC65
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1190
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC66
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1176
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC68
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1084
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC71
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1004
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC72
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 966
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC74
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 824
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC75
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 774
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC77
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 492
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC8
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 42350
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC80
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 330
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC81
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 318
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC82
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 302
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC84
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 234
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC86
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 188
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC87
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 180
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC88
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 174
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC89
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 168
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC9
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 39064
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC90
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 158
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC91
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 148
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC92
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 130
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC93
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 110
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC95
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 78
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: nNOS
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 11838
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named NOS1+ amacrine type; CL has no term (checked amacrine cell descendants in OLS4).
+    CAP term GABAergic amacrine cell is the right parent.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OFF-SAC
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 9294
+  cap_cl_id: CL:0004232
+  cap_cl_term: starburst amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named OFF starburst amacrine; CL has no term (checked amacrine cell descendants in OLS4).
+    CAP term starburst amacrine cell is the right parent.
+  judged_cap_cl_id: CL:0004232
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: ON-SAC
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 30698
+  cap_cl_id: CL:0004232
+  cap_cl_term: starburst amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named ON starburst amacrine; CL has no term (checked amacrine cell descendants in OLS4).
+    CAP term starburst amacrine cell is the right parent.
+  judged_cap_cl_id: CL:0004232
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: VG3
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 50544
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named VGLUT3 amacrine type; CL has no term (checked amacrine cell descendants in OLS4).
+    CAP term glycinergic amacrine cell is the right parent.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC20
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 15854
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC37
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 7662
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC78
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 482
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC79
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 372
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: VIP
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 16394
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named VIP+ amacrine type; CL has no term (checked amacrine cell descendants in OLS4).
+    CAP term GABAergic amacrine cell is the right parent.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: SEG
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 18810
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named SATB2+EBF3+GlyT1+ amacrine type; CL has no term (checked amacrine cell descendants
+    in OLS4). CAP term glycinergic amacrine cell is the right parent.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: OFF-SAC*
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 548
+  cap_cl_id: CL:0004232
+  cap_cl_term: starburst amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'Named OFF starburst amacrine; CL has no term (checked amacrine cell descendants in
+    OLS4). CAP term starburst amacrine cell is the right parent. Starred label: a separate cell set from
+    the unstarred one; meaning of the star not checked.'
+  judged_cap_cl_id: CL:0004232
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: AII
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 100280
+  cap_cl_id: CL:0004219
+  cap_cl_term: A2 amacrine cell
+  category: exact
+  judged_cap_cl_id: CL:0004219
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: VG3*
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 1168
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'Named VGLUT3 amacrine type; CL has no term (checked amacrine cell descendants in OLS4).
+    CAP term glycinergic amacrine cell is the right parent. Starred label: a separate cell set from the
+    unstarred one; meaning of the star not checked.'
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: PENK
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 12658
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named PENK+ amacrine type; CL has no term (checked amacrine cell descendants in OLS4).
+    CAP term GABAergic amacrine cell is the right parent.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: CAII
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 7730
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named catecholaminergic amacrine type 2; CL has no term (checked amacrine cell descendants
+    in OLS4). CAP term GABAergic amacrine cell is the right parent.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: CAI
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 900
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Named catecholaminergic amacrine type 1; CL has no term (checked amacrine cell descendants
+    in OLS4). CAP term GABAergic amacrine cell is the right parent.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: SEG*
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 468
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: 'Named SATB2+EBF3+GlyT1+ amacrine type; CL has no term (checked amacrine cell descendants
+    in OLS4). CAP term glycinergic amacrine cell is the right parent. Starred label: a separate cell set
+    from the unstarred one; meaning of the star not checked.'
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC53
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 2476
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC52
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 2556
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC51
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 2906
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC50
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 3122
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC5
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 76786
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC49
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 4062
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC48
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 4430
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC46
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 4598
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC45
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 4624
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC44
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 5152
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC42
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 5390
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC41
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 6064
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: AII*
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 2114
+  cap_cl_id: CL:0004219
+  cap_cl_term: A2 amacrine cell
+  category: exact
+  judgement_note: 'Starred label: a separate cell set from the unstarred one; meaning of the star not
+    checked.'
+  judged_cap_cl_id: CL:0004219
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC11
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 29798
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC12
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 25474
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC13
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 23820
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC14
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 23640
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC15
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 21510
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC17
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 18766
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC18
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 17084
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC19
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 16572
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC2
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 88890
+  cap_cl_id: CL:0000561
+  cap_cl_term: amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on amacrine cell; CL has no matching named amacrine subtype.
+  judged_cap_cl_id: CL:0000561
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC21
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 15812
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC23
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 13166
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC24
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 12674
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC26
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 11858
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC27
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 11774
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC28
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 11244
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC29
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 10042
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC3
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 77144
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC30
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 9872
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC32
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 9290
+  cap_cl_id: CL:4030028
+  cap_cl_term: glycinergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on glycinergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030028
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: HAC33
+  dataset_ids:
+  - '1155'
+  - '1156'
+  cells: 9226
+  cap_cl_id: CL:4030027
+  cap_cl_term: GABAergic amacrine cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered amacrine cluster on GABAergic amacrine cell; CL has no matching named amacrine
+    subtype.
+  judged_cap_cl_id: CL:4030027
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: RPE
+  dataset_ids:
+  - '1156'
+  cells: 863
+  cap_cl_id: CL:0002586
+  cap_cl_term: retinal pigment epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:0002586
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Microglia
+  dataset_ids:
+  - '1156'
+  cells: 4894
+  cap_cl_id: CL:0000129
+  cap_cl_term: microglial cell
+  category: exact
+  judged_cap_cl_id: CL:0000129
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Astrocyte
+  dataset_ids:
+  - '1156'
+  cells: 14085
+  cap_cl_id: CL:0000127
+  cap_cl_term: astrocyte
+  category: exact
+  judged_cap_cl_id: CL:0000127
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: MG
+  dataset_ids:
+  - '1156'
+  cells: 221612
+  cap_cl_id: CL:0000636
+  cap_cl_term: Mueller cell
+  category: exact
+  judgement_note: MG here is Mueller glia (Mueller cell), not midget ganglion.
+  judged_cap_cl_id: CL:0000636
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: H2
+  dataset_ids:
+  - '1156'
+  cells: 11965
+  cap_cl_id: CL:0004218
+  cap_cl_term: H2 horizontal cell
+  category: exact
+  judged_cap_cl_id: CL:0004218
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: H1
+  dataset_ids:
+  - '1156'
+  cells: 68583
+  cap_cl_id: CL:0004217
+  cap_cl_term: H1 horizontal cell
+  category: exact
+  judged_cap_cl_id: CL:0004217
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: S_Cone
+  dataset_ids:
+  - '1156'
+  cells: 8501
+  cap_cl_id: CL:0003050
+  cap_cl_term: S cone cell
+  category: exact
+  judged_cap_cl_id: CL:0003050
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Rod
+  dataset_ids:
+  - '1156'
+  cells: 1066056
+  cap_cl_id: CL:0000604
+  cap_cl_term: retinal rod cell
+  category: exact
+  judged_cap_cl_id: CL:0000604
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: ML_Cone
+  dataset_ids:
+  - '1156'
+  cells: 118559
+  cap_cl_id: CL:0003048
+  cap_cl_term: L cone cell
+  category: not_a_single_type
+  judgement_note: L and M cones together; CAP maps to L cone cell only.
+  judged_cap_cl_id: CL:0003048
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: cell_type
+  label: diffuse bipolar 1 cell
+  dataset_ids:
+  - '1157'
+  cells: 2998
+  cap_cl_id: CL:4033027
+  cap_cl_term: diffuse bipolar 1 cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: diffuse bipolar 2 cell
+  dataset_ids:
+  - '1157'
+  cells: 5536
+  cap_cl_id: CL:4033028
+  cap_cl_term: diffuse bipolar 2 cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: diffuse bipolar 3a cell
+  dataset_ids:
+  - '1157'
+  cells: 3513
+  cap_cl_id: CL:4033029
+  cap_cl_term: diffuse bipolar 3a cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: diffuse bipolar 3b cell
+  dataset_ids:
+  - '1157'
+  cells: 2336
+  cap_cl_id: CL:4033030
+  cap_cl_term: diffuse bipolar 3b cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: diffuse bipolar 4 cell
+  dataset_ids:
+  - '1157'
+  cells: 4299
+  cap_cl_id: CL:4033031
+  cap_cl_term: diffuse bipolar 4 cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: diffuse bipolar 5
+  dataset_ids:
+  - '1157'
+  cells: 4752
+  cap_cl_id: CL:0000748
+  cap_cl_term: retinal bipolar neuron
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: diffuse bipolar 6 cell
+  dataset_ids:
+  - '1157'
+  cells: 1836
+  cap_cl_id: CL:4033032
+  cap_cl_term: diffuse bipolar 6 cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: flat midget bipolar cell
+  dataset_ids:
+  - '1157'
+  cells: 13299
+  cap_cl_id: CL:4033033
+  cap_cl_term: flat midget bipolar cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: giant bipolar cell
+  dataset_ids:
+  - '1157'
+  cells: 2378
+  cap_cl_id: CL:4033035
+  cap_cl_term: giant bipolar cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: invaginating midget bipolar cell
+  dataset_ids:
+  - '1157'
+  cells: 16489
+  cap_cl_id: CL:4033034
+  cap_cl_term: invaginating midget bipolar cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: OFFx cell
+  dataset_ids:
+  - '1157'
+  cells: 807
+  cap_cl_id: CL:4033036
+  cap_cl_term: OFFx cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'
+- labelset: cell_type
+  label: ON-blue cone bipolar cell
+  dataset_ids:
+  - '1157'
+  cells: 182
+  cap_cl_id: CL:4033019
+  cap_cl_term: ON-blue cone bipolar cell
+  excluded_reason: 'CELLxGENE cell_type labelset: its labels are CL term names, so exact by construction'

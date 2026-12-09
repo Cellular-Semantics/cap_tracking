@@ -1,0 +1,645 @@
+atlas_id: liver
+project_id: '1045'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: author_cell_type
+  label: CXCL8+ Keratin
+  dataset_ids:
+  - '3437'
+  - '3442'
+  cells: 360
+  cap_cl_id: CL:0002538
+  cap_cl_term: intrahepatic cholangiocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named cholangiocyte cluster
+  judged_cap_cl_id: CL:0002538
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Mucus Secreting
+  dataset_ids:
+  - '3437'
+  - '3442'
+  cells: 942
+  cap_cl_id: CL:4047056
+  cap_cl_term: large mucus secreting cholangiocyte
+  category: exact
+  judged_cap_cl_id: CL:4047056
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: ApoLipo
+  dataset_ids:
+  - '3437'
+  - '3442'
+  cells: 10708
+  cap_cl_id: CL:0002538
+  cap_cl_term: intrahepatic cholangiocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named cholangiocyte cluster
+  judged_cap_cl_id: CL:0002538
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Keratin
+  dataset_ids:
+  - '3437'
+  - '3442'
+  cells: 4772
+  cap_cl_id: CL:0002538
+  cap_cl_term: intrahepatic cholangiocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named cholangiocyte cluster
+  judged_cap_cl_id: CL:0002538
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: LAMC2+ Cholangiocyte
+  dataset_ids:
+  - '3437'
+  - '3442'
+  cells: 840
+  cap_cl_id: CL:0002538
+  cap_cl_term: intrahepatic cholangiocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named cholangiocyte cluster
+  judged_cap_cl_id: CL:0002538
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: NRXN1+ Stromal Cell
+  dataset_ids:
+  - '3438'
+  - '3442'
+  cells: 694
+  cap_cl_id: CL:0000632
+  cap_cl_term: hepatic stellate cell
+  category: better_term_exists
+  better_cl_id: CL:0002573
+  better_cl_term: Schwann cell
+  judgement_note: author synonym Schwann cell; PLP1/NRXN1/CADM2 are glial, not stellate
+  judged_cap_cl_id: CL:0000632
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Hepatic Stellate Cell
+  dataset_ids:
+  - '3438'
+  - '3442'
+  cells: 21052
+  cap_cl_id: CL:0000632
+  cap_cl_term: hepatic stellate cell
+  category: exact
+  judged_cap_cl_id: CL:0000632
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Vascular Smooth Muscle Cell
+  dataset_ids:
+  - '3438'
+  - '3442'
+  cells: 31698
+  cap_cl_id: CL:0000359
+  cap_cl_term: vascular associated smooth muscle cell
+  category: exact
+  judged_cap_cl_id: CL:0000359
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Portal Fibroblast
+  dataset_ids:
+  - '3438'
+  - '3442'
+  cells: 8284
+  cap_cl_id: CL:0009100
+  cap_cl_term: hepatic portal fibroblast
+  category: exact
+  judged_cap_cl_id: CL:0009100
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: CUX2+ Hepatic Stellate Cell
+  dataset_ids:
+  - '3438'
+  - '3442'
+  cells: 828
+  cap_cl_id: CL:0000632
+  cap_cl_term: hepatic stellate cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named stellate subcluster
+  judged_cap_cl_id: CL:0000632
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Neutrophils
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 5812
+  cap_cl_id: CL:0000096
+  cap_cl_term: mature neutrophil
+  category: exact
+  judged_cap_cl_id: CL:0000096
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Kupffer Cells
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 24938
+  cap_cl_id: CL:0000091
+  cap_cl_term: Kupffer cell
+  category: exact
+  judged_cap_cl_id: CL:0000091
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Classical Monocytes
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 47960
+  cap_cl_id: CL:0000860
+  cap_cl_term: classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000860
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Type 2 cDCs
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 19652
+  cap_cl_id: CL:0000990
+  cap_cl_term: plasmacytoid dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0002399
+  better_cl_term: CD1c-positive myeloid dendritic cell
+  judgement_note: CAP stored name plasmacytoid DC against CL:0000990 (conventional DC); CD1C+ cDC2
+  judged_cap_cl_id: CL:0000990
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Cycling Cells
+  dataset_ids:
+  - '3439'
+  cells: 1293
+  cap_cl_id: CL:4033081
+  cap_cl_term: cycling myeloid cell
+  category: exact
+  judgement_note: myeloid dataset 3439 only, so cycling myeloid cell fits
+  judged_cap_cl_id: CL:4033081
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Non-classical Monocytes
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 10918
+  cap_cl_id: CL:0000875
+  cap_cl_term: non-classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000875
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: TREM2+ Macrophages
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 3372
+  cap_cl_id: CL:4047053
+  cap_cl_term: TREM2-positive macrophage
+  category: exact
+  judged_cap_cl_id: CL:4047053
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: MAMLD1+ Trans Monocytes
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 6148
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named transitional monocyte
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: DCmac
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 1402
+  cap_cl_id: CL:0000763
+  cap_cl_term: myeloid cell
+  category: not_a_single_type
+  judgement_note: DC/macrophage mix, mapped to myeloid cell
+  judged_cap_cl_id: CL:0000763
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Activated Monocytes
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 3132
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: activated monocyte state
+  judged_cap_cl_id: CL:0000576
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: migDCs
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 578
+  cap_cl_id: CL:4047054
+  cap_cl_term: migratory dendtritic cell
+  category: exact
+  judged_cap_cl_id: CL:4047054
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Type 1 cDCs
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 3532
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  category: better_term_exists
+  better_cl_id: CL:0002394
+  better_cl_term: CD141-positive myeloid dendritic cell
+  judgement_note: CLEC9A/CADM1 cDC1; conventional DC is broader
+  judged_cap_cl_id: CL:0000990
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: BAG3+ Monocytes
+  dataset_ids:
+  - '3439'
+  - '3442'
+  cells: 1120
+  cap_cl_id: CL:4047060
+  cap_cl_term: BAG3-positive monocyte
+  category: exact
+  judged_cap_cl_id: CL:4047060
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Vascular Endothelial Cell
+  dataset_ids:
+  - '3440'
+  - '3442'
+  cells: 8350
+  cap_cl_id: CL:0000071
+  cap_cl_term: blood vessel endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000071
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Cycling
+  dataset_ids:
+  - '3440'
+  - '3441'
+  - '3442'
+  - '3443'
+  cells: 9391
+  cap_cl_id: CL:4033069
+  cap_cl_term: cycling T cell
+  category: not_a_single_type
+  judgement_note: cycling cells across endothelial, hepatocyte and lymphoid datasets; cycling T cell too
+    narrow
+  judged_cap_cl_id: CL:4033069
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: LSEC
+  dataset_ids:
+  - '3440'
+  - '3442'
+  cells: 3914
+  cap_cl_id: CL:1000398
+  cap_cl_term: endothelial cell of hepatic sinusoid
+  category: exact
+  judged_cap_cl_id: CL:1000398
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Periportal LSEC
+  dataset_ids:
+  - '3440'
+  - '3442'
+  cells: 56866
+  cap_cl_id: CL:0019021
+  cap_cl_term: endothelial cell of periportal hepatic sinusoid
+  category: exact
+  judged_cap_cl_id: CL:0019021
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Portal Vein
+  dataset_ids:
+  - '3440'
+  - '3442'
+  cells: 10582
+  cap_cl_id: CL:0009094
+  cap_cl_term: endothelial cell of hepatic portal vein
+  category: exact
+  judged_cap_cl_id: CL:0009094
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Central Venous LSEC
+  dataset_ids:
+  - '3440'
+  - '3442'
+  cells: 44404
+  cap_cl_id: CL:1000413
+  cap_cl_term: endothelial cell of artery
+  category: better_term_exists
+  better_cl_id: CL:0019022
+  better_cl_term: endothelial cell of pericentral hepatic sinusoid
+  judgement_note: CAP maps to endothelial cell of artery; LYVE1/STAB1 pericentral LSEC; matches filed
+    feedback (row 035)
+  judged_cap_cl_id: CL:1000413
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Lymphatic
+  dataset_ids:
+  - '3440'
+  - '3442'
+  cells: 1256
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Hepatic Artery
+  dataset_ids:
+  - '3440'
+  - '3442'
+  cells: 47284
+  cap_cl_id: CL:0002544
+  cap_cl_term: aortic endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1000413
+  better_cl_term: endothelial cell of artery
+  judgement_note: CAP aortic EC is wrong; no hepatic artery EC term, arterial EC in an endothelial dataset
+  judged_cap_cl_id: CL:0002544
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Periportal Hepatocyte
+  dataset_ids:
+  - '3441'
+  - '3442'
+  cells: 172612
+  cap_cl_id: CL:0019026
+  cap_cl_term: periportal region hepatocyte
+  category: exact
+  judged_cap_cl_id: CL:0019026
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Ribosomal+ Hepatocyte
+  dataset_ids:
+  - '3441'
+  - '3442'
+  cells: 153574
+  cap_cl_id: CL:0000182
+  cap_cl_term: hepatocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named hepatocyte cluster
+  judged_cap_cl_id: CL:0000182
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pericentral Hepatocyte
+  dataset_ids:
+  - '3441'
+  - '3442'
+  cells: 74728
+  cap_cl_id: CL:0019029
+  cap_cl_term: centrilobular region hepatocyte
+  category: exact
+  judged_cap_cl_id: CL:0019029
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: UGT+ Hepatocyte
+  dataset_ids:
+  - '3441'
+  - '3442'
+  cells: 12710
+  cap_cl_id: CL:0000182
+  cap_cl_term: hepatocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named hepatocyte cluster
+  judged_cap_cl_id: CL:0000182
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: SERPINE1+ Hepatocyte
+  dataset_ids:
+  - '3441'
+  - '3442'
+  cells: 16302
+  cap_cl_id: CL:0000182
+  cap_cl_term: hepatocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named hepatocyte cluster
+  judged_cap_cl_id: CL:0000182
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Mito+ Hepatocyte
+  dataset_ids:
+  - '3441'
+  - '3442'
+  cells: 24452
+  cap_cl_id: CL:0000182
+  cap_cl_term: hepatocyte
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: marker-named hepatocyte cluster (mitochondrial genes; may be low quality)
+  judged_cap_cl_id: CL:0000182
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Regulatory T Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 3626
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  category: exact
+  judged_cap_cl_id: CL:0000815
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Plasma B Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 3308
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: B Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 9204
+  cap_cl_id: CL:0001201
+  cap_cl_term: B cell, CD19-positive
+  category: exact
+  judged_cap_cl_id: CL:0001201
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Dim NK Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 27086
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  category: exact
+  judged_cap_cl_id: CL:0000939
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: IgA B cells
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 4968
+  cap_cl_id: CL:0000987
+  cap_cl_term: IgA plasma cell
+  category: exact
+  judgement_note: 'JCHAIN+ IGHA1+: plasma cells despite B cell label'
+  judged_cap_cl_id: CL:0000987
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Bright NK Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 25702
+  cap_cl_id: CL:0000938
+  cap_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  category: exact
+  judged_cap_cl_id: CL:0000938
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Helper T Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 18096
+  cap_cl_id: CL:0000912
+  cap_cl_term: helper T cell
+  category: exact
+  judged_cap_cl_id: CL:0000912
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: CD8 T Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 60680
+  cap_cl_id: CL:0000625
+  cap_cl_term: CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000625
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: MAIT T Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 26994
+  cap_cl_id: CL:0000940
+  cap_cl_term: mucosal-associated invariant T cell
+  category: exact
+  judged_cap_cl_id: CL:0000940
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Exhausted CD8 T Cell
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 16256
+  cap_cl_id: CL:0011025
+  cap_cl_term: exhausted T cell
+  category: better_term_exists
+  better_cl_id: CL:0020031
+  better_cl_term: CD8-positive exhausted alpha-beta T cell
+  judgement_note: CD8 exhausted term exists
+  judged_cap_cl_id: CL:0011025
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: pDC
+  dataset_ids:
+  - '3442'
+  cells: 790
+  cap_cl_id: CL:0001058
+  cap_cl_term: plasmacytoid dendritic cell, human
+  category: exact
+  judged_cap_cl_id: CL:0001058
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: IgG B cells
+  dataset_ids:
+  - '3442'
+  - '3443'
+  cells: 5438
+  cap_cl_id: CL:0000985
+  cap_cl_term: IgG plasma cell
+  category: exact
+  judgement_note: 'JCHAIN+ IGHG1+: plasma cells despite B cell label'
+  judged_cap_cl_id: CL:0000985
+  judged_by: Claude
+  judged_on: '2026-12-08'

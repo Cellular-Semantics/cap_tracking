@@ -1,0 +1,2243 @@
+atlas_id: pbmc
+project_id: '1090'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: Level_4
+  label: pDC_IFN
+  dataset_ids:
+  - '3615'
+  cells: 2481
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC2
+  dataset_ids:
+  - '3615'
+  cells: 18246
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: pDC1
+  dataset_ids:
+  - '3615'
+  cells: 11678
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC3_CD14_CLEC4E
+  dataset_ids:
+  - '3615'
+  cells: 33061
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC3_IFN
+  dataset_ids:
+  - '3615'
+  cells: 6390
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC2_IFN
+  dataset_ids:
+  - '3615'
+  cells: 8371
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC_progenitor_SOX4_ACY3
+  dataset_ids:
+  - '3615'
+  cells: 422
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC_CCR7_LAMP3
+  dataset_ids:
+  - '3615'
+  cells: 139
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC3_G0S2_KLF4_CD83
+  dataset_ids:
+  - '3615'
+  cells: 10531
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC2_CD83_KLF4_CXCR4
+  dataset_ids:
+  - '3615'
+  cells: 17379
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC1
+  dataset_ids:
+  - '3615'
+  cells: 4625
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: pDC2_FCRLA_SOX4
+  dataset_ids:
+  - '3615'
+  cells: 5987
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: pDC1_NIBAN3_FCHSD2
+  dataset_ids:
+  - '3615'
+  cells: 604
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC5_IL3RA
+  dataset_ids:
+  - '3615'
+  cells: 1748
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC3_CLU
+  dataset_ids:
+  - '3615'
+  cells: 5306
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC3_C1Q
+  dataset_ids:
+  - '3615'
+  cells: 2643
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC3_TPPP3_LMNA
+  dataset_ids:
+  - '3615'
+  cells: 2318
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC2_TPPP3_LMNA
+  dataset_ids:
+  - '3615'
+  cells: 3625
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DC5_CD1C
+  dataset_ids:
+  - '3615'
+  cells: 5852
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: pDC3_IRF4_CXCR4
+  dataset_ids:
+  - '3615'
+  cells: 2203
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: pDC1_MAP1A_PASCIN1
+  dataset_ids:
+  - '3615'
+  cells: 2332
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_1
+  label: Myeloid
+  dataset_ids:
+  - '3615'
+  - '3620'
+  cells: 2422326
+  cap_cl_id: CL:0000766
+  cap_cl_term: myeloid leukocyte
+  category: exact
+  judged_cap_cl_id: CL:0000766
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: Dendritic
+  dataset_ids:
+  - '3615'
+  - '3620'
+  cells: 269613
+  cap_cl_id: CL:0000451
+  cap_cl_term: dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000451
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: pDC
+  dataset_ids:
+  - '3615'
+  - '3620'
+  cells: 25286
+  cap_cl_id: CL:0000784
+  cap_cl_term: plasmacytoid dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000784
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: DC
+  dataset_ids:
+  - '3615'
+  - '3620'
+  cells: 244327
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  category: exact
+  judged_cap_cl_id: CL:0000990
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: Prolif T CD8 EM TNFAIP3
+  dataset_ids:
+  - '3616'
+  cells: 8310
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif NK CD16 adaptive activ NR4A2
+  dataset_ids:
+  - '3616'
+  cells: 9208
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD8 EM - Proli 1
+  dataset_ids:
+  - '3616'
+  cells: 5545
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD4 naive quiesc
+  dataset_ids:
+  - '3616'
+  cells: 2265
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif NK CD16 adaptive HLA GZMK
+  dataset_ids:
+  - '3616'
+  cells: 1885
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif NK activ FOS_JUN
+  dataset_ids:
+  - '3616'
+  cells: 5435
+  cap_cl_id: CL:0000938
+  cap_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD4 Treg LMNA - Proli 2
+  dataset_ids:
+  - '3616'
+  cells: 1733
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD4 Treg LMNA - Proli 1
+  dataset_ids:
+  - '3616'
+  cells: 1354
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD8 EM - Proli 3
+  dataset_ids:
+  - '3616'
+  cells: 6416
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD4 Naive/CM
+  dataset_ids:
+  - '3616'
+  cells: 18757
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD8 EM quiesc
+  dataset_ids:
+  - '3616'
+  cells: 977
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD8 EM IFN
+  dataset_ids:
+  - '3616'
+  cells: 511
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD8 EM ISG20
+  dataset_ids:
+  - '3616'
+  cells: 817
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD8 EM - Proli 2
+  dataset_ids:
+  - '3616'
+  cells: 9631
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD8 CTL
+  dataset_ids:
+  - '3616'
+  cells: 6522
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif NK CD16 PTGDS
+  dataset_ids:
+  - '3616'
+  cells: 9756
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif T CD8 CTL mito
+  dataset_ids:
+  - '3616'
+  cells: 5670
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Prolif NK CD16 activ FOS_JUN
+  dataset_ids:
+  - '3616'
+  cells: 7691
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_1
+  label: TCD4
+  dataset_ids:
+  - '3616'
+  - '3622'
+  - '3624'
+  cells: 2391571
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_1
+  label: TCD8_innate
+  dataset_ids:
+  - '3616'
+  - '3619'
+  - '3621'
+  - '3622'
+  cells: 2842608
+  cap_cl_id: CL:0001065
+  cap_cl_term: innate lymphoid cell
+  category: not_a_single_type
+  judgement_note: Level_1 group of CD8 T and innate lymphocytes; CAP maps to innate lymphoid cell.
+  judged_cap_cl_id: CL:0001065
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: NK
+  dataset_ids:
+  - '3616'
+  - '3619'
+  cells: 968682
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: exact
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: T CD8 Cycling
+  dataset_ids:
+  - '3616'
+  cells: 44399
+  cap_cl_id: CL:4033074
+  cap_cl_term: cycling CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:4033074
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: T CD4 Cycling
+  dataset_ids:
+  - '3616'
+  cells: 24109
+  cap_cl_id: CL:4033075
+  cap_cl_term: cycling CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:4033075
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD4 Proliferating
+  dataset_ids:
+  - '3616'
+  cells: 24109
+  cap_cl_id: CL:0000624
+  cap_cl_term: CD4-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:4033075
+  better_cl_term: cycling CD4-positive, alpha-beta T cell
+  judgement_note: Cycling CD4 T term exists; CAP uses CD4-positive, alpha-beta T cell.
+  judged_cap_cl_id: CL:0000624
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD8 Proliferating
+  dataset_ids:
+  - '3616'
+  cells: 44399
+  cap_cl_id: CL:0000625
+  cap_cl_term: CD8-positive, alpha-beta T cell
+  category: better_term_exists
+  better_cl_id: CL:4033074
+  better_cl_term: cycling CD8-positive, alpha-beta T cell
+  judgement_note: Cycling CD8 T term exists; CAP uses CD8-positive, alpha-beta T cell.
+  judged_cap_cl_id: CL:0000625
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: NK proliferating
+  dataset_ids:
+  - '3616'
+  cells: 33975
+  cap_cl_id: CL:0000623
+  cap_cl_term: natural killer cell
+  category: better_term_exists
+  better_cl_id: CL:4033071
+  better_cl_term: cycling natural killer cell
+  judgement_note: Cycling NK term exists; CAP uses natural killer cell.
+  judged_cap_cl_id: CL:0000623
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: HSC_MPP_CMP
+  dataset_ids:
+  - '3617'
+  cells: 1878
+  cap_cl_id: CL:0000049
+  cap_cl_term: common myeloid progenitor
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: HSC_MPP_CD38lo
+  dataset_ids:
+  - '3617'
+  cells: 1523
+  cap_cl_id: CL:0001024
+  cap_cl_term: CD34-positive, CD38-negative hematopoietic stem cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: HSC_MPP_CD38lo (HSC-like)
+  dataset_ids:
+  - '3617'
+  cells: 3374
+  cap_cl_id: CL:0001024
+  cap_cl_term: CD34-positive, CD38-negative hematopoietic stem cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: HSC_MPP_CMP_BEMP
+  dataset_ids:
+  - '3617'
+  cells: 1612
+  cap_cl_id: CL:0002028
+  cap_cl_term: basophil mast progenitor cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: HSC_MPP_CLP
+  dataset_ids:
+  - '3617'
+  cells: 900
+  cap_cl_id: CL:0000051
+  cap_cl_term: common lymphoid progenitor
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: HSC_MPP_CMP_ERYP
+  dataset_ids:
+  - '3617'
+  cells: 1342
+  cap_cl_id: CL:0000038
+  cap_cl_term: erythroid progenitor cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: HSC_MPP_CMP_MEP
+  dataset_ids:
+  - '3617'
+  cells: 563
+  cap_cl_id: CL:0000050
+  cap_cl_term: megakaryocyte-erythroid progenitor cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_1
+  label: HSPC
+  dataset_ids:
+  - '3617'
+  cells: 11192
+  cap_cl_id: CL:0008001
+  cap_cl_term: hematopoietic precursor cell
+  category: exact
+  judged_cap_cl_id: CL:0008001
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: HSPC
+  dataset_ids:
+  - '3617'
+  cells: 11192
+  cap_cl_id: CL:0008001
+  cap_cl_term: hematopoietic precursor cell
+  category: exact
+  judged_cap_cl_id: CL:0008001
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: HSC Specialised
+  dataset_ids:
+  - '3617'
+  cells: 3517
+  cap_cl_id: CL:0002032
+  cap_cl_term: hematopoietic oligopotent progenitor cell
+  category: need_new_term
+  new_term_kind: unsure
+  judgement_note: Unclear what "specialised" HSC means; CAP maps to hematopoietic oligopotent progenitor
+    cell.
+  judged_cap_cl_id: CL:0002032
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: HSC-like/prog
+  dataset_ids:
+  - '3617'
+  cells: 7675
+  cap_cl_id: CL:0002032
+  cap_cl_term: hematopoietic oligopotent progenitor cell
+  category: need_new_term
+  new_term_kind: unsure
+  judgement_note: HSC-like cells and progenitors together; CAP maps to hematopoietic oligopotent progenitor
+    cell. Could be a mix.
+  judged_cap_cl_id: CL:0002032
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: B unswitched memory CR2
+  dataset_ids:
+  - '3618'
+  cells: 40255
+  cap_cl_id: CL:0000970
+  cap_cl_term: unswitched memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B proliferating memory
+  dataset_ids:
+  - '3618'
+  cells: 1965
+  cap_cl_id: CL:0000787
+  cap_cl_term: memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B IgA switched memory ITGB1
+  dataset_ids:
+  - '3618'
+  cells: 41531
+  cap_cl_id: CL:0000973
+  cap_cl_term: IgA memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B late activated / early memory
+  dataset_ids:
+  - '3618'
+  cells: 7601
+  cap_cl_id: CL:0000787
+  cap_cl_term: memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B atypical
+  dataset_ids:
+  - '3618'
+  cells: 17647
+  cap_cl_id: CL:4033094
+  cap_cl_term: age-associated B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B IgA memory
+  dataset_ids:
+  - '3618'
+  cells: 46468
+  cap_cl_id: CL:0000973
+  cap_cl_term: IgA memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B IgA switched memory
+  dataset_ids:
+  - '3618'
+  cells: 20068
+  cap_cl_id: CL:0000973
+  cap_cl_term: IgA memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B ISG switched memory
+  dataset_ids:
+  - '3618'
+  cells: 14020
+  cap_cl_id: CL:0000972
+  cap_cl_term: class switched memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B type 2 IgE switched memory
+  dataset_ids:
+  - '3618'
+  cells: 43809
+  cap_cl_id: CL:0000948
+  cap_cl_term: IgE memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B unswitched memory
+  dataset_ids:
+  - '3618'
+  cells: 23035
+  cap_cl_id: CL:0000970
+  cap_cl_term: unswitched memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B atypical CD27
+  dataset_ids:
+  - '3618'
+  cells: 16386
+  cap_cl_id: CL:4033094
+  cap_cl_term: age-associated B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B unswitched memory NR4A2
+  dataset_ids:
+  - '3618'
+  cells: 45712
+  cap_cl_id: CL:0000970
+  cap_cl_term: unswitched memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B late activated / pre-memory
+  dataset_ids:
+  - '3618'
+  cells: 19162
+  cap_cl_id: CL:0000787
+  cap_cl_term: memory B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_1
+  label: B_plasma
+  dataset_ids:
+  - '3618'
+  - '3623'
+  - '3625'
+  cells: 838328
+  cap_cl_id: CL:0000945
+  cap_cl_term: lymphocyte of B lineage
+  category: exact
+  judged_cap_cl_id: CL:0000945
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: B Memory/Effector
+  dataset_ids:
+  - '3618'
+  cells: 337659
+  cap_cl_id: CL:0000787
+  cap_cl_term: memory B cell
+  category: exact
+  judged_cap_cl_id: CL:0000787
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: B Memory
+  dataset_ids:
+  - '3618'
+  cells: 303626
+  cap_cl_id: CL:0000787
+  cap_cl_term: memory B cell
+  category: exact
+  judged_cap_cl_id: CL:0000787
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: B atypical
+  dataset_ids:
+  - '3618'
+  cells: 34033
+  cap_cl_id: CL:4033094
+  cap_cl_term: age-associated B cell
+  category: exact
+  judged_cap_cl_id: CL:4033094
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: T CD8 CTL HLA
+  dataset_ids:
+  - '3619'
+  cells: 4511
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM activ NR4A2
+  dataset_ids:
+  - '3619'
+  - '3621'
+  cells: 50278
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD16 adaptive activ NR4A2
+  dataset_ids:
+  - '3619'
+  cells: 28545
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CTL
+  dataset_ids:
+  - '3619'
+  cells: 142706
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CTL activ NR4A2
+  dataset_ids:
+  - '3619'
+  cells: 46571
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CTL ZNF683
+  dataset_ids:
+  - '3619'
+  cells: 224780
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM C1orf56
+  dataset_ids:
+  - '3619'
+  cells: 19733
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 TEMRA
+  dataset_ids:
+  - '3619'
+  cells: 14355
+  cap_cl_id: CL:0001062
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell, terminally differentiated
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: ILC2
+  dataset_ids:
+  - '3619'
+  cells: 1359
+  cap_cl_id: CL:0001069
+  cap_cl_term: group 2 innate lymphoid cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 MAIT
+  dataset_ids:
+  - '3619'
+  cells: 67151
+  cap_cl_id: CL:0000940
+  cap_cl_term: mucosal-associated invariant T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD16 adaptive
+  dataset_ids:
+  - '3619'
+  cells: 205172
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NKT-like TEMRA
+  dataset_ids:
+  - '3619'
+  cells: 10692
+  cap_cl_id: CL:0000814
+  cap_cl_term: mature NK T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CTL ZNF683 HLA
+  dataset_ids:
+  - '3619'
+  cells: 32677
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T gd GZMB
+  dataset_ids:
+  - '3619'
+  cells: 34407
+  cap_cl_id: CL:0000798
+  cap_cl_term: gamma-delta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T gd GZMK
+  dataset_ids:
+  - '3619'
+  cells: 37779
+  cap_cl_id: CL:0000798
+  cap_cl_term: gamma-delta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD16 activ NR4A2
+  dataset_ids:
+  - '3619'
+  cells: 84371
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD16 adaptive HLA
+  dataset_ids:
+  - '3619'
+  cells: 13450
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NKT-like CD8 TEMRA
+  dataset_ids:
+  - '3619'
+  cells: 12429
+  cap_cl_id: CL:0000814
+  cap_cl_term: mature NK T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD16
+  dataset_ids:
+  - '3619'
+  cells: 417718
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK int
+  dataset_ids:
+  - '3619'
+  cells: 45856
+  cap_cl_id: CL:0000938
+  cap_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 MAIT activ FOS_JUN
+  dataset_ids:
+  - '3619'
+  cells: 23855
+  cap_cl_id: CL:0000940
+  cap_cl_term: mucosal-associated invariant T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD16 adaptive IFN
+  dataset_ids:
+  - '3619'
+  cells: 24220
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK int HLA
+  dataset_ids:
+  - '3619'
+  cells: 5409
+  cap_cl_id: CL:0000938
+  cap_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: dP T IFN
+  dataset_ids:
+  - '3619'
+  cells: 332
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD16 IFN
+  dataset_ids:
+  - '3619'
+  cells: 22762
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T gd GZMB IFN
+  dataset_ids:
+  - '3619'
+  cells: 1279
+  cap_cl_id: CL:0000798
+  cap_cl_term: gamma-delta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD16 C1orf56
+  dataset_ids:
+  - '3619'
+  cells: 19939
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 MAIT IFN
+  dataset_ids:
+  - '3619'
+  cells: 1890
+  cap_cl_id: CL:0000940
+  cap_cl_term: mucosal-associated invariant T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 MAIT
+  dataset_ids:
+  - '3619'
+  cells: 6199
+  cap_cl_id: CL:0000940
+  cap_cl_term: mucosal-associated invariant T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NK CD56
+  dataset_ids:
+  - '3619'
+  cells: 67265
+  cap_cl_id: CL:0000938
+  cap_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM HLA CD27
+  dataset_ids:
+  - '3619'
+  cells: 21148
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CTL IFN
+  dataset_ids:
+  - '3619'
+  cells: 44664
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: dP T
+  dataset_ids:
+  - '3619'
+  - '3622'
+  cells: 32576
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM GZMA
+  dataset_ids:
+  - '3619'
+  cells: 148047
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM activ NR4A2 CD27
+  dataset_ids:
+  - '3619'
+  cells: 35907
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM HLA
+  dataset_ids:
+  - '3619'
+  cells: 87820
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: ILC
+  dataset_ids:
+  - '3619'
+  cells: 610
+  cap_cl_id: CL:0001065
+  cap_cl_term: innate lymphoid cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: dN T
+  dataset_ids:
+  - '3619'
+  cells: 9830
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CM
+  dataset_ids:
+  - '3619'
+  cells: 3640
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM IFN
+  dataset_ids:
+  - '3619'
+  cells: 31715
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM TNFAIP3
+  dataset_ids:
+  - '3619'
+  cells: 39416
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T gd GZMK activ NR4A2
+  dataset_ids:
+  - '3619'
+  cells: 18032
+  cap_cl_id: CL:0000798
+  cap_cl_term: gamma-delta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 TEMRA CTL
+  dataset_ids:
+  - '3619'
+  cells: 17525
+  cap_cl_id: CL:0001062
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell, terminally differentiated
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 TEMRA FCGR3A
+  dataset_ids:
+  - '3619'
+  cells: 68646
+  cap_cl_id: CL:0001062
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell, terminally differentiated
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 TEMRA activ NR4A2
+  dataset_ids:
+  - '3619'
+  cells: 18182
+  cap_cl_id: CL:0001062
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell, terminally differentiated
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: NKT
+  dataset_ids:
+  - '3619'
+  cells: 775
+  cap_cl_id: CL:0000814
+  cap_cl_term: mature NK T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_2
+  label: T_innate_like
+  dataset_ids:
+  - '3619'
+  cells: 216457
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  category: not_a_single_type
+  judgement_note: Group of innate-like T cells (MAIT, GD, NKT); CAP maps to central memory CD8 T cell,
+    which is wrong.
+  judged_cap_cl_id: CL:0000907
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: T CD8 Memory/Effector
+  dataset_ids:
+  - '3619'
+  - '3621'
+  cells: 1181750
+  cap_cl_id: CL:0000909
+  cap_cl_term: CD8-positive, alpha-beta memory T cell
+  category: exact
+  judged_cap_cl_id: CL:0000909
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: T_unconventional
+  dataset_ids:
+  - '3619'
+  - '3622'
+  cells: 42738
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  category: not_a_single_type
+  judgement_note: Group of unconventional T cells; CAP maps to central memory CD8 T cell, which is wrong.
+  judged_cap_cl_id: CL:0000907
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: DP
+  dataset_ids:
+  - '3619'
+  - '3622'
+  cells: 32908
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: CD4+CD8+ double-positive peripheral T cell; CL has only double-positive thymocyte (CL:0000809).
+    CAP maps to central memory CD8 T cell, which is wrong.
+  judged_cap_cl_id: CL:0000907
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T GD
+  dataset_ids:
+  - '3619'
+  cells: 91497
+  cap_cl_id: CL:0000798
+  cap_cl_term: gamma-delta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000798
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: MAIT
+  dataset_ids:
+  - '3619'
+  cells: 99095
+  cap_cl_id: CL:0000940
+  cap_cl_term: mucosal-associated invariant T cell
+  category: exact
+  judged_cap_cl_id: CL:0000940
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: NK early
+  dataset_ids:
+  - '3619'
+  cells: 118530
+  cap_cl_id: CL:0000938
+  cap_cl_term: CD16-negative, CD56-bright natural killer cell, human
+  category: exact
+  judgement_note: Early/immature-like NK taken as CD56bright NK.
+  judged_cap_cl_id: CL:0000938
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD8 TEMRA
+  dataset_ids:
+  - '3619'
+  cells: 118708
+  cap_cl_id: CL:0001062
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell, terminally differentiated
+  category: exact
+  judged_cap_cl_id: CL:0001062
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: NK adaptive
+  dataset_ids:
+  - '3619'
+  cells: 271387
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Adaptive (memory-like) NK, a state of CD56dim NK; no CL term.
+  judged_cap_cl_id: CL:0000939
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD8 EM
+  dataset_ids:
+  - '3619'
+  - '3621'
+  cells: 454304
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  other_cap_cl_ids:
+  - CL:0000913
+  category: better_term_exists
+  better_cl_id: CL:0000913
+  better_cl_term: effector memory CD8-positive, alpha-beta T cell
+  judgement_note: 'Datasets disagree: 3619 maps to central memory CD8 (CL:0000907, wrong), 3621 to effector
+    memory (CL:0000913).'
+  judged_cap_cl_id: CL:0000907
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: NK CD16
+  dataset_ids:
+  - '3619'
+  cells: 544790
+  cap_cl_id: CL:0000939
+  cap_cl_term: CD16-positive, CD56-dim natural killer cell, human
+  category: exact
+  judged_cap_cl_id: CL:0000939
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD8 CTL
+  dataset_ids:
+  - '3619'
+  cells: 495909
+  cap_cl_id: CL:0000794
+  cap_cl_term: CD8-positive, alpha-beta cytotoxic T cell
+  category: exact
+  judged_cap_cl_id: CL:0000794
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: ILC
+  dataset_ids:
+  - '3619'
+  cells: 1969
+  cap_cl_id: CL:0001065
+  cap_cl_term: innate lymphoid cell
+  category: exact
+  judged_cap_cl_id: CL:0001065
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD8 CM
+  dataset_ids:
+  - '3619'
+  - '3621'
+  cells: 112829
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000907
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: DN
+  dataset_ids:
+  - '3619'
+  cells: 9830
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: CD4-CD8- double-negative alpha-beta T cell; no CL term (only DN Treg CL:0011024). CAP
+    maps to central memory CD8 T cell, which is wrong.
+  judged_cap_cl_id: CL:0000907
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: NKT
+  dataset_ids:
+  - '3619'
+  cells: 23896
+  cap_cl_id: CL:0000814
+  cap_cl_term: mature NK T cell
+  category: exact
+  judged_cap_cl_id: CL:0000814
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: CD14_G0S2
+  dataset_ids:
+  - '3620'
+  cells: 61020
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_MKI67_NKG7_ALOX5AP
+  dataset_ids:
+  - '3620'
+  cells: 24275
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_mono
+  dataset_ids:
+  - '3620'
+  cells: 646604
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: DCs_for_context
+  dataset_ids:
+  - '3620'
+  cells: 123672
+  cap_cl_id: CL:0000990
+  cap_cl_term: conventional dendritic cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD16_IFN2_APOBEC3A
+  dataset_ids:
+  - '3620'
+  cells: 42009
+  cap_cl_id: CL:0002396
+  cap_cl_term: CD14-low, CD16-positive monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_IFN2_CXCL10_CCL2
+  dataset_ids:
+  - '3620'
+  cells: 92690
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Int_mono
+  dataset_ids:
+  - '3620'
+  cells: 68773
+  cap_cl_id: CL:0002397
+  cap_cl_term: CD14-positive, CD16-positive monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_ALOX5AP
+  dataset_ids:
+  - '3620'
+  cells: 330360
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD16_mono
+  dataset_ids:
+  - '3620'
+  cells: 165463
+  cap_cl_id: CL:0002396
+  cap_cl_term: CD14-low, CD16-positive monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_IFN1_ALOX5AP
+  dataset_ids:
+  - '3620'
+  cells: 125280
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_IFN1_LY6E_ISG15
+  dataset_ids:
+  - '3620'
+  cells: 180061
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_HLA-DQA1
+  dataset_ids:
+  - '3620'
+  cells: 111912
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_G0S2_IL1B
+  dataset_ids:
+  - '3620'
+  cells: 35801
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Int_mono_G0S2_IL1B
+  dataset_ids:
+  - '3620'
+  cells: 6670
+  cap_cl_id: CL:0002397
+  cap_cl_term: CD14-positive, CD16-positive monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD16_IFN2_CX3CR1
+  dataset_ids:
+  - '3620'
+  cells: 26548
+  cap_cl_id: CL:0002396
+  cap_cl_term: CD14-low, CD16-positive monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_THBS1
+  dataset_ids:
+  - '3620'
+  cells: 51416
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_RGCC
+  dataset_ids:
+  - '3620'
+  cells: 72093
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_G0S2_NR4A1
+  dataset_ids:
+  - '3620'
+  cells: 54131
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD16_C1Q
+  dataset_ids:
+  - '3620'
+  cells: 47630
+  cap_cl_id: CL:0002396
+  cap_cl_term: CD14-low, CD16-positive monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_HIST1H1E
+  dataset_ids:
+  - '3620'
+  cells: 8632
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: CD14_IFN1_MT1G
+  dataset_ids:
+  - '3620'
+  cells: 1345
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_2
+  label: Monocyte
+  dataset_ids:
+  - '3620'
+  cells: 2152713
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000576
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: Level_3
+  label: CD16
+  dataset_ids:
+  - '3620'
+  cells: 281650
+  cap_cl_id: CL:0002396
+  cap_cl_term: CD14-low, CD16-positive monocyte
+  category: exact
+  judged_cap_cl_id: CL:0002396
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: CD14
+  dataset_ids:
+  - '3620'
+  cells: 1795620
+  cap_cl_id: CL:0002057
+  cap_cl_term: CD14-positive, CD16-negative classical monocyte
+  category: exact
+  judged_cap_cl_id: CL:0002057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: Intermediate_mono
+  dataset_ids:
+  - '3620'
+  cells: 75443
+  cap_cl_id: CL:0002397
+  cap_cl_term: CD14-positive, CD16-positive monocyte
+  category: exact
+  judged_cap_cl_id: CL:0002397
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: T CD8 naive SOX4 (RTE)
+  dataset_ids:
+  - '3621'
+  cells: 7822
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CM CCL5
+  dataset_ids:
+  - '3621'
+  cells: 27402
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 naive IFN
+  dataset_ids:
+  - '3621'
+  cells: 10762
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CM IFN
+  dataset_ids:
+  - '3621'
+  cells: 7594
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 naive quiesc IFN
+  dataset_ids:
+  - '3621'
+  cells: 2198
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 EM GZMK
+  dataset_ids:
+  - '3621'
+  cells: 20240
+  cap_cl_id: CL:0000913
+  cap_cl_term: effector memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CM HLA GATA3 LMNA
+  dataset_ids:
+  - '3621'
+  cells: 22451
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CM GATA3
+  dataset_ids:
+  - '3621'
+  cells: 38015
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 naive activ NR4A2
+  dataset_ids:
+  - '3621'
+  cells: 13412
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 CM KLRC1
+  dataset_ids:
+  - '3621'
+  cells: 13727
+  cap_cl_id: CL:0000907
+  cap_cl_term: central memory CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 naive activ FOS_JUN
+  dataset_ids:
+  - '3621'
+  cells: 93459
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 naive CISH
+  dataset_ids:
+  - '3621'
+  cells: 56859
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 naive quiesc
+  dataset_ids:
+  - '3621'
+  cells: 165991
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 naive quiesc C1orf56
+  dataset_ids:
+  - '3621'
+  cells: 32877
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD8 naive quiesc SOX4 (RTE)
+  dataset_ids:
+  - '3621'
+  cells: 5202
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_2
+  label: T CD8 Naive
+  dataset_ids:
+  - '3621'
+  cells: 388582
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000900
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD8 Naive
+  dataset_ids:
+  - '3621'
+  cells: 388582
+  cap_cl_id: CL:0000900
+  cap_cl_term: naive thymus-derived CD8-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000900
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: T CD4 EM
+  dataset_ids:
+  - '3622'
+  cells: 20891
+  cap_cl_id: CL:0000905
+  cap_cl_term: effector memory CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th2 activ FOS_JUN
+  dataset_ids:
+  - '3622'
+  cells: 81079
+  cap_cl_id: CL:0000546
+  cap_cl_term: T-helper 2 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive quiesc
+  dataset_ids:
+  - '3622'
+  cells: 499018
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive activ FOS_JUN
+  dataset_ids:
+  - '3622'
+  cells: 59581
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 EM Th2 IFN
+  dataset_ids:
+  - '3622'
+  cells: 3141
+  cap_cl_id: CL:0000546
+  cap_cl_term: T-helper 2 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th2 activ FOS_JUN LMNA
+  dataset_ids:
+  - '3622'
+  cells: 86488
+  cap_cl_id: CL:0000546
+  cap_cl_term: T-helper 2 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive SOX4 (RTE)
+  dataset_ids:
+  - '3622'
+  cells: 41736
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th2 IFN
+  dataset_ids:
+  - '3622'
+  cells: 42989
+  cap_cl_id: CL:0000546
+  cap_cl_term: T-helper 2 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive activ NR4A2
+  dataset_ids:
+  - '3622'
+  cells: 95695
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive
+  dataset_ids:
+  - '3622'
+  cells: 210325
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM quiesc
+  dataset_ids:
+  - '3622'
+  - '3624'
+  cells: 96949
+  cap_cl_id: CL:0000904
+  cap_cl_term: central memory CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive CISH
+  dataset_ids:
+  - '3622'
+  cells: 72946
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive quiesc C1orf56
+  dataset_ids:
+  - '3622'
+  cells: 78746
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM KLRB1
+  dataset_ids:
+  - '3622'
+  cells: 88201
+  cap_cl_id: CL:0000904
+  cap_cl_term: central memory CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM quiesc C1orf56
+  dataset_ids:
+  - '3622'
+  - '3624'
+  cells: 45828
+  cap_cl_id: CL:0000904
+  cap_cl_term: central memory CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive IFN
+  dataset_ids:
+  - '3622'
+  cells: 45467
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th2
+  dataset_ids:
+  - '3622'
+  - '3624'
+  cells: 95064
+  cap_cl_id: CL:0000546
+  cap_cl_term: T-helper 2 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM
+  dataset_ids:
+  - '3622'
+  cells: 23902
+  cap_cl_id: CL:0000904
+  cap_cl_term: central memory CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th2 activ NR4A2
+  dataset_ids:
+  - '3622'
+  cells: 21307
+  cap_cl_id: CL:0000546
+  cap_cl_term: T-helper 2 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_2
+  label: T CD4 Naive
+  dataset_ids:
+  - '3622'
+  - '3624'
+  cells: 1136924
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000895
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_2
+  label: T CD4 Memory/Effector
+  dataset_ids:
+  - '3622'
+  - '3624'
+  cells: 1230538
+  cap_cl_id: CL:0000897
+  cap_cl_term: CD4-positive, alpha-beta memory T cell
+  category: exact
+  judged_cap_cl_id: CL:0000897
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD4 Naive
+  dataset_ids:
+  - '3622'
+  - '3624'
+  cells: 1136924
+  cap_cl_id: CL:0000895
+  cap_cl_term: naive thymus-derived CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000895
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD4 EM
+  dataset_ids:
+  - '3622'
+  - '3624'
+  cells: 259884
+  cap_cl_id: CL:0000905
+  cap_cl_term: effector memory CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000905
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: T CD4 CM
+  dataset_ids:
+  - '3622'
+  - '3624'
+  cells: 846105
+  cap_cl_id: CL:0000904
+  cap_cl_term: central memory CD4-positive, alpha-beta T cell
+  category: exact
+  judged_cap_cl_id: CL:0000904
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: B mature naive
+  dataset_ids:
+  - '3623'
+  cells: 67181
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B early activated ISG
+  dataset_ids:
+  - '3623'
+  cells: 34114
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B early activated IL4Rhigh
+  dataset_ids:
+  - '3623'
+  cells: 51640
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B mature naive C1orf56
+  dataset_ids:
+  - '3623'
+  cells: 89927
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B early activated APC
+  dataset_ids:
+  - '3623'
+  cells: 5139
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B mature naive CHI3L2
+  dataset_ids:
+  - '3623'
+  cells: 42195
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B early activated BCR
+  dataset_ids:
+  - '3623'
+  cells: 102634
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: B transitional
+  dataset_ids:
+  - '3623'
+  cells: 70722
+  cap_cl_id: CL:0000818
+  cap_cl_term: transitional stage B cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_2
+  label: B naive
+  dataset_ids:
+  - '3623'
+  cells: 463552
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  category: exact
+  judged_cap_cl_id: CL:0000788
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: B naive/transitional
+  dataset_ids:
+  - '3623'
+  cells: 463552
+  cap_cl_id: CL:0000788
+  cap_cl_term: naive B cell
+  category: not_a_single_type
+  judgement_note: Naive and transitional B cells together.
+  judged_cap_cl_id: CL:0000788
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: T CD4 EM Treg HLA DUSP4
+  dataset_ids:
+  - '3624'
+  cells: 36095
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 EM Th1
+  dataset_ids:
+  - '3624'
+  cells: 76987
+  cap_cl_id: CL:0000545
+  cap_cl_term: T-helper 1 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th17 CISH
+  dataset_ids:
+  - '3624'
+  cells: 34310
+  cap_cl_id: CL:0000899
+  cap_cl_term: T-helper 17 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 naive/CM Treg
+  dataset_ids:
+  - '3624'
+  cells: 33410
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th17 activ FOS_JUN
+  dataset_ids:
+  - '3624'
+  cells: 13418
+  cap_cl_id: CL:0000899
+  cap_cl_term: T-helper 17 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM LMNA
+  dataset_ids:
+  - '3624'
+  cells: 45576
+  cap_cl_id: CL:0000904
+  cap_cl_term: central memory CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Tfh activ FOS_JUN HLA
+  dataset_ids:
+  - '3624'
+  cells: 32411
+  cap_cl_id: CL:0002038
+  cap_cl_term: T follicular helper cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Treg
+  dataset_ids:
+  - '3624'
+  cells: 25014
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 EM HLA
+  dataset_ids:
+  - '3624'
+  cells: 20337
+  cap_cl_id: CL:0000905
+  cap_cl_term: effector memory CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 EM Th1/Tph IFN HLA
+  dataset_ids:
+  - '3624'
+  cells: 6233
+  cap_cl_id: CL:0000545
+  cap_cl_term: T-helper 1 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 EM Th1 activ NR4A2
+  dataset_ids:
+  - '3624'
+  cells: 50358
+  cap_cl_id: CL:0000545
+  cap_cl_term: T-helper 1 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th22 AIRE HLA LMNA
+  dataset_ids:
+  - '3624'
+  cells: 21250
+  cap_cl_id: CL:0001042
+  cap_cl_term: T-helper 22 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th17 activ FOS_JUN PDE4D
+  dataset_ids:
+  - '3624'
+  cells: 28118
+  cap_cl_id: CL:0000899
+  cap_cl_term: T-helper 17 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Tfh activ FOS_JUN HLA IFN
+  dataset_ids:
+  - '3624'
+  cells: 2688
+  cap_cl_id: CL:0002038
+  cap_cl_term: T follicular helper cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 EM Treg HLA DUSP4 IFN
+  dataset_ids:
+  - '3624'
+  cells: 3663
+  cap_cl_id: CL:0000815
+  cap_cl_term: regulatory T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Th17 activ NR4A2
+  dataset_ids:
+  - '3624'
+  cells: 26843
+  cap_cl_id: CL:0000899
+  cap_cl_term: T-helper 17 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 EM Th17
+  dataset_ids:
+  - '3624'
+  cells: 34686
+  cap_cl_id: CL:0000899
+  cap_cl_term: T-helper 17 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM stressed
+  dataset_ids:
+  - '3624'
+  cells: 1501
+  cap_cl_id: CL:0000904
+  cap_cl_term: central memory CD4-positive, alpha-beta T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 EM Th1/Th17 activ FOS_JUN
+  dataset_ids:
+  - '3624'
+  cells: 7493
+  cap_cl_id: CL:0000545
+  cap_cl_term: T-helper 1 cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CTL ADGRG1lo
+  dataset_ids:
+  - '3624'
+  cells: 53013
+  cap_cl_id: CL:0000934
+  cap_cl_term: CD4-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CTL ADGRG1lo activ NR4A2
+  dataset_ids:
+  - '3624'
+  cells: 3257
+  cap_cl_id: CL:0000934
+  cap_cl_term: CD4-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CTL ADGRG1hi IFN
+  dataset_ids:
+  - '3624'
+  cells: 9142
+  cap_cl_id: CL:0000934
+  cap_cl_term: CD4-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CTL ADGRG1hi HLA
+  dataset_ids:
+  - '3624'
+  cells: 43889
+  cap_cl_id: CL:0000934
+  cap_cl_term: CD4-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CTL ADGRG1hi HLA CD8
+  dataset_ids:
+  - '3624'
+  cells: 15248
+  cap_cl_id: CL:0000934
+  cap_cl_term: CD4-positive, alpha-beta cytotoxic T cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: T CD4 CM Tfh
+  dataset_ids:
+  - '3624'
+  cells: 33169
+  cap_cl_id: CL:0002038
+  cap_cl_term: T follicular helper cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_3
+  label: T CD4 CTL
+  dataset_ids:
+  - '3624'
+  cells: 124549
+  cap_cl_id: CL:0000934
+  cap_cl_term: CD4-positive, alpha-beta cytotoxic T cell
+  category: exact
+  judged_cap_cl_id: CL:0000934
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_4
+  label: Plasmablasts
+  dataset_ids:
+  - '3625'
+  cells: 1098
+  cap_cl_id: CL:0000980
+  cap_cl_term: plasmablast
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Plasmablasts proliferating
+  dataset_ids:
+  - '3625'
+  cells: 9919
+  cap_cl_id: CL:0000980
+  cap_cl_term: plasmablast
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Plasma IgG switched
+  dataset_ids:
+  - '3625'
+  cells: 11129
+  cap_cl_id: CL:0000985
+  cap_cl_term: IgG plasma cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Plasma IgD
+  dataset_ids:
+  - '3625'
+  cells: 317
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Plasma unswitched
+  dataset_ids:
+  - '3625'
+  cells: 1396
+  cap_cl_id: CL:0000986
+  cap_cl_term: IgM plasma cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_4
+  label: Plasma IgA switched
+  dataset_ids:
+  - '3625'
+  cells: 13258
+  cap_cl_id: CL:0000987
+  cap_cl_term: IgA plasma cell
+  excluded_reason: PBMC Level_4, the finest level, left out as requested
+- labelset: Level_2
+  label: Plasma
+  dataset_ids:
+  - '3625'
+  cells: 37117
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: Plasma
+  dataset_ids:
+  - '3625'
+  cells: 26100
+  cap_cl_id: CL:0000786
+  cap_cl_term: plasma cell
+  category: exact
+  judged_cap_cl_id: CL:0000786
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: Level_3
+  label: Plasmablast
+  dataset_ids:
+  - '3625'
+  cells: 11017
+  cap_cl_id: CL:0000980
+  cap_cl_term: plasmablast
+  category: exact
+  judged_cap_cl_id: CL:0000980
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name

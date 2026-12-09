@@ -1,0 +1,803 @@
+atlas_id: ocular-surface
+project_id: '1077'
+swept_on: '2026-12-08'
+cell_sets:
+- labelset: author_cell_type
+  label: Macrophages
+  dataset_ids:
+  - '3578'
+  - '3580'
+  cells: 10766
+  cap_cl_id: CL:0000235
+  cap_cl_term: macrophage
+  category: exact
+  judged_cap_cl_id: CL:0000235
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Melanocytes
+  dataset_ids:
+  - '3578'
+  - '3580'
+  cells: 15675
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: exact
+  judged_cap_cl_id: CL:0000148
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Monocytes
+  dataset_ids:
+  - '3578'
+  - '3580'
+  cells: 523
+  cap_cl_id: CL:0000576
+  cap_cl_term: monocyte
+  category: exact
+  judged_cap_cl_id: CL:0000576
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Epi-TDC/PMC
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 21944
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Corneal epithelium at a differentiation stage (TAC/PMC/TDC); CL has only corneal epithelial
+    cell. Mapped to epithelial cell.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Epi-PMC
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 88253
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Corneal epithelium at a differentiation stage (TAC/PMC/TDC); CL has only corneal epithelial
+    cell. Mapped to epithelial cell.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Corneal Stromal Keratocytes
+  dataset_ids:
+  - '3578'
+  - '3580'
+  - '3581'
+  cells: 248221
+  cap_cl_id: CL:0002363
+  cap_cl_term: keratocyte
+  category: exact
+  judged_cap_cl_id: CL:0002363
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Epi-TDC
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 122907
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Corneal epithelium at a differentiation stage (TAC/PMC/TDC); CL has only corneal epithelial
+    cell. Mapped to epithelial cell.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann_N
+  dataset_ids:
+  - '3578'
+  - '3580'
+  - '3581'
+  cells: 12910
+  cap_cl_id: CL:0002376
+  cap_cl_term: non-myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0002376
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Lymphatic Endothelium
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 5363
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: CC_VenEndo
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 34070
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Collector channel endothelium; no CL term.
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Vascular Endothelium
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 4990
+  cap_cl_id: CL:0000071
+  cap_cl_term: blood vessel endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000071
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: NK/T Cells
+  dataset_ids:
+  - '3578'
+  - '3580'
+  - '3581'
+  cells: 8964
+  cap_cl_id: CL:0000542
+  cap_cl_term: lymphocyte
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0000542
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Mast Cells
+  dataset_ids:
+  - '3578'
+  - '3580'
+  cells: 1428
+  cap_cl_id: CL:0000097
+  cap_cl_term: mast cell
+  category: exact
+  judged_cap_cl_id: CL:0000097
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Limbus/Sclera Fibroblasts - C1
+  dataset_ids:
+  - '3578'
+  - '3580'
+  cells: 141440
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: LPC
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 31319
+  cap_cl_id: CL:0011026
+  cap_cl_term: progenitor cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Limbal progenitor cell; CL has limbal epithelial stem cell of cornea (CL:4033093) but
+    no progenitor term.
+  judged_cap_cl_id: CL:0011026
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Unknown Epithelium
+  dataset_ids:
+  - '3578'
+  cells: 29133
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fetal_Epi/LSC/LPC
+  dataset_ids:
+  - '3578'
+  cells: 12995
+  cap_cl_id: CL:0011026
+  cap_cl_term: progenitor cell
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0011026
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Unknown-DCN+
+  dataset_ids:
+  - '3578'
+  cells: 1092
+  cap_cl_id: CL:0000738
+  cap_cl_term: leukocyte
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0000738
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Schwann_M
+  dataset_ids:
+  - '3578'
+  - '3580'
+  - '3581'
+  cells: 1346
+  cap_cl_id: CL:0000218
+  cap_cl_term: myelinating Schwann cell
+  category: exact
+  judged_cap_cl_id: CL:0000218
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fetal Keratocytes
+  dataset_ids:
+  - '3578'
+  cells: 82178
+  cap_cl_id: CL:0002363
+  cap_cl_term: keratocyte
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Fetal keratocyte; keratocyte term is not stage-specific.
+  judged_cap_cl_id: CL:0002363
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Conj-Epi
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 25129
+  cap_cl_id: CL:1000432
+  cap_cl_term: conjunctival epithelial cell
+  category: exact
+  judged_cap_cl_id: CL:1000432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fetal Fibroblasts
+  dataset_ids:
+  - '3578'
+  cells: 7244
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Fetal ocular stromal fibroblast; CAP uses generic fibroblast.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: B Cells
+  dataset_ids:
+  - '3578'
+  - '3580'
+  cells: 444
+  cap_cl_id: CL:0000236
+  cap_cl_term: B Cell
+  category: exact
+  judged_cap_cl_id: CL:0000236
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Schlemm Endothelium
+  dataset_ids:
+  - '3578'
+  - '3581'
+  cells: 1119
+  cap_cl_id: CL:0000115
+  cap_cl_term: endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:4033097
+  better_cl_term: Schlemm's canal endothelial cell
+  judgement_note: CAP uses generic endothelial cell; CL has Schlemm's canal endothelial cell.
+  judged_cap_cl_id: CL:0000115
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Smooth Muscle Cells
+  dataset_ids:
+  - '3578'
+  - '3580'
+  - '3581'
+  cells: 7893
+  cap_cl_id: CL:0000192
+  cap_cl_term: smooth muscle cell
+  category: exact
+  judged_cap_cl_id: CL:0000192
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Corneal Endothelium
+  dataset_ids:
+  - '3578'
+  cells: 1083
+  cap_cl_id: CL:0000132
+  cap_cl_term: corneal endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000132
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Fetal Endothelium and Endothelial Progenitors
+  dataset_ids:
+  - '3578'
+  cells: 7313
+  cap_cl_id: CL:0011026
+  cap_cl_term: progenitor cell
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0011026
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Pericytes
+  dataset_ids:
+  - '3578'
+  - '3580'
+  - '3581'
+  cells: 78835
+  cap_cl_id: CL:0000669
+  cap_cl_term: pericyte
+  other_cap_cl_ids:
+  - CL:0008034
+  category: exact
+  judged_cap_cl_id: CL:0000669
+  judged_by: rule
+  judged_on: '2026-12-08'
+  judgement_note: label name is the CL term's name
+- labelset: author_cell_type
+  label: Limbus/Sclera Fibroblasts - C2
+  dataset_ids:
+  - '3578'
+  - '3580'
+  cells: 105360
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus_Epi-C2
+  dataset_ids:
+  - '3578'
+  cells: 30817
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered subcluster of limbal epithelium; the parent limbal epithelial cell is also
+    missing.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus_Epi-C1
+  dataset_ids:
+  - '3578'
+  cells: 37332
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered subcluster of limbal epithelium; the parent limbal epithelial cell is also
+    missing.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus_basal_LSC/LPC
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 55016
+  cap_cl_id: CL:0011026
+  cap_cl_term: progenitor cell
+  category: better_term_exists
+  better_cl_id: CL:4033093
+  better_cl_term: limbal epithelial stem cell of cornea
+  judgement_note: Basal limbal stem/progenitor cells; CL:4033093 is the limbal stem cell (basal layer).
+    Label also includes progenitors, so near-exact; unsure.
+  judged_cap_cl_id: CL:0011026
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus_suprabasal_eTAC_CorFate
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 57582
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Limbal epithelial layer/stage CL lacks.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Conj_suprabasal
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 14528
+  cap_cl_id: CL:1000432
+  cap_cl_term: conjunctival epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Conjunctival epithelial layer; CL has only conjunctival epithelial cell.
+  judged_cap_cl_id: CL:1000432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus_suprabasal_eTAC_ConjFate
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 58876
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Limbal epithelial layer/stage CL lacks.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus_superficial_TDC_like
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 37060
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Limbal epithelial layer/stage CL lacks.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Corneal_suprabasal_PMC
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 91320
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Corneal epithelial layer/stage CL lacks; CAP uses epithelial cell (corneal epithelial
+    cell would be closer).
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Corneal_basal_lTAC
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 14600
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Corneal epithelial layer/stage CL lacks; CAP uses epithelial cell (corneal epithelial
+    cell would be closer).
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Corneal_superficial_TDC
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 127106
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Corneal epithelial layer/stage CL lacks; CAP uses epithelial cell (corneal epithelial
+    cell would be closer).
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Conj_superficial
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 7092
+  cap_cl_id: CL:1000432
+  cap_cl_term: conjunctival epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Conjunctival epithelial layer; CL has only conjunctival epithelial cell.
+  judged_cap_cl_id: CL:1000432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Conj_basal
+  dataset_ids:
+  - '3579'
+  - '3580'
+  cells: 37464
+  cap_cl_id: CL:1000432
+  cap_cl_term: conjunctival epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Conjunctival epithelial layer; CL has only conjunctival epithelial cell.
+  judged_cap_cl_id: CL:1000432
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Artery
+  dataset_ids:
+  - '3580'
+  cells: 1211
+  cap_cl_id: CL:1000413
+  cap_cl_term: endothelial cell of artery
+  category: exact
+  judged_cap_cl_id: CL:1000413
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Venule_Sclera
+  dataset_ids:
+  - '3580'
+  cells: 17753
+  cap_cl_id: CL:1000414
+  cap_cl_term: endothelial cell of venule
+  category: exact
+  judgement_note: Scleral venule endothelium; location is the only extra detail.
+  judged_cap_cl_id: CL:1000414
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Sclera Fibroblasts
+  dataset_ids:
+  - '3580'
+  cells: 9288
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: No scleral fibroblast term in CL.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Corneal_Endo
+  dataset_ids:
+  - '3580'
+  cells: 432
+  cap_cl_id: CL:0000132
+  cap_cl_term: corneal endothelial cell
+  category: exact
+  judged_cap_cl_id: CL:0000132
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Capillary
+  dataset_ids:
+  - '3580'
+  cells: 5466
+  cap_cl_id: CL:1000413
+  cap_cl_term: endothelial cell of artery
+  category: better_term_exists
+  better_cl_id: CL:0002144
+  better_cl_term: capillary endothelial cell
+  judgement_note: 'CAP stores endothelial cell of artery (same markers as Artery: likely copy error);
+    capillary term exists.'
+  judged_cap_cl_id: CL:1000413
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus Fibroblasts
+  dataset_ids:
+  - '3580'
+  cells: 42132
+  cap_cl_id: CL:0002363
+  cap_cl_term: keratocyte
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Limbal stromal fibroblast; CAP maps to keratocyte (corneal stroma), which is likely
+    wrong. No limbal fibroblast term.
+  judged_cap_cl_id: CL:0002363
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Venule_postCapillary
+  dataset_ids:
+  - '3580'
+  cells: 5407
+  cap_cl_id: CL:0002144
+  cap_cl_term: capillary endothelial cell
+  category: better_term_exists
+  better_cl_id: CL:1000414
+  better_cl_term: endothelial cell of venule
+  judgement_note: Post-capillary venule endothelium; CAP uses capillary endothelial cell. Venule term
+    fits.
+  judged_cap_cl_id: CL:0002144
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Lymphatic_Endo
+  dataset_ids:
+  - '3580'
+  cells: 3425
+  cap_cl_id: CL:0002138
+  cap_cl_term: endothelial cell of lymphatic vessel
+  category: exact
+  judged_cap_cl_id: CL:0002138
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Goblet
+  dataset_ids:
+  - '3581'
+  cells: 312
+  cap_cl_id: CL:2000084
+  cap_cl_term: conjunctiva goblet cell
+  category: exact
+  judged_cap_cl_id: CL:2000084
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Conj_Melanocytes
+  dataset_ids:
+  - '3581'
+  cells: 1677
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: No conjunctival melanocyte term.
+  judged_cap_cl_id: CL:0000148
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus/Sclera Fibroblasts
+  dataset_ids:
+  - '3581'
+  cells: 1179
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Limbus_Epi
+  dataset_ids:
+  - '3581'
+  cells: 1719
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Limbal epithelial cell; CL has only the limbal stem cell term.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Epi-TAC
+  dataset_ids:
+  - '3581'
+  cells: 1770
+  cap_cl_id: CL:0000066
+  cap_cl_term: epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Corneal epithelium at a differentiation stage (TAC/PMC/TDC); CL has only corneal epithelial
+    cell. Mapped to epithelial cell.
+  judged_cap_cl_id: CL:0000066
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Macrophages/Monocytes
+  dataset_ids:
+  - '3581'
+  cells: 1475
+  cap_cl_id: CL:0000766
+  cap_cl_term: myeloid leukocyte
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0000766
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Corneal Endothelium_C2
+  dataset_ids:
+  - '3581'
+  cells: 4905
+  cap_cl_id: CL:0000132
+  cap_cl_term: corneal endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered subclusters of corneal endothelial cell.
+  judged_cap_cl_id: CL:0000132
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Corneal Endothelium_C1
+  dataset_ids:
+  - '3581'
+  cells: 8027
+  cap_cl_id: CL:0000132
+  cap_cl_term: corneal endothelial cell
+  category: need_new_term
+  new_term_kind: state
+  judgement_note: Numbered subclusters of corneal endothelial cell.
+  judged_cap_cl_id: CL:0000132
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Corneal_Superficial_Epi
+  dataset_ids:
+  - '3581'
+  cells: 5330
+  cap_cl_id: CL:0000575
+  cap_cl_term: corneal epithelial cell
+  category: need_new_term
+  new_term_kind: type
+  judgement_note: Superficial corneal epithelial cell; CL has only corneal epithelial cell, no layer terms.
+  judged_cap_cl_id: CL:0000575
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Uveal_Melanocytes
+  dataset_ids:
+  - '3581'
+  cells: 334
+  cap_cl_id: CL:0000148
+  cap_cl_term: melanocyte
+  category: better_term_exists
+  better_cl_id: CL:4030000
+  better_cl_term: uveal melanocyte
+  judgement_note: CAP uses melanocyte; CL has uveal melanocyte.
+  judged_cap_cl_id: CL:0000148
+  judged_by: Claude
+  judged_on: '2026-12-08'
+- labelset: author_cell_type
+  label: Uveal/TM Fibroblasts
+  dataset_ids:
+  - '3581'
+  cells: 859
+  cap_cl_id: CL:0000057
+  cap_cl_term: fibroblast
+  category: not_a_single_type
+  judgement_note: Mixed or unknown label.
+  judged_cap_cl_id: CL:0000057
+  judged_by: Claude
+  judged_on: '2026-12-08'
