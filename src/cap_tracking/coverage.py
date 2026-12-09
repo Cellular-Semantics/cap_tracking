@@ -28,6 +28,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from datetime import date
@@ -109,8 +110,38 @@ def _client():
 
 # ---- building cell sets ------------------------------------------------------
 
+def _ascii(text: str) -> str | None:
+    """`text` in plain ASCII, or None if it holds a character that can't be.
+
+    Greek letters are spelled out as CL writes them (γδ -> " gamma  delta "),
+    accents dropped (é -> e), superscripts flattened (⁺ -> +), and dashes,
+    minus signs and spaces of any kind made plain. Anything else non-ASCII
+    gives None, so the name rule is not applied and the label is judged.
+    """
+    out = []
+    for ch in unicodedata.normalize("NFKD", text or ""):
+        cat = unicodedata.category(ch)
+        if ch.isascii():
+            out.append(ch)
+        elif unicodedata.name(ch, "").startswith("GREEK"):
+            out.append(f" {unicodedata.name(ch).split()[-1].lower()} ")
+        elif cat == "Mn":                        # an accent split off by NFKD
+            continue
+        elif cat == "Pd" or ch == "−":      # en dash, minus sign, ...
+            out.append("-")
+        elif cat.startswith(("P", "Z")):         # other punctuation, spaces
+            out.append(" ")
+        else:
+            return None
+    return "".join(out)
+
+
 def _norm(text: str) -> str:
-    words = re.sub(r"[^a-z0-9+]+", " ", (text or "").lower()).split()
+    """Lower case, plain words, plurals dropped, a marker's trailing + or -
+    spelled out the way CL names markers (CD14+ -> cd14 positive)."""
+    text = re.sub(r"(?<=[a-z0-9])\+(?![a-z0-9])", " positive ", (text or "").lower())
+    text = re.sub(r"(?<=[a-z0-9])-(?![a-z0-9])", " negative ", text)
+    words = re.sub(r"[^a-z0-9+]+", " ", text).split()
     return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in words)
 
 
@@ -119,8 +150,13 @@ def name_is_term(name: str, term: str) -> bool:
 
     Only the label name: CAP fills a label's full_name with its CL term's
     name when the authors gave none, so comparing that proves nothing.
+    A name or term with a character `_ascii` can't read never matches:
+    dropping it could hide a qualifier (γδ T cells is not T cell).
     """
-    return bool(term) and bool(_norm(name)) and _norm(name) == _norm(term)
+    name, term = _ascii(name), _ascii(term)
+    if not name or not term:
+        return False
+    return bool(_norm(name)) and _norm(name) == _norm(term)
 
 
 def excluded_reason(atlas_id: str, labelset: str, label: str, term: str) -> str:

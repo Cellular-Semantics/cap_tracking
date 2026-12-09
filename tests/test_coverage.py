@@ -85,6 +85,34 @@ def test_the_rule_needs_the_terms_current_name_not_just_caps():
     assert "category" not in by["Schlemm"]
 
 
+def test_the_name_rule_keeps_greek_letters_and_marker_signs():
+    # Dropping γδ made "γδ T cells" look like plain "T cell": an under-specific
+    # label judged exact.
+    assert not coverage.name_is_term("γδ T cells", "T cell")
+    assert coverage.name_is_term("γδ T cells", "gamma-delta T cell")
+    assert coverage.name_is_term("αβ T cells", "alpha-beta T cell")
+    # A marker's sign is part of the name, spelled out as CL spells it.
+    assert coverage.name_is_term("CD14+ monocytes", "CD14-positive monocyte")
+    assert not coverage.name_is_term("CD16- monocytes", "CD16 monocyte")
+    assert not coverage.name_is_term("CD56⁺CD16⁻ NK cells", "CD56⁺CD16⁺ NK cells")
+    # Hyphens inside words, typographic dashes and accents are punctuation.
+    assert coverage.name_is_term("Gamma–delta T cells", "gamma-delta T cell")
+    assert coverage.name_is_term("Müller glia", "Muller glia")
+
+
+def test_the_name_rule_never_guesses_at_a_character_it_cannot_read():
+    assert coverage._ascii("γδ") == " gamma  delta "
+    assert coverage._ascii("T cells ★") is None
+    assert not coverage.name_is_term("T cells ★", "T cell")
+    assert not coverage.name_is_term("", "T cell") and not coverage.name_is_term("T cells", "")
+
+
+def test_the_name_rule_still_ignores_case_and_plurals():
+    assert coverage.name_is_term("Fibroblasts", "fibroblast")
+    assert coverage.name_is_term("B CELLS", "B cell")
+    assert not coverage.name_is_term("Glass cells", "Glas cell")   # "ss" is not a plural
+
+
 def test_a_judgement_is_kept_while_caps_term_is_unchanged_and_cleared_when_it_changes():
     old = [{"labelset": "fine", "label": "Schlemm", "category": "better_term_exists",
             "better_cl_id": "CL:4033097", "judged_cap_cl_id": "CL:0000115", "judged_by": "Claude"}]
