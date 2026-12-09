@@ -139,12 +139,13 @@ def _full(path: Path) -> Path:
 
 
 def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
-               decisions_from: int | None = None) -> verify.Result:
+               decisions_from: int | set[int] | None = None) -> verify.Result:
     """Format and fact checks for one file.
 
-    decisions_from: for decisions.jsonl, check only lines from this 1-based
-    line on (new lines); None checks every line's format and the last
-    line's facts, the way the edit hook does.
+    decisions_from: for decisions.jsonl, check only the new lines: those
+    from this 1-based line on, or exactly these line numbers (a set, when
+    new lines sit between old ones after a merge); None checks every line's
+    format and the last line's facts, the way the edit hook does.
     """
     from cap_tracking import decisions, evidence
 
@@ -159,7 +160,8 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
         res.problems += [f"{rel}: {p}" for p in evidence.parse_dossier(full.read_text()).problem_lines()]
     elif k == "decisions":
         res.problems += decisions.check_file(full) if decisions_from is None else [
-            f"{rel}:{d.line}: {p}" for d in decisions.read_all(full) if d.line >= decisions_from for p in d.problems]
+            f"{rel}:{d.line}: {p}" for d in decisions.read_all(full) if _is_new(d.line, decisions_from)
+            for p in d.problems]
     elif k == "schema_derived":
         res.extend(check_generated())
     elif k in RECORD_KINDS:
@@ -173,7 +175,7 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
         lines = full.read_text().splitlines()
         start = len([ln for ln in lines if ln.strip()]) if decisions_from is None else decisions_from
         for n, text in enumerate(lines, 1):
-            if n >= start and text.strip():
+            if _is_new(n, start) and text.strip():
                 try:
                     record = json.loads(text)
                 except ValueError:
@@ -287,6 +289,36 @@ def merging() -> bool:
         return False
 
 
+def _is_new(line: int, new: int | set[int]) -> bool:
+    """Is this decisions.jsonl line one of the new ones: from line `new` on,
+    or in the set `new`?"""
+    return line in new if isinstance(new, set) else line >= new
+
+
+def keeps_in_order(old: str | None, new: str, path: Path = DECISIONS) -> tuple[verify.Result, set[int]]:
+    """decisions.jsonl after a branch merged in its base: every line of the
+    old log must still be there, unchanged and in the same order. New lines
+    may sit before, between or after them, as git's union merge leaves them
+    when a branch merges main in (its own lines first).
+
+    Returns the result and the new lines' numbers (1-based), for fact checks.
+    """
+    res = verify.Result()
+    new_lines = new.splitlines()
+    if old is None:
+        return res, set(range(1, len(new_lines) + 1))
+    old_lines, j, added = old.splitlines(), 0, set()
+    for n, line in enumerate(new_lines, 1):
+        if j < len(old_lines) and line == old_lines[j]:
+            j += 1
+        else:
+            added.add(n)
+    if j < len(old_lines):
+        res.problems.append(f"{path}: line {j + 1} of the base log is missing or changed; the log is "
+                            "append-only. Record a new decision instead.")
+    return res, added
+
+
 def check_merge_append_only(refs: tuple[str, ...] = ("HEAD", "MERGE_HEAD"), new_text: str | None = None,
                             path: Path = DECISIONS) -> tuple[verify.Result, int]:
     """For a merge of two append-only logs: every line from each side must still
@@ -358,14 +390,21 @@ def partly_staged(paths: list[Path]) -> verify.Result:
 
 
 def run_checks(paths: list[Path], facts: bool = True, since: str | None = None,
-               whole_repo: bool = True, ols: verify.Ols | None = None) -> Report:
+               whole_repo: bool = True, ols: verify.Ols | None = None,
+               interleave: bool = False) -> Report:
     """Check these files. With `since`, decisions.jsonl must be append-only
-    against that ref and only its new lines get fact checks."""
+    against that ref and only its new lines get fact checks. New lines must
+    come at the end, unless `interleave`: then they may sit between the
+    ref's lines (a branch that merged its base in), as long as every line of
+    the ref's is still there, unchanged and in order."""
     report = Report()
     ols = ols or verify.Ols()
     decisions_from = None
     if since == "HEAD" and DECISIONS in paths and merging():
         res, decisions_from = check_merge_append_only()
+        report.add(str(DECISIONS), res)
+    elif since and DECISIONS in paths and interleave:
+        res, decisions_from = keeps_in_order(base_text(DECISIONS, since), (REPO / DECISIONS).read_text())
         report.add(str(DECISIONS), res)
     elif since and DECISIONS in paths:
         res, decisions_from = check_append_only(since)
@@ -390,7 +429,12 @@ def main(args) -> int:
         paths = changed_files(since)
     else:
         paths, since = [_rel(Path(p)) for p in args.paths], None
-    report = run_checks(paths, facts=not args.no_facts, since=since, whole_repo=not args.paths)
+    # A branch is compared with where it forked from its base (--since, as
+    # CI does): if it has merged the base in, git's union merge put its own
+    # decisions before the base's, so new lines may sit between old ones.
+    # A commit (--staged) still appends at the end.
+    report = run_checks(paths, facts=not args.no_facts, since=since, whole_repo=not args.paths,
+                        interleave=bool(args.since))
     if args.staged:
         report.add("staged files", partly_staged(paths))
     print(report.github_annotations() if args.github else report.text())

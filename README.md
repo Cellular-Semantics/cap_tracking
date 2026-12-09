@@ -179,6 +179,15 @@ work item, on the population that needed it:
 just add-cl-change WORK_ITEM_ID ISSUE_URL [PR_URL] --who NAME --reason "..."
 ```
 
+When a label already tracked as a mapping fix turns out to need a new CL
+term as well, add a new-term work item on the same population (`accept`
+refuses a label that is already tracked). It gets the id
+`WORK_ITEM_ID-new-term` and an `add_finding` decision:
+
+```sh
+just add-new-term WORK_ITEM_ID --who NAME --reason "..." [--assign NAME]
+```
+
 This repo never posts to GitHub; there is no command that creates issues or
 PRs. Re-run `mark-ntr-filed` with the PR URL once a CL PR appears (the
 ai4c-agent bot usually opens one titled "... fixes #N").

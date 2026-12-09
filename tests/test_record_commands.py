@@ -106,6 +106,61 @@ def test_reject_proposal_clears_the_proposed_mapping(tmp_path, monkeypatch):
     assert findings_store.get_row(ROW, data)["proposed_cl_id"] == ""
 
 
+def test_accept_proposal_takes_the_name_from_ols(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store, verify
+    terms = {"CL:0000575": verify.Term("CL:0000575", exists=True, label="corneal epithelial cell"),
+             "CL:0000001": verify.Term("CL:0000001", exists=True, label="old cell", obsolete=True)}
+    fake = verify.Ols(cache=tmp_path / "c.json", fetch=lambda c: terms.get(c, verify.Term(c, exists=False)))
+    monkeypatch.setattr(cli.verify, "Ols", lambda: fake)
+    assert cli.main(["accept-proposal", ROW, "CL:0000575", "--who", "Maria"]) == 1             # no reason
+    assert cli.main(["accept-proposal", ROW, "CL:9999999", "--who", "Maria", "--reason", "r"]) == 1  # not in CL
+    assert cli.main(["accept-proposal", ROW, "CL:0000001", "--who", "Maria", "--reason", "r"]) == 1  # obsolete
+    assert logged(data) == []
+    assert cli.main(["accept-proposal", ROW, "CL:0000575", "--who", "Maria", "--reason", "mapping-check"]) == 0
+    [d] = logged(data)
+    assert (d["action"], d["proposed_cl_id"], d["proposed_cl_term"]) == (
+        "accept_proposal", "CL:0000575", "corneal epithelial cell")
+    assert findings_store.get_row(ROW, data)["proposed_cl_id"] == "CL:0000575"
+
+
+def test_add_new_term_puts_a_new_term_item_on_the_same_population(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    assert cli.main(["add-new-term", ROW, "--who", "Maria"]) == 1                              # no reason
+    assert cli.main(["add-new-term", "999_nowhere_x", "--who", "Maria", "--reason", "r"]) == 1  # unknown
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "Needs a kidney term."]) == 0
+    new = f"{ROW}-new-term"
+    item = records.load_all("work_item", data)[new]
+    assert (item["kind"], item["population_id"]) == ("new_term", "pop-055")
+    assert findings_store.get_row(new, data)["action_route"] == "github_issue"
+    [d] = logged(data)
+    assert (d["row_id"], d["action"], d["who"]) == (new, "add_finding", "Maria")
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "again"]) == 1        # already exists
+    assert cli.main(["add-new-term", new, "--who", "Maria", "--reason", "r"]) == 1            # is a new_term
+
+
+def test_add_new_term_can_assign_the_new_item(tmp_path, monkeypatch, capsys):
+    data = make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    new = f"{ROW}-new-term"
+    # An unknown assignee is refused before anything is written.
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r", "--assign", "Nobody"]) == 1
+    assert not (data / "work_items" / f"{new}.yaml").exists() and logged(data) == []
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r", "--assign", "Maria"]) == 0
+    assert [d["action"] for d in logged(data)] == ["add_finding", "assign"]
+    assert findings_store.get_row(new, data)["assigned_to"] == "Maria"
+
+
+def test_add_new_term_without_assign_says_it_is_unassigned(tmp_path, monkeypatch, capsys):
+    make(tmp_path, monkeypatch)
+    from cap_tracking import findings_store
+    assert findings_store.record_assignment(ROW, "Maria", "Maria") == []
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "r"]) == 0
+    out = capsys.readouterr().out
+    assert "Not assigned" in out and f"{ROW} is assigned to Maria" in out
+
+
 def test_retire_removes_the_item_and_records_why(tmp_path, monkeypatch):
     data = make(tmp_path, monkeypatch)
     from cap_tracking import checks

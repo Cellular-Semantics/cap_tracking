@@ -132,12 +132,14 @@ cell_sets:
   cells: 34070
   cap_cl_id: CL:0000115
   cap_cl_term: endothelial cell
-  category: need_new_term
-  new_term_kind: type
-  judgement_note: Collector channel endothelium; no CL term.
+  category: better_term_exists
+  better_cl_id: CL:0000071
+  better_cl_term: blood vessel endothelial cell
+  judgement_note: Venous-tree endothelium (collector channels, aqueous veins, scleral venous plexus; van
+    Zyl et al. 2022) that also holds venules; no collector channel term justified. Work item 204.
   judged_cap_cl_id: CL:0000115
-  judged_by: Claude
-  judged_on: '2026-12-08'
+  judged_by: Courtney
+  judged_on: '2026-12-09'
 - labelset: author_cell_type
   label: Vascular Endothelium
   dataset_ids:
@@ -616,11 +618,11 @@ cell_sets:
   category: better_term_exists
   better_cl_id: CL:0002144
   better_cl_term: capillary endothelial cell
-  judgement_note: 'CAP stores endothelial cell of artery (same markers as Artery: likely copy error);
-    capillary term exists.'
+  judgement_note: Less arterial than the Artery label, venule markers low; artery term looks copied from
+    Artery. Work item 205.
   judged_cap_cl_id: CL:1000413
-  judged_by: Claude
-  judged_on: '2026-12-08'
+  judged_by: Courtney
+  judged_on: '2026-12-09'
 - labelset: author_cell_type
   label: Limbus Fibroblasts
   dataset_ids:
@@ -645,11 +647,11 @@ cell_sets:
   category: better_term_exists
   better_cl_id: CL:1000414
   better_cl_term: endothelial cell of venule
-  judgement_note: Post-capillary venule endothelium; CAP uses capillary endothelial cell. Venule term
-    fits.
+  judgement_note: Venous markers (ACKR1, SELE, NR2F2), no arterial; clusters with venous endothelium.
+    Work item 203.
   judged_cap_cl_id: CL:0002144
-  judged_by: Claude
-  judged_on: '2026-12-08'
+  judged_by: Courtney
+  judged_on: '2026-12-09'
 - labelset: author_cell_type
   label: Lymphatic_Endo
   dataset_ids:

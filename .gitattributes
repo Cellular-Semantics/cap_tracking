@@ -1,4 +1,6 @@
 # Two people appending decisions at the same time: keep both sides' new lines
 # instead of a merge conflict. checks.check_merge_append_only still makes
-# sure no line from either side is lost or changed.
+# sure no line from either side is lost or changed. GitHub ignores this and
+# reports a conflict anyway: `just update-branch` clears it (main's lines
+# first), and `check --since` (CI) also accepts git's own order.
 data/decisions.jsonl merge=union

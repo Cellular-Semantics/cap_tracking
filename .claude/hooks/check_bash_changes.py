@@ -80,7 +80,12 @@ def after(root: Path, hook: dict) -> int:
             old = snap["decisions"]
             if old is None:
                 old = git(root, "show", f"HEAD:{rel}") or None
-            res, decisions_from = checks.append_only(old, full.read_text(), Path(rel))
+            if checks.merging():
+                # Mid-merge (e.g. `just update-branch` stopped before committing):
+                # both sides' lines must be kept in order; they may interleave.
+                res, decisions_from = checks.check_merge_append_only(new_text=full.read_text())
+            else:
+                res, decisions_from = checks.append_only(old, full.read_text(), Path(rel))
             report.add(rel, res)
         report.add(rel, checks.check_file(full, decisions_from=decisions_from))
 

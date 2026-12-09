@@ -26,6 +26,11 @@ mark-ntr-filed *ARGS:
 add-cl-change *ARGS:
     uv run python -m cap_tracking add-cl-change {{ARGS}}
 
+# A label already tracked as a mapping fix needs a new CL term too: add a new_term item on its population:
+#   just add-new-term 131_ocular-surface_epi-tac --who Maria --reason "..." [--assign Maria]
+add-new-term *ARGS:
+    uv run python -m cap_tracking add-new-term {{ARGS}}
+
 # How a work item is acted on, when its kind's default is wrong:
 #   just set-route 023_ocular-surface_limbus-epi github_issue --who Maria --reason "..."
 #   (routes: cap_comment, github_issue, both, skip, blocked)
@@ -36,6 +41,11 @@ set-route *ARGS:
 #   just reject-proposal 023_ocular-surface_limbus-epi --who Maria --reason "..."
 reject-proposal *ARGS:
     uv run python -m cap_tracking reject-proposal {{ARGS}}
+
+# Record a proposed CL term for a work item (e.g. from its mapping-check); the name comes from OLS4:
+#   just accept-proposal 022_ocular-surface_epi-pmc CL:0000575 --who Maria --reason "..."
+accept-proposal *ARGS:
+    uv run python -m cap_tracking accept-proposal {{ARGS}}
 
 # Retire a work item that needs no further action and has no replacement
 # (to replace it with new items, use `accept ... --replaces` instead):
@@ -142,6 +152,14 @@ generate-check:
 #   just check --no-facts           # format only, no network
 check *ARGS:
     uv run python -m cap_tracking check {{ARGS}}
+
+# GitHub says your pull request has conflicts (usually decisions.jsonl, when
+# someone else's decisions reached main first): bring main in, keep every
+# decision from both sides, commit the merge, run CI's checks. Never pushes;
+# any other conflicting file is left to you.
+#   just update-branch
+update-branch *ARGS:
+    uv run python -m cap_tracking update-branch {{ARGS}}
 
 # One-off per clone: use the repo's git hooks (.githooks/), e.g. the drift check before each commit.
 install-hooks:

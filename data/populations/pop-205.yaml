@@ -1,0 +1,29 @@
+population_id: pop-205
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3580'
+  labelset_name: author_cell_type
+  label_id: '985787'
+  label_name: Capillary
+  current_cl_id: CL:1000413
+  current_cl_term: endothelial cell of artery
+  evidence_markers:
+  - ARL15
+  - SRGN
+  - PTPRG
+  - SOS1
+  - ADGRF5
+  - RAMP2
+  - EFNB2
+  - PLPP1
+  - RASGRF2
+  - PODXL
+  canonical_markers:
+  - HEY1
+  - IGFBP3
+  cells: 5466
+  author_rationale: 14.9% VEnC from Shi dataset; 14.5% blood vessels from Lako adult dataset; majorclass
+    annotated by PECAM1,celltype annotated by HEY1
+  author_synonyms: arterial endothelial cell
+last_synced: '2026-12-09'
