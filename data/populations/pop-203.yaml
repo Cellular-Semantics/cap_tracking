@@ -25,4 +25,14 @@ labels:
   cells: 5407
   author_rationale: 80.4% VEnC from Shi dataset; majorclass annotated by PECAM1,celltype annotated by
     RGCC
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Courtney Townend
+    fb_to_term_ids:
+    - CL:1000414
+    fb_comment: 'Venous, not capillary: venule markers ACKR1 27%, SELE 35%, NR2F2 36%, no artery markers
+      (GJA5 0%, SEMA3G 0.2%), and 98% of these cells cluster with venous endothelium in dataset 3578.
+      ACKR1 marks venular endothelium (Thiriot et al. 2017). Sibling Venule_Sclera already uses endothelial
+      cell of venule.'
 last_synced: '2026-12-09'

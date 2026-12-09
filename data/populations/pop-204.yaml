@@ -26,6 +26,16 @@ labels:
   author_rationale: 83% VEnC from Shi dataset;88.5% blood vessels from Lako adult dataset;58.7% lymphatic
     vessels from Lako fetal dataset;98.1% LSC from Chen dataset; majorclass annotated by PECAM1
   author_synonyms: endotheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Courtney Townend
+    fb_to_term_ids:
+    - CL:0000071
+    fb_comment: 'Venous-tree endothelium: the source study describes CC_VenEndo as endothelium of collector
+      channels, aqueous veins and scleral venous plexus (van Zyl et al. 2022). Only this cluster expresses
+      ACKR1, SELP and SELE; no artery or lymphatic markers. It also holds venules, so blood vessel endothelial
+      cell fits all of it; CL has no collector channel term.'
 - project_id: '1077'
   dataset_id: '3581'
   labelset_name: author_cell_type
@@ -52,4 +62,14 @@ labels:
   author_rationale: 98.2% CC_VenEndo+18% VascEndo from Sanes datasets; majorclass annotated by PECAM1,
     celltype annotated by COL15A1
   author_synonyms: endotheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Courtney Townend
+    fb_to_term_ids:
+    - CL:0000071
+    fb_comment: 'Venous-tree endothelium: the source study describes CC_VenEndo as endothelium of collector
+      channels, aqueous veins and scleral venous plexus (van Zyl et al. 2022). Only this cluster expresses
+      ACKR1, SELP and SELE; no artery or lymphatic markers. It also holds venules, so blood vessel endothelial
+      cell fits all of it; CL has no collector channel term.'
 last_synced: '2026-12-09'
