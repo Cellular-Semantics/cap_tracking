@@ -81,3 +81,103 @@ class: under-specific
 data: none (ontology queries only)
 versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 CL 2026-11-13, Ubergraph CL 2026-06-08; OLS4 embedding model llama-embed-nemotron-8b_pca512
 ```
+
+## annotation-check — 2026-12-09
+
+**Question:** is Corneal_basal_lTAC (3579/3580, scRNA, 7,299 cells) a
+population of dividing corneal basal cells, as the label says?
+
+**Done:** no new pull (CAP's expression endpoint failed on 2026-12-09). This
+reuses the 3579 marker panel and cell-cycle panel pulled on 2026-12-08 for
+the limbal checks, and the 3579 obs table. Values are the percentage of
+cells with any detection. No DE against siblings.
+
+**Where the cells come from:** cornea 5,079 (70%), corneal epithelium 295,
+corneo-scleral junction 1,318 (18%), Lako whole-surface samples 371, Chen
+limbal reference 143, other 93. Of the 307 cells Chen's reference called TAC,
+128 are in this label (72 in Corneal_suprabasal_PMC, 56 in
+Limbus_basal_LSC/LPC).
+
+**3579, % of cells:**
+
+| Label | n | MKI67 | TOP2A | TK1 | UBE2C | BIRC5 | CENPF | RRM2 | TP63 | KRT14 | KRT15 | KRT12 | KRT3 | GJB6 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Corneal_basal_lTAC** | 7,299 | 23 | 25 | 24 | 25 | 25 | 24 | 19 | 71 | 95 | 45 | 100 | 62 | 96 |
+| Corneal_suprabasal_PMC | 45,660 | 2 | 3 | 5 | 2 | 3 | 3 | 2 | 50 | 94 | 51 | 99 | 58 | 93 |
+| Corneal_superficial_TDC | 63,553 | 0 | 1 | 2 | 1 | 1 | 1 | 1 | 31 | 55 | 21 | 99 | 82 | 79 |
+| Limbus_basal_LSC/LPC | 27,508 | 2 | 3 | 4 | 3 | 3 | 4 | 3 | 48 | 99 | 97 | 51 | 3 | 28 |
+
+**What the cells are:**
+- **Corneal:** KRT12 100%, mostly cornea samples, KRT15 45% (limbal basal 97%).
+- **The dividing corneal cells of the scRNA data:** every cell-cycle gene is
+  at 19 to 25%, about ten times Corneal_suprabasal_PMC. The genes include the
+  transit amplifying signature of Li JM et al. 2021 (TK1, UBE2C, CENPF, RRM2).
+- **A mixed label:** about three quarters of the cells show no cell-cycle
+  genes, and the layer keratins match Corneal_suprabasal_PMC. "Basal" rests
+  mainly on TP63 (71% against 50%). So the label is dividing corneal cells
+  plus non-dividing neighbours, less clean than 131 Epi-TAC (MKI67 40% in
+  snRNA).
+
+**Effect on the mapping:** CL:0000575 stays right. The label supports, but is
+not the clearest example of, a corneal transit amplifying cell term; 131
+should lead.
+
+```verdict
+step: annotation-check
+date: 2026-12-09
+verdict: >-
+  partly as labelled; corneal (KRT12 100%, 70% cornea samples) and the
+  scRNA label holding the dividing corneal cells (cell-cycle genes 19-25%,
+  about ten times the suprabasal label, 128 of Chen's 307 TAC cells), but
+  about three quarters of cells show no cell-cycle signal and the basal
+  claim rests mainly on TP63
+confidence: med
+confidence_reason: >-
+  cell-cycle genes and the Chen reference cells agree; detection rates from
+  saved panels only, no DE, and the label mixes dividing and non-dividing cells
+assumptions: cap tissue field taken as sampling site
+next: literature-check
+next_reason: shared with 131, which leads the corneal transit amplifying cell request
+term: CL:0000575 corneal epithelial cell
+class: new-term-needed
+data: >-
+  reports/ocular-surface/raw/limbal-annotation-check/3579_panel.csv; reports/ocular-surface/raw/limbal-annotation-check/3579_cellcycle.csv; reports/ocular-surface/raw/epi-stages/3579_obs.tsv
+versions: cap-client 0.4.0 (cap expression, panels of 2026-12-08); CAP project 1077 v3.0, dataset 3579
+```
+
+## literature-check — 2026-12-09
+
+The sources and reasoning are in the 2026-12-09 literature-check of
+`131_ocular-surface_epi-tac.md` (same folder): van Zyl et al. 2022
+(PMID:35858321), Li DQ et al. 2021 (PMID:33388438, RNAscope of TK1+ cells in
+the basal layer of the peripheral cornea), Li JM et al. 2021 (PMID:34297801,
+transit amplifying signature genes), and the lineage debate (Majo 2008
+PMID:18830243; West 2015 PMID:25815115; Haddad 2014 PMID:24820068).
+
+For this label: Li DQ 2021 is the atlas's "Chen" reference, and 128 of its
+307 TAC cells are here. Its dividing cells carry the Li JM signature (TK1,
+UBE2C, CENPF, RRM2 at 19 to 25%). So it is supporting evidence for a
+"transit amplifying cell of cornea" term. It is not the lead example,
+because about three quarters of its cells show no cell-cycle signal. The
+"late" in lTAC is the curator's reading of "l", not the authors'.
+
+```verdict
+step: literature-check
+date: 2026-12-09
+verdict: >-
+  new-term-needed; supporting label for the proposed transit amplifying cell
+  of cornea (lead example 131 Epi-TAC). Its dividing cells match published
+  human corneal transit amplifying cells (Li DQ 2021, Li JM 2021). Interim
+  CAP edit CL:0000575 stands.
+confidence: med
+confidence_reason: >-
+  the literature and Chen's own TAC cells support it; the label mixes
+  dividing and non-dividing cells
+assumptions: annotation per annotation-check of 2026-12-09
+next: stop
+next_reason: cite as supporting evidence in the request led by 131; keep the CAP edit to CL:0000575
+term: none; supports proposed new term transit amplifying cell of cornea (interim CL:0000575 corneal epithelial cell)
+class: new-term-needed
+data: none (literature only; data in the annotation-check above)
+versions: Semantic Scholar via Asta MCP and PubMed E-utilities, 2026-12-09
+```

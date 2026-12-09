@@ -148,7 +148,7 @@ class DecisionAction(str, Enum):
     """
     retire = "retire"
     """
-    The work item was replaced by new ones (`just accept --replaces`) and its record removed. row_id is the retired id; the new work items list it in `continues`, so its earlier decisions carry over.
+    The work item was retired and its record removed: replaced by new ones (`just accept --replaces`), whose `continues` lists it, or retired on its own (`just retire`). row_id is the retired id; its earlier decisions stay attached to it.
     """
 
 
