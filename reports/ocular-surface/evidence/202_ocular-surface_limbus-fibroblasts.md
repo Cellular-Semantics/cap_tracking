@@ -117,3 +117,65 @@ class: mis-mapping
 data: none (ontology queries only)
 versions: OLS4 MCP
 ```
+
+## annotation-check — 2026-12-09
+
+The mapping-check relied on dossier 017 for cell identity. This step adds one
+control from the same data: are the keratocyte genes low here just because
+the cells come from the limbus? The Corneal Stromal Keratocytes label also
+has limbus-sampled cells, so the two can be compared within one tissue.
+
+Per-gene detection in dataset 3580 (`cap-gene-expression`, run 2026-12-07
+for dossier 017), cells from corneo-scleral junction (limbus) samples only:
+
+| Label | Limbus-sampled cells | KERA | ALDH3A1 |
+|---|---|---|---|
+| Corneal Stromal Keratocytes | 17,917 | 71.6% | 80.4% |
+| Limbus Fibroblasts | 37,223 | 15.2% | 33.2% |
+
+For reference, cornea-sampled Corneal Stromal Keratocytes (75,505 cells):
+KERA 95.0%, ALDH3A1 95.1%.
+
+**Reading.** Within the same tissue, the two labels differ sharply, so the
+low keratocyte genes in Limbus Fibroblasts are a property of these cells,
+not of limbus sampling. It also means the authors put limbal keratocytes in
+their keratocyte label, so the location argument in the mapping-check
+("limbus is not cornea") is the weaker one; the case rests on expression.
+The DE in dossier 017 agrees (vs Corneal Stromal Keratocytes: up MMP3, MMP1,
+INHBA, IL11; down DCN, KERA, ALDH3A1, CHST6).
+
+Not checked here: whether both source studies (Chen limbus, Shi) show the
+same pattern, and Collin et al. 2021's limbal fibroblast markers (FBLN1
+high, OGN low) within limbus-sampled cells. Both would bear on a later
+limbal fibroblast new-term request, not on this edit.
+
+**Action taken.** Courtney filed refine feedback on CAP on 2026-12-08
+(keratocyte to fibroblast, with the comparison above in the comment), and
+the work item is marked done.
+
+```verdict
+step: annotation-check
+date: 2026-12-09
+verdict: >-
+  mis-mapping confirmed; limbus-sampled cells in Limbus Fibroblasts lack
+  keratocyte genes (KERA 15%, ALDH3A1 33%) where limbus-sampled Corneal
+  Stromal Keratocytes have them (72%, 80%), so these are not keratocytes;
+  fibroblast stands
+confidence: med
+confidence_reason: >-
+  a within-tissue control on CAP's own data supports the edit; the two
+  source studies were not checked separately
+assumptions: >-
+  CAP's tissue field reflects where the cells were sampled; detection
+  percentages comparable across labels
+next: stop
+next_reason: >-
+  enough for the CAP edit, now filed; a limbal fibroblast new-term request
+  would need the per-study and Collin marker checks first
+term: CL:0000057 fibroblast
+class: mis-mapping
+data: >-
+  reports/ocular-surface/raw/017_ocular-surface_limbus-sclera-fibroblasts-c1-c2/expression_3580.csv,
+  reports/ocular-surface/raw/202_ocular-surface_limbus-fibroblasts/feedback_3580_2026-12-09.json
+versions: cap-client 0.4.0 (cap-gene-expression, cap feedback)
+```

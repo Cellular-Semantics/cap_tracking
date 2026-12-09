@@ -19,9 +19,10 @@ fibroblast (CL:0000057)
   cells come from limbus samples, and in Uberon the limbus is not part of the
   cornea.
 - The limbus-sampled cells mostly lack keratocyte genes (KERA 15%, ALDH3A1
-  33%, against at least 91% in Corneal Stromal Keratocytes) and carry an
-  activated programme (MMP3, MMP1, CXCL8, IL11). About 4,100 cornea-sampled
-  cells look like keratocytes, a minority.
+  33%), where limbus-sampled cells in Corneal Stromal Keratocytes have them
+  (72%, 80%). So the difference is in the cells, not the tissue. They carry
+  an activated programme (MMP3, MMP1, CXCL8, IL11). About 4,100
+  cornea-sampled cells look like keratocytes, a minority.
 - CL has no limbal fibroblast term (OLS4, 2026-12-08), so fibroblast is the
   best existing term. Revisit if CL adds one.
 - No CAP feedback had been filed on this label (2026-12-08).
@@ -31,12 +32,15 @@ fibroblast (CL:0000057)
 - section_ref: HCA exact-CL coverage report 2026-11-30, section 4.3 (corneal
   stroma / fibroblast).
 
-## Suggested CAP comment
-> Remapped from keratocyte (CL:0002363) to fibroblast (CL:0000057).
-> Keratocyte is defined as a cell of the corneal stroma, but most cells in
-> this label come from limbus samples and lack keratocyte markers (KERA and
-> ALDH3A1 detected in 15% and 33% of limbus-sampled cells, against over 90%
-> in Corneal Stromal Keratocytes). CL has no limbal fibroblast term yet.
+## CAP comment (as filed with the refine, 2026-12-08)
+> Most cells are limbus-sampled and lack keratocyte markers (KERA 15%,
+> ALDH3A1 33%, vs 72% and 80% in limbus-sampled Corneal Stromal
+> Keratocytes). They look like limbal stromal fibroblasts; CL has no limbal
+> fibroblast term yet.
+
+Done: Courtney filed this as refine feedback on CAP on 2026-12-08
+(keratocyte CL:0002363 to fibroblast CL:0000057). The refine also replaced
+the synonyms "corneal fibroblast, corneal keratocyte" with "unknown".
 
 ## Manual action checklist
 1. Log into the CAP website.
