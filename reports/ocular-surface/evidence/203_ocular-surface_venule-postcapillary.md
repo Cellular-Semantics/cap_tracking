@@ -103,6 +103,13 @@ found; CAP's per-cell row numbers matched 3578's obs order 100%).
 - Strongly activated (MMP1, SERPINE1, STC1), with less ACKR1 than
   Venule_Sclera: an activated venular population.
 - Not done: direct DE against Venule_Sclera (3580 DE down).
+- Added later the same day, from 3580's full cell metadata: 1,625 of its
+  5,407 cells (30%) come from the Shi study, whose tissue was dissociated
+  for 16 hours (the other studies 2 hours or less). Long dissociation
+  induces stress genes (van den Brink et al. 2017, Nature Methods,
+  doi:10.1038/nmeth.4437), so the activation signature is at least partly
+  technical: a state, not a separate type. Data:
+  `reports/ocular-surface/raw/205_ocular-surface_capillary/obs_3580_full.parquet`.
 
 ```verdict
 step: annotation-check

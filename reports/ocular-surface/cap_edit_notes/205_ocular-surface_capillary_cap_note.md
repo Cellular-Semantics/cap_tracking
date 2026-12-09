@@ -17,9 +17,13 @@ capillary endothelial cell (CL:0002144)
 - notes: reports/triage/2026-12-09_ocular-surface-vascular-endothelium.candidates.tsv T003: Mapped to the same term and canonical markers (HEY1, IGFBP3) as its sibling Artery, which looks like a copy. Expression is between artery and venule: arterial markers lower than Artery (HEY1 27% vs 62%, IGFBP3 38% vs 65%), ACKR1 low (12%); its cells split between 3578's arterial-capillary cluster (2,449) and venous cluster (2,873). Face value: capillary endothelial cell.
 - section_ref: (none)
 
-## CAP comment (draft, for the refine)
+## CAP comment (as filed with the refine, 2026-12-09)
 
-> Not arterial: artery markers at about half the level of the Artery label (HEY1 27% vs 62%, IGFBP3 38% vs 65%) and venule markers low (ACKR1 12%), as expected for capillaries. Its term and canonical markers are identical to the Artery label, which looks like a copy error.
+> This label's CAP annotation is a copy of the Artery label's: same term, synonym, markers and rationale. CAP's DE shows the cells are small-vessel endothelium on the arterial side (SEMA3G, CXCL12, BTNL9 vs Venule_Sclera), without Artery's stress genes (HMOX1, MMP1). Capillary endothelial cell, as the authors named it, fits better than artery.
+
+Also changed in the same refine: synonym "arterial endothelial cell" (copied
+from Artery) to "capillary EC"; CAP set the category to microvascular
+endothelial cell. The stored marker lists are still Artery's copy.
 
 Evidence: `reports/ocular-surface/evidence/205_ocular-surface_capillary.md`.
 
