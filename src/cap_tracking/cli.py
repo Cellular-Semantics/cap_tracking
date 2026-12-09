@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from datetime import date
@@ -129,9 +130,20 @@ def cmd_add_new_term(args: argparse.Namespace) -> int:
     if args.work_item_id not in findings_store.work_item_ids():
         print(f"ERROR: no work item {args.work_item_id!r} under data/work_items/.", file=sys.stderr)
         return 1
-    new_id = f"{args.work_item_id}-new-term"
+    suffix = (args.suffix or "new-term").strip()
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", suffix):
+        print(f"ERROR: --suffix {suffix!r} must be lowercase words joined by hyphens, e.g. basal-term.",
+              file=sys.stderr)
+        return 1
+    new_id = f"{args.work_item_id}-{suffix}"
     if new_id in findings_store.work_item_ids():
         print(f"ERROR: {new_id} already exists.", file=sys.stderr)
+        return 1
+    # An id with decisions but no work item was retired (or replaced). Reusing
+    # it would attach that history, the retire included, to the new item.
+    if decisions.for_row(new_id, findings_store.DATA / "decisions.jsonl"):
+        print(f"ERROR: {new_id} was used before (it has decisions in the log, e.g. a retired item). "
+              f"Choose another id with --suffix, e.g. --suffix basal-term.", file=sys.stderr)
         return 1
     base = yaml.safe_load(records.path_for("work_item", args.work_item_id).read_text())
     if base.get("kind") == "new_term":
@@ -785,6 +797,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--reason", default=None, help="which term is needed and where the evidence is (required)")
     p.add_argument("--assign", default=None, metavar="NAME",
                    help="also assign the new item to NAME (it starts unassigned otherwise)")
+    p.add_argument("--suffix", default="new-term",
+                   help="the new id is WORK_ITEM_ID-SUFFIX (default new-term); use another when that id "
+                        "was used before, e.g. by a retired item")
     p.set_defaults(func=cmd_add_new_term)
 
     p = sub.add_parser(

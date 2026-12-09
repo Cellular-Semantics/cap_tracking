@@ -1,0 +1,16 @@
+work_item_id: 022_ocular-surface_epi-pmc-basal-term
+population_id: pop-022-epi-pmc
+kind: new_term
+found_by: by_hand
+found_note: 'Epi-PMC (3578/3581) needs a corneal basal epithelial cell term, under CL:0000575 corneal
+  epithelial cell; transit amplifying cell of corneal epithelium (CL #3917) would be a subtype. All four
+  checks are in reports/ocular-surface/evidence/022_ocular-surface_epi-pmc.md (literature-check 2026-12-09).
+  Epi-PMC (3581) is the lead example; 129 Corneal_suprabasal_PMC and 130 Corneal_basal_lTAC (3579/3580)
+  support it. The mapping fix 022_ocular-surface_epi-pmc (CAP edit to CL:0000575) stays as the interim.
+  Not the retired 022_ocular-surface_epi-pmc-new-term, which asked for a post-mitotic term.'
+problem:
+- new-term-needed
+source_tags: []
+created: '2026-12-09'
+new_term_request:
+  issue_url: https://github.com/obophenotype/cell-ontology/issues/3919
