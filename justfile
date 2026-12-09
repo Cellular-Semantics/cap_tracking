@@ -37,6 +37,12 @@ set-route *ARGS:
 reject-proposal *ARGS:
     uv run python -m cap_tracking reject-proposal {{ARGS}}
 
+# Retire a work item that needs no further action and has no replacement
+# (to replace it with new items, use `accept ... --replaces` instead):
+#   just retire 022_ocular-surface_epi-tdc-pmc-new-term --who Maria --reason "..."
+retire *ARGS:
+    uv run python -m cap_tracking retire {{ARGS}}
+
 # Who is working on a work item (shown on the dashboard):
 #   just assign 118_gut_tuft-cells --to Maria            # taking it yourself
 #   just assign 118_gut_tuft-cells --to Maria --who Courtney   # handing it on

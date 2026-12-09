@@ -262,12 +262,13 @@ def describe(p: Plan) -> str:
 
 
 def retire(old: dict, new_ids: list[str], who: str, reason: str, data_dir: Path, today: str) -> list[str]:
-    """Remove a replaced work item, and its population if no other work item
-    uses it, and record a retire decision. The new items already list it in
-    `continues`, so its decisions and dossier stay attached to them."""
+    """Remove a work item, and its population if no other work item uses it,
+    and record a retire decision. With new_ids, the new items already list it
+    in `continues`, so its decisions and dossier stay attached to them.
+    Without, the retire decision itself keeps its history findable."""
     old_id, pop_id = old["work_item_id"], old.get("population_id")
-    decision = {"row_id": old_id, "date": today, "who": who, "action": "retire",
-                "reason": f"{reason} Replaced by {', '.join(new_ids)}."}
+    full_reason = f"{reason} Replaced by {', '.join(new_ids)}." if new_ids else reason
+    decision = {"row_id": old_id, "date": today, "who": who, "action": "retire", "reason": full_reason}
     problems = decisions.validate(decision)
     if problems:
         raise Refused("retire decision would not be valid: " + "; ".join(problems))

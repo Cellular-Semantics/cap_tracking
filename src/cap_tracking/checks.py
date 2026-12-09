@@ -223,8 +223,10 @@ def check_references(decisions_path: Path = DECISIONS) -> verify.Result:
     pops = records.load_all("population", data_dir)
     atlases = records.load_all("atlas", data_dir)
     continued = {old for item in items.values() for old in (item or {}).get("continues", [])}
-    known = set(items) | continued | set(RETIRED_FINDINGS)
-    for d in decisions.read_all(REPO / decisions_path):
+    log = decisions.read_all(REPO / decisions_path)
+    retired = {d.row_id for d in log if d.get("action") == "retire"}
+    known = set(items) | continued | retired | set(RETIRED_FINDINGS)
+    for d in log:
         if d.row_id and d.row_id not in known:
             res.problems.append(f"{decisions_path}:{d.line}: decision for {d.row_id!r}, which is no work item")
     for wid, item in items.items():

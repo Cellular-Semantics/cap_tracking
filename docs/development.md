@@ -56,7 +56,8 @@ lives, then runs:
 
 - **format**: work items, populations, atlases, decisions, dossiers and
   drafts against their schemas; everything generated is current; every
-  decision points at a work item, a row a work item `continues`, or one
+  decision points at a work item, a row a work item `continues`, a row
+  with a `retire` decision (`just retire`, `accept --replaces`), or one
   listed in `RETIRED_FINDINGS`;
 - **facts** (`verify.py`): every `CL:nnnnnnn` exists in OLS4 (or, if not
   yet released, in CL's development file on GitHub: a warning); a term we
