@@ -185,7 +185,7 @@ refuses a label that is already tracked). It gets the id
 `WORK_ITEM_ID-new-term` and an `add_finding` decision:
 
 ```sh
-just add-new-term WORK_ITEM_ID --who NAME --reason "..."
+just add-new-term WORK_ITEM_ID --who NAME --reason "..." [--assign NAME]
 ```
 
 This repo never posts to GitHub; there is no command that creates issues or

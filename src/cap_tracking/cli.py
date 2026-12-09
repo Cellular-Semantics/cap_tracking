@@ -137,6 +137,11 @@ def cmd_add_new_term(args: argparse.Namespace) -> int:
     if base.get("kind") == "new_term":
         print(f"ERROR: {args.work_item_id} is already a new_term work item.", file=sys.stderr)
         return 1
+    assign_to = (args.assign or "").strip()
+    if assign_to and assign_to not in vocab.ASSIGNABLE:
+        print(f"ERROR: nothing written: {assign_to!r} can't be assigned work items "
+              f"(assignable: {', '.join(vocab.ASSIGNABLE)})", file=sys.stderr)
+        return 1
     today = date.today().isoformat()
     item = {
         "work_item_id": new_id, "population_id": base["population_id"], "kind": "new_term",
@@ -161,6 +166,19 @@ def cmd_add_new_term(args: argparse.Namespace) -> int:
         return 1
     print(f"Work item added: {new_id} (new_term, population {base['population_id']})")
     print(f"Decision recorded: {new_id} add_finding by {who}")
+    if assign_to:
+        problems = findings_store.record_assignment(new_id, who, assign_to)
+        if problems:
+            print(f"ERROR: work item added but not assigned: {'; '.join(problems)}", file=sys.stderr)
+            return 1
+        print(f"Assigned: {new_id} to {assign_to}")
+    else:
+        # A new item starts unassigned, so it doesn't show under anyone's
+        # "my tasks" filter. Say so, and who has the item it came from.
+        base_assignee = findings_store.get_row(args.work_item_id).get("assigned_to") or ""
+        held = f"{args.work_item_id} is assigned to {base_assignee}. " if base_assignee else ""
+        print(f"Not assigned: {held}To assign it: just assign {new_id} --to NAME "
+              f"(or use --assign NAME next time).")
     print(f"Next: just gen-ntr {new_id}")
     return 0
 
@@ -765,6 +783,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("work_item_id", help="the existing work item for the label")
     p.add_argument("--who", default=None, help="your name (required)")
     p.add_argument("--reason", default=None, help="which term is needed and where the evidence is (required)")
+    p.add_argument("--assign", default=None, metavar="NAME",
+                   help="also assign the new item to NAME (it starts unassigned otherwise)")
     p.set_defaults(func=cmd_add_new_term)
 
     p = sub.add_parser(
