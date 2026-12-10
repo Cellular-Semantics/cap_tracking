@@ -122,7 +122,7 @@ stroma in the same table is FOXF1+ and HOXA13−.
 | HOXA13 as the cervical positional marker | NOT supported: Taylor et al. 1997 (abstract only; full text unreachable) put adult Hoxa11 in uterus and cervix and Hoxa13 in the upper vagina, same pattern stated for human; later reviews say cervix and vagina | Taylor et al. 1997, PMID:9408238; Cunha et al. 2017, PMID:29053991 |
 
 **Gaps:** no single-cell or spatial study of healthy human cervical stroma
-was found in ASTA. GATA2 has no literature support and is left out. The
+was found in ASTA. GATA2 was not searched for in the literature and is left out. The
 atlas's HOXA13+ cervix / HOXA13− vagina pattern is the reverse of Taylor
 et al. 1997 (Hoxa13 in the upper vagina); the HOXA13 marker is provisional
 and flagged for the vaginal request.
