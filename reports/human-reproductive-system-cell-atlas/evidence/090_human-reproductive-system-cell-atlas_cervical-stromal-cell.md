@@ -118,7 +118,7 @@ stroma in the same table is FOXF1+ and HOXA13−.
 |---|---|---|
 | Part of the uterine cervix | atlas organ-part split only (rank 4); no spatial study found | atlas |
 | Main cell of a collagen-rich stroma that remodels in pregnancy | reviews (human) | Shi et al. 2020, PMID:32549767; Tantengco and Menon 2020, PMID:33049595 |
-| PDGFRA, DCN, HOXA13 | atlas annotation | doi:10.64898/2026.06.10.731198 |
+| PDGFRA, DCN, HOXA13 | atlas annotation; left out of the definition (Maria, 2026-12-10) | doi:10.64898/2026.06.10.731198 |
 | HOXA13 as the cervical positional marker | NOT supported: Taylor et al. 1997 (abstract only; full text unreachable) put adult Hoxa11 in uterus and cervix and Hoxa13 in the upper vagina, same pattern stated for human; later reviews say cervix and vagina | Taylor et al. 1997, PMID:9408238; Cunha et al. 2017, PMID:29053991 |
 
 **Gaps:** no single-cell or spatial study of healthy human cervical stroma
@@ -130,9 +130,9 @@ and flagged for the vaginal request.
 ```verdict
 step: literature-check
 date: 2026-12-10
-verdict: supported for an anatomy-based term; the location and function
-  claims rest on human reviews, and the markers rest on the atlas annotation
-  only.
+verdict: supported for an anatomy-based term with no marker sentence; the
+  location and function claims rest on human reviews. Markers are left out
+  until the annotation check (HOXA13 conflicts with Taylor et al. 1997).
 confidence: med
 confidence_reason: no primary single-cell or spatial study of human cervical
   stroma was found; the HOXA13 marker rests on the atlas table alone, and

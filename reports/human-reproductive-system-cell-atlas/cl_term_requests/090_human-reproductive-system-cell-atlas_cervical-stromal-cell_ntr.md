@@ -8,9 +8,9 @@ stromal cell of cervix
 - cervical fibroblast — RELATED; atlas L4 labels "Mesen_CervixFibs" and "Mesen_CervixFib_Fetal" (Human Female Reproductive System Cell Atlas v1, Supplementary Table 2; doi:10.64898/2026.06.10.731198)
 
 **Definition** (free text, with reference(s), please. PubMed ID format is PMID:XXXXXX)
-A stromal cell that is part of the uterine cervix. It is the main cell of the cervical stroma, a connective tissue rich in collagen that remodels during pregnancy so that the cervix can soften and dilate for birth (Shi et al., 2020; Tantengco and Menon, 2020). In humans, it expresses PDGFRA, DCN and HOXA13 (Cohen et al., 2026).
+A stromal cell that is part of the uterine cervix. It is the main cell of the cervical stroma, a connective tissue rich in collagen that remodels during pregnancy so that the cervix can soften and dilate for birth (Shi et al., 2020; Tantengco and Menon, 2020).
 
-Definition xrefs: PMID:32549767; PMID:33049595; doi:10.64898/2026.06.10.731198
+Definition xrefs: PMID:32549767; PMID:33049595
 
 **Comment** (suggested rdfs:comment, with hasDbXref doi:10.64898/2026.06.10.731198)
 Annotated as 'Cervix stroma' in the Human Female Reproductive System Cell Atlas v1 (Cohen et al., 2026).
@@ -35,9 +35,9 @@ Stromal cell or fibroblast as the parent: two of the three atlas labels say "fib
 
 The term does not cover the smooth muscle cells of the cervical stroma (a separate request, cervical smooth muscle cell). The atlas lists MYH11 as a negative marker for this population.
 
-Markers (Supplementary Table 2 of the atlas preprint): positive PDGFRA, DCN, HOXA13 and GATA2; negative RERGL, MCAM, MYH11 and FOXF1. The definition uses PDGFRA, DCN and HOXA13. GATA2 is left out because no supporting literature was found.
+Markers (Supplementary Table 2 of the atlas preprint): positive PDGFRA, DCN, HOXA13 and GATA2; negative RERGL, MCAM, MYH11 and FOXF1. The definition has no marker sentence yet: PDGFRA and DCN mark fibroblasts generally, GATA2 has no supporting literature, and HOXA13 is uncertain (below). Markers will be added once the atlas data is on CAP.
 - HOXA13 rests on the atlas annotation only, and the literature does not clearly support it for the cervix. Taylor et al. (1997, PMID:9408238) report, for the adult mouse, "Hoxa-11 in the uterus and uterine cervix, and Hoxa-13 in the upper vagina", and that these genes "are expressed in the same pattern in the human" (abstract; full text not available). Later reviews summarise the mouse pattern as Hoxa13 in the cervix and vagina (e.g. Cunha et al., 2017, PMID:29053991). Human fetal immunostaining shows HOXA11 in the mesenchyme of the uterine corpus and, to a lesser extent, the endocervix (Cunha et al., 2017).
-- The same atlas table lists HOXA13 as a negative marker and FOXF1 as a positive marker for vaginal stroma. This is the reverse of what Taylor et al. report (HOXA13 in the upper vagina). We ask CL editors to treat the HOXA13 marker as provisional; it will be checked against the atlas expression data once the atlas is on CAP.
+- The same atlas table lists HOXA13 as a negative marker and FOXF1 as a positive marker for vaginal stroma. This is the reverse of what Taylor et al. report (HOXA13 in the upper vagina). HOXA13 is therefore left out of the definition until it can be checked against the atlas expression data.
 
 Evidence basis for location claims:
 - "part of the uterine cervix" — annotation only (rank 4): the atlas's adult set is 94% cervix by organ part; the fetal sets come from samples containing cervix. No spatial data was found.
@@ -53,6 +53,6 @@ ASTA (Semantic Scholar) searches run:
 **Key references**
 - Shi JW et al., "Collagen at the maternal-fetal interface in human pregnancy", International Journal of Biological Sciences 2020 — PMID:32549767 — evidence: review (human) — supports: the cervical stroma is mainly fibroblasts, then smooth muscle cells, which secrete a collagen-rich matrix; it remodels through softening, ripening and dilation in pregnancy.
 - Tantengco OAG, Menon R, "Contractile function of the cervix plays a role in normal and pathological pregnancy and parturition", Medical Hypotheses 2020 — PMID:33049595 — evidence: review (human) — supports: the cervical stroma is composed mainly of collagen and extracellular matrix, and its matrix is remodelled as the cervix softens before birth.
-- Cohen CE et al., "An integrated multimodal pan-organ atlas of the female reproductive system across the lifespan contextualises gynaecological pathologies" (Human Female Reproductive System Cell Atlas v1), bioRxiv 2026 — doi:10.64898/2026.06.10.731198 — evidence: atlas annotation (human) — supports: the 'Cervix stroma' labels and the marker list (Supplementary Table 2).
+- Cohen CE et al., "An integrated multimodal pan-organ atlas of the female reproductive system across the lifespan contextualises gynaecological pathologies" (Human Female Reproductive System Cell Atlas v1), bioRxiv 2026 — doi:10.64898/2026.06.10.731198 — evidence: atlas annotation (human) — supports: the 'Cervix stroma' labels and the marker list (Supplementary Table 2; comment and notes only).
 - Taylor HS, Vanden Heuvel GB, Igarashi P, "A conserved Hox axis in the mouse and human female reproductive system: late establishment and persistent adult expression of the Hoxa cluster genes", Biology of Reproduction 1997 — PMID:9408238 — evidence: expression study (mouse; human pattern stated in the abstract; full text not available) — supports: in the adult, Hoxa11 in the uterus and cervix and Hoxa13 in the upper vagina (notes only; it does not support HOXA13 in cervical stroma).
 - Cunha GR et al., "Molecular mechanisms of development of the human fetal female reproductive tract", Differentiation 2017 — PMID:29053991 — evidence: immunohistochemistry (human fetal) — supports: HOXA11 in uterine corpus mesenchyme and, less, the endocervix (notes only).
