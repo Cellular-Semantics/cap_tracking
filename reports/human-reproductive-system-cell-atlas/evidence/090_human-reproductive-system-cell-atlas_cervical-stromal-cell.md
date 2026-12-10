@@ -151,3 +151,13 @@ class: new-term-needed
 data: none (literature and atlas Supplementary Table 2 only)
 versions: Asta Semantic Scholar MCP; OLS4 MCP, CL 2026-11-13
 ```
+
+## Note — 2026-12-10: Uberon request
+
+Filed as CL #3925 on 2026-12-10. Uberon has no cervical stroma term, so the
+logical definition uses part_of UBERON:0000002 uterine cervix. Maria filed
+obophenotype/uberon#3833 "stroma of uterine cervix" the same day (precedent:
+endometrial stroma UBERON:0002337, ovary stroma UBERON:0006960, prostate
+gland stroma UBERON:0004184). When it gets an id, the CL term's logical
+definition can move to part_of that term, as CL:0002255 does with endometrial
+stroma. The cervical smooth muscle request (094) can use it too.
