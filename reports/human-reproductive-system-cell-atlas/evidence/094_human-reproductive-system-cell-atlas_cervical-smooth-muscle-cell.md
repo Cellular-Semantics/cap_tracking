@@ -69,7 +69,7 @@ Backs `cl_term_requests/094_..._ntr.md`.
 | Claim | Evidence | Reference |
 |---|---|---|
 | Smooth muscle is 10–15% (0–45%) of the cervical stroma, scattered through it | review of histological studies, human | Nott et al. 2016, doi:10.1016/j.tria.2016.02.001 |
-| Most abundant around the internal os, circumferential around the endocervical canal | histology/IHC, non-pregnant and pregnant human cervix | Vink et al. 2016, PMID:27166013 (as summarised in Vink et al. 2020); Vink et al. 2020, PMID:32700284 |
+| Most abundant around the internal os, circumferential around the endocervical canal | histology/IHC, non-pregnant and pregnant human cervix | Vink et al. 2016, PMID:27166013 (as summarised in Vink et al. 2021); Vink et al. 2021, PMID:32700284 |
 | α-SMA, SM22, calponin, oxytocin receptor | IHC, pregnant human cervix | PMID:32700284 |
 
 No marker sentence: the atlas gives no markers for this population and the
@@ -83,7 +83,7 @@ verdict: supported; the anatomy-based definition (scattered in the stroma,
   histology and immunohistochemistry.
 confidence: med
 confidence_reason: the location claims are well supported in human tissue,
-  but Vink et al. 2016 was read only through Vink et al. 2020's summary, and
+  but Vink et al. 2016 was read only through Vink et al. 2021's summary, and
   the atlas population (fetal, cervicovaginal) is not yet checked.
 assumptions: annotation taken at face value
 next: annotation-check
