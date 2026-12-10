@@ -36,6 +36,7 @@ Markers:
 - In the definition: nuclear SOX9 and SSEA-1 (immunostaining of basal glandular epithelium, PMID:23847113), CDH2/N-cadherin at the gland bases (immunostaining, PMID:29040564), and SOX9 with CDH2 co-localised in the basalis glands by smFISH and Visium (PMID:39198675).
 - Caveats: SOX9 is also expressed in functionalis glands in the proliferative phase, and HECA's "SOX9 functionalis I" state also expresses CDH2 (PMID:39198675). Neither marker alone separates the layers; the layer comes from the location in the definition.
 - Atlas markers not used: PAX8, SLC6A2, CYP24A1 and WIF1. A snippet search of HECA, Garcia-Alonso 2021 and Fitzgerald 2026 found no support for these as basalis markers. PAX8 is a general Müllerian epithelial marker. They will be revisited once the atlas data is on CAP.
+- The atlas preprint reports a MUC5B+ LTF+ partial mucinous programme in a small subset of endometrial glands, mainly in the basalis (Xenium; doi:10.64898/2026.06.10.731198). It marks only a subset, so it is not used.
 - Also reported in basalis progenitors, but not used: AXIN2, ALDH1A1 (PMID:39198675), and TRH and IHH (Fitzgerald et al., 2026, PMID:42276064).
 
 Evidence basis for location/lineage claims:
@@ -48,7 +49,7 @@ ASTA (Semantic Scholar) searches run:
 - Snippet search: `"basalis glandular epithelium markers N-cadherin CDH2 SOX9 SSEA-1 basal layer endometrial glands"` — found Cousins 2021/2022 reviews, Fitzgerald 2026 and HECA.
 - Snippet search in HECA, Garcia-Alonso 2021 and Fitzgerald 2026: `"SOX9 basalis CDH2 markers CYP24A1 WIF1 SLC6A2 PAX8 basalis glands"` — no support for PAX8, SLC6A2, CYP24A1 or WIF1.
 - `"Nguyen 2017 N-cadherin identifies human endometrial epithelial progenitor cells"` — resolved PMID:29040564.
-- No separate publication for the Human Reproductive System Cell Atlas was found.
+- The atlas preprint (Cohen et al. 2026, doi:10.64898/2026.06.10.731198, supplied by the curator; not found by ASTA) was read: its main text does not describe these glandular populations or name SOX9, SCGB2A2, CDH2, TRH, IHH, MKI67, SPP1, S100P, SLC6A2, CYP24A1 or WIF1. It cites a companion basalis preprint (Lorenzi et al., bioRxiv 2026) that ASTA does not index yet.
 
 **Key references**
 - Tempest N et al., "Histological 3D reconstruction and in vivo lineage tracing of the human endometrium", Journal of Pathology 2020 — PMID:32476144 — evidence: 3D histological reconstruction and mtDNA lineage tracing (human) — supports: basalis glands form a horizontally interconnected network on the myometrium; a stem cell population resides in the basalis glands.
@@ -57,4 +58,4 @@ ASTA (Semantic Scholar) searches run:
 - Valentijn A et al., "SSEA-1 isolates human endometrial basal glandular epithelial cells", Human Reproduction 2013 — PMID:23847113 — evidence: immunostaining and cell sorting (human) — supports: SSEA-1 and nuclear SOX9 mark basal glandular epithelium.
 - Nguyen et al., "N-cadherin identifies human endometrial epithelial progenitor cells by in vitro stem cell assays", Human Reproduction 2017 — PMID:29040564 — evidence: immunostaining and clonogenic assays (human) — supports: N-cadherin+ epithelial cells sit at the bases of the glands next to the myometrium.
 - Fitzgerald HC et al., "Molecular signature of human endometrial stem/progenitor cells at the single-cell level", Stem Cell Reports 2026 — PMID:42276064 — evidence: scRNA-seq of sorted cells and immunostaining (human) — supports: TRH and IHH in basalis progenitors (notes only).
-- Human Reproductive System Cell Atlas (source atlas; not yet on CAP, no publication yet) — evidence: atlas annotation — supports: the 3 basalis glandular annotations and the atlas marker list.
+- Cohen CE et al., "An integrated multimodal pan-organ atlas of the female reproductive system across the lifespan contextualises gynaecological pathologies" (Human Female Reproductive System Cell Atlas v1), bioRxiv 2026 — doi:10.64898/2026.06.10.731198 — evidence: atlas annotation (human) — supports: the 3 annotations and the atlas marker list (the L1–L4 nomenclature is in its Supplementary Table 2). Its main text does not describe the endometrial glandular populations or their markers.
