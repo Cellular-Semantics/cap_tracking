@@ -9,7 +9,7 @@ problem:
 evidence: no mid-villus/zonation term exists, but a strictly-more-specific term than enterocyte is usable
   today without asserting zonation
 created: '2026-11-27'
-last_synced: '2026-12-11'
+last_synced: '2026-12-12'
 new_term_request:
   github_issue_state: closed
   closing_pr: https://github.com/obophenotype/cell-ontology/pull/3783
