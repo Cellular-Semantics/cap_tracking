@@ -24,4 +24,4 @@ labels:
     cells from Lako fetal dataset; majorclass annotated by KRT5; not sure whether we should keep this
     cluster since it has relatively-lower nCount_RNA and nFeature_RNA
   author_synonyms: epitheliocyte
-last_synced: '2026-12-12'
+last_synced: '2026-12-13'
