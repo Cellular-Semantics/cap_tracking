@@ -172,7 +172,7 @@ versions: Asta Semantic Scholar MCP
   (annotation-check above).
 - As in the reproductive atlas, only the author's label places the cells in
   postcapillary venules; no spatial data. SELP not checked here.
-- A comment was drafted for #3937 naming this label as a second atlas use.
+- Comment posted on #3937 (2026-12-15) naming this label as a second atlas use.
 
 ```verdict
 step: mapping-check
