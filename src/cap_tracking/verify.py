@@ -176,27 +176,35 @@ def _cl_master_download(cache: Path, fetch=None) -> str:
     return text
 
 
+_FETCH_ERRORS = (urllib.error.URLError, TimeoutError, OSError)
+
+
 def cl_master_term(curie: str, cache: Path = CL_MASTER_CACHE, fetch=None) -> Term | None:
     """A term from CL's development version (cl-edit.owl on GitHub master),
     for ids OLS4 doesn't have yet because they aren't released. The file is
     cached for a day, but an id missing from a copy over an hour old is
     looked up again in a fresh download (at most one an hour, since each
-    download restarts the clock). None if it isn't there either, or the file
-    can't be fetched."""
+    download restarts the clock). None if an up-to-date copy doesn't declare
+    it. If the file can't be downloaded and the copy we have (if any)
+    doesn't declare the id, raises OlsUnreachable: "couldn't check" is a
+    warning, never "not a CL term", which blocks."""
     iri = "obo:" + curie.replace(":", "_")
     declared = f"Declaration(Class({iri}))"
-    try:
-        age = _cl_master_age(cache)
-        text = (_cl_master_download(cache, fetch) if age is None or age >= CL_MASTER_HOURS * 3600
-                else cache.read_text())
-        age = _cl_master_age(cache) or 0.0
-    except (urllib.error.URLError, TimeoutError, OSError):
-        return None
-    if declared not in text and age >= CL_MASTER_RECHECK_MINUTES * 60:
+    text, failed = None, None
+    age = _cl_master_age(cache)
+    if age is not None:
+        try:
+            text = cache.read_text()
+        except OSError:
+            age = None
+    if (age is None or age >= CL_MASTER_HOURS * 3600
+            or (declared not in text and age >= CL_MASTER_RECHECK_MINUTES * 60)):
         try:
             text = _cl_master_download(cache, fetch)
-        except (urllib.error.URLError, TimeoutError, OSError):
-            pass  # keep the copy we have; the id is still missing from it
+        except _FETCH_ERRORS as e:
+            failed = e  # keep any copy we have: an id it declares still exists
+    if text is None or (failed is not None and declared not in text):
+        raise OlsUnreachable(f"couldn't download CL's development file: {failed}")
     if declared not in text:
         return None
     label = re.search(rf'AnnotationAssertion\(rdfs:label {re.escape(iri)} "([^"]*)"', text)
