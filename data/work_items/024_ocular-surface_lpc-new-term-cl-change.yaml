@@ -1,0 +1,13 @@
+work_item_id: 024_ocular-surface_lpc-new-term-cl-change
+population_id: pop-024
+kind: cl_change
+found_by: by_hand
+found_note: 'Corneal limbus epithelial cell (CL:0020149) is inferred to be flattened through its genus,
+  stratified squamous epithelial cell (CL:0000240), but it groups basal, wing and superficial limbal cells.
+  #3960 changes its genus to stratified epithelial cell (CL:0000079). Replaces the CL:0000240 change proposed
+  in #3934 / PR #3936, which dosumis declined.'
+source_tags: []
+created: '2026-12-15'
+new_term_request:
+  issue_url: https://github.com/obophenotype/cell-ontology/issues/3960
+  github_issue_state: open
