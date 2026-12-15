@@ -1,0 +1,11 @@
+work_item_id: 203_ocular-surface_venule-postcapillary-cl-change
+population_id: pop-203
+kind: cl_change
+found_by: by_hand
+found_note: 'CL new-term request #3937 (endothelial cell of postcapillary venule), filed from the reproductive
+  atlas, also fits this population (Venule_postCapillary). Comment naming this label posted on #3937 on
+  2026-12-15. CAP is mapped to CL:1000414 for now.'
+source_tags: []
+created: '2026-12-15'
+new_term_request:
+  issue_url: https://github.com/obophenotype/cell-ontology/issues/3937
