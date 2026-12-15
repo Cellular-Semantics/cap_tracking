@@ -1,11 +1,14 @@
 """
+ARCHIVED (2026-12-15) with the rest of the HMBA ASTA work; see
+docs/hmba_asta_tracker.md. Paths below are inside data/archive/.
+
 Run one HMBA Query Plan query against ASTA and save the raw output.
 
 Looks up the query text in the Query Plan sheet (column O) of the tracker,
 sends it to the ASTA MCP server declared in .mcp.json, and writes the
 response verbatim to:
 
-    asta_runs/<region>/<species>/<tier>/<QueryID>-R<run#>.md
+    data/archive/asta_runs/<region>/<species>/<tier>/<QueryID>-R<run#>.md
 
 with a header carrying the Query ID, query text, date and run number.
 
@@ -16,10 +19,10 @@ the script stops rather than overwrite it.
 
 Requires ASTA_API_KEY in the environment.
 
-Usage:
-    uv run python run_asta.py AMY-M-T1
-    uv run python run_asta.py AMY-M-T1 --tool snippet_search --limit 20
-    uv run python run_asta.py AMY-M-T1 --dry-run     # show query + path only
+Usage (from the repo root):
+    uv run python data/archive/run_asta.py AMY-M-T1
+    uv run python data/archive/run_asta.py AMY-M-T1 --tool snippet_search --limit 20
+    uv run python data/archive/run_asta.py AMY-M-T1 --dry-run     # show query + path only
 """
 
 from __future__ import annotations
@@ -34,12 +37,13 @@ from pathlib import Path
 
 import openpyxl
 
-sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
+ARCHIVE = Path(__file__).resolve().parent  # data/archive/
+REPO = ARCHIVE.parents[1]
+sys.path.insert(0, str(REPO / "src"))
 from cap_tracking.slugify import slug  # noqa: E402
 
-REPO = Path(__file__).resolve().parent
-TRACKER = REPO / "data" / "HMBA_ASTA_query_tracker.xlsx"
-RUNS_DIR = REPO / "asta_runs"
+TRACKER = ARCHIVE / "HMBA_ASTA_query_tracker.xlsx"
+RUNS_DIR = ARCHIVE / "asta_runs"
 ASTA_MCP_URL = "https://asta-tools.allen.ai/mcp/v1"
 
 FIRST_DATA_ROW = 5

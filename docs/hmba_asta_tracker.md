@@ -1,17 +1,34 @@
-# HMBA ASTA tracker project
+# HMBA ASTA tracker project (archived)
+
+**Archived on 2026-12-15 by Courtney.** The HMBA ASTA work is finished
+here. Its files are kept, read-only, under `data/archive/`, and nothing
+else in this repo uses them. The rules below are kept for reference, and
+apply if the work is ever picked up again.
+
+This is separate from the ASTA literature searches used when drafting CL
+new-term requests: those call the ASTA server directly (`.mcp.json`) and
+are still in use.
 
 Instructions for the HMBA ASTA query tracker. Moved here from `CLAUDE.md`,
 which now covers the CAP findings work and points here.
 
 ## Files
-- `data/HMBA_ASTA_query_tracker.xlsx`: tracker. Sheets: Query Plan, Run Log, Templates, Lists, Dashboard.
+All under `data/archive/`:
+- `HMBA_ASTA_query_tracker.xlsx`: tracker. Sheets: Query Plan, Run Log, Templates, Lists, Dashboard.
+  The output paths in Run Log column J (`asta_runs/...`) are relative to `data/archive/`.
 - `asta_runs/<region>/<species>/<tier>/`: raw ASTA outputs, named by Run ID (`<QueryID>-R<n>`).
   Asta web reports: Asta's own Markdown export as `<QueryID>-R<n>.md` (run header prepended,
   report body unedited) plus the PDF export as `<QueryID>-R<n>.pdf`. Do not make text copies
   by converting the PDF; the extraction is unreadable.
+  Two PDF exports in `asta_runs/hypothalamus/mouse/1-region/` (`Mouse POA Galanin Neuron
+  Atlas.pdf`, `SF-1_Nr5a1 Neurons of the Mouse VMH.pdf`, 2026-12-04) were never logged in the
+  Run Log, have no Markdown export and keep Asta's own titles as names.
 - `run_asta.py`: looks up a Query ID's text and run number in the tracker and saves the output
-  with a header. The ASTA key only reaches Semantic Scholar search tools (no report API), so
-  full reports are run on the Asta website.
+  with a header. Run it from the repo root: `uv run python data/archive/run_asta.py <QueryID>`.
+  The ASTA key only reaches Semantic Scholar search tools (no report API), so full reports are
+  run on the Asta website.
+- Tier 2 mouse amygdala runs (`AMY-M-01-R1`, `-R2`, `AMY-M-02-R1`) and a Run Log update are on
+  the unmerged branch `9-automated-review-of-cap-feedback-to-update-tracker` (PR #12), not here.
 
 ## Tracker rules
 - Edit with openpyxl, never pandas to_excel (it destroys formatting and formulas).
