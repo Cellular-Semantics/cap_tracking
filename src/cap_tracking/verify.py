@@ -158,23 +158,46 @@ def _fetch_ancestors(curie: str, tries: int = 2) -> set[str]:
 CL_MASTER = "https://raw.githubusercontent.com/obophenotype/cell-ontology/master/src/ontology/cl-edit.owl"
 CL_MASTER_CACHE = REPO / ".cache" / "cl-edit.owl"
 CL_MASTER_HOURS = 24
+# An id missing from a copy older than this is looked up again in a fresh
+# download: CL adds terms (often from our own requests) during the day, and
+# a stale copy would call a real new id "not a CL term", which blocks.
+CL_MASTER_RECHECK_MINUTES = 60
+
+
+def _cl_master_age(cache: Path) -> float | None:
+    """Seconds since the cached development file was fetched; None if absent."""
+    return time.time() - cache.stat().st_mtime if cache.exists() else None
+
+
+def _cl_master_download(cache: Path, fetch=None) -> str:
+    text = fetch() if fetch else urllib.request.urlopen(CL_MASTER, timeout=60).read().decode()
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(text)
+    return text
 
 
 def cl_master_term(curie: str, cache: Path = CL_MASTER_CACHE, fetch=None) -> Term | None:
     """A term from CL's development version (cl-edit.owl on GitHub master),
     for ids OLS4 doesn't have yet because they aren't released. The file is
-    cached for a day. None if it isn't there either, or can't be fetched."""
+    cached for a day, but an id missing from a copy over an hour old is
+    looked up again in a fresh download (at most one an hour, since each
+    download restarts the clock). None if it isn't there either, or the file
+    can't be fetched."""
+    iri = "obo:" + curie.replace(":", "_")
+    declared = f"Declaration(Class({iri}))"
     try:
-        fresh = cache.exists() and time.time() - cache.stat().st_mtime < CL_MASTER_HOURS * 3600
-        if not fresh:
-            text = fetch() if fetch else urllib.request.urlopen(CL_MASTER, timeout=60).read().decode()
-            cache.parent.mkdir(parents=True, exist_ok=True)
-            cache.write_text(text)
-        text = cache.read_text()
+        age = _cl_master_age(cache)
+        text = (_cl_master_download(cache, fetch) if age is None or age >= CL_MASTER_HOURS * 3600
+                else cache.read_text())
+        age = _cl_master_age(cache) or 0.0
     except (urllib.error.URLError, TimeoutError, OSError):
         return None
-    iri = "obo:" + curie.replace(":", "_")
-    if f"Declaration(Class({iri}))" not in text:
+    if declared not in text and age >= CL_MASTER_RECHECK_MINUTES * 60:
+        try:
+            text = _cl_master_download(cache, fetch)
+        except (urllib.error.URLError, TimeoutError, OSError):
+            pass  # keep the copy we have; the id is still missing from it
+    if declared not in text:
         return None
     label = re.search(rf'AnnotationAssertion\(rdfs:label {re.escape(iri)} "([^"]*)"', text)
     syns = re.findall(rf'AnnotationAssertion\((?:[^ ]+ )?oboInOwl:has\w*Synonym {re.escape(iri)} "([^"]*)"', text)

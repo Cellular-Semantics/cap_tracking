@@ -89,7 +89,10 @@ finding), `pending` (not released yet: warn only). Free text in dossiers
 and drafts: the id must exist. Decisions by `migration` (copied from the
 retired spreadsheet, `MIGRATION_WHO` in `checks.py`) only warn. If OLS4
 can't be reached, checks warn and never block. Lookups are cached in
-`.cache/` for 7 days.
+`.cache/` for 7 days. CL's development file is cached for a day, but an id
+missing from a copy over an hour old is looked up again in a fresh
+download, so a term CL added today (often from one of our own requests)
+isn't reported as "not a CL term".
 
 ## Common changes
 
