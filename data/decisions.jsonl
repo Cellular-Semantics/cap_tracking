@@ -298,6 +298,8 @@
 {"row_id": "022_ocular-surface_epi-pmc-basal-term", "date": "2026-12-09", "who": "Maria", "reason": "Taking this on.", "action": "assign", "assigned_to": "Maria"}
 {"row_id": "022_ocular-surface_epi-pmc-basal-term", "date": "2026-12-09", "who": "Maria", "action": "file_ntr", "issue_url": "https://github.com/obophenotype/cell-ontology/issues/3919", "reason": "Filed to GitHub: https://github.com/obophenotype/cell-ontology/issues/3919"}
 {"row_id": "021_ocular-surface_epi-tdc", "date": "2026-12-09", "who": "Maria", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}
+{"row_id": "206_ocular-surface_conj-melanocytes", "date": "2026-12-09", "who": "Courtney", "action": "accept_candidate", "reason": "Coverage table: Conj_Melanocytes lacked a CL term; CL has since added conjunctival melanocyte (unreleased).", "proposed_cl_id": "CL:0019057", "proposed_cl_term": "conjunctival melanocyte"}
+{"row_id": "206_ocular-surface_conj-melanocytes", "date": "2026-12-09", "who": "Courtney", "action": "set_route", "route": "blocked", "reason": "Deferred: CAP feedback waits until CL:0019057 conjunctival melanocyte is in a CL release and OLS4. Confirm the id in OLS4, then set route back to cap_comment."}
 {"row_id": "022_ocular-surface_epi-pmc", "date": "2026-12-09", "who": "Maria", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}
 {"row_id": "129_ocular-surface_corneal-suprabasal-pmc", "date": "2026-12-09", "who": "Maria", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}
 {"row_id": "130_ocular-surface_corneal-basal-ltac", "date": "2026-12-09", "who": "Maria", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}

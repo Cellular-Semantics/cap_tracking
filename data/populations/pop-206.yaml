@@ -1,0 +1,32 @@
+population_id: pop-206
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986072'
+  label_name: Conj_Melanocytes
+  current_cl_id: CL:0000148
+  current_cl_term: melanocyte
+  evidence_markers:
+  - TRPM1
+  - FMN1
+  - DCT
+  - SOX5
+  - PLXNC1
+  - MYO5A
+  - NAV3
+  - TYR
+  - BCL2
+  - GCNT2
+  canonical_markers:
+  - MLANA
+  - TYR
+  - LEF1
+  - KIT
+  - PLPPR4
+  cells: 1677
+  author_rationale: 98.3% Conj_Melanocyte from Sanes datasets; majorclass annotated by MLANA, celltype
+    annotated by LEF1, KIT, PLPPR4
+  author_synonyms: melanophore
+last_synced: '2026-12-09'
