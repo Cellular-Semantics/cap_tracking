@@ -90,8 +90,10 @@ step; check it with `just evidence --check` after.
   paths, decisions append-only). The edit hook and pre-commit run the same
   checks.
 
-## Other work in this repo
+## Archived work
 
-The HMBA ASTA query tracker (`data/HMBA_ASTA_query_tracker.xlsx`,
-`asta_runs/`, `run_asta.py`) has its own rules. Read
-`docs/hmba_asta_tracker.md` before touching any of it.
+The HMBA ASTA query tracker (its spreadsheet, `asta_runs/` and
+`run_asta.py`) is archived under `data/archive/`. Leave it alone unless
+the user asks; if they do, read `docs/hmba_asta_tracker.md` first. It is
+not the ASTA literature search used for new-term requests, which is
+still in use.

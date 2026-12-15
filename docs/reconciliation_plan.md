@@ -190,6 +190,8 @@ Courtney's work on it (branch `9-automated-review-of-cap-feedback-to-update-trac
 2. The HMBA ASTA instructions move to `docs/hmba_asta_tracker.md` and stay
    linked from `CLAUDE.md`. **⏸ Check with Courtney** before moving HMBA files
    or splitting them into a separate repo. Until then, just the doc move.
+   **Settled 2026-12-15 (Courtney):** the HMBA work is archived in this repo,
+   under `data/archive/`.
 
 ### Step 2: Dossier format and `mapping-check` (no xlsx impact)
 
@@ -292,7 +294,7 @@ the credentials in `settings.local.json`, decide on `data/cap/feedback/` (names
 
 | Pause | Before | Who | About |
 |---|---|---|---|
-| Step 1.2 | moving HMBA files | Courtney | HMBA's home: doc in this repo, or its own repo |
+| Step 1.2 | moving HMBA files | Courtney | HMBA's home: doc in this repo, or its own repo. Settled 2026-12-15: archived under `data/archive/` |
 | Step 3.1 | moving CAP scripts | cap_skills maintainers | `cap-client` upstream vs local `packages/` |
 | **Pause 1** | **any tracker/xlsx change** | **Courtney, Maria** | **editing practice, diff-able copy, concurrency, recording CAP edits, new columns, import rules** |
 | Pause 2 | moving skills upstream | plugin maintainers, ubyndr | what moves to which plugin repo; cs-plugin on PyPI |
