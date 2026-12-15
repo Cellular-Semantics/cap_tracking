@@ -131,3 +131,45 @@ def test_cl_master_lookup_reads_the_development_file(tmp_path):
     t = verify.cl_master_term("CL:0019054", cache=tmp_path / "cl.owl", fetch=lambda: owl)
     assert (t.exists, t.unreleased, t.label) == (True, True, "choroidal melanocyte")
     assert verify.cl_master_term("CL:9999999", cache=tmp_path / "cl.owl") is None
+
+
+NEW_TERM_OWL = ('Declaration(Class(obo:CL_0020152))\n'
+                'AnnotationAssertion(rdfs:label obo:CL_0020152 "corneal basal epithelial cell"@en)\n')
+
+
+def _aged_copy(tmp_path, minutes: float) -> Path:
+    """A cached development file without CL:0020152, fetched `minutes` ago."""
+    import os, time
+    cache = tmp_path / "cl.owl"
+    cache.write_text("Declaration(Class(obo:CL_0000575))\n")
+    then = time.time() - minutes * 60
+    os.utime(cache, (then, then))
+    return cache
+
+
+def test_an_id_added_to_cl_since_the_copy_was_fetched_is_found(tmp_path):
+    # 2026-12-15: copy fetched 10:12, CL added CL:0020152 at 11:32; checked at 15:00.
+    cache = _aged_copy(tmp_path, minutes=5 * 60)
+    t = verify.cl_master_term("CL:0020152", cache=cache, fetch=lambda: NEW_TERM_OWL)
+    assert (t.exists, t.unreleased, t.label) == (True, True, "corneal basal epithelial cell")
+    assert "CL_0020152" in cache.read_text()  # the copy was refreshed
+
+
+def test_a_missing_id_in_a_recent_copy_does_not_download_again(tmp_path):
+    cache = _aged_copy(tmp_path, minutes=10)
+
+    def must_not_fetch():
+        raise AssertionError("downloaded again within the hour")
+
+    assert verify.cl_master_term("CL:0020152", cache=cache, fetch=must_not_fetch) is None
+
+
+def test_a_failed_recheck_keeps_the_copy_and_reports_not_found(tmp_path):
+    import urllib.error
+    cache = _aged_copy(tmp_path, minutes=5 * 60)
+
+    def offline():
+        raise urllib.error.URLError("offline")
+
+    assert verify.cl_master_term("CL:0020152", cache=cache, fetch=offline) is None
+    assert "CL_0000575" in cache.read_text()
