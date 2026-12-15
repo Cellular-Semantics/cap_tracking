@@ -7,7 +7,7 @@ problem:
 evidence: CL has subepithelial, subserosal, lamina propria, crypt-bottom, crypt-top, fibroblastic reticular
   -- no submucosal
 created: '2026-11-27'
-last_synced: '2026-12-13'
+last_synced: '2026-12-15'
 new_term_request:
   github_issue_state: closed
   closing_pr: https://github.com/obophenotype/cell-ontology/pull/3815
