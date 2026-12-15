@@ -299,6 +299,16 @@
             "title": "FoundBy",
             "type": "string"
         },
+        "GithubIssueCloseReason": {
+            "description": "GitHub's stateReason for a closed issue, lower-cased.",
+            "enum": [
+                "completed",
+                "not_planned",
+                "duplicate"
+            ],
+            "title": "GithubIssueCloseReason",
+            "type": "string"
+        },
         "GithubIssueState": {
             "description": "GitHub's own issue state. Left unset until an issue exists to check.",
             "enum": [
@@ -325,6 +335,17 @@
                         "string",
                         "null"
                     ]
+                },
+                "github_issue_close_reason": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/GithubIssueCloseReason"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Why GitHub says a closed issue was closed, cached from gh_sync. Only completed counts as done; not_planned or duplicate means CL closed the request without adding the term, which a curator must decide on. Unset on an open issue, and on one closed before this was recorded (read as completed until the next sync fills it in)."
                 },
                 "github_issue_state": {
                     "anyOf": [

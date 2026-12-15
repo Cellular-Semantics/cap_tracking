@@ -10,7 +10,7 @@ from cap_tracking import evidence
 from cap_tracking import findings_store
 from cap_tracking import coverage, ranking, records, verify
 from cap_tracking.generated import vocab
-from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES
+from cap_tracking.schema import CAP_ROUTES, GITHUB_ROUTES, ntr_rejected
 
 REPO = Path(__file__).resolve().parent.parent
 LAST_SYNC_DATE = "2026-11-27"
@@ -26,8 +26,10 @@ TEAM_NAMES = tuple(name.lower() for name in vocab.TEAM_MEMBER)  # from decision.
 
 def ntr_stage(r: dict) -> str:
     """Which bar of the NTR funnel a row sits in. get_row folds the issue's
-    state into the status: "filed" is an open issue, "done" a closed or
-    merged one."""
+    state into the status: "filed" is an open issue, "done" one closed as
+    completed. One CL closed without adding the term is its own bar."""
+    if ntr_rejected(r):
+        return "filed_rejected"
     if r["github_issue_status"] == "done":
         return "filed_closed"
     if r["github_issue_status"] == "filed":
@@ -204,6 +206,16 @@ def build():
             add(needs_you, rid, "Decide: route is blocked",
                 "This row is marked blocked. Decide what unblocks it, or confirm it should stay that way.",
                 f"{r['class'] or 'unresolved'} -- {why}", "from tracker")
+
+    for rid in row_ids:
+        r = rows[rid]
+        if rid in seen or r["action_route"] not in GITHUB_ROUTES or not ntr_rejected(r):
+            continue
+        how = "as not planned" if r["github_issue_close_reason"] == "not_planned" else "as a duplicate"
+        add(needs_you, rid, "Decide: CL closed the request without adding the term",
+            "Read why on the CL issue, then decide: revise and refile, follow another issue, "
+            "change the proposed term, or skip it, with a reason.",
+            f"{r['github_ticket']} closed {how}", "from GitHub")
 
     def actionable_feedback(rid):
         return [fb for cl in raw[rid].get("cap_links", [])

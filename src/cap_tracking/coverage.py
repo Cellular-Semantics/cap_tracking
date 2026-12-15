@@ -270,7 +270,8 @@ def proposals(data_dir: Path = records.DATA) -> dict[tuple[str, str, str], set[s
         if row.get("proposed_cl_id", "").startswith("CL:"):
             marks.add(row["proposed_cl_id"])
         ntr = item.get("new_term_request") or {}
-        if item.get("kind") == "new_term" and (ntr.get("new_cl_id") or ntr.get("github_issue_state") == "closed"):
+        # A closed request counts only if CL added the term (not closed as not planned or duplicate).
+        if item.get("kind") == "new_term" and (ntr.get("new_cl_id") or row.get("github_issue_status") == "done"):
             marks.add(ntr.get("new_cl_id") or "new-term-in-cl")
         for lb in pop.get("labels", []):
             if marks:

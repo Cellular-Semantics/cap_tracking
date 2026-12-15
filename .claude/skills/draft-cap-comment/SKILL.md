@@ -31,6 +31,10 @@ Writes `reports/{atlas_slug}/cap_edit_notes/{ROW_ID}_cap_note.md` (current ->
 proposed mapping, evidence, notes, a manual action checklist). The work
 item then shows as drafted: that's worked out from the note existing.
 
+If a note already exists, `gen-cap-note` refuses and leaves it alone. Skip
+this step and work on the existing note. Never pass `--force` unless the
+user asks: it replaces the note, and any edits in it, with a blank one.
+
 ## Step 2 — Light polish only
 
 The note is already mechanical — current/proposed mapping, evidence, and

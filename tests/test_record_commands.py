@@ -213,3 +213,19 @@ def test_set_organoid(tmp_path, monkeypatch):
     make(tmp_path, monkeypatch)
     assert cli.main(["set-organoid", "kidney", "yes"]) == 0
     assert records.load_all("atlas", tmp_path / "data")["kidney"]["organoid"] is True
+
+
+def test_drafting_again_never_replaces_an_existing_draft(tmp_path, monkeypatch):
+    # The draft skills run gen-ntr / gen-cap-note as step 1; re-running one on a
+    # drafted item used to swap a curated draft for the blank stub.
+    make(tmp_path, monkeypatch)
+    assert cli.main(["add-new-term", ROW, "--who", "Maria", "--reason", "Needs a kidney term."]) == 0
+    new = f"{ROW}-new-term"
+    for cmd, row_id in (("gen-cap-note", ROW), ("gen-ntr", new)):
+        assert cli.main([cmd, row_id]) == 0
+        [draft] = [p for p in (tmp_path / "reports").rglob(f"{row_id}_*.md")]
+        draft.write_text("curated text")
+        assert cli.main([cmd, row_id]) == 1                       # refused
+        assert draft.read_text() == "curated text"                # and left alone
+        assert cli.main([cmd, row_id, "--force"]) == 0            # unless asked
+        assert draft.read_text() != "curated text"

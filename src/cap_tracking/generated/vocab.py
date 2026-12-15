@@ -122,6 +122,12 @@ GITHUB_ISSUE_STATE = (
     'closed',
 )
 
+GITHUB_ISSUE_CLOSE_REASON = (
+    'completed',
+    'not_planned',
+    'duplicate',
+)
+
 COVERAGE_CATEGORY = (
     'exact',
     'better_term_exists',
@@ -186,6 +192,12 @@ NEW_TERM_KINDS = (
     'type',  # NewTermKind
     'state',  # NewTermKind
     'unsure',  # NewTermKind
+)
+
+# Close reasons that mean CL closed a request without adding the term: not done, and a curator decides what next.
+TERM_NOT_ADDED = (
+    'not_planned',  # GithubIssueCloseReason
+    'duplicate',  # GithubIssueCloseReason
 )
 
 

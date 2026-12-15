@@ -45,3 +45,11 @@ def test_the_route_state_line_names_the_merged_issue():
     line = status._route_state(rowdict(github_issue_status="done", github_ticket=TICKET,
                                        github_issue_state="closed", closing_pr="pr"))
     assert "status=done" in line and "[github:closed]" in line and "closed_by=pr" in line
+
+
+def test_a_request_cl_closed_without_adding_the_term_needs_a_decision():
+    rejected = dict(github_issue_status="filed", github_ticket=TICKET, github_issue_state="closed",
+                    github_issue_close_reason="not_planned")
+    assert classify(**rejected) == ("needs_decision", [])
+    assert classify(**{**rejected, "github_issue_close_reason": "completed",
+                       "github_issue_status": "done"}) == ("done", [])

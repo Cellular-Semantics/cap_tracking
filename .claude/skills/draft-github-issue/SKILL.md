@@ -47,6 +47,10 @@ fields only: current CL mapping as parent, raw `proposed_cl_term`, evidence,
 notes). The work item then shows as drafted: that's worked out from the draft existing. Read the
 stub — every `[NEEDS CURATOR INPUT]` placeholder is yours to fill below.
 
+If a draft already exists, `gen-ntr` refuses and leaves it alone. Skip this
+step and work on the existing draft. Never pass `--force` unless the user
+asks: it replaces the draft, and any curated text in it, with a blank stub.
+
 ## Step 2 — Resolve the parent term
 
 If the stub shows `[parent term required — no current_cl_id/current_cl_term

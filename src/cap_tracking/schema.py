@@ -40,6 +40,7 @@ FIELDNAMES = [
     "notes",
     "github_ticket",
     "github_issue_state",
+    "github_issue_close_reason",
     "closing_pr",
     "assigned_to",
     "assigned_since",
@@ -52,6 +53,16 @@ FIELDNAMES = [
 
 # Allowed values come from the LinkML schemas via generated/vocab.py; edit the
 # schema and run `just generate`, never these lines.
+
+# Why a closed CL issue can mean the term was NOT added: not done, a curator decides.
+REJECTED_CLOSE_REASONS = set(vocab.TERM_NOT_ADDED)
+
+
+def ntr_rejected(row: dict) -> bool:
+    """A filed CL request that CL closed without adding the term."""
+    return (row.get("github_issue_state") == "closed"
+            and row.get("github_issue_close_reason", "") in REJECTED_CLOSE_REASONS)
+
 
 # action_route values that require a GitHub NTR issue
 GITHUB_ROUTES = set(vocab.NEEDS_GITHUB_ISSUE)

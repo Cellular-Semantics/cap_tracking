@@ -10,6 +10,9 @@ import re
 import subprocess
 import sys
 
+from cap_tracking.generated import vocab
+
+
 _ISSUE_URL_RE = re.compile(
     r"^https://github\.com/(?P<owner>[^/]+)/(?P<repo>[^/]+)/issues/(?P<number>\d+)$"
 )
@@ -19,6 +22,7 @@ query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
     issue(number: $number) {
       state
+      stateReason
       closedByPullRequestsReferences(first: 5) {
         nodes { number url state merged }
       }
@@ -36,7 +40,8 @@ def parse_issue_url(url: str) -> tuple[str, str, int]:
 
 
 def fetch_issue_state(github_ticket: str) -> dict:
-    """Returns {"github_issue_state": "open"|"closed", "closing_pr": url-or-""}."""
+    """Returns {"github_issue_state": "open"|"closed", "github_issue_close_reason":
+    "completed"|"not_planned"|"duplicate"|"" (only for a closed issue), "closing_pr": url-or-""}."""
     owner, repo, number = parse_issue_url(github_ticket)
 
     cmd = [
@@ -54,6 +59,10 @@ def fetch_issue_state(github_ticket: str) -> dict:
     data = json.loads(result.stdout)
     issue = data["data"]["repository"]["issue"]
     state = issue["state"].lower()  # "OPEN" / "CLOSED" -> "open" / "closed"
+    # GitHub's stateReason: COMPLETED / NOT_PLANNED / DUPLICATE (REOPENED on a reopened, open issue).
+    reason = (issue.get("stateReason") or "").lower() if state == "closed" else ""
+    if reason not in vocab.GITHUB_ISSUE_CLOSE_REASON:
+        reason = ""
 
     closing_pr = ""
     for pr in issue["closedByPullRequestsReferences"]["nodes"]:
@@ -65,4 +74,4 @@ def fetch_issue_state(github_ticket: str) -> dict:
         if nodes:
             closing_pr = nodes[0]["url"]
 
-    return {"github_issue_state": state, "closing_pr": closing_pr}
+    return {"github_issue_state": state, "github_issue_close_reason": reason, "closing_pr": closing_pr}

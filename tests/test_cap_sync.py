@@ -180,3 +180,31 @@ def test_a_second_sync_the_same_day_keeps_the_earlier_proposals(tmp_path):
     path = cap_sync.write_proposals(results("002_a_c"), out)
     lines = [json.loads(line) for line in path.read_text().splitlines()]
     assert sorted(p["row_id"] for p in lines) == ["001_a_b", "002_a_c"]
+
+
+def test_the_sync_records_why_github_closed_an_issue(tmp_path, monkeypatch):
+    data = make(tmp_path, [{"label_name": "L"}], kind="new_term")
+    decisions.append({"row_id": WI, "date": "2026-12-03", "who": "C", "action": "file_ntr", "reason": "r",
+                      "issue_url": "https://github.com/obophenotype/cell-ontology/issues/1"}, data / "decisions.jsonl")
+    monkeypatch.setattr(cap_sync, "GH_DELAY", 0)
+    monkeypatch.setattr(gh_sync, "fetch_issue_state", lambda t: {
+        "github_issue_state": "closed", "github_issue_close_reason": "not_planned", "closing_pr": ""})
+    res = cap_sync.run(data_dir=data, cap=FakeCap({}, {}))["pop-200"]
+    item = yaml.safe_load(records.path_for("work_item", WI, data).read_text())
+    assert item["new_term_request"]["github_issue_close_reason"] == "not_planned"
+    assert any("(not_planned)" in f for f in res["flags"])
+
+
+def test_github_close_reasons_are_read_from_the_issue(monkeypatch):
+    import subprocess
+    issue = "https://github.com/obophenotype/cell-ontology/issues/1"
+
+    def answer(state, reason):
+        out = json.dumps({"data": {"repository": {"issue": {
+            "state": state, "stateReason": reason, "closedByPullRequestsReferences": {"nodes": []}}}}})
+        return lambda *a, **k: subprocess.CompletedProcess(a, 0, out, "")
+
+    for state, reason, want in (("CLOSED", "NOT_PLANNED", "not_planned"), ("CLOSED", "COMPLETED", "completed"),
+                                ("CLOSED", "DUPLICATE", "duplicate"), ("OPEN", "REOPENED", ""), ("CLOSED", None, "")):
+        monkeypatch.setattr(gh_sync.subprocess, "run", answer(state, reason))
+        assert gh_sync.fetch_issue_state(issue)["github_issue_close_reason"] == want

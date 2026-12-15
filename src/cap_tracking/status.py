@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from cap_tracking.schema import ntr_rejected
+
 
 @dataclass
 class StatusReport:
@@ -40,6 +42,9 @@ def classify(row: dict, warnings: list[str]) -> str:
         return "no_action"
     if route == "blocked":
         return "needs_decision"
+    # CL closed our request without adding the term (not planned, duplicate): decide what next.
+    if route in ("github_issue", "both") and ntr_rejected(row):
+        return "needs_decision"
     if route == "cap_comment":
         return "done" if _cap_complete(row) else "outstanding"
     if route == "github_issue":
@@ -63,7 +68,8 @@ def _github_suffix(row: dict) -> str:
     state = row.get("github_issue_state")
     if not state:
         return ""
-    suffix = f"  [github:{state}]"
+    reason = row.get("github_issue_close_reason")
+    suffix = f"  [github:{state}{', ' + reason if reason else ''}]"
     if row.get("closing_pr"):
         suffix += f"  closed_by={row['closing_pr']}"
     return suffix
