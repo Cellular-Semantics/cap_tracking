@@ -28,11 +28,20 @@ corneal epithelial cell (CL:0000575)
 ## Manual action checklist
 1. Log into the CAP website.
 2. Open each label above (project 1077).
-3. Change the ontology mapping from epithelial cell (CL:0000066) to corneal epithelial cell (CL:0000575).
-4. Add this curator comment (paste as is):
+3. Leave refine feedback from epithelial cell (CL:0000066) to corneal epithelial cell (CL:0000575).
+4. Add the comment for that dataset (paste as is):
 
-   > Mapped to corneal epithelial cell (CL:0000575), the finest CL term for this label; CL has no corneal layer subtypes.
-   > The label looks like a mix of wing and superficial corneal cells (KRT24 51%, BCAS1 20%; the snRNA label Corneal_Superficial_Epi has 87% and 94%). 24% of its cells come from corneo-scleral junction samples. The rationale's 2.8% TDC match from the Chen reference seems low for a "superficial TDC" label.
-   > A term for superficial corneal epithelial cells has been requested: https://github.com/obophenotype/cell-ontology/issues/3914
+   **Dataset 3580 (label 985792):**
+
+   > Suggest changing ontology mapping to 'corneal epithelial cell' until a closer matching term is available ('corneal superficial epithelial cell': https://github.com/obophenotype/cell-ontology/issues/3914).
+   >
+   > NB: This label looks like a mix of wing and superficial corneal cells rather than only the outermost layer. In this dataset: KRT12 99%, KRT3 82%, GJB6 79%, with few basal markers (LAMA3 19%, NTRK2 15%) and almost no dividing cells (MKI67 0.3%). 24% of its cells come from corneo-scleral junction samples. The rationale's 2.8% TDC match to the Chen reference seems low for a "superficial TDC" label.
+
+   **Dataset 3579 (label 985751):**
+
+   > Suggest changing ontology mapping to 'corneal epithelial cell' until a closer matching term is available ('corneal superficial epithelial cell': https://github.com/obophenotype/cell-ontology/issues/3914).
+   >
+   > NB: This label looks like a mix of wing and superficial corneal cells rather than only the outermost layer. In this dataset: KRT12 99%, KRT3 82%, but the superficial markers KRT24 (51%) and BCAS1 (20%) are well below the snRNA label Corneal_Superficial_Epi in dataset 3581 (87% and 94%). 24% of its cells come from corneo-scleral junction samples.
 
 5. Come back here and run: `just mark-cap-done 128_ocular-surface_corneal-superficial-tdc --who "<your name>"`
+6. When CL releases a term for these cells, update CAP to it.

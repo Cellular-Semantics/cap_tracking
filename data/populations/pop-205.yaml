@@ -26,4 +26,14 @@ labels:
   author_rationale: 14.9% VEnC from Shi dataset; 14.5% blood vessels from Lako adult dataset; majorclass
     annotated by PECAM1,celltype annotated by HEY1
   author_synonyms: arterial endothelial cell
-last_synced: '2026-12-09'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Courtney Townend
+    fb_to_term_ids:
+    - CL:0002144
+    fb_comment: 'This label''s CAP annotation is a copy of the Artery label''s: same term, synonym, markers
+      and rationale. CAP''s DE shows the cells are small-vessel endothelium on the arterial side (SEMA3G,
+      CXCL12, BTNL9 vs Venule_Sclera), without Artery''s stress genes (HMOX1, MMP1). Capillary endothelial
+      cell, as the authors named it, fits better than artery.'
+last_synced: '2026-12-15'

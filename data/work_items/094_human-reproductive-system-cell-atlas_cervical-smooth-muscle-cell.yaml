@@ -11,4 +11,8 @@ evidence: 'Atlas labels (2): L4:Mesen_CervixVaginaSMCs_Fetal; L3:Cervix Smooth m
 source_tags:
 - cl_new_term_candidates.tsv
 created: '2026-11-27'
-last_synced: '2026-12-08'
+last_synced: '2026-12-15'
+new_term_request:
+  issue_url: https://github.com/obophenotype/cell-ontology/issues/3929
+  closing_pr: https://github.com/obophenotype/cell-ontology/pull/3930
+  github_issue_state: open

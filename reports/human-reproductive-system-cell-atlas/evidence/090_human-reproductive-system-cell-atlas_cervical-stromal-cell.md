@@ -91,3 +91,73 @@ data: none (ontology queries only)
 versions: onto-mapping 0.5.0 (onto-query 0.4.0); CL OLS4 2026-11-13,
   Ubergraph 2026-06-08; OLS4 MCP llama-embed-nemotron-8b_pca512
 ```
+
+## literature-check — 2026-12-10
+
+Run ahead of the annotation check, which the mapping-check named next. That
+needs expression data, and the atlas is not on CAP yet; the user decided
+(CL 3903, round 1) to request anatomy-defined terms now and add markers
+later. Backs the draft in `cl_term_requests/090_..._ntr.md`.
+
+**Parent choice** (left open by the mapping-check): stromal cell
+(CL:0000499), not fibroblast. CL's other organ stroma terms in the female
+reproductive tract and prostate are direct children of CL:0000499
+(CL:0002132 ovary, CL:0002255 endometrium, CL:0002622 prostate). The NTR
+offers fibroblast as an alternative for CL editors. Label "stromal cell of
+cervix" follows CL:0002535 epithelial cell of cervix. A re-check in OLS4
+(2026-12-10) still finds no cervical stromal term; UBERON has no cervical
+stroma term, so the logical definition uses UBERON:0000002 uterine cervix.
+
+**Atlas Supplementary Table 2** (Cohen et al. 2026,
+doi:10.64898/2026.06.10.731198): `Mesen_CervixFibs`, L3 "Cervix stroma",
+positive PDGFRA, DCN, HOXA13, GATA2; negative RERGL, MCAM, MYH11, FOXF1.
+`Mesen_CervixFib_Fetal` is under the same L3, with no markers. Vaginal
+stroma in the same table is FOXF1+ and HOXA13−.
+
+| Claim | Evidence | Reference |
+|---|---|---|
+| Part of the uterine cervix | atlas organ-part split only (rank 4); no spatial study found | atlas |
+| Main cell of a collagen-rich stroma that remodels in pregnancy | reviews (human) | Shi et al. 2020, PMID:32549767; Tantengco and Menon 2020, PMID:33049595 |
+| PDGFRA, DCN, HOXA13 | atlas annotation; left out of the definition (Maria, 2026-12-10) | doi:10.64898/2026.06.10.731198 |
+| HOXA13 as the cervical positional marker | NOT supported: Taylor et al. 1997 (abstract only; full text unreachable) put adult Hoxa11 in uterus and cervix and Hoxa13 in the upper vagina, same pattern stated for human; later reviews say cervix and vagina | Taylor et al. 1997, PMID:9408238; Cunha et al. 2017, PMID:29053991 |
+
+**Gaps:** no single-cell or spatial study of healthy human cervical stroma
+was found in ASTA. GATA2 was not searched for in the literature and is left out. The
+atlas's HOXA13+ cervix / HOXA13− vagina pattern is the reverse of Taylor
+et al. 1997 (Hoxa13 in the upper vagina); the HOXA13 marker is provisional
+and flagged for the vaginal request.
+
+```verdict
+step: literature-check
+date: 2026-12-10
+verdict: supported for an anatomy-based term with no marker sentence; the
+  location and function claims rest on human reviews. Markers are left out
+  until the annotation check (HOXA13 conflicts with Taylor et al. 1997).
+confidence: med
+confidence_reason: no primary single-cell or spatial study of human cervical
+  stroma was found; the HOXA13 marker rests on the atlas table alone, and
+  Taylor et al. 1997 (abstract) places Hoxa13 in the upper vagina, not the
+  cervix.
+assumptions: annotation taken at face value; atlas markers not checked
+  against atlas expression
+next: annotation-check
+next_reason: >-
+  When the atlas is on CAP, check PDGFRA, DCN and HOXA13 against the
+  vaginal and uterine stroma labels, test FOXF1 as the cervix-vagina
+  separator, and check that the fetal label belongs here.
+term: none (proposed new term "stromal cell of cervix" under CL:0000499;
+  interim CL:0000499 stromal cell)
+class: new-term-needed
+data: none (literature and atlas Supplementary Table 2 only)
+versions: Asta Semantic Scholar MCP; OLS4 MCP, CL 2026-11-13
+```
+
+## Note — 2026-12-10: Uberon request
+
+Filed as CL #3925 on 2026-12-10. Uberon has no cervical stroma term, so the
+logical definition uses part_of UBERON:0000002 uterine cervix. Maria filed
+obophenotype/uberon#3833 "stroma of uterine cervix" the same day (precedent:
+endometrial stroma UBERON:0002337, ovary stroma UBERON:0006960, prostate
+gland stroma UBERON:0004184). When it gets an id, the CL term's logical
+definition can move to part_of that term, as CL:0002255 does with endometrial
+stroma. The cervical smooth muscle request (094) can use it too.

@@ -11,6 +11,8 @@ problem:
 - new-term-needed
 source_tags: []
 created: '2026-12-09'
+last_synced: '2026-12-15'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3917
-  github_issue_state: open
+  closing_pr: https://github.com/obophenotype/cell-ontology/pull/3918
+  github_issue_state: closed

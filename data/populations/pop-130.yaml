@@ -25,6 +25,20 @@ labels:
   cells: 7299
   author_rationale: majorclass annotated by KRT5; 1.7% LEpC from Shi dataset
   author_synonyms: epitheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
+      term is available (''corneal basal epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3919).
+
+
+      NB: In this dataset MKI67 is detected in 23% of cells and TK1 in 24%; most cells are not dividing.
+      The same cells in dataset 3580 carry the basal markers LAMA3 (82%) and NTRK2 (79%), so this label
+      and Corneal_suprabasal_PMC look like one basal layer split by cell cycle. The dividing subset fits
+      ''transit amplifying cell of corneal epithelium'' (https://github.com/obophenotype/cell-ontology/issues/3917).'
 - project_id: '1077'
   dataset_id: '3580'
   labelset_name: author_cell_type
@@ -49,4 +63,18 @@ labels:
   cells: 7301
   author_rationale: majorclass annotated by KRT5; 1.7% LEpC from Shi dataset
   author_synonyms: epitheliocyte
-last_synced: '2026-12-08'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
+      term is available (''corneal basal epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3919).
+
+
+      NB: These are corneal basal cells (LAMA3 82%, NTRK2 79%, COL17A1 99% in this dataset), of which
+      31% are dividing (MKI67, TOP2A or TK1 detected; 7% in Corneal_suprabasal_PMC). The non-dividing
+      cells are just as basal, so this label and Corneal_suprabasal_PMC look like one basal layer split
+      by cell cycle. The dividing subset fits ''transit amplifying cell of corneal epithelium'' (https://github.com/obophenotype/cell-ontology/issues/3917).'
+last_synced: '2026-12-15'

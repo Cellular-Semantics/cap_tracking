@@ -25,6 +25,20 @@ labels:
   cells: 63553
   author_rationale: majorclass annotated by KRT5; 2.8% TDC from Chen dataset
   author_synonyms: epitheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
+      term is available (''corneal superficial epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3914).
+
+
+      NB: This label looks like a mix of wing and superficial corneal cells rather than only the outermost
+      layer. In this dataset: KRT12 99%, KRT3 82%, but the superficial markers KRT24 (51%) and BCAS1 (20%)
+      are well below the snRNA label Corneal_Superficial_Epi in dataset 3581 (87% and 94%). 24% of its
+      cells come from corneo-scleral junction samples.'
 - project_id: '1077'
   dataset_id: '3580'
   labelset_name: author_cell_type
@@ -49,4 +63,18 @@ labels:
   cells: 63553
   author_rationale: majorclass annotated by KRT5; 2.8% TDC from Chen dataset
   author_synonyms: epitheliocyte
-last_synced: '2026-12-08'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
+      term is available (''corneal superficial epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3914).
+
+
+      NB: This label looks like a mix of wing and superficial corneal cells rather than only the outermost
+      layer. In this dataset: KRT12 99%, KRT3 82%, GJB6 79%, with few basal markers (LAMA3 19%, NTRK2
+      15%) and almost no dividing cells (MKI67 0.3%). 24% of its cells come from corneo-scleral junction
+      samples.'
+last_synced: '2026-12-15'

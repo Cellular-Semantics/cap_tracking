@@ -25,6 +25,19 @@ labels:
   cells: 45660
   author_rationale: majorclass annotated by KRT5; 97% PMC,61.3% TAC from Chen dataset
   author_synonyms: epitheliocyte
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
+      term is available (''corneal basal epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3919).
+
+
+      NB: Despite the name, these are corneal basal cells, not suprabasal. In this dataset: KRT14 94%,
+      TP63 50%, MKI67 2% (Corneal_superficial_TDC: KRT14 55%). The same cells in dataset 3580 carry the
+      basal markers LAMA3 (81%) and NTRK2 (79%).'
 - project_id: '1077'
   dataset_id: '3580'
   labelset_name: author_cell_type
@@ -49,4 +62,17 @@ labels:
   cells: 45660
   author_rationale: majorclass annotated by KRT5; 97% PMC,61.3% TAC from Chen dataset
   author_synonyms: epitheliocyte
-last_synced: '2026-12-08'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-09'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:0000575
+    fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
+      term is available (''corneal basal epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3919).
+
+
+      NB: Despite the name, these are corneal basal cells, not suprabasal: LAMA3 81%, NTRK2 79%, COL17A1
+      99% and only 7% dividing in this dataset (Corneal_superficial_TDC has LAMA3 19%, NTRK2 15%). They
+      form one basal layer with Corneal_basal_lTAC, which has more dividing cells.'
+last_synced: '2026-12-15'

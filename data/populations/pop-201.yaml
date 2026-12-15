@@ -32,4 +32,4 @@ labels:
     fb_comment: Remapped from fibroblast (CL:0000057) to embryonic fibroblast (CL:2000042), its direct
       subclass. 98% of cells are from 11–23 week fetal donors, and Uberon treats the fetus as a late-stage
       embryo. Fibroblast identity holds (DCN 95%, COL3A1 99%, PDGFRA 77%; PECAM1/CDH5 ≤1%).
-last_synced: '2026-12-08'
+last_synced: '2026-12-15'
