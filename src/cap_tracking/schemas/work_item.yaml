@@ -27,6 +27,12 @@ imports:
   - population
   - evidence_verdict
 
+subsets:
+  term_not_added:
+    description: >-
+      Close reasons that mean CL closed a request without adding the term:
+      not done, and a curator decides what next.
+
 classes:
   WorkItem:
     tree_root: true
@@ -73,6 +79,7 @@ classes:
     slots:
       - issue_url
       - github_issue_state
+      - github_issue_close_reason
       - closing_pr
       - new_cl_id
       - cl_release
@@ -194,6 +201,14 @@ slots:
   github_issue_state:
     description: GitHub's own state for this issue, cached from gh_sync.
     range: GithubIssueState
+  github_issue_close_reason:
+    description: >-
+      Why GitHub says a closed issue was closed, cached from gh_sync. Only
+      completed counts as done; not_planned or duplicate means CL closed
+      the request without adding the term, which a curator must decide on.
+      Unset on an open issue, and on one closed before this was recorded
+      (read as completed until the next sync fills it in).
+    range: GithubIssueCloseReason
   closing_pr:
     description: The PR that closed the issue, cached from gh_sync. A plain URL.
   new_cl_id:
@@ -266,3 +281,14 @@ enums:
     permissible_values:
       open:
       closed:
+  GithubIssueCloseReason:
+    description: GitHub's stateReason for a closed issue, lower-cased.
+    permissible_values:
+      completed:
+        description: Closed as done, e.g. by the PR that adds the term.
+      not_planned:
+        description: Closed without doing it; CL won't add the term as asked.
+        in_subset: [term_not_added]
+      duplicate:
+        description: Closed as a duplicate of another issue.
+        in_subset: [term_not_added]

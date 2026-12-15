@@ -107,7 +107,11 @@ accept`.
     disagrees with the tracker). *Ready to draft*: Claude can prepare the
     CAP note or NTR; you review it before anything goes out.
   - **Waiting**: filed; nothing to do until the CL maintainers act.
-  - **Done**: posted, merged, or decided not needed.
+  - **Done**: posted, merged, or decided not needed. A new-term request
+    counts as done only when CL closes it as completed. If CL closes it
+    as *not planned* or as a *duplicate*, it moves to *Needs a decision*:
+    read why on the issue, then revise and refile, follow the other
+    issue, change the proposed term, or skip it.
 - **Priority** sort (the default) puts quickest wins first:
   - **Tier A** is every CAP edit; **Tier B** is requests to CL (new terms,
     CL changes).

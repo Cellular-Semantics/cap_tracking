@@ -157,3 +157,9 @@ def test_a_filed_request_waits_on_cl_even_before_its_state_is_synced():
     assert not queue_data.waiting_on_cl(_row("done", "closed"))
     assert not queue_data.waiting_on_cl(_row("drafted", ""))
     assert not queue_data.waiting_on_cl(_row("filed", "", route="cap_comment"))
+
+
+def test_a_request_cl_closed_without_adding_the_term_is_its_own_bar_and_not_waiting():
+    r = {**_row("filed", "closed"), "github_issue_close_reason": "not_planned"}
+    assert queue_data.ntr_stage(r) == "filed_rejected"
+    assert not queue_data.waiting_on_cl(r)

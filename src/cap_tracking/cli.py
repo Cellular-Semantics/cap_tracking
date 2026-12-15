@@ -67,7 +67,12 @@ def cmd_gen_ntr(args: argparse.Namespace) -> int:
     row = _row(args.row_id)
     if row is None or not _needs_route(row, GITHUB_ROUTES):
         return 1
-    out_path = ntr_render.write_ntr_draft(row)
+    try:
+        out_path = ntr_render.write_ntr_draft(row, force=args.force)
+    except FileExistsError as e:
+        print(f"ERROR: a draft already exists: {e}. Work on it as it is; to start again from a "
+              f"blank stub (losing its text), pass --force.", file=sys.stderr)
+        return 1
     print(f"NTR draft written: {out_path}")
     print(f"Next: just preview-ntr {out_path}")
     return 0
@@ -482,7 +487,12 @@ def cmd_gen_cap_note(args: argparse.Namespace) -> int:
     row = _row(args.row_id)
     if row is None or not _needs_route(row, CAP_ROUTES):
         return 1
-    out_path = cap_note.write_cap_note(row)
+    try:
+        out_path = cap_note.write_cap_note(row, force=args.force)
+    except FileExistsError as e:
+        print(f"ERROR: a CAP edit note already exists: {e}. Work on it as it is; to start again "
+              f"from a blank note (losing its text), pass --force.", file=sys.stderr)
+        return 1
     print(f"CAP edit note written: {out_path}")
     print(f"Next: edit CAP by hand, then run: just mark-cap-done {args.row_id} --who \"<your name>\"")
     return 0
@@ -703,8 +713,12 @@ def cmd_sync_tickets(args: argparse.Namespace) -> int:
         # Keep a PR link recorded by hand (mark-ntr-filed) when GitHub reports no linked PR.
         if not result["closing_pr"] and row.get("closing_pr"):
             result["closing_pr"] = row["closing_pr"]
-        if row.get("github_issue_state") != result["github_issue_state"] or row.get("closing_pr") != result["closing_pr"]:
+        reason = result.get("github_issue_close_reason", "")
+        if (row.get("github_issue_state") != result["github_issue_state"] or row.get("closing_pr") != result["closing_pr"]
+                or row.get("github_issue_close_reason", "") != reason):
             output = {"github_issue_state": result["github_issue_state"]}
+            if reason:
+                output["github_issue_close_reason"] = reason
             if result["closing_pr"]:
                 output["closing_pr"] = result["closing_pr"]
             problems = records.update("work_item", row["row_id"], new_term_request=output)
@@ -713,7 +727,8 @@ def cmd_sync_tickets(args: argparse.Namespace) -> int:
             else:
                 changed += 1
         pr = f"  closing_pr={result['closing_pr']}" if result["closing_pr"] else ""
-        print(f"{row['row_id']}: {result['github_issue_state']}{pr}")
+        why = f" ({reason})" if reason else ""
+        print(f"{row['row_id']}: {result['github_issue_state']}{why}{pr}")
     print(f"\nChecked {len(targets)} ticket(s), updated {changed}.")
     return 0
 
@@ -751,6 +766,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("gen-ntr", help="Draft an NTR markdown stub for a github_issue/both row.")
     p.add_argument("row_id")
+    p.add_argument("--force", action="store_true", help="Replace an existing draft with a blank stub.")
     p.set_defaults(func=cmd_gen_ntr)
 
     p = sub.add_parser(
@@ -868,6 +884,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("gen-cap-note", help="Draft a CAP edit note for a cap_comment/both row.")
     p.add_argument("row_id")
+    p.add_argument("--force", action="store_true", help="Replace an existing note with a blank one.")
     p.set_defaults(func=cmd_gen_cap_note)
 
     p = sub.add_parser("mark-cap-done", help="Mark a row's manual CAP edit as done.")

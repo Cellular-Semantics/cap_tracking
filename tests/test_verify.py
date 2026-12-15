@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 from cap_tracking import verify
 
 REPO = Path(__file__).parents[1]
@@ -164,12 +166,27 @@ def test_a_missing_id_in_a_recent_copy_does_not_download_again(tmp_path):
     assert verify.cl_master_term("CL:0020152", cache=cache, fetch=must_not_fetch) is None
 
 
-def test_a_failed_recheck_keeps_the_copy_and_reports_not_found(tmp_path):
+def _offline():
     import urllib.error
+    raise urllib.error.URLError("offline")
+
+
+def test_a_failed_recheck_keeps_the_copy_and_says_it_could_not_check(tmp_path):
     cache = _aged_copy(tmp_path, minutes=5 * 60)
-
-    def offline():
-        raise urllib.error.URLError("offline")
-
-    assert verify.cl_master_term("CL:0020152", cache=cache, fetch=offline) is None
+    with pytest.raises(verify.OlsUnreachable):
+        verify.cl_master_term("CL:0020152", cache=cache, fetch=_offline)
     assert "CL_0000575" in cache.read_text()
+    # an id the copy does declare is still found
+    assert verify.cl_master_term("CL:0000575", cache=cache, fetch=_offline).exists
+
+
+def test_a_new_id_is_a_warning_not_a_block_when_github_cannot_be_reached(tmp_path, monkeypatch):
+    # No copy at all, OLS4 doesn't have the id (unreleased), GitHub unreachable.
+    monkeypatch.setattr(verify, "CL_MASTER_CACHE", tmp_path / "none.owl")
+    monkeypatch.setattr(verify.urllib.request, "urlopen", lambda *a, **k: _offline())
+    with pytest.raises(verify.OlsUnreachable):
+        verify.cl_master_term("CL:0020152", cache=tmp_path / "none.owl")
+    ols = verify.Ols(cache=tmp_path / "c.json",
+                     fetch=lambda c: verify.cl_master_term(c, cache=tmp_path / "none.owl") or verify.Term(c, False))
+    res = verify.check_term(ols, "CL:0020152", "claim", None, "dossier")
+    assert res.problems == [] and "couldn't check" in res.warnings[0]

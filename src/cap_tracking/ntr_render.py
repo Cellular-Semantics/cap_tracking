@@ -77,8 +77,12 @@ def ntr_output_path(row: dict, reports_dir: Path = Path("reports")) -> Path:
     return reports_dir / atlas_dir / "cl_term_requests" / f"{row['row_id']}_ntr.md"
 
 
-def write_ntr_draft(row: dict, reports_dir: Path = Path("reports")) -> Path:
+def write_ntr_draft(row: dict, reports_dir: Path = Path("reports"), force: bool = False) -> Path:
+    """Write the stub. An existing draft is someone's work (a curated definition,
+    references): refuse with FileExistsError unless force, rather than replace it."""
     out_path = ntr_output_path(row, reports_dir)
+    if out_path.exists() and not force:
+        raise FileExistsError(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(render_ntr_stub(row), encoding="utf-8")
     return out_path

@@ -82,8 +82,12 @@ def cap_note_output_path(row: dict, reports_dir: Path = Path("reports")) -> Path
     return reports_dir / atlas_dir / "cap_edit_notes" / f"{row['row_id']}_cap_note.md"
 
 
-def write_cap_note(row: dict, reports_dir: Path = Path("reports")) -> Path:
+def write_cap_note(row: dict, reports_dir: Path = Path("reports"), force: bool = False) -> Path:
+    """Write the stub. An existing draft is someone's work (a curated definition,
+    references): refuse with FileExistsError unless force, rather than replace it."""
     out_path = cap_note_output_path(row, reports_dir)
+    if out_path.exists() and not force:
+        raise FileExistsError(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(render_cap_note(row), encoding="utf-8")
     return out_path

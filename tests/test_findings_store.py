@@ -155,3 +155,24 @@ def test_assign_needs_a_team_member():
     assert decisions.validate({"row_id": ROW, "date": "2026-12-03", "who": "C", "action": "assign", "reason": "r"})
     assert decisions.validate({"row_id": ROW, "date": "2026-12-03", "who": "C", "action": "assign",
                                "assigned_to": "Someone Else", "reason": "r"})
+
+
+def test_a_request_cl_closed_without_adding_the_term_is_not_done(tmp_path):
+    data = make(tmp_path, kind="new_term")
+    decide(data, action="file_ntr", issue_url="https://github.com/obophenotype/cell-ontology/issues/1")
+    for reason, status in (("not_planned", "filed"), ("duplicate", "filed"), ("completed", "done")):
+        assert records.update("work_item", ROW, data, new_term_request={
+            "github_issue_state": "closed", "github_issue_close_reason": reason}) == []
+        r = row(data, tmp_path)
+        assert (r["github_issue_status"], r["github_issue_close_reason"]) == (status, reason)
+        assert schema.ntr_rejected(r) == (status == "filed")
+
+
+def test_a_reason_left_from_before_a_reopen_is_ignored_while_open(tmp_path):
+    data = make(tmp_path, kind="new_term")
+    decide(data, action="file_ntr", issue_url="https://github.com/obophenotype/cell-ontology/issues/1")
+    assert records.update("work_item", ROW, data, new_term_request={
+        "github_issue_state": "open", "github_issue_close_reason": "not_planned"}) == []
+    r = row(data, tmp_path)
+    assert (r["github_issue_status"], r["github_issue_close_reason"]) == ("filed", "")
+    assert not schema.ntr_rejected(r)

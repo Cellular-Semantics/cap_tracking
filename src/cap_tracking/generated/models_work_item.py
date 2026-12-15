@@ -94,6 +94,12 @@ linkml_meta = LinkMLMeta({'default_prefix': 'cap_tracking',
                   'linkml': {'prefix_prefix': 'linkml',
                              'prefix_reference': 'https://w3id.org/linkml/'}},
      'source_file': 'src/cap_tracking/schemas/work_item.yaml',
+     'subsets': {'term_not_added': {'description': 'Close reasons that mean CL '
+                                                   'closed a request without '
+                                                   'adding the term: not done, and '
+                                                   'a curator decides what next.',
+                                    'from_schema': 'https://w3id.org/cellular-semantics/cap-tracking/work-item',
+                                    'name': 'term_not_added'}},
      'title': 'WorkItem'} )
 
 class FeedbackType(str, Enum):
@@ -253,6 +259,24 @@ class GithubIssueState(str, Enum):
     """
     open = "open"
     closed = "closed"
+
+
+class GithubIssueCloseReason(str, Enum):
+    """
+    GitHub's stateReason for a closed issue, lower-cased.
+    """
+    completed = "completed"
+    """
+    Closed as done, e.g. by the PR that adds the term.
+    """
+    not_planned = "not_planned"
+    """
+    Closed without doing it; CL won't add the term as asked.
+    """
+    duplicate = "duplicate"
+    """
+    Closed as a duplicate of another issue.
+    """
 
 
 
@@ -629,6 +653,7 @@ class NewTermRequestOutput(ConfiguredBaseModel):
 
     issue_url: Optional[str] = Field(default=None, description="""The CL issue URL, once a curator has posted it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
     github_issue_state: Optional[GithubIssueState] = Field(default=None, description="""GitHub's own state for this issue, cached from gh_sync.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
+    github_issue_close_reason: Optional[GithubIssueCloseReason] = Field(default=None, description="""Why GitHub says a closed issue was closed, cached from gh_sync. Only completed counts as done; not_planned or duplicate means CL closed the request without adding the term, which a curator must decide on. Unset on an open issue, and on one closed before this was recorded (read as completed until the next sync fills it in).""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
     closing_pr: Optional[str] = Field(default=None, description="""The PR that closed the issue, cached from gh_sync. A plain URL.""", json_schema_extra = { "linkml_meta": {'domain_of': ['NewTermRequestOutput']} })
     new_cl_id: Optional[str] = Field(default=None, description="""The new CL term id, once the issue is closed and the term exists.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'pending'}},
          'domain_of': ['NewTermRequestOutput']} })

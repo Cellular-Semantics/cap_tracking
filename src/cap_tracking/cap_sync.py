@@ -257,11 +257,15 @@ def sync_github_issue(row: dict) -> dict:
         output["github_issue_state"] = result["github_issue_state"]
     if result.get("closing_pr") and result["closing_pr"] != row.get("closing_pr", ""):
         output["closing_pr"] = result["closing_pr"]
+    reason = result.get("github_issue_close_reason", "")
+    if reason and reason != row.get("github_issue_close_reason", ""):
+        output["github_issue_close_reason"] = reason
     flags = []
     if output:
         was = row.get("github_issue_state") or "(unset)"
         pr_note = f", closing PR {result['closing_pr']}" if output.get("closing_pr") else ""
-        flags.append(f"GitHub issue state was out of date: {ticket} was {was!r}, is {result.get('github_issue_state')!r}{pr_note}")
+        why = f" ({reason})" if reason else ""
+        flags.append(f"GitHub issue state was out of date: {ticket} was {was!r}, is {result.get('github_issue_state')!r}{why}{pr_note}")
     return {"output": output, "flags": flags}
 
 

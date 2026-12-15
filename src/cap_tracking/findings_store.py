@@ -176,8 +176,13 @@ def get_row(row_id: str, data_dir: Path = DATA, decisions_path: Path | None = No
     ntr = item.get("new_term_request") or {}
     github_ticket = _latest(decs, "file_ntr", "issue_url") or ntr.get("issue_url", "")
     github_issue_state = ntr.get("github_issue_state", "")
+    # Only a closed issue has a reason; one closed before reasons were synced reads as completed.
+    close_reason = ntr.get("github_issue_close_reason", "") if github_issue_state == "closed" else ""
     if github_ticket:
-        github_issue_status = "done" if github_issue_state == "closed" else "filed"
+        # Closed as not planned or duplicate: CL didn't add the term, so it isn't done; a
+        # curator decides what next (ntr_rejected). It stays "filed": our part was done.
+        github_issue_status = ("done" if github_issue_state == "closed" and close_reason not in schema.REJECTED_CLOSE_REASONS
+                               else "filed")
     else:
         github_issue_status = "drafted" if _drafted(ntr_render.ntr_output_path, ids, name, reports_dir) else "not_started"
     if any(d.action == "mark_cap_done" for d in decs):
@@ -216,6 +221,7 @@ def get_row(row_id: str, data_dir: Path = DATA, decisions_path: Path | None = No
         "feedback_scope": _feedback_scope(item.get("cap_feedback") or {}),
         "github_ticket": github_ticket,
         "github_issue_state": github_issue_state,
+        "github_issue_close_reason": close_reason,
         "closing_pr": ntr.get("closing_pr", ""),
         "atlas_id": pop.get("atlas_id", ""),
         "kind": item.get("kind", ""),

@@ -8,8 +8,8 @@ cs-plugin *ARGS:
 
 
 # GitHub NTR pipeline (github_issue / both rows)
-gen-ntr ROW_ID:
-    uv run python -m cap_tracking gen-ntr {{ROW_ID}}
+gen-ntr ROW_ID *ARGS:
+    uv run python -m cap_tracking gen-ntr {{ROW_ID}} {{ARGS}}
 
 preview-ntr NTR_FILE:
     uv run python -m cap_tracking preview-ntr {{NTR_FILE}}
@@ -77,8 +77,8 @@ set-organoid *ARGS:
     uv run python -m cap_tracking set-organoid {{ARGS}}
 
 # CAP manual-edit pipeline (cap_comment / both rows)
-gen-cap-note ROW_ID:
-    uv run python -m cap_tracking gen-cap-note {{ROW_ID}}
+gen-cap-note ROW_ID *ARGS:
+    uv run python -m cap_tracking gen-cap-note {{ROW_ID}} {{ARGS}}
 
 #   just mark-cap-done ROW_ID --who "Your name"
 mark-cap-done *ARGS:
