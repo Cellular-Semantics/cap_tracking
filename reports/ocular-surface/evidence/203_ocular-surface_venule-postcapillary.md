@@ -157,3 +157,37 @@ data: >-
   none (literature search: Semantic Scholar via Asta)
 versions: Asta Semantic Scholar MCP
 ```
+
+## mapping-check — 2026-12-15
+
+- CL has no term for postcapillary venule endothelium yet (OLS4, 2026-12-15:
+  children of CL:1000414 endothelial cell of venule are the high endothelial
+  venule, squamous venule and lymph node venule terms only).
+- New-term request CL #3937, "endothelial cell of postcapillary venule"
+  (https://github.com/obophenotype/cell-ontology/issues/3937), filed from the
+  reproductive atlas, is not tissue-specific: it is defined by location
+  (part_of postcapillary venule, UBERON:0035428) with ACKR1 and SELP as
+  markers. It fits this label: the author's label names postcapillary
+  venules, and the cells carry ACKR1 and SELE with no arterial markers
+  (annotation-check above).
+- As in the reproductive atlas, only the author's label places the cells in
+  postcapillary venules; no spatial data. SELP not checked here.
+- Comment posted on #3937 (2026-12-15) naming this label as a second atlas use.
+
+```verdict
+step: mapping-check
+date: 2026-12-15
+verdict: >-
+  CAP edit to CL:1000414 stands for now; once CL #3937 is in a CL release, remap this label to the new postcapillary venule endothelial term
+confidence: med
+confidence_reason: >-
+  the new term's definition fits the label and markers, but the postcapillary location rests on the author's label only
+assumptions: annotation taken at face value for the postcapillary location
+next: stop
+next_reason: >-
+  wait for #3937 to be added to CL, then a second CAP edit from CL:1000414 to the new term
+term: CL:1000414 endothelial cell of venule
+class: under-specific
+data: none (ontology queries only)
+versions: OLS4 MCP
+```
