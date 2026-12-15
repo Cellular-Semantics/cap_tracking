@@ -27,8 +27,9 @@ All under `data/archive/`:
   with a header. Run it from the repo root: `uv run python data/archive/run_asta.py <QueryID>`.
   The ASTA key only reaches Semantic Scholar search tools (no report API), so full reports are
   run on the Asta website.
-- Tier 2 mouse amygdala runs (`AMY-M-01-R1`, `-R2`, `AMY-M-02-R1`) and a Run Log update are on
-  the unmerged branch `9-automated-review-of-cap-feedback-to-update-tracker` (PR #12), not here.
+- The Tier 2 mouse amygdala runs (`asta_runs/amygdala/mouse/2-type/`: `AMY-M-01-R1`, `-R2`,
+  `AMY-M-02-R1`, 2026-11-10) and the tracker version that logs them (Run Log rows 14-16, and the
+  Query Plan revised after checking Tier 2 against Tier 1) came from PR #12, closed unmerged.
 
 ## Tracker rules
 - Edit with openpyxl, never pandas to_excel (it destroys formatting and formulas).
