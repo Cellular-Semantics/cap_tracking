@@ -7,7 +7,7 @@ found_note: 'Maria Keays filed CL issue #3763 (2026-09-29) on how kidney granula
   Recorded on main in the retired spreadsheet (commit 8566dc4) and carried over here.'
 source_tags: []
 created: '2026-12-03'
-last_synced: '2026-12-09'
+last_synced: '2026-12-15'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3763
   closing_pr: https://github.com/obophenotype/cell-ontology/pull/3774
