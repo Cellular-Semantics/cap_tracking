@@ -266,3 +266,73 @@ data: >-
 versions: >-
   cap-client 0.4.0 (cap expression, 2026-12-09); CAP project 1077 v3.0, datasets 3580 and 3581 (3579 still failed on 2026-12-09, so 3580, which carries the same corneal labels, was used)
 ```
+
+## mapping-check (new CL terms) — 2026-12-15
+
+**Why again:** the 2026-12-09 mapping-check chose CL:0000575 because CL had
+no corneal layer or transit amplifying terms. CL has since added both (PRs
+#3918 and #3920, merged 2026-12-15).
+
+**Read as:** what the cells are, per the annotation-checks of 2026-12-09:
+corneal basal cells (COL17A1 99%, LAMA3 82%, ITGA6 92% in 3580), enriched
+for dividing cells: 31% show MKI67, TOP2A or TK1, against 7% in
+Corneal_suprabasal_PMC (129). The non-dividing 69% carry the same basal
+markers. The label says "basal late transit amplifying cells".
+
+**Searches:** shared with 129 today (same folder). `release`: OLS4 CL
+2026-11-13, Ubergraph CL 2026-06-08. No released term for corneal basal or
+corneal transit amplifying cells (`exact` + `stemmed`, 0 hits). `oq term`
+(Ubergraph) confirmed CL:0000066, CL:0000575 (under CL:0000066) and
+CL:0009010 transit amplifying cell (not under CL:0000066); it found nothing
+for CL:0020151 or CL:0020152, which are not released. Both read from CL
+master `cl-edit.owl` at commit 3b4c8f8 (2026-12-15):
+- CL:0020152 corneal basal epithelial cell: defined by location, "forms the
+  single innermost layer of the corneal epithelium", with LAMA3 and NTRK2
+  separating it from wing and superficial cells. `SubClassOf CL:0000575`.
+- CL:0020151 transit amplifying cell of corneal epithelium: `CL:0009010 and
+  part_of UBERON:0001772`, `SubClassOf CL:0000575`. Defined as "sparsely
+  distributed among the basal cells"; its comment separates it from "the
+  committed basal cells" by proliferation genes (MKI67, TOP2A, BIRC5, UBE2C,
+  TK1).
+The two are siblings under CL:0000575; CL does not make transit amplifying
+cells a kind of corneal basal cell (team decision 2026-12-15 not to ask for
+that).
+
+| Candidate | Label | Relation to current | Outcome |
+|---|---|---|---|
+| CL:0000066 | epithelial cell | is current | true but uninformative |
+| CL:0000575 | corneal epithelial cell | under current | rejected now: the interim term; true but coarser |
+| CL:0020152 | corneal basal epithelial cell | under current (via CL:0000575; CL master only) | **chosen**: true of every cell in the label by its basal markers, dividing or not |
+| CL:0020151 | transit amplifying cell of corneal epithelium | under current (via CL:0000575; CL master only) | close rival: matches the authors' label and the dividing third; rejected because its own definition uses the narrow sense (cells with proliferation genes) and about two thirds of cells show none |
+
+**Why this and not the nearest rival:** CL:0020152 is true of the whole
+label; CL:0020151 fits only the dividing third under its own definition, so
+mapping the label there would claim more than the cells show. Detection
+underestimates dividing cells (scRNA dropout, and cells between divisions
+show no cell-cycle genes), so the true fraction is higher than 31%, but
+nothing shows it is most of the label.
+
+**Against the tracker:** agree with class `under-specific`; the proposal
+`CL:0000575` (feedback filed 2026-12-09) should move to CL:0020152 once
+released. This differs from the 2026-12-09 checks, which treated 130 as
+supporting the transit amplifying term: it still supports that term's
+request, but the label as a whole is better mapped to the basal term. If the
+curator prefers to follow the authors' label, CL:0020151 is the alternative.
+
+```verdict
+step: mapping-check
+date: 2026-12-15
+verdict: >-
+  under-specific; CL:0020152 corneal basal epithelial cell (CL master, not yet released) sits under the current CL:0000066 epithelial cell, via the interim CL:0000575; close rival CL:0020151 transit amplifying cell of corneal epithelium
+confidence: low
+confidence_reason: >-
+  the two candidates are siblings and the label sits between them (31% dividing by detection, which undercounts); the choice rests on the transit amplifying term's narrow definition; neither term is in OLS4 yet
+assumptions: annotation per annotation-checks of 2026-12-09 (basal, enriched for dividing cells)
+next: stop
+next_reason: >-
+  a person decides between CL:0020152 and CL:0020151 before the second round of CAP feedback, once the terms are in a CL release and in OLS4
+term: CL:0020152 corneal basal epithelial cell
+class: under-specific
+data: none (ontology queries only)
+versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 CL 2026-11-13, Ubergraph CL 2026-06-08; CL master cl-edit.owl at 3b4c8f8 for CL:0020151, CL:0020152; semantic search not rerun
+```

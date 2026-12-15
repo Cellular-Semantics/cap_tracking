@@ -163,3 +163,70 @@ data: >-
 versions: >-
   cap-client 0.4.0 (cap expression, 2026-12-09); CAP project 1077 v3.0, datasets 3580 and 3581 (3579 still failed on 2026-12-09, so 3580, which carries the same corneal labels, was used)
 ```
+
+## mapping-check (new CL terms) — 2026-12-15
+
+**Why again:** the 2026-12-09 mapping-check chose CL:0000575 because CL had
+no corneal layer terms. CL has since added corneal basal, transit amplifying
+and superficial terms (PRs #3915, #3918, #3920, merged 2026-12-10 to
+2026-12-15).
+
+**Read as:** what the cells are, per the annotation-check of 2026-12-09, not
+the label name: corneal **basal** cells (COL17A1 99%, LAMA3 81%, ITGA6 91% in
+3580), mostly not dividing (7%). The label says "suprabasal post-mitotic".
+
+**Searches:** `release`: OLS4 serves CL 2026-11-13, Ubergraph CL 2026-06-08
+(backends disagree). `exact` + `stemmed` on "corneal basal epithelial cell",
+"transit amplifying cell of corneal epithelium" and "corneal superficial
+epithelial cell": 0 hits in the released CL. `oq term` (Ubergraph) confirmed
+CL:0000066 epithelial cell, CL:0000575 corneal epithelial cell (subsumed_by
+CL:0000066) and CL:0009010 transit amplifying cell (not under CL:0000066);
+none obsolete. It found nothing for CL:0020151 or CL:0020152: they are not
+in a release yet. Their labels, definitions and axioms were read from CL
+master `src/ontology/cl-edit.owl` at commit 3b4c8f8 (2026-12-15):
+- CL:0020152 corneal basal epithelial cell: "A corneal epithelial cell that
+  forms the single innermost layer of the corneal epithelium ... distinguished
+  from wing and superficial corneal epithelial cells by expression of LAMA3
+  and NTRK2". `SubClassOf CL:0000575`; no logical definition.
+- CL:0020151 transit amplifying cell of corneal epithelium: `CL:0009010 and
+  part_of UBERON:0001772`, plus `SubClassOf CL:0000575`. Its comment
+  separates it from "committed basal cells" by proliferation genes.
+- CL:0020147 corneal superficial epithelial cell: superficial layer; not a
+  candidate for basal cells.
+Semantic search not rerun: OLS4 does not hold the new terms, and the
+2026-12-09 semantic searches found no other corneal layer term.
+
+| Candidate | Label | Relation to current | Outcome |
+|---|---|---|---|
+| CL:0000066 | epithelial cell | is current | true but uninformative |
+| CL:0000575 | corneal epithelial cell | under current | rejected now: the interim term; true but coarser than CL:0020152 |
+| CL:0020152 | corneal basal epithelial cell | under current (via CL:0000575; CL master only) | **chosen**: the cells' basal markers are the ones its definition names (LAMA3; NTRK2 82% in the matching 3581 Epi-PMC) |
+| CL:0020151 | transit amplifying cell of corneal epithelium | under current (via CL:0000575; CL master only) | rejected: only 7% of cells show cell-cycle genes; these are the non-dividing basal cells |
+| CL:0020147 | corneal superficial epithelial cell | under current (CL master only) | rejected: superficial layer; LAMA3 81% says basal |
+
+**Why this and not the nearest rival:** CL:0020152 against CL:0020151: both
+are basal-layer terms, but 93% of these cells show no cell-cycle genes, so
+they are the committed basal cells, not the transit amplifying ones.
+
+**Against the tracker:** agree with class `under-specific`; the proposal
+`CL:0000575 corneal epithelial cell` (feedback filed 2026-12-09) should move
+to CL:0020152 once it is released. The label name "suprabasal" does not fit;
+the mapping follows the cells.
+
+```verdict
+step: mapping-check
+date: 2026-12-15
+verdict: >-
+  under-specific; CL:0020152 corneal basal epithelial cell (CL master, not yet released) sits under the current CL:0000066 epithelial cell, via the interim CL:0000575
+confidence: med
+confidence_reason: >-
+  the term's own distinguishing markers fit the cells; rests on the 2026-12-09 annotation-check (med), and the term can't be checked in OLS4 until the next CL release
+assumptions: annotation per annotation-check of 2026-12-09 (basal, not suprabasal)
+next: stop
+next_reason: >-
+  second round of CAP feedback, from CL:0000575 to CL:0020152, once the term is in a CL release and in OLS4
+term: CL:0020152 corneal basal epithelial cell
+class: under-specific
+data: none (ontology queries only)
+versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 CL 2026-11-13, Ubergraph CL 2026-06-08; CL master cl-edit.owl at 3b4c8f8 for CL:0020147, CL:0020151, CL:0020152; semantic search not rerun
+```
