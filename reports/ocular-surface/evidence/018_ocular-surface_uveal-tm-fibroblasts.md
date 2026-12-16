@@ -110,3 +110,64 @@ data: reports/ocular-surface/raw/018_ocular-surface_uveal-tm-fibroblasts/expr_35
   reports/ocular-surface/raw/018_ocular-surface_uveal-tm-fibroblasts/expr_3581_swapcheck.csv
 versions: cap-client 0.4.0 (cap-tools 0.4.1)
 ```
+
+## mapping-check — 2026-12-16
+
+**Read as:** fibroblasts, per the annotation-check above. The label and
+rationale say they pool two source populations: uveal fibroblasts (Sanes
+Uveal_Fibro, 736) and trabecular meshwork fibroblasts (TM_Fibro, 109), plus a
+few FibroX. Samples are anterior: cornea, limbus (corneo-scleral junction)
+and sclera. So "uveal" here most likely means the iris and ciliary body
+stroma next to the limbus, not the choroid. That is an inference from the
+sampled tissues; the label doesn't say.
+
+**Searches:** `exact` on "uveal fibroblast", "trabecular meshwork
+fibroblast", "trabecular meshwork cell", "fibroblast of choroid", "iris
+fibroblast", "ciliary body fibroblast", "fibroblast of the uvea": only
+"trabecular meshwork cell" hit. `stemmed` on "trabecular meshwork", "uveal",
+"choroid fibroblast", "iris stromal", "ciliary body stromal", "ocular
+fibroblast", "beam cell". Semantic search (OLS4,
+llama-embed-nemotron-8b_pca512), two queries on uveal/TM and iris/ciliary
+body stromal fibroblasts: no eye terms in the top 8, only gut, prostate,
+ovary and choroid plexus stromal terms. Shortlist confirmed in one `oq term`
+call. OLS4 serves CL 2026-11-13; Ubergraph serves 2026-06-08, so hierarchy
+below is from Ubergraph and labels and definitions from OLS4.
+
+| Candidate | Label | Relation to current | Outcome |
+|---|---|---|---|
+| CL:0000057 | fibroblast | is current | chosen |
+| CL:0000005 | neural crest derived fibroblast | under current | rejected: defined by lineage, which nothing in the row shows; uveal stroma and TM are generally held to be neural crest derived, but that is a literature claim, not this step's |
+| CL:2000070 | optic choroid fibroblast | under current (via CL:0000005) | rejected: choroid only; the samples are anterior and the label names TM, which is not choroid |
+| CL:0002367 | trabecular meshwork cell | other branch (under connective tissue cell, not fibroblast) | rejected: covers only the TM part (~109 of ~855 source cells), and not under fibroblast |
+| CL:7770005 | beam cell | other branch (under trabecular meshwork cell) | rejected: a TM subtype; same problem, narrower |
+| CL:4030000 | uveal melanocyte | other branch (under melanocyte) | rejected: cells are fibroblasts (annotation-check) |
+
+CL has no uveal, iris or ciliary body fibroblast term, and no common parent
+of "uveal fibroblast" and "TM cell" below connective tissue cell.
+
+**Why this and not the nearest rival:** neural crest derived fibroblast would
+be more specific, but only by a lineage claim the row does not support;
+fibroblast is as specific as the evidence goes for a pooled uveal + TM label.
+
+**Against the tracker:** disagrees with class `mis-mapping` and with the
+proposal CL:4030000 (already rejected 2026-12-16). Side note: Ubergraph's
+older CL calls CL:4030000 "choroidal melanocyte" and OLS4 calls it "uveal
+melanocyte"; the term was relabelled, which is why the tracker's proposal
+text says choroidal.
+
+```verdict
+step: mapping-check
+date: 2026-12-16
+verdict: correct-mapping; CL:0000057 fibroblast is as specific as a pooled
+  uveal + trabecular meshwork fibroblast label allows; CL has no uveal, iris
+  or ciliary body fibroblast term
+confidence: med
+confidence_reason: lexical and semantic search agree there is no eye-specific fibroblast term beyond choroid; neural crest derived fibroblast not ruled out, only unsupported here
+assumptions: annotation per annotation-check of 2026-12-16
+next: stop
+next_reason: no CAP mapping change; marker-list feedback already filed. A uveal fibroblast term would need a new-term request, which a pooled label does not justify
+term: CL:0000057 fibroblast
+class: correct-mapping
+data: none (ontology queries only)
+versions: onto-mapping 0.5.0 (onto-query 0.4.0); OLS4 MCP llama-embed-nemotron-8b_pca512
+```
