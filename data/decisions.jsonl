@@ -367,3 +367,4 @@
 {"row_id": "121_gut_tuft-progenitors", "date": "2026-12-16", "who": "Maria Keays", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}
 {"row_id": "118_gut_tuft-cells", "date": "2026-12-16", "who": "Maria", "reason": "Taking this on.", "action": "assign", "assigned_to": "Maria"}
 {"row_id": "121_gut_tuft-progenitors", "date": "2026-12-16", "who": "Maria", "reason": "Taking this on.", "action": "assign", "assigned_to": "Maria"}
+{"row_id": "018_ocular-surface_uveal-tm-fibroblasts", "date": "2026-12-16", "who": "Maria", "reason": "Taking this on.", "action": "assign", "assigned_to": "Maria"}
