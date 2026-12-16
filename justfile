@@ -102,6 +102,12 @@ findings ROW_ID="":
 sync-cap *ROW_IDS:
     uv run python -m cap_tracking sync-cap {{ROW_IDS}}
 
+# Changes in CL a person should review (what the weekly CL scan's issue lists):
+#   just cl-review                                   # list
+#   just cl-review CL:1000347 --who Courtney --outcome keep --reason "..."
+cl-review *ARGS:
+    uv run python -m cap_tracking cl-review {{ARGS}}
+
 # List the latest sync-cap proposals, or accept named ones:
 #   just review-proposals                            # list
 #   just review-proposals 055_kidney_... --who Courtney

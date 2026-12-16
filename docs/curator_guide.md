@@ -76,8 +76,30 @@ recorded as a decision.
 - **Review its suggestions.** The morning sync saves them in the repo
   (`reports/cap_sync/`), so pull first. *"Review the sync proposals"*, then accept the
   ones that are right.
-- **Every Monday** a scan reports any CL term in the tracker that CL has
-  renamed or made obsolete.
+- **Every Monday** a scan checks every CL term in the tracker against
+  OLS4, and keeps one GitHub issue (label `cl-scan`, assigned to Courtney
+  and Maria) listing what a person should look at:
+  - **our own proposals** with an old name, an obsolete id or two ids at
+    once: fix them with `accept-proposal` or `reject-proposal`;
+  - **released**: a term we were waiting for is now in a CL release, so a
+    blocked item can move;
+  - **CAP uses an obsolete id**;
+  - **CAP shows a different name from CL's**: CL renamed the term (sometimes
+    narrowing it, as "colonocyte" became "crypt top colonocyte") or CAP
+    holds another term's name. Check the label still fits.
+
+  The issue is edited each week, gets a comment only when something new
+  appears, and closes when nothing is left. Ticking it does nothing: record
+  each review in the tracker, with who and why:
+
+  ```sh
+  just cl-review                      # what needs review now
+  just cl-review CL:1000347 --who Courtney --outcome keep --reason "Crypt-top colonocytes; still fits"
+  ```
+
+  `--outcome` is `keep` (fine as it is), `fixed` (you've changed what
+  needed changing) or `follow_up` (needs a work item or a CAP edit; say
+  which). If CL renames the term again, it comes back for review.
 
 ## Measuring coverage
 

@@ -54,6 +54,7 @@ DECISION_ACTION = (
     'assign',
     'unassign',
     'retire',
+    'review_cl_change',
 )
 
 ACTION_ROUTE = (
@@ -69,6 +70,12 @@ TEAM_MEMBER = (
     'Maria',
     'David',
     'Ugur',
+)
+
+CL_REVIEW_OUTCOME = (
+    'keep',
+    'fixed',
+    'follow_up',
 )
 
 PRIORITY = (
