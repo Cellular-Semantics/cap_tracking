@@ -13,8 +13,9 @@ problem:
 source_tags:
 - triage
 created: '2026-12-08'
-last_synced: '2026-12-15'
+last_synced: '2026-12-16'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3908
   github_issue_state: closed
   closing_pr: https://github.com/obophenotype/cell-ontology/pull/3912
+  github_issue_close_reason: completed
