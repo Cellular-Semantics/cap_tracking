@@ -52,22 +52,39 @@ On **Uveal/TM Fibroblasts**:
 > Uveal_Melanocytes. The genes listed for Uveal_Melanocytes (e.g. BMP5,
 > EYA1, ADAMTSL3, BICC1) are detected in 82–94% of these cells and 2–5% of
 > the melanocytes. The cells themselves look like fibroblasts (DCN 79%,
-> PDGFRA 81%), so the label and its mapping to fibroblast are fine. Please
-> swap the two labels' marker lists.
+> PDGFRA 81%), so the label and its mapping to fibroblast are fine. We've
+> proposed the swapped lists in this edit.
 
 On **Uveal_Melanocytes**:
 > The marker gene list on this label looks swapped with Uveal/TM
 > Fibroblasts. Genes listed here (e.g. BMP5, EYA1, ADAMTSL3, BICC1) are
 > detected in only 2–5% of these cells and 82–94% of Uveal/TM Fibroblasts.
 > The genes listed for Uveal/TM Fibroblasts (TRPM1, PMEL, TYR, PAX3, ABCB5)
-> are detected in 88–99% of these cells. Please swap the two labels' marker
-> lists.
+> are detected in 88–99% of these cells. We've proposed the swapped lists
+> in this edit.
 
 ## Manual action checklist
+Use the feedback editor's marker field: the edit records the exact change,
+and the comment says why. Propose exactly the other label's current list,
+nothing of our own. Change only the marker genes: leave the ontology term,
+canonical markers, name and synonyms as they are. The two lists share no
+genes, so all 10 move each way.
+
 1. Log into the CAP website.
-2. Open the Uveal/TM Fibroblasts link above (dataset 3581). If the refine
-   form lets you edit the marker genes, propose the swapped list; otherwise
-   leave the comment above as feedback. Don't change the ontology mapping.
-3. Do the same on the Uveal_Melanocytes link.
-4. Nothing changes in datasets 3578, 3579 or 3580; they have no such labels.
+2. **Uveal/TM Fibroblasts** (https://celltype.info/project/1077/dataset/3581/label/986077):
+   open the feedback editor.
+   - Remove these 10 markers: TRPM1, AFF3, PMEL, TYR, PAX3, STK32A, BCL2,
+     ABCB5, SGCD, DLC1
+   - Add these 10 markers: MIR99AHG, CASC15, DYNC1I1, RBMS3, TTC28,
+     ADAMTSL3, PTPRG, BMP5, BICC1, EYA1
+   - Paste the Uveal/TM Fibroblasts comment above, and submit.
+3. **Uveal_Melanocytes** (https://celltype.info/project/1077/dataset/3581/label/986081):
+   open the feedback editor.
+   - Remove these 10 markers: MIR99AHG, CASC15, DYNC1I1, RBMS3, TTC28,
+     ADAMTSL3, PTPRG, BMP5, BICC1, EYA1
+   - Add these 10 markers: TRPM1, AFF3, PMEL, TYR, PAX3, STK32A, BCL2,
+     ABCB5, SGCD, DLC1
+   - Paste the Uveal_Melanocytes comment above, and submit.
+4. Check that each label's marker list now holds exactly the 10 genes added.
+   Nothing changes in datasets 3578, 3579 or 3580; they have no such labels.
 5. Come back here and run: `just mark-cap-done 018_ocular-surface_uveal-tm-fibroblasts --who "Maria"`
