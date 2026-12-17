@@ -31,11 +31,14 @@ labels:
   author_synonyms: melanophore
   feedback:
   - fb_type: refine
-    fb_date: '2026-12-16'
+    fb_date: '2026-12-17'
     fb_author: Maria Keays
-    fb_to_term_ids: []
-    fb_comment: The marker gene list on this label looks swapped with Uveal/TM Fibroblasts. Genes listed
+    fb_to_term_ids:
+    - CL:4030000
+    fb_comment: 'The marker gene list on this label looks swapped with Uveal/TM Fibroblasts. Genes listed
       here (e.g. BMP5, EYA1, ADAMTSL3, BICC1) are detected in only 2–5% of these cells and 82–94% of Uveal/TM
       Fibroblasts. The genes listed for Uveal/TM Fibroblasts (TRPM1, PMEL, TYR, PAX3, ABCB5) are detected
       in 88–99% of these cells. Suggest swapping the lists of markers.
-last_synced: '2026-12-16'
+
+      Suggest also changing ontology mapping to ''uveal melanocyte''.'
+last_synced: '2026-12-17'

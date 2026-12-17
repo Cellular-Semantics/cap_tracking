@@ -68,4 +68,4 @@ labels:
     - CL:0000575
     fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until a closer matching
       term is available (''corneal basal epithelial cell'': https://github.com/obophenotype/cell-ontology/issues/3919).'
-last_synced: '2026-12-16'
+last_synced: '2026-12-17'

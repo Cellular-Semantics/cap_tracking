@@ -36,4 +36,4 @@ labels:
       ADAMTSL3, BICC1) are detected in 82–94% of these cells and 2–5% of the melanocytes. The cells themselves
       look like fibroblasts (DCN 79%, PDGFRA 81%), so the label and its mapping to fibroblast are fine.
       Suggest to swap the two labels' marker lists.
-last_synced: '2026-12-16'
+last_synced: '2026-12-17'
