@@ -39,6 +39,8 @@ classes:
       - assigned_to
       - reason
       - dossier_ref
+      - reviewed_cl_term
+      - review_outcome
     rules:
       # Read back by decisions.py to word its error messages, so a new rule
       # here is enforced and explained without touching the code.
@@ -54,6 +56,8 @@ classes:
         postconditions: {slot_conditions: {issue_url: {required: true}}}
       - preconditions: {slot_conditions: {action: {equals_string: assign}}}
         postconditions: {slot_conditions: {assigned_to: {required: true}}}
+      - preconditions: {slot_conditions: {action: {equals_string: review_cl_change}}}
+        postconditions: {slot_conditions: {reviewed_cl_term: {required: true}, review_outcome: {required: true}}}
 
 slots:
   row_id:
@@ -96,6 +100,15 @@ slots:
     required: true
   dossier_ref:
     description: A path and section into the finding's dossier, when the decision follows from one.
+  reviewed_cl_term:
+    description: >-
+      Required when action is review_cl_change (a rule on Decision): the
+      term's name in OLS4 when it was reviewed. If CL renames the term
+      again, the review no longer matches and the change comes back for
+      review.
+  review_outcome:
+    description: Required when action is review_cl_change (a rule on Decision).
+    range: ClReviewOutcome
 
 enums:
   DecisionAction:
@@ -134,6 +147,13 @@ enums:
           ones (`just accept --replaces`), whose `continues` lists it, or
           retired on its own (`just retire`). row_id is the retired id; its
           earlier decisions stay attached to it.
+      review_cl_change:
+        description: >-
+          A person reviewed a change the weekly CL scan found in a CL term
+          the tracker uses: CL renamed it, made it obsolete, or released a
+          term we were waiting for (`just cl-review`). row_id is the CL id
+          (e.g. CL:1000347), not a work item; reviewed_cl_term is its name
+          in OLS4 at the time.
   ActionRoute:
     description: Same five values as today's action_route column.
     permissible_values:
@@ -167,6 +187,15 @@ enums:
           id_numbers: 500-799
       David:
       Ugur:
+  ClReviewOutcome:
+    description: What a person decided about a change the CL scan found.
+    permissible_values:
+      keep:
+        description: Nothing to change; the tracker and CAP are fine as they are (say why in reason).
+      fixed:
+        description: The person has already changed what needed changing (a decision, a CAP edit or a record).
+      follow_up:
+        description: Needs work that will be done separately, e.g. a new work item or a CAP edit (say what in reason).
   Priority:
     description: Low, medium or high.
     permissible_values:

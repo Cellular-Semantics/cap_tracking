@@ -1,10 +1,15 @@
 name: cl-scan
 
 # Weekly: every CL term id in the repo checked against OLS4 (the newest CL
-# release). Reports terms CL has since renamed or made obsolete, and any id
-# that doesn't exist, on the run's summary page. Report only: it never fails
-# and never posts anything to GitHub. Scheduled runs only happen on the
-# default branch (main).
+# release). The full report goes on the run's summary page. The changes a
+# person should look at (a CL rename, an obsolete term, a term we were
+# waiting for now released, a stale name in our own proposal) are kept in
+# ONE open GitHub issue labelled cl-scan, assigned to the reviewers below:
+# created when there is something to review, edited each week, commented on
+# only when something new appears, and closed when nothing is left.
+# Reviews are recorded in the tracker (`just cl-review ... --who`), not on
+# the issue. This is the only thing the workflow posts. Scheduled runs only
+# happen on the default branch (main).
 
 on:
   schedule:
@@ -13,6 +18,11 @@ on:
 
 permissions:
   contents: read
+  issues: write
+
+env:
+  # GitHub logins of the reviewers: Courtney and Maria.
+  CL_SCAN_ASSIGNEES: ct31-sanger,mkeays
 
 jobs:
   scan:
@@ -33,3 +43,35 @@ jobs:
         run: >
           uv run python -m cap_tracking check --all --warn-only
           --summary "$GITHUB_STEP_SUMMARY" --title "Weekly CL scan"
+
+      - name: Update the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cl-scan"
+          mkdir -p "$out"
+          num=$(gh issue list --label cl-scan --state open --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$num" ]; then
+            gh issue view "$num" --json body --jq .body > "$out/previous.md"
+          fi
+          uv run python -m cap_tracking cl-review --issue "$out" --run-url "$RUN_URL" \
+            ${num:+--previous "$out/previous.md"}
+          count=$(cat "$out/count.txt")
+          gh label create cl-scan --color FBCA04 \
+            --description "Weekly CL scan: changes in CL for a person to review" 2>/dev/null || true
+          if [ "$count" -gt 0 ] && [ -z "$num" ]; then
+            gh issue create --title "$(cat "$out/title.txt")" --body-file "$out/body.md" \
+              --label cl-scan --assignee "$CL_SCAN_ASSIGNEES"
+          elif [ "$count" -gt 0 ]; then
+            gh issue edit "$num" --title "$(cat "$out/title.txt")" --body-file "$out/body.md" \
+              --add-assignee "$CL_SCAN_ASSIGNEES"
+            if [ -s "$out/comment.md" ]; then
+              gh issue comment "$num" --body-file "$out/comment.md"
+            fi
+          elif [ -n "$num" ]; then
+            gh issue edit "$num" --title "$(cat "$out/title.txt")" --body-file "$out/body.md"
+            gh issue close "$num" --comment "Nothing left to review. Closed by the weekly CL scan; it reopens a new issue when CL changes again."
+          fi
+          echo "CL changes to review: $count" >> "$GITHUB_STEP_SUMMARY"

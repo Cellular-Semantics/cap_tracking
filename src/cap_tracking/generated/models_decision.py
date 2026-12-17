@@ -150,6 +150,10 @@ class DecisionAction(str, Enum):
     """
     The work item was retired and its record removed: replaced by new ones (`just accept --replaces`), whose `continues` lists it, or retired on its own (`just retire`). row_id is the retired id; its earlier decisions stay attached to it.
     """
+    review_cl_change = "review_cl_change"
+    """
+    A person reviewed a change the weekly CL scan found in a CL term the tracker uses: CL renamed it, made it obsolete, or released a term we were waiting for (`just cl-review`). row_id is the CL id (e.g. CL:1000347), not a work item; reviewed_cl_term is its name in OLS4 at the time.
+    """
 
 
 class ActionRoute(str, Enum):
@@ -172,6 +176,24 @@ A person with an `id_numbers` range (FIRST-LAST) can accept new work items, and 
     Maria = "Maria"
     David = "David"
     Ugur = "Ugur"
+
+
+class ClReviewOutcome(str, Enum):
+    """
+    What a person decided about a change the CL scan found.
+    """
+    keep = "keep"
+    """
+    Nothing to change; the tracker and CAP are fine as they are (say why in reason).
+    """
+    fixed = "fixed"
+    """
+    The person has already changed what needed changing (a decision, a CAP edit or a record).
+    """
+    follow_up = "follow_up"
+    """
+    Needs work that will be done separately, e.g. a new work item or a CAP edit (say what in reason).
+    """
 
 
 class Priority(str, Enum):
@@ -212,6 +234,12 @@ class Decision(ConfiguredBaseModel):
                    {'postconditions': {'slot_conditions': {'assigned_to': {'name': 'assigned_to',
                                                                            'required': True}}},
                     'preconditions': {'slot_conditions': {'action': {'equals_string': 'assign',
+                                                                     'name': 'action'}}}},
+                   {'postconditions': {'slot_conditions': {'review_outcome': {'name': 'review_outcome',
+                                                                              'required': True},
+                                                           'reviewed_cl_term': {'name': 'reviewed_cl_term',
+                                                                                'required': True}}},
+                    'preconditions': {'slot_conditions': {'action': {'equals_string': 'review_cl_change',
                                                                      'name': 'action'}}}}],
          'tree_root': True})
 
@@ -230,6 +258,8 @@ class Decision(ConfiguredBaseModel):
     assigned_to: Optional[TeamMember] = Field(default=None, description="""Required when action is assign (a rule on Decision): who is now working on the work item, one of the assignable team members. The latest assign or unassign decides.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     reason: str = Field(default=..., description="""Why. Required on every decision, whatever the action.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     dossier_ref: Optional[str] = Field(default=None, description="""A path and section into the finding's dossier, when the decision follows from one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
+    reviewed_cl_term: Optional[str] = Field(default=None, description="""Required when action is review_cl_change (a rule on Decision): the term's name in OLS4 when it was reviewed. If CL renames the term again, the review no longer matches and the change comes back for review.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
+    review_outcome: Optional[ClReviewOutcome] = Field(default=None, description="""Required when action is review_cl_change (a rule on Decision).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
 
     @field_validator('date')
     def pattern_date(cls, v):

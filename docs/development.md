@@ -36,6 +36,7 @@ schemas/*.yaml ──just generate──▶ generated/vocab.py         (allowed 
 | `src/cap_tracking/schemas/` | LinkML schemas: `population.yaml` (atlases, populations), `work_item.yaml`, `decision.yaml`, `evidence_verdict.yaml` (dossier verdicts and the shared `Problem` list), `coverage.yaml` (coverage sweep records and snapshots). `examples/` are hand-converted records, validated by a test. |
 | `src/cap_tracking/generate.py` | Builds everything in `generated/` and the skill blocks; `--check` fails on drift. |
 | `src/cap_tracking/verify.py` | Fact checks (anti-hallucination): CL ids in OLS4, verdict data paths. |
+| `src/cap_tracking/cl_review.py` | The CL scan's review list: CL changes touching current records, minus those a person reviewed (`review_cl_change` decisions, whose row_id is the CL id); the weekly issue's text. |
 | `src/cap_tracking/checks.py` | The one entry point for every check, used everywhere checks run (below). |
 | `src/cap_tracking/records.py` | Reads, validates and writes work items, populations and atlases. |
 | `src/cap_tracking/findings_store.py` | A work item joined with its population, atlas and decisions, as one row (what the dashboard and CLI read). |
@@ -80,7 +81,7 @@ lives, then runs:
 | pre-commit | staged files (a file with unstaged edits too is stopped: stage or stash them) | problems |
 | CI, every PR | format: everything; facts: files the PR changed | problems |
 | `sync-cap.yml`, daily | files the sync changed, before it commits | problems (nothing is pushed) |
-| `cl-scan.yml`, Mondays | every CL id in the repo | nothing; report only |
+| `cl-scan.yml`, Mondays | every CL id in the repo; then `cl-review --issue` keeps one `cl-scan` issue of changes for a person to review | nothing; posts only that issue |
 
 How strictly a CL id is checked comes from its schema slot's `cl_check`
 annotation: `claim` (we assert it: must exist, not obsolete, right name),

@@ -19,6 +19,7 @@ only ever grows (append-only).
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -229,6 +230,12 @@ def check_references(decisions_path: Path = DECISIONS) -> verify.Result:
     retired = {d.row_id for d in log if d.get("action") == "retire"}
     known = set(items) | continued | retired | set(RETIRED_FINDINGS)
     for d in log:
+        if d.action == "review_cl_change":
+            # About a CL term, not a work item (`just cl-review`).
+            if not re.fullmatch(r"CL:\d{7}", d.row_id):
+                res.problems.append(f"{decisions_path}:{d.line}: a review_cl_change decision's row_id must be "
+                                    f"the CL id it reviewed, not {d.row_id!r}")
+            continue
         if d.row_id and d.row_id not in known:
             res.problems.append(f"{decisions_path}:{d.line}: decision for {d.row_id!r}, which is no work item")
     for wid, item in items.items():
