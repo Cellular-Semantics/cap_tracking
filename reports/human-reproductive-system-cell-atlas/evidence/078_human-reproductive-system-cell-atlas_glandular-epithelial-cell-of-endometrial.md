@@ -345,3 +345,27 @@ supplements. No new verdict; the annotation-check verdict above stands.
 - **For the authors:** "Proliferative late" and "Proliferative Late" both
   occur.
 - **No change proposed to CL:0020148.**
+
+
+## CELLxGENE availability — 2026-12-17
+
+Checked the 22 source papers in Atlas-reporter's `paper_corpus.json`, and
+the atlas's own source datasets, against the public CELLxGENE Discover
+catalogue (curation API, 414 collections), by DOI and by title. No new
+verdict; nothing here changes the CL term.
+
+On CELLxGENE and relevant here:
+- Garcia-Alonso 2021, endometrium (collection 32f2fd23): gland cells are
+  mapped to the general CL:0000150 glandular secretory epithelial cell,
+  not to any endometrium-specific term. Its SOX9 subsets (mapped to basal
+  and to functionalis glands in the paper) could in principle take the new
+  layer terms.
+- Ulrich 2024, uterus (collection ab6823e0, 10 datasets): gland cells also
+  under CL:0000150.
+These two can stand in for expression checks until the atlas is on CAP.
+
+Not on CELLxGENE: Lorenzi 2025 (developing reproductive tract), Marečková
+2024 (endometrial cell atlas), Li 2021 (vagina), Guo 2023 (cervix), Huang
+2023, Tan 2022, Wang 2020, the other endometrium studies, and the atlas
+preprint itself. Tabula Sapiens (collection e5f58829) has a uterus dataset
+but no cervix or vagina tissue.

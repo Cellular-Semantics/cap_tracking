@@ -167,3 +167,20 @@ class: new-term-needed
 data: reports/human-reproductive-system-cell-atlas/raw/104_human-reproductive-system-cell-atlas_preputial-squamous-epithelial-cell/
 versions: Atlas-reporter commit 52cb43d; CL master cl-edit.owl 2026-12-17; OLS4 MCP
 ```
+
+
+## CELLxGENE availability — 2026-12-17
+
+Checked the 22 source papers in Atlas-reporter's `paper_corpus.json`, and
+the atlas's own source datasets, against the public CELLxGENE Discover
+catalogue (curation API, 414 collections), by DOI and by title. No new
+verdict; nothing here changes the CL term.
+
+Nothing on CELLxGENE covers this item: its source data (Lorenzi 2025)
+is not there, so no marker check can be done on CELLxGENE.
+
+Not on CELLxGENE: Lorenzi 2025 (developing reproductive tract), Marečková
+2024 (endometrial cell atlas), Li 2021 (vagina), Guo 2023 (cervix), Huang
+2023, Tan 2022, Wang 2020, the other endometrium studies, and the atlas
+preprint itself. Tabula Sapiens (collection e5f58829) has a uterus dataset
+but no cervix or vagina tissue.

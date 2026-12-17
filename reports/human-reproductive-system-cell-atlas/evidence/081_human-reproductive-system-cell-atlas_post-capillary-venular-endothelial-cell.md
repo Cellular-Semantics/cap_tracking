@@ -224,3 +224,28 @@ class: new-term-needed
 data: reports/human-reproductive-system-cell-atlas/raw/081_human-reproductive-system-cell-atlas_post-capillary-venular-endothelial-cell/
 versions: Atlas-reporter commit 52cb43d; OLS4 MCP; CL master cl-edit.owl downloaded 2026-12-17
 ```
+
+
+## CELLxGENE availability — 2026-12-17
+
+Checked the 22 source papers in Atlas-reporter's `paper_corpus.json`, and
+the atlas's own source datasets, against the public CELLxGENE Discover
+catalogue (curation API, 414 collections), by DOI and by title. No new
+verdict; nothing here changes the CL term.
+
+On CELLxGENE and relevant here:
+- Ulrich 2024, uterus (collection ab6823e0): the blood endothelial datasets
+  use CL:1000414 endothelial cell of venule; Ulrich's PCV, transitioning
+  PCV and activated PCV cells are presumably among them (mapping is listed
+  per dataset, not per author label). Once the post-capillary venule term
+  is released, this is an obvious dataset to remap; that is for the authors
+  or CELLxGENE curators.
+- Weigert 2025, fallopian tube (collection 380ade76): one dataset.
+These can stand in for expression checks (ACKR1, SELP, capillary markers)
+until the atlas is on CAP.
+
+Not on CELLxGENE: Lorenzi 2025 (developing reproductive tract), Marečková
+2024 (endometrial cell atlas), Li 2021 (vagina), Guo 2023 (cervix), Huang
+2023, Tan 2022, Wang 2020, the other endometrium studies, and the atlas
+preprint itself. Tabula Sapiens (collection e5f58829) has a uterus dataset
+but no cervix or vagina tissue.
