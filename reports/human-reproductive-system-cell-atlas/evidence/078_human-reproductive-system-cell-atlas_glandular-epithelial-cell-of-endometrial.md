@@ -311,3 +311,37 @@ day. Checked in CL master cl-edit.owl: both layer terms now read "In
 humans, the non-ciliated cells express ...", and CL:0002656 has the
 optional comment pointing to CL:0020148 and CL:0020153. Ticket state
 refreshed with `sync-tickets`.
+## Atlas-reporter gap-fill — 2026-12-17
+
+Adds the Atlas-reporter files not used in the annotation-check above:
+`cas.json`, the obs parquet, `traversal_output/`, `planning/`,
+`reports/annotations*.xlsx`, `FIELD_PROVENANCE.md`,
+`cl_mapping_revisions.tsv`, the other `notes/` files and other papers'
+supplements. No new verdict; the annotation-check verdict above stands.
+
+- **Tissue_ROI is set per dataset, not per cell.** Every uterus cell from
+  Huang 2023, Marečková 2024, Tan 2022 and Wang 2020 is
+  `Superficial_Endometrium`; every cell from Sanger_Endometrium, Burns 2026
+  and Liu 2025 is `Endometrium`. That is why it cannot show the layer.
+- **Menstrual stage mostly fits the phase labels:** Prof 80% proliferative,
+  emSec 84% and mSec 94% secretory, Menstr 98% menstrual. lProf is 62%
+  secretory (40% early secretory), which fits its full name "late
+  proliferative/early secretory phase". lSec is 42% from hormone-treated
+  samples. Caveat: the atlas re-staged 5 donors (4 Burns 2026, 1 Huang),
+  probably from the cells, so for those donors the check is circular.
+- **Ulrich 2024 labels:** Prof and lProf match Sox9-Glandular, Prof_Cyc
+  matches HMGB2-Prolif, and mSec matches Gland-sec-progenitor-A and -B.
+  Ulrich calls mid-secretory gland cells "progenitors", a naming clash with
+  HECA.
+- **HECA supplement** gives every functionalis state the location
+  "Functionalis glands", which backs the location reading above.
+- **Disease and donors:** lProf is 59% endometriosis (mainly Huang 2023);
+  emSec is 21.5% `endometriosis_fibrosis` (Marečková 2024 only). lSec is
+  52% one Wang 2020 donor, Menstr 37% one donor; the other labels have
+  54–110 donors.
+- **Nothing for this item** in `cl_mapping_revisions.tsv`,
+  `FIELD_PROVENANCE.md`, `planning/`, `annotations*.xlsx` (same as CAS) or
+  `traversal_output/`. `cas.json` adds nothing beyond Supplementary Table 2.
+- **For the authors:** "Proliferative late" and "Proliferative Late" both
+  occur.
+- **No change proposed to CL:0020148.**
