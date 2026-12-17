@@ -22,4 +22,19 @@ labels:
   cells: 7313
   author_rationale: mainly from chen_fetal and lako fetal datasets; 41.8% corneal endothelium+23.7% endothelial
     progenitors+99.8% fibroblastic corneal endothelial cells from Lako fetal dataset; unsure majorclass
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-17'
+    fb_author: Courtney Townend
+    fb_to_term_ids:
+    - CL:0000186
+    fb_comment: Evidence suggests label isn't endothelium. The cells look like fetal myofibroblasts. Almost
+      all cells are fetal from the cornea-scleral junction. Fetal evidence comes from direct metadata
+      where 99% of cells come from fetal samples at 13-23 weeks. The smooth muscle programme show 79%
+      MYH11 expression and 56% DES expression. A fibroblast programme. COL3A1 is in 97% of cells and DCN
+      in 83%. The atlas's Smooth Muscle Cells have them in only 19% and 15%. So these cells aren't just
+      smooth muscle. The doublet score (0.15) and quality measures are normal so they are not doublets.
+      That makes it less likely the mixed profile comes from two cells captured together. However, no
+      unique gene set for specific myofibroblast cell. CL's definition defines it by having both fibroblast
+      and smooth-muscle features, which is what we see here.
 last_synced: '2026-12-17'
