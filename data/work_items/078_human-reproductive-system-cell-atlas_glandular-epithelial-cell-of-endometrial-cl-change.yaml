@@ -1,0 +1,12 @@
+work_item_id: 078_human-reproductive-system-cell-atlas_glandular-epithelial-cell-of-endometrial-cl-change
+population_id: pop-078
+kind: cl_change
+found_by: by_hand
+found_note: 'Text definition fix for the endometrial gland layer terms (functionalis and basalis): marker
+  sentences say ''the non-ciliated cells'', since the layer terms also cover ciliated gland cells; optional
+  comment on CL:0002656 pointing to the layer terms.'
+source_tags: []
+created: '2026-12-17'
+new_term_request:
+  issue_url: https://github.com/obophenotype/cell-ontology/issues/3970
+  github_issue_state: open

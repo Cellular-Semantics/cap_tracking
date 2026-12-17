@@ -127,3 +127,17 @@ class: new-term-needed
 data: none (literature only; ASTA searches listed in the NTR draft)
 versions: Asta Semantic Scholar MCP; OLS4 MCP, CL 2026-11-13
 ```
+
+
+## Follow-up — 2026-12-17
+
+CL issue #3970 (https://github.com/obophenotype/cell-ontology/issues/3970),
+filed by Maria from
+`cl_term_requests/078_079_endometrial-gland-layer-terms_followup.md`:
+text-definition fix for both layer terms. Because CL:0020148 and CL:0020153
+are defined by location only, they also cover ciliated gland cells
+(CL:4030042 is under the same parent, CL:0009084). The marker sentences
+describe the non-ciliated cells, so they now start "In humans, the
+non-ciliated cells express ...". It also proposes an optional comment on
+CL:0002656 pointing to the layer terms. Recorded with `add-cl-change`.
+No new verdict: this changes wording only, not the term or the mapping.
