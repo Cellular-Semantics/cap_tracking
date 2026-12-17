@@ -372,3 +372,4 @@
 {"row_id": "018_ocular-surface_uveal-tm-fibroblasts", "date": "2026-12-16", "who": "Maria", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}
 {"row_id": "500_ocular-surface_uveal-melanocytes", "date": "2026-12-16", "who": "Maria", "action": "accept_candidate", "reason": "Uveal_Melanocytes in 3581 is mapped to plain melanocyte; CL:4030000 uveal melanocyte fits, as for the same label in the trabecular meshwork atlas.", "proposed_cl_id": "CL:4030000", "proposed_cl_term": "uveal melanocyte"}
 {"row_id": "500_ocular-surface_uveal-melanocytes", "date": "2026-12-16", "who": "Maria", "reason": "Taking this on.", "action": "assign", "assigned_to": "Maria"}
+{"row_id": "500_ocular-surface_uveal-melanocytes", "date": "2026-12-17", "who": "Maria", "action": "mark_cap_done", "reason": "CAP edit applied by hand."}
