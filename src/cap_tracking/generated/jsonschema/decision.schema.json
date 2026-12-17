@@ -12,6 +12,16 @@
             "title": "ActionRoute",
             "type": "string"
         },
+        "ClReviewOutcome": {
+            "description": "What a person decided about a change the CL scan found.",
+            "enum": [
+                "keep",
+                "fixed",
+                "follow_up"
+            ],
+            "title": "ClReviewOutcome",
+            "type": "string"
+        },
         "Decision": {
             "additionalProperties": false,
             "allOf": [
@@ -134,6 +144,28 @@
                             "assigned_to"
                         ]
                     }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "action": {
+                                "const": "review_cl_change"
+                            }
+                        },
+                        "required": [
+                            "action"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "review_outcome": {},
+                            "reviewed_cl_term": {}
+                        },
+                        "required": [
+                            "reviewed_cl_term",
+                            "review_outcome"
+                        ]
+                    }
                 }
             ],
             "description": "One decision about one finding.",
@@ -201,6 +233,24 @@
                     "description": "Why. Required on every decision, whatever the action.",
                     "type": "string"
                 },
+                "review_outcome": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ClReviewOutcome"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
+                    "description": "Required when action is review_cl_change (a rule on Decision)."
+                },
+                "reviewed_cl_term": {
+                    "description": "Required when action is review_cl_change (a rule on Decision): the term's name in OLS4 when it was reviewed. If CL renames the term again, the review no longer matches and the change comes back for review.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
                 "route": {
                     "anyOf": [
                         {
@@ -245,7 +295,8 @@
                 "mark_cap_done",
                 "assign",
                 "unassign",
-                "retire"
+                "retire",
+                "review_cl_change"
             ],
             "title": "DecisionAction",
             "type": "string"
@@ -395,6 +446,28 @@
                     "assigned_to"
                 ]
             }
+        },
+        {
+            "if": {
+                "properties": {
+                    "action": {
+                        "const": "review_cl_change"
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "review_outcome": {},
+                    "reviewed_cl_term": {}
+                },
+                "required": [
+                    "reviewed_cl_term",
+                    "review_outcome"
+                ]
+            }
         }
     ],
     "description": "One decision about one finding.",
@@ -462,6 +535,24 @@
         "reason": {
             "description": "Why. Required on every decision, whatever the action.",
             "type": "string"
+        },
+        "review_outcome": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/ClReviewOutcome"
+                },
+                {
+                    "type": "null"
+                }
+            ],
+            "description": "Required when action is review_cl_change (a rule on Decision)."
+        },
+        "reviewed_cl_term": {
+            "description": "Required when action is review_cl_change (a rule on Decision): the term's name in OLS4 when it was reviewed. If CL renames the term again, the review no longer matches and the change comes back for review.",
+            "type": [
+                "string",
+                "null"
+            ]
         },
         "route": {
             "anyOf": [

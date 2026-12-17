@@ -25,4 +25,15 @@ labels:
   - EYA1
   cells: 859
   author_rationale: 40% FibroX+93.8% Uveal_Fibro from Sanes datasets; majorclass annotated by DCN
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-16'
+    fb_author: Maria Keays
+    fb_to_term_ids: []
+    fb_comment: The marker gene list on this label looks swapped with Uveal_Melanocytes. It lists melanocyte
+      genes (TRPM1, PMEL, TYR, PAX3, ABCB5), but in this dataset they are detected in only 1–3% of these
+      cells, against 88–99% of Uveal_Melanocytes. The genes listed for Uveal_Melanocytes (e.g. BMP5, EYA1,
+      ADAMTSL3, BICC1) are detected in 82–94% of these cells and 2–5% of the melanocytes. The cells themselves
+      look like fibroblasts (DCN 79%, PDGFRA 81%), so the label and its mapping to fibroblast are fine.
+      Suggest to swap the two labels' marker lists.
 last_synced: '2026-12-16'

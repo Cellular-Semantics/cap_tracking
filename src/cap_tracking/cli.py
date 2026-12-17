@@ -17,6 +17,7 @@ from cap_tracking import (
     cap_note,
     cap_sync,
     checks,
+    cl_review,
     coverage,
     decisions,
     evidence,
@@ -552,6 +553,71 @@ def cmd_sync_cap(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_cl_review(args: argparse.Namespace) -> int:
+    """List CL changes to review, record a review, or write the weekly issue's files."""
+    log_path = Path("data/decisions.jsonl")
+    ols = verify.Ols()
+    changes = cl_review.collect(ols)
+    done = cl_review.reviews(decisions.read_all(log_path))
+
+    if args.issue:
+        out = Path(args.issue)
+        out.mkdir(parents=True, exist_ok=True)
+        title, body, n = cl_review.issue(changes, done, run_url=args.run_url or "")
+        previous = Path(args.previous).read_text() if args.previous and Path(args.previous).exists() else ""
+        (out / "title.txt").write_text(title + "\n")
+        (out / "body.md").write_text(body)
+        (out / "count.txt").write_text(f"{n}\n")
+        (out / "comment.md").write_text(cl_review.comment(cl_review.new_since(previous, changes, done))
+                                        if previous else "")
+        print(f"{n} to review -> {out}")
+        return 0
+
+    todo = cl_review.to_review(changes, done)
+    if not args.cl_ids:
+        if not todo:
+            print("Nothing to review.")
+        for kind in cl_review.KINDS[:-1]:
+            group = [c for c in todo if c.kind == kind]
+            if group:
+                print(f"\n{cl_review.HEADINGS[kind]} ({len(group)})")
+                for c in group:
+                    print("  " + cl_review.line(c)[2:].replace("**", "").replace("`", ""))
+        waiting = [c for c in changes if c.kind == "waiting"]
+        if waiting:
+            print(f"\n({len(waiting)} terms waiting on a CL release; not for review yet)")
+        return 0
+
+    who = _who(args)
+    if who is None:
+        return 1
+    if not args.outcome or not (args.reason or "").strip():
+        print("ERROR: recording a review needs --outcome (keep, fixed or follow_up) and --reason.", file=sys.stderr)
+        return 1
+    ok = True
+    for cl_id in args.cl_ids:
+        mine = [c for c in todo if c.cl_id == cl_id]
+        reviewable = [c for c in mine if c.kind != "proposal"]
+        if not reviewable:
+            ok = False
+            if mine:
+                print(f"ERROR: {cl_id} is in a work item's own proposal ({', '.join(sorted(mine[0].uses))}): "
+                      "fix it with accept-proposal or reject-proposal; a review doesn't clear it.", file=sys.stderr)
+            else:
+                print(f"ERROR: nothing to review for {cl_id}. Run `just cl-review` to list what is.", file=sys.stderr)
+            continue
+        for label in sorted({c.label for c in reviewable}):
+            problems = decisions.append({"row_id": cl_id, "date": date.today().isoformat(), "who": who,
+                                         "action": "review_cl_change", "reviewed_cl_term": label,
+                                         "review_outcome": args.outcome, "reason": args.reason.strip()}, log_path)
+            if problems:
+                ok = False
+                print(f"ERROR: {cl_id}: " + "; ".join(problems), file=sys.stderr)
+            else:
+                print(f"{cl_id} ({label}): reviewed by {who}, {args.outcome}")
+    return 0 if ok else 1
+
+
 def cmd_review_proposals(args: argparse.Namespace) -> int:
     out_dir = Path("reports/cap_sync")
     if args.date:
@@ -902,6 +968,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("row_ids", nargs="*", help="only these work items or populations (default: all)")
     p.set_defaults(func=cmd_sync_cap)
+
+    p = sub.add_parser(
+        "cl-review",
+        help="Changes in CL that a person should review (the weekly CL scan's issue): list them, or record a review.",
+    )
+    p.add_argument("cl_ids", nargs="*", help="record a review of these CL ids; omit to list what needs one")
+    p.add_argument("--who", help="required when recording: who reviewed it")
+    p.add_argument("--outcome", choices=vocab.CL_REVIEW_OUTCOME,
+                   help="keep, fixed or follow_up")
+    p.add_argument("--reason", help="required when recording: why")
+    p.add_argument("--issue", metavar="DIR", help="write the weekly issue's title, body, count and comment into DIR")
+    p.add_argument("--previous", metavar="FILE", help="with --issue: last week's issue body, to say what's new")
+    p.add_argument("--run-url", help="with --issue: a link to the scan's run")
+    p.set_defaults(func=cmd_cl_review)
 
     p = sub.add_parser(
         "review-proposals",
