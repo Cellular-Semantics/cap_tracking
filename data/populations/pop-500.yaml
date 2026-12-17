@@ -1,0 +1,41 @@
+population_id: pop-500
+atlas_id: ocular-surface
+labels:
+- project_id: '1077'
+  dataset_id: '3581'
+  labelset_name: author_cell_type
+  label_id: '986081'
+  label_name: Uveal_Melanocytes
+  current_cl_id: CL:0000148
+  current_cl_term: melanocyte
+  evidence_markers:
+  - MIR99AHG
+  - CASC15
+  - DYNC1I1
+  - RBMS3
+  - TTC28
+  - ADAMTSL3
+  - PTPRG
+  - BMP5
+  - BICC1
+  - EYA1
+  canonical_markers:
+  - MLANA
+  - TYR
+  - ERBB4
+  - NRG3
+  - MET
+  cells: 334
+  author_rationale: 99.1% Uveal_Melanocyte from Sanes datasets; majorclass annotated by MLANA, celltype
+    annotated by ERBB4, NRG3, MET
+  author_synonyms: melanophore
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-16'
+    fb_author: Maria Keays
+    fb_to_term_ids: []
+    fb_comment: The marker gene list on this label looks swapped with Uveal/TM Fibroblasts. Genes listed
+      here (e.g. BMP5, EYA1, ADAMTSL3, BICC1) are detected in only 2–5% of these cells and 82–94% of Uveal/TM
+      Fibroblasts. The genes listed for Uveal/TM Fibroblasts (TRPM1, PMEL, TYR, PAX3, ABCB5) are detected
+      in 88–99% of these cells. Suggest swapping the lists of markers.
+last_synced: '2026-12-16'
