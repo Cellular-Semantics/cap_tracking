@@ -304,3 +304,10 @@ describe the non-ciliated cells, so they now start "In humans, the
 non-ciliated cells express ...". It also proposes an optional comment on
 CL:0002656 pointing to the layer terms. Recorded with `add-cl-change`.
 No new verdict: this changes wording only, not the term or the mapping.
+
+CL #3970 closed (completed) on 2026-12-17 by CL PR #3971
+(https://github.com/obophenotype/cell-ontology/pull/3971), merged the same
+day. Checked in CL master cl-edit.owl: both layer terms now read "In
+humans, the non-ciliated cells express ...", and CL:0002656 has the
+optional comment pointing to CL:0020148 and CL:0020153. Ticket state
+refreshed with `sync-tickets`.
