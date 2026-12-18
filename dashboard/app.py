@@ -42,15 +42,25 @@ STAGE_LABEL = {
 }
 
 
-COVERAGE_PARTS = [  # (count key, label, colour): darkest = best
-    ("exact", "Exact CL term", "#1b7a4b"),
-    ("proposed", "Proposed by us, not yet on CAP", "#6cc08b"),
-    ("better_term_exists", "Fix: better term in CL", "#e8a33d"),
+# (count key, label, colour). The first three are progress: one green ramp,
+# darkest = best, and the % on the right of each bar is their sum. The two
+# reds are cell sets CL can't give an exact term: one red ramp, darker = worse.
+# Greens and reds checked with the dataviz skill's ordinal validator.
+COVERAGE_PARTS = [
+    ("exact", "Exact CL term on CAP", "#14633c"),
+    ("proposed", "Proposed by us, not yet on CAP", "#2e8b57"),
+    ("better_term_exists", "Better term already in CL", "#6fbf86"),
     ("need_new_term", "Needs a new CL term", "#4a7fc1"),
-    ("need_new_term_state", "Subcluster or state, no term", "#a9c4e6"),
-    ("not_a_single_type", "Mixed or unknown cell type", "#9a9a9a"),
+    ("need_new_term_state", "Subcluster or state, no term", "#e8807b"),
+    ("not_a_single_type", "Mixed or unknown cell type", "#b71c1c"),
     ("unjudged", "Not checked yet", "#e4e4e4"),
 ]
+PROGRESS_KEYS = ("exact", "proposed", "better_term_exists")
+
+
+def _progress(c: dict) -> int:
+    """Cell sets with an exact CL term: on CAP, proposed by us, or already in CL."""
+    return sum(c.get(k, 0) for k in PROGRESS_KEYS)
 
 
 def _pct(part, whole):
@@ -73,14 +83,14 @@ def render_coverage(cov: dict):
     n = sum(a["cell_sets_counted"] for a in rows)
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        st.metric("Exact CL term", f"{_pct(tot['exact'], n)}%")
-        st.caption(f"{tot['exact']} of {n} cell sets")
+        st.metric("Exact CL term found", f"{_pct(_progress(tot), n)}%")
+        st.caption(f"{_progress(tot)} of {n} cell sets: on CAP, proposed by us, or already in CL")
     with c2:
-        st.metric("Exact + proposed", f"{_pct(tot['exact'] + tot['proposed'], n)}%")
-        st.caption("counting terms we've proposed")
+        st.metric("Exact CL term on CAP", f"{_pct(tot['exact'], n)}%")
+        st.caption(f"{tot['exact']} of {n} cell sets")
     with c3:
-        st.metric("+ better terms applied", f"{_pct(tot['exact'] + tot['proposed'] + tot['better_term_exists'], n)}%")
-        st.caption(f"{tot['better_term_exists']} quick mapping fixes")
+        st.metric("Proposed by us", tot["proposed"])
+        st.caption(f"plus {tot['better_term_exists']} with a better term already in CL")
     with c4:
         st.metric("Need a new CL term", tot["need_new_term"])
         st.caption(f"plus {tot['need_new_term_state']} subclusters or states")
@@ -90,7 +100,7 @@ def render_coverage(cov: dict):
         f'margin-right:4px;vertical-align:-1px;"></span>{label}' for _, label, col in COVERAGE_PARTS)
     st.markdown(f'<div style="font-size:0.78rem;color:gray;margin-bottom:10px;">{legend}</div>', unsafe_allow_html=True)
     bars = []
-    for a in sorted(rows, key=lambda a: -_pct(a["exact"] + a["proposed"], a["cell_sets_counted"])):
+    for a in sorted(rows, key=lambda a: (-_pct(_progress(a), a["cell_sets_counted"]), a["name"])):
         total = a["cell_sets_counted"]
         segs = "".join(
             f'<div style="width:{100 * a[k] / total:.2f}%;background:{col};" title="{label}: {a[k]}"></div>'
@@ -102,10 +112,11 @@ def render_coverage(cov: dict):
             f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
             f'background:rgba(128,128,128,0.2);gap:1px;min-width:0;">{segs}</div>'
             f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
-            f'{_pct(a["exact"] + a["proposed"], total)}%</div></div>')
+            f'{_pct(_progress(a), total)}%</div></div>')
     st.markdown("".join(bars), unsafe_allow_html=True)
     who = ", ".join(f"{k} {v}" for k, v in sorted(cov["judged_by"].items(), key=lambda kv: -kv[1]))
-    st.caption(f"% on the right = exact + proposed. Last sweep {cov['swept_on']}. Judged by: {who}. "
+    st.caption(f"% on the right = the green part: exact CL term on CAP + proposed by us + better term already in "
+               f"CL. Last sweep {cov['swept_on']}. Judged by: {who}. "
                "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
 
     st.markdown("**Coverage by atlas**")
@@ -145,6 +156,7 @@ def render_coverage(cov: dict):
         st.line_chart({
             "Exact": {t["date"]: _pct(t["exact"], t["cell_sets_counted"]) for t in trend},
             "Exact + proposed": {t["date"]: _pct(t["exact"] + t["proposed"], t["cell_sets_counted"]) for t in trend},
+            "Exact CL term found": {t["date"]: _pct(_progress(t), t["cell_sets_counted"]) for t in trend},
         })
 
 
