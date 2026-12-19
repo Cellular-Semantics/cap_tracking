@@ -10,7 +10,7 @@ evidence: 'Atlas labels (2): L4:Mesen_EpoophronFib_Fetal; L3:Epoophoron fibrobla
 source_tags:
 - cl_new_term_candidates.tsv
 created: '2026-11-27'
-last_synced: '2026-12-18'
+last_synced: '2026-12-19'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3958
   closing_pr: https://github.com/obophenotype/cell-ontology/pull/3961
