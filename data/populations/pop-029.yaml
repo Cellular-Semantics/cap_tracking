@@ -15,4 +15,4 @@ labels:
   author_rationale: This Fibroblasts Fetal GRHL2 subclass is annotated by its contribution from 10 weeks
     fetal donors. It is defined as fibroblasts given this sub-class clustered together with other fibroblast
     sub-class in low resolution leiden clustering. This cluster also specifically express GRHL2 and MIR205HG
-last_synced: '2026-12-19'
+last_synced: '2026-12-20'
