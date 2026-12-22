@@ -13,7 +13,10 @@
 thin ascending limb epithelial cell (CL:1001108)
 
 ## Proposed CL mapping
-kidney loop of Henle thin ascending limb epithelial cell (CL:1001107)
+- 3565 label: kidney loop of Henle thin ascending limb epithelial cell (CL:1001107)
+- 3564 label: kidney loop of Henle ascending limb epithelial cell (CL:1001016).
+  The annotation check found 3564's ATL is not clearly thin limb; see
+  reports/kidney/evidence/501_kidney_atl.md and the 3564 comment in the full note.
 
 ## Why
 - class: mis-mapping
