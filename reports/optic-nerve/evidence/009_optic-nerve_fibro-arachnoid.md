@@ -251,3 +251,64 @@ data: >-
   reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/expr_panel3.json
 versions: cap-client 0.4.0 (cap-tools 0.4.1)
 ```
+
+## annotation-check — 2026-12-22 (review of the barrier-cell call)
+
+**Why this section.** Courtney (ct31-sanger) reviewed the
+literature on issue #110 (comment 7951501633). She argued that the evidence
+shows Fibro_arachnoid is barrier-like, but not that the whole group is
+arachnoid barrier cells. This section weighs that against the checks above.
+
+**Points that stand after the per-cell check:**
+
+- CDH1 and DPP4, the genes that set barrier cells apart from other
+  arachnoid cells in mouse, are barely detected (5.8% and 3.1%).
+- The only human study we rely on calls its matching cells
+  "barrier-like", not barrier cells.
+- CL:4023097 is defined (OLS4) as "a mesothelial fibroblast of the
+  arachnoid barrier layer", the tight-junctioned layer between the
+  cerebrospinal fluid and the dura. A group labelled only "arachnoid", in
+  an atlas that splits dura, arachnoid and pia, may also hold arachnoid
+  cells outside that layer. Nothing in our data separates them, and a
+  gene panel cannot settle where in the tissue the cells sit.
+- The per-cell check answers the "minority of cells" point only in part:
+  84% of cells carry at least one of five arachnoid genes, but 55% carry
+  two or more. Reading the negative 16% as low-capture nuclei is an
+  interpretation, not a proof.
+
+**Not weighed here:** the suggestion that dural border cells sit in
+Fibro_dura. It does not change what Fibro_arachnoid is, and it needs the
+literature to check.
+
+**Decision.** Go back to CL:4023058 mesothelial fibroblast of the
+leptomeninx. It is correct whether the group is all barrier cells, partly
+barrier cells, or another arachnoid fibroblast. CL:4023097 sits under it,
+so the cost is one level of detail. Ask the atlas authors whether tissue
+images place Fibro_arachnoid at the barrier layer; if they do, revisit
+CL:4023097.
+
+```verdict
+step: annotation-check
+date: 2026-12-22
+verdict: >-
+  Fibro_arachnoid is barrier-like but not shown to be wholly arachnoid
+  barrier cells: CDH1 and DPP4 are barely detected, the human evidence says
+  "barrier-like", and the data cannot place the cells in the barrier layer.
+  Go back to CL:4023058 mesothelial fibroblast of the leptomeninx, under the
+  current mapping
+confidence: med
+confidence_reason: >-
+  CL:4023058 is safe whatever the mix; CL:4023097 remains likely but needs
+  tissue location or barrier-specific markers to support it
+assumptions: marker meanings from the cited papers and the #110 review, read as snippets
+next: stop
+next_reason: >-
+  file the CAP edit to CL:4023058; ask the atlas authors about tissue
+  location before any move to CL:4023097
+term: CL:4023058 mesothelial fibroblast of the leptomeninx
+class: under-specific
+data: >-
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/percell_arachnoid_pia.csv,
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/expr_panel3.json
+versions: cap-client 0.4.0 (cap-tools 0.4.1)
+```
