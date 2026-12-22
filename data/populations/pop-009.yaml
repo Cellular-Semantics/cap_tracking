@@ -15,4 +15,16 @@ labels:
   cells: 32368
   author_rationale: A fibroblast sub cluster that expresses CEMIP and PKP2
   author_synonyms: arachnoid fibroblast cell
-last_synced: '2026-12-21'
+  feedback:
+  - fb_type: refine
+    fb_date: '2026-12-22'
+    fb_author: Maria Keays
+    fb_to_term_ids:
+    - CL:4023058
+    fb_comment: Suggest CL:4023058 mesothelial fibroblast of the leptomeninx in place of the generic fibroblast
+      term. Against the dura and pia fibroblasts in this dataset, Fibro_arachnoid is the only group with
+      SLC22A6 and SLC22A2 and carries TRPM3, CLDN11 and PTGDS, a barrier-like arachnoid profile. We did
+      not choose CL:4023097 (arachnoid barrier cell) because CDH1 and DPP4 are barely detected and the
+      data cannot place the cells in the barrier layer. If tissue images show these cells at the arachnoid
+      barrier, CL:4023097 would be the closer term.
+last_synced: '2026-12-22'

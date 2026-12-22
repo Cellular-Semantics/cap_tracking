@@ -6,7 +6,7 @@ problem:
 - new-term-needed
 evidence: CL:4047019 early enterocyte is nearest but not equivalent
 created: '2026-11-27'
-last_synced: '2026-12-21'
+last_synced: '2026-12-22'
 new_term_request:
   github_issue_state: closed
   github_issue_close_reason: completed
