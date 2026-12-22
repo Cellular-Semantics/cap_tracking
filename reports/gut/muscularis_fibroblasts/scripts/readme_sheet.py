@@ -28,4 +28,14 @@ for line in open(md).read().splitlines():
 ws.column_dimensions["A"].width = 6
 ws.column_dimensions["B"].width = 75
 ws.column_dimensions["C"].width = 55
+# sheet order: README, comparisons, then numbered sheets in order (1, 1b, 2, 3a, ... 6)
+def sheet_key(ws):
+    if ws.title == "README":
+        return (0, 0, "", 0)
+    if ws.title == "comparisons":
+        return (1, 0, "", 0)
+    m = re.match(r"(\d+)([a-z]?)\s", ws.title)
+    return (2, int(m.group(1)), m.group(2), 0) if m else (3, 0, "", 0)
+wb._sheets.sort(key=sheet_key)  # stable sort keeps the order within each number
+wb.active = 0
 wb.save(xlsx)
