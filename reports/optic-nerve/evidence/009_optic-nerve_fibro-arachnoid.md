@@ -187,3 +187,67 @@ data: >-
   reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/expr_panel2.json
 versions: cap-client 0.4.0 (cap-tools 0.4.1); CAP DE seed 42
 ```
+
+## annotation-check — 2026-12-22 (per-cell follow-up)
+
+Run after Courtney's comment on #110: transporter genes are detected in
+only 9–50% of cells, so the group might be arachnoid barrier cells mixed
+with other arachnoid fibroblasts, which would favour CL:4023058. The test
+here is per cell rather than per gene: does Fibro_arachnoid contain a
+subgroup with none of the arachnoid genes that looks like an ECM-rich
+fibroblast? Fibro_pia is the comparison.
+
+Genes: arachnoid set TRPM3, SLC22A6, SLC22A2, SLC6A13, DSP (the genes
+that separate arachnoid from the dura and pia groups above); ECM set
+PDGFRA, COL1A1, LAMA2; plus CLDN11. Detected = value > 0.
+
+| | Fibro_arachnoid (32,368) | Fibro_pia (25,789) |
+|---|---|---|
+| ≥1 arachnoid gene | 83.8% | 23.1% |
+| ≥2 arachnoid genes | 55.5% | 2.0% |
+| ≥3 arachnoid genes | 27.6% | 0.1% |
+| No arachnoid gene | 16.2% | 76.9% |
+| No arachnoid gene **and** ≥2 ECM genes | 3.7% | 50.6% |
+
+The 16.2% of arachnoid cells with no arachnoid gene are not a hidden
+ECM-rich fibroblast group. On the genes they were *not* selected on, they
+show less, not more: ≥2 ECM genes in 23.0% (vs 29.4% of the
+arachnoid-positive cells, and 65.8% of arachnoid-negative pia cells);
+CLDN11 in 58.0% (vs 72.7%). They look like nuclei where fewer transcripts
+were captured, which fits partial detection in single-nucleus 3' data.
+The pia-like profile (no arachnoid gene, ≥2 ECM genes) is 3.7% of the
+arachnoid group against 50.6% of pia.
+
+**Reading.** The per-cell data do not support a mixed group. Most cells
+carry the arachnoid signature, and the cells that don't are low-detection
+rather than a second cell type. This answers the specific concern raised,
+not every possible one: a second cell type with low transcript capture
+could still hide in the negative 16%, and nine genes are not a
+subclustering. The earlier caveat stands: CDH1 and DPP4 are barely
+detected.
+
+```verdict
+step: annotation-check
+date: 2026-12-22
+verdict: >-
+  No evidence that Fibro_arachnoid mixes barrier cells with another
+  fibroblast type. 83.8% of cells express at least one arachnoid gene (pia
+  23.1%), and the rest detect fewer genes overall rather than showing an
+  ECM-rich profile (pia-like cells 3.7% vs 50.6% in pia). CL:4023097
+  arachnoid barrier cell stands
+confidence: med
+confidence_reason: >-
+  clear separation from pia on a per-cell test, but nine genes only, no
+  subclustering, and CDH1 and DPP4 still barely detected
+assumptions: marker meanings from the cited papers, read as snippets
+next: stop
+next_reason: >-
+  keep the CL:4023097 proposal; a full literature-check is needed before
+  this goes to the atlas authors or CL
+term: CL:4023097 arachnoid barrier cell
+class: under-specific
+data: >-
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/percell_arachnoid_pia.csv,
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/expr_panel3.json
+versions: cap-client 0.4.0 (cap-tools 0.4.1)
+```
