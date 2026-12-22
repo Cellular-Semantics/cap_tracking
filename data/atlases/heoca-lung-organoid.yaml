@@ -5,3 +5,5 @@ cap_versions:
 - project_id: '604'
   dataset_ids:
   - '1375'
+  - '1373'
+  - '1374'

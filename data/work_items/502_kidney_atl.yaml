@@ -1,0 +1,17 @@
+work_item_id: 502_kidney_atl
+population_id: pop-502
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-22_kidney-cl-scan-110.candidates.tsv T002: Found by the CL scan (#110,
+  review of CL:1001108 recorded follow_up). CL relabelled CL:1001108 to medullary THICK ascending limb;
+  ATL is the thin ascending limb, so the mapping is now on the wrong branch. 3564 ATL lists CASR among
+  its markers, usually a thick limb gene; 3565 was called on CLDN10 without UMOD. CAP note: reports/kidney/cap_edit_notes/thin-ascending-limb_cap_note.md.'
+problem:
+- mis-mapping
+proposed_cl_id: CL:1001107
+proposed_cl_term: kidney loop of Henle thin ascending limb epithelial cell
+evidence: 'triage signals: term-relabelled-in-cl'
+source_tags:
+- triage
+created: '2026-12-22'
+last_synced: '2026-12-22'

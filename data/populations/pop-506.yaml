@@ -1,0 +1,39 @@
+population_id: pop-506
+atlas_id: heoca-lung-organoid
+labels:
+- project_id: '604'
+  dataset_id: '1373'
+  labelset_name: level_2
+  label_id: '296530'
+  label_name: colonocytes
+  current_cl_id: CL:1000347
+  current_cl_term: colonocyte
+  evidence_markers:
+  - CA2
+  - SLC26A2
+  - CEACAM7
+  cells: 17041
+  author_rationale: N/A
+  author_synonyms: vacuolar absorptive cell of epithelium of colon, enterocyte of colon
+  feedback:
+  - fb_type: idk
+    fb_date: '2025-12-28'
+    fb_author: Francesca Perrone
+    fb_to_term_ids: []
+    fb_comment: I am not sure about the markers chosen for these cells. Can we check if they express BEST4,
+      OTOP2, CA7, GUCA2A/B, and SPIB? also APOA1, APOA4, which are apolipoproteins?
+- project_id: '604'
+  dataset_id: '1374'
+  labelset_name: level_2
+  label_id: '297348'
+  label_name: colonocytes
+  current_cl_id: CL:1000347
+  current_cl_term: colonocyte
+  evidence_markers:
+  - CA2
+  - SLC26A2
+  - CEACAM7
+  cells: 14094
+  author_rationale: N/A
+  author_synonyms: vacuolar absorptive cell of epithelium of colon, enterocyte of colon
+last_synced: '2026-12-22'

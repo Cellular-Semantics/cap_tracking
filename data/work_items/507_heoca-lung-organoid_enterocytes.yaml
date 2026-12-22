@@ -1,0 +1,19 @@
+work_item_id: 507_heoca-lung-organoid_enterocytes
+population_id: pop-507
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-22_heoca-cl-scan-110.candidates.tsv T002: Found by the CL scan (#110,
+  review of CL:0000584 recorded follow_up). CL relabelled CL:0000584 to mature enterocyte; CL:0019033
+  is the new general term. CAP lists synonyms ''differentiated enterocyte | mature enterocyte'', possibly
+  copied from CL''s old synonyms: mapping-check should decide whether the authors meant mature cells.
+  116 cells in the lung organoid atlas (1375) are odd. Tracker name hints (gut 070) are other cells. CAP
+  note: reports/heoca-lung-organoid/cap_edit_notes/enterocytes_cap_note.md.'
+problem:
+- mis-mapping
+proposed_cl_id: CL:0019033
+proposed_cl_term: enterocyte
+evidence: 'triage signals: term-relabelled-in-cl name-matches-other-term:above-current'
+source_tags:
+- triage
+created: '2026-12-22'
+last_synced: '2026-12-22'

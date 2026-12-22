@@ -1,0 +1,18 @@
+work_item_id: 505_kidney_cnt-ica
+population_id: pop-505
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-22_kidney-cl-scan-110.candidates.tsv T005: Found by the CL scan (#110,
+  review of CL:1000849 recorded follow_up). In 3565 a connecting tubule type A intercalated cell (canonical
+  SLC26A7, SLC4A1) is mapped to a distal convoluted tubule term; CAP''s stored name says connecting tubule
+  intercalated cell, so the wrong id was picked. 3564''s CNT_ICA already uses CL:4030019 and is not included.
+  ''ICA'' read as type A; CL:4030019 is the safe fallback. CAP note: reports/kidney/cap_edit_notes/cnt-ica_cap_note.md.'
+problem:
+- mis-mapping
+proposed_cl_id: CL:4030020
+proposed_cl_term: kidney connecting tubule alpha-intercalated cell
+evidence: 'triage signals: term-relabelled-in-cl'
+source_tags:
+- triage
+created: '2026-12-22'
+last_synced: '2026-12-22'

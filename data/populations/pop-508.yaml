@@ -1,0 +1,39 @@
+population_id: pop-508
+atlas_id: heoca-lung-organoid
+labels:
+- project_id: '604'
+  dataset_id: '1373'
+  labelset_name: level_2
+  label_id: '296528'
+  label_name: tuft cells
+  current_cl_id: CL:0019032
+  current_cl_term: intestinal tuft cell
+  evidence_markers:
+  - POU2F3
+  - TRPM5
+  - AVIL
+  cells: 2203
+  author_rationale: N/A
+  author_synonyms: intestinal brush cell
+  feedback:
+  - fb_type: agree
+    fb_date: '2025-12-28'
+    fb_author: Francesca Perrone
+    fb_to_term_ids: []
+    fb_comment: I agree on the annotation but I am not sure if it is correct that they cluster so close
+      to the rest of the intestinal cell tpyes
+- project_id: '604'
+  dataset_id: '1374'
+  labelset_name: level_2
+  label_id: '297341'
+  label_name: tuft cells
+  current_cl_id: CL:0019032
+  current_cl_term: intestinal tuft cell
+  evidence_markers:
+  - POU2F3
+  - TRPM5
+  - AVIL
+  cells: 1873
+  author_rationale: N/A
+  author_synonyms: intestinal brush cell
+last_synced: '2026-12-22'

@@ -1,0 +1,16 @@
+work_item_id: 504_kidney_aatl-ccl2-plus
+population_id: pop-504
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-22_kidney-cl-scan-110.candidates.tsv T004: Adaptive state of the thin
+  ascending limb (KPMP a-prefix); CL has no state term, so the base type CL:1001107 is the best existing
+  fit (coverage records it as needing a state term). Same CL:1001108 problem as ATL. CAP note: reports/kidney/cap_edit_notes/thin-ascending-limb_cap_note.md.'
+problem:
+- mis-mapping
+proposed_cl_id: CL:1001107
+proposed_cl_term: kidney loop of Henle thin ascending limb epithelial cell
+evidence: 'triage signals: term-relabelled-in-cl'
+source_tags:
+- triage
+created: '2026-12-22'
+last_synced: '2026-12-22'
