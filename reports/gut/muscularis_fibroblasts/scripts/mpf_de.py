@@ -32,6 +32,19 @@ CONTRACTILE = [SMC, MYO, CP]
 TOPN_SHEET = 100
 summary_rows = []
 
+import re
+TECH = [("mitochondrial", r"^MT-"), ("ribosomal", r"^RP[SL]\d"),
+        ("heat-shock", r"^(HSPA|HSPB1$|HSPD|HSPE|HSPH|HSP90|DNAJ)"),
+        ("stress/immediate-early", r"^(FOS|FOSB|JUN|JUNB|JUND|EGR[1-3]|IER[235]|ZFP36|ATF3|DUSP1|NR4A[1-3]|KLF[246]|BTG2|CEBPD|PPP1R15A|SOCS3|CCN1)$"),
+        ("unnamed locus", r"^(A[CLP]\d{6}|FP\d{6}|Z\d{5}|BX\d{6})\.\d+$")]
+
+
+def tech_flag(gene):
+    for name, pat in TECH:
+        if re.match(pat, gene):
+            return name
+    return ""
+
 
 def de(mask_a, mask_b, name, desc, a_lab, b_lab):
     """Wilcoxon A vs B; both directions in one table (positive logFC = up in A)."""
@@ -57,6 +70,7 @@ def de(mask_a, mask_b, name, desc, a_lab, b_lab):
         "mean_A": ma[idx].round(3), "mean_B": mb[idx].round(3),
     })
     df["pct_diff"] = (df.pct_A - df.pct_B).round(1)
+    df["technical_flag"] = df.gene.map(tech_flag)
     # donor consistency for the strongest genes each way
     sub.obs["donor"] = sub.obs["donor_id"].astype(str)
     cnt = sub.obs.groupby(["donor", "grp"]).size().unstack(fill_value=0)
@@ -118,19 +132,39 @@ up, dn = de(is_(MPF), is_(S1, S2A, S2B, S3), "3b_MPF_vs_other_noncontractile_fib
             "MPF vs the other non-contractile fibroblasts (S1, S2A, S2B, S3)", MPF, "S1 + S2A + S2B + S3")
 sheets["3b MPF vs S1-S3 up"] = up
 
-# 4. Sampling context: do biopsy-derived MPF look like resection/muscularis-derived MPF?
-mus = (o.layer_group == "with_muscularis").values
-res = (o.sample_collection_method.astype(str) == "surgical resection").values
-up, dn = de(is_(MPF) & mus, is_(MPF) & ~mus, "4a_MPF_muscularis_samples_vs_no_muscularis_samples",
-            "MPF from samples whose radial layer includes muscularis vs MPF from samples without it",
-            "MPF, EPI_LP_MUSC samples", "MPF, samples without muscularis")
-sheets["4a MPF musc-samples up"] = up; sheets["4a MPF no-musc up"] = dn
-up, dn = de(is_(MPF) & mus, is_(S3) & mus, "4b_MPF_vs_S3_within_muscularis_samples",
-            "MPF vs S3, only cells from samples including muscularis", "MPF (EPI_LP_MUSC)", "S3 (EPI_LP_MUSC)")
-sheets["4b MPF vs S3 musc up"] = up; sheets["4b S3 vs MPF musc up"] = dn
-up, dn = de(is_(MPF) & ~mus, is_(S3) & ~mus, "4c_MPF_vs_S3_within_no_muscularis_samples",
-            "MPF vs S3, only cells from samples without muscularis", "MPF (no muscularis)", "S3 (no muscularis)")
-sheets["4c MPF vs S3 no-musc up"] = up
+# 4. By study: the MPF signature is not equally strong in every study
+KONG = "Kong2023_v2"
+study = o["dataset_id"].astype(str).values
+sig_genes = ["KCNN3", "P2RY1", "CA8", "PLCB4", "THBS4", "RAMP1", "GUCY1A1", "SCN7A", "C7", "DPT", "PDGFRA",
+             "CFD", "SCARA5", "PI16", "SFRP1", "MFAP5", "CD34", "FOS", "EGR1"]
+gi_sig = [int(np.where(a.var_names == g)[0][0]) for g in sig_genes]
+sig_rows = []
+for L in [MPF, S3]:
+    for st in o.loc[o[CT] == MPF, "dataset_id"].astype(str).value_counts().index:
+        m = (lab == L) & (study == st)
+        if m.sum() < 20:
+            continue
+        x = a.X[np.where(m)[0]][:, gi_sig]
+        pct = np.asarray((x > 0).mean(0)).ravel() * 100
+        meta = o[m]
+        sig_rows.append(dict(label=L, study=st, cells=int(m.sum()), donors=meta.donor_id.nunique(),
+                             collection=", ".join(sorted(meta.sample_collection_method.astype(str).unique())),
+                             radial_layer=", ".join(sorted(meta.radial_tissue_term.astype(str).unique())),
+                             tissue=", ".join(sorted(meta.tissue.astype(str).unique())),
+                             **{g: round(v) for g, v in zip(sig_genes, pct)}))
+sig = pd.DataFrame(sig_rows)
+sig.to_csv(OUT / "4a_signature_by_study.tsv", sep="\t", index=False)
+kong = study == KONG
+up, dn = de(is_(MPF) & kong, is_(MPF) & ~kong, "4b_MPF_Kong2023v2_vs_MPF_other_studies",
+            "MPF from Kong2023_v2 (ileal biopsies) vs MPF from all other studies",
+            "MPF, Kong2023_v2", "MPF, other studies")
+sheets["4b MPF Kong up vs other MPF"] = up; sheets["4b other MPF up vs Kong MPF"] = dn
+up, dn = de(is_(MPF) & ~kong, is_(S3) & ~kong, "4c_MPF_vs_S3_without_Kong2023v2",
+            "MPF vs S3, leaving out Kong2023_v2", "MPF (not Kong2023_v2)", "S3 (not Kong2023_v2)")
+sheets["4c MPF up vs S3, no Kong"] = up; sheets["4c S3 up vs MPF, no Kong"] = dn
+up, dn = de(is_(MPF) & kong, is_(S3) & kong, "4d_MPF_vs_S3_within_Kong2023v2",
+            "MPF vs S3, Kong2023_v2 only", "MPF (Kong2023_v2)", "S3 (Kong2023_v2)")
+sheets["4d MPF up vs S3, Kong only"] = up; sheets["4d S3 up vs MPF, Kong only"] = dn
 
 # 5. Composition / context tables
 comp = {}
@@ -160,6 +194,7 @@ pan.to_csv(OUT / "6_gene_panel.tsv", sep="\t")
 S = pd.DataFrame(summary_rows)
 with pd.ExcelWriter(OUT / "HGCA_stroma_MPF_DEGs.xlsx") as w:
     S.to_excel(w, sheet_name="comparisons", index=False)
+    sig.to_excel(w, sheet_name="4a signature by study", index=False)
     ctx.to_excel(w, sheet_name="5 MPF sampling context", index=False)
     comp["dataset_id"].to_excel(w, sheet_name="5 cells by study")
     comp["radial_tissue_term"].to_excel(w, sheet_name="5 cells by radial layer")

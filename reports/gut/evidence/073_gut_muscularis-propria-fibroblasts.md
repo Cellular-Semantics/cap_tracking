@@ -41,12 +41,13 @@ Findings:
   as including muscularis. 654 of those are one He2020 rectal donor.
   1,596 cells come from samples recorded as epithelium plus lamina propria
   only: Kong2023_v2 ileal biopsies (844 cells, 3 donors) and Lee2020 CRC
-  resections (642). 954 cells come from biopsies in total. This supports
-  the authors' doubt about where the cells sit.
+  resections (642, 9 donors). 954 cells come from biopsies in total. The
+  radial-layer field looks too coarse for Lee2020, which are resections.
 - **A consistent signature.** Against the other fibroblasts: KCNN3, THBS4,
   RAMP1, GUCY1A1, CA8, PLCB4, C7 and DPT. MPF share a deep programme with
-  S3 (MGP, OGN, C1QTNF3, CCDC80), and the MPF–S3 split holds within samples
-  with muscularis and within samples without it.
+  S3 (MGP, OGN, C1QTNF3, CCDC80). The MPF–S3 split (more C7, SCN7A, KCNN3,
+  GUCY1A1 in MPF; more CFD, SFRP1, MFAP5, SCARA5 in S3) holds within each
+  main study, and within donors for most top genes.
 - **Published muscularis PDGFRA+ (SIP) genes.** KCNN3 (61% of MPF vs ≤11%
   in other labels) and P2RY1 (29% vs ≤11%) are highest in MPF. MPF are
   PDGFRA+ and KIT-/ANO1- (not ICC), lack the SMC genes MYH11, DES and MYOCD,
@@ -55,9 +56,15 @@ Findings:
   doi:10.1371/journal.pone.0182265. Quotes are in
   `reports/gut/muscularis_fibroblasts/literature_markers.md`; three were
   checked by hand against the source.
-- **Biopsy-derived vs muscularis-derived MPF** share the signature, but it
-  is weaker in the biopsy cells. No donor has both kinds of sample, so
-  sample type can't be separated from study.
+- **Two groups under one label.** Resection-derived MPF (He2020, Lee2020)
+  carry the full signature (KCNN3 81–83%, P2RY1 48%, CA8 29–42%). The
+  largest source, Kong2023_v2 ileal biopsies (844 cells), barely does
+  (KCNN3 35%, P2RY1 4%, CA8 6%). Its MPF still differ from its S3 in the
+  same direction, but without the SIP genes. They may be a deep C7+
+  S3-like fibroblast, which is the authors' "deep S3" question. Study and
+  sample type can't be separated: no donor has both.
+- **Technical genes.** Stress, ribosomal and mitochondrial genes make up
+  10–20% of some top-100 lists; they are flagged in the tables.
 - **Possible contamination.** SCN7A and SNCA are also glial, and TAC1 may
   be ambient RNA from neurons.
 
@@ -65,16 +72,17 @@ Findings:
 step: annotation-check
 date: 2026-12-22
 verdict: >-
-  The label marks a coherent PDGFRA+ KCNN3+ P2RY1+ non-contractile fibroblast
-  distinct from S3, consistent with the muscularis PDGFRA+ (SIP) fibroblast-like
-  cell, but most of its cells come from samples without recorded muscularis, so
-  its location is not established from these data
+  In resection samples the label marks a coherent PDGFRA+ KCNN3+ P2RY1+
+  non-contractile fibroblast distinct from S3, consistent with the muscularis
+  PDGFRA+ (SIP) fibroblast-like cell; the largest contributor (Kong2023_v2
+  biopsies) lacks the SIP genes and may be a deep S3-like fibroblast, so the
+  label likely mixes two populations and its location is not established
 confidence: med
 confidence_reason: >-
-  signature consistent across sample types and supported by published SIP
-  genes; few donors, one dominates the muscularis samples, study and sample
-  type confounded
-assumptions: author radial-layer metadata taken as recorded; cell-level Wilcoxon (not pseudobulk)
+  signature holds within studies and donors and matches published SIP genes;
+  few donors, one dominates the muscularis samples, study and sample type
+  confounded
+assumptions: author labels and sampling metadata taken as recorded; cell-level Wilcoxon (not pseudobulk)
 next: literature-check
 next_reason: >-
   expert review by Josh De Sousa Casal of the DE tables, then a cited literature

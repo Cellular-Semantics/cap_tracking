@@ -27,6 +27,10 @@ comparison with its cell and donor counts.
   changes in the same direction as in the pooled test. It shows whether a
   gene holds up across donors, not just in the pooled cells. Few donors have
   both MPF and a given sibling (6 to 19), so read it as a guide.
+- `technical_flag`: marks genes that are more likely technical than
+  biological: mitochondrial, ribosomal, heat-shock, stress/immediate-early
+  (FOS, JUN, EGR1 and similar) and unnamed loci. They are flagged, not
+  removed; skip them when reading the lists.
 - This is a cell-level test, not a pseudobulk one. P-values are inflated, so
   rank by score and look at the detection percentages.
 
@@ -39,8 +43,10 @@ comparison with its cell and donor counts.
 | 2 | MPF vs S3, S1, S2A, S2B, myofibroblasts and SMC, pairwise, both directions | How MPF differ from each neighbour |
 | 3a | Contractile (SMC + myofibroblasts + contractile pericytes) vs non-contractile fibroblasts (S1, S2A, S2B, S3, MPF) | Contractile vs non-contractile |
 | 3b | MPF vs S1 + S2A + S2B + S3 | MPF vs the rest of the S1/S2/S3 scheme |
-| 4a | MPF from samples that include muscularis vs MPF from samples that do not | Are biopsy-derived MPF the same cells? |
-| 4b, 4c | MPF vs S3, within samples with muscularis (4b) and without (4c) | Does the MPF–S3 split hold in both kinds of sample? |
+| 4a | Signature by study: % of MPF and S3 cells expressing key genes, per study, with sampling method, layer and tissue | Is the MPF signature equally strong in every study? |
+| 4b | MPF from Kong2023_v2 (ileal biopsies) vs MPF from all other studies | How the biopsy-derived Kong2023_v2 MPF differ from the rest |
+| 4c | MPF vs S3, leaving out Kong2023_v2 | The MPF–S3 split without the weakest study |
+| 4d | MPF vs S3, Kong2023_v2 only | Does the MPF–S3 split hold within the biopsies? |
 | 5 | Cell counts by study, collection method, radial layer, tissue | Where MPF come from |
 | 6 | Gene panel: % of cells expressing (mean log expression) per label | Author markers, published muscularis/SIP, serosal, S3 and ICC markers, and the top DE genes |
 
@@ -54,17 +60,16 @@ an expert.
    are from one donor in one study (He2020, rectum). The other 1,596 come from
    samples recorded as epithelium and lamina propria only. Most of those are
    from Kong2023_v2 (844 cells, ileal biopsies, 3 donors) and Lee2020 (642
-   cells, colorectal-cancer resections). 954 MPF come from biopsies in total.
-   The radial layer may be recorded per study rather than per sample.
+   cells, 9 donors, colorectal-cancer resections). 954 MPF come from biopsies
+   in total. The radial layer may be recorded per study rather than per
+   sample.
 2. **MPF markers vs the other fibroblasts** (1, 3b). KCNN3, THBS4, SNCA, RAMP1,
    DPT, SCN7A, PLCB4, MGP, CA8, GUCY1A1, C7, C1QTNF3, PDGFRL, TAC1 and OGN.
-3. **MPF vs S3** (2, 4b, 4c). MPF share a deep, S3-like programme with S3
+3. **MPF vs S3** (2, 4c, 4d). MPF share a deep, S3-like programme with S3
    (MGP, OGN, C1QTNF3, CCDC80 and DCN are all high in both). They differ by
    KCNN3, SCN7A, GUCY1A1, RAMP1, C7 and THBS4, which are higher in MPF. S3
    has more CFD, SFRP1, MFAP5, SCARA5, FBLN2, CD34 and PI16. The split holds
-   within samples with muscularis (4b) and within samples without it (4c).
-   In samples without muscularis, the MPF side also has more immediate-early
-   genes (FOS, JUNB, EGR1).
+   within each of the main studies (4a, 4c, 4d).
 4. **Published muscularis PDGFRA+ ("SIP") genes** (sheet 6). KCNN3 (61% of
    MPF vs 11% or less elsewhere) and P2RY1 (29% vs 11% or less) are highest
    in MPF. Both are used to mark PDGFRA+ fibroblast-like cells in gut muscle
@@ -77,12 +82,19 @@ an expert.
 6. **Not contractile** (2, 3a). Compared with SMC and myofibroblasts, MPF lack
    MYH11, DES, ACTG2, CNN1 and MYOCD. MPF look like a non-contractile
    fibroblast that sits beside the smooth muscle, not a contractile cell.
-7. **Biopsy vs muscularis samples** (4a). The MPF signature genes are found in
-   MPF from both kinds of sample. They are higher in the muscularis samples:
-   KCNN3 73% vs 55%, THBS4 68% vs 33%, P2RY1 42% vs 22%, CA8 35% vs 15%. The
-   rest of the 4a list is mostly technical (heat-shock, ribosomal and
-   mitochondrial genes). No donor has both kinds of sample, so this comparison
-   cannot separate sample type from study.
+7. **The label covers two different-looking groups** (4a, 4b, 4d). In the
+   resection studies, MPF carry the full signature: He2020 (KCNN3 81%, P2RY1
+   48%, CA8 42%, THBS4 75%) and Lee2020 (83%, 48%, 29%, 63%). Lee2020 samples
+   are recorded as epithelium and lamina propria only, but they are
+   resections, so the layer field is probably too coarse there. Kong2023_v2,
+   the largest source (ileal biopsies), barely shows it: KCNN3 35%, P2RY1 4%,
+   CA8 6%, THBS4 15%. Within Kong2023_v2, MPF still differ from S3 in the
+   same direction (more C7, DPT, SCN7A, KCNN3 and GUCY1A1; less CFD, SFRP1
+   and MFAP5), but without the SIP genes. Kong2023_v2 MPF may be a deep,
+   C7+ S3-like fibroblast rather than a muscularis cell, as the authors'
+   "deep S3" question suggests. Comparison 4b is mostly technical and study
+   batch genes (half of its top 100 are flagged), because study and sample
+   type can't be separated.
 
 ## Caveats
 
@@ -95,6 +107,9 @@ an expert.
   "muscular propria-associated fibroblasts" only to a limited extent. So the
   outer gut wall is thinly sampled in this atlas.
 - The full-thickness MPF are dominated by one He2020 donor (654 cells).
+- An earlier version of this workbook split MPF by recorded radial layer
+  (muscularis or not). That mixed the Lee2020 resections in with the
+  biopsies, so it was replaced by the split by study (4a–4d).
 - The CAP label's own rationale already flags the spatial assignment as
   uncertain, and asks whether a "deep S3" sub-label is needed.
 
