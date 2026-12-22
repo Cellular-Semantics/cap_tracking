@@ -74,3 +74,116 @@ class: under-specific
 data: none (ontology queries only)
 versions: onto-mapping 0.5.0; onto-query 0.4.0 (OLS4 CL 2026-11-13, Ubergraph CL 2026-06-08); OLS4 embedding harrier-oss-v1-27b_pca512 and llama-embed-nemotron-8b_pca512
 ```
+
+## annotation-check — 2026-12-22
+
+Run at the user's request, to test the mapping-check's open question:
+are these cells arachnoid barrier cells (CL:4023097) or only "fibroblasts
+of the leptomeninx" (CL:4023058)? Link checked current with
+`cap-current-dataset` first (dataset 3591, project 1080, v2.0).
+
+**obs context.** The author split the optic nerve fibroblasts by layer:
+Fibro_arachnoid (32,368 cells), Fibro_dura (26,885), Fibro_pia (25,789),
+plus Fibro_sclera, Fibro_perivascular, Fibro_lamina_cribrosa,
+Fibro_RPEchoroid and Fibro_x. So "arachnoid" is a deliberate layer call,
+made against dura and pia siblings in the same data.
+
+**DE (CAP, `author_cell_type`).**
+- vs all other cells (precomputed, by logFC): CEMIP, SLC16A12, SLC6A20,
+  WNT16, KCNK2, SLC5A5, PKP2, SLC22A2, KCNT1, EYA2, SLC22A3, DSC3, ...,
+  SLC22A8, SLC6A13, SLC22A6, TP63, GJB6, KLF5. Transporters and
+  junction genes dominate.
+- vs Fibro_pia (on-demand): arachnoid side has desmosome and gap-junction
+  genes (DSC3, DSG2, DSP, GJB6, GJB2, PATJ) and transporters; pia side has
+  the ECM-rich fibroblast set (PDGFRA, LUM, FBLN1, CXCL12, APOD, LAMA2).
+- vs Fibro_dura (on-demand): arachnoid side has SLC22A6, SLC22A2,
+  SLC6A13, TRPM3, CLDN11 (by score); dura side has SLC47A1, SLC4A4,
+  KCNMA1, HSD17B2.
+
+**Per-cell detection (% of cells, `cap-gene-expression`).**
+
+| Gene | arachnoid | dura | pia | sclera | perivascular | Published as |
+|---|---|---|---|---|---|---|
+| SLC22A6 | 13.4 | 0.7 | 0.3 | 0.4 | 0.3 | arachnoid (Vinsland) |
+| SLC22A2 | 15.7 | 0.7 | 0.2 | 0.3 | 0.1 | absent from inner dura (Vinsland) |
+| SLC47A1 | 4.3 | 59.4 | 4.7 | 6.6 | 3.2 | dural border / inner dura (Betsholtz; Vinsland) |
+| TRPM3 | 68.5 | 18.1 | 16.8 | 13.1 | 18.8 | human barrier-like Fibro_1b (Kearns) |
+| CLDN11 | 70.3 | 29.6 | 44.8 | 15.6 | 41.0 | ABC and dural border (Betsholtz; Kearns) |
+| PTGDS | 89.5 | 66.7 | 61.3 | 48.6 | 56.0 | arachnoid, but whole meninges (Kearns; Vinsland) |
+| SLC7A2 | 66.3 | 75.1 | 22.3 | 38.4 | 16.8 | human barrier-like Fibro_1b (Kearns) |
+| SLC6A13 | 50.0 | 7.2 | 6.2 | 1.6 | 2.1 | (top DE gene here; not checked in literature) |
+| DSP | 31.7 | 24.6 | 1.7 | 1.6 | 6.4 | arachnoid cells (Abubaker review) |
+| KLF5 | 21.6 | 44.5 | 1.8 | 5.2 | 3.2 | ABC (Betsholtz) |
+| CDH1 | 5.8 | 8.6 | 0.5 | 0.6 | 0.3 | ABC (Betsholtz); also inner dura (Vinsland) |
+| DPP4 | 3.1 | 1.0 | 0.1 | 2.9 | 0.1 | ABC (Betsholtz; Pietilä) |
+| PROX1 | 2.0 | 2.1 | 2.2 | 2.2 | 2.1 | inner arachnoid (Betsholtz) |
+| PPP1R1A | 0.2 | 0.3 | 0.1 | 0.1 | 0.3 | inner arachnoid (Betsholtz) |
+| SIDT1 | 3.5 | 3.3 | 1.8 | 0.6 | 1.3 | inner arachnoid (Betsholtz) |
+| LAMA1 | 1.4 | 4.9 | 14.8 | 4.9 | 12.9 | pia (Pietilä) |
+| PDGFRA | 19.6 | 13.5 | 62.1 | 35.4 | 63.8 | ECM-rich fibroblast |
+| COL1A1 | 18.6 | 25.2 | 23.2 | 25.2 | 43.4 | ECM |
+
+**Reading.**
+- It is arachnoid, not dura or pia: SLC22A6 and SLC22A2 are found only
+  here; SLC47A1 (dura side of the barrier) is near background; the pia
+  marker LAMA1 is lowest here.
+- It is the outer (barrier) arachnoid, not the inner arachnoid: it matches
+  the human barrier-like signature (TRPM3, CLDN11, PTGDS, SLC7A2), has
+  desmosome and gap-junction genes and the lowest ECM genes (PDGFRA,
+  COL1A1), and the inner arachnoid markers (PROX1, PPP1R1A, SIDT1) are at
+  background in every group.
+- Against: the two classic mouse ABC markers are low, CDH1 5.8% and DPP4
+  3.1%, no higher than in the dura group. This may be single-nucleus
+  3' detection or a human/mouse difference; it is not settled here.
+
+**Overturns the mapping-check pick.** The mapping-check chose CL:4023058
+because the row showed no barrier evidence. This check finds it: the
+cells look like arachnoid barrier cells, the more specific CL:4023097
+(which sits under CL:4023058, so CL:4023058 stays correct, only less
+specific).
+
+**Sources** (read as snippets via ASTA; claims to verify in a full
+literature-check before anything leaves this repo):
+- Betsholtz et al. 2024, *Nat Neurosci*, "Advances and controversies in
+  meningeal biology", doi:10.1038/s41593-024-01701-8.
+- Pietilä et al. 2023, *Neuron*, "Molecular anatomy of adult mouse
+  leptomeninges", doi:10.1016/j.neuron.2023.09.002.
+- Kearns et al. 2023, "Dissecting the human leptomeninges at single-cell
+  resolution", PMC10624900.
+- Vinsland et al., "Cell atlas of the developing human meninges reveals a
+  dura-like nature of meningiomas", PMC13661240.
+- Abubaker et al. 2024, "Characterization of primary human
+  leptomeningeal cells in 2D culture", PMC10906397 (review section on DSP).
+
+```verdict
+step: annotation-check
+date: 2026-12-22
+verdict: >-
+  The label is sound and more specific than the mapping-check assumed.
+  Fibro_arachnoid matches outer-arachnoid barrier cells (arachnoid-only
+  SLC22A6/SLC22A2, barrier-like TRPM3/CLDN11/PTGDS, junction genes, low ECM,
+  no dura or inner-arachnoid markers), so CL:4023097 arachnoid barrier cell
+  fits better than CL:4023058; CDH1 and DPP4 are low
+confidence: med
+confidence_reason: >-
+  several independent marker sets agree against same-dataset siblings,
+  but the two classic mouse ABC markers (CDH1, DPP4) are barely detected
+  and the marker sources were read as snippets only
+assumptions: marker meanings from the cited papers, read as snippets
+next: stop
+next_reason: >-
+  curator decision on switching the proposal from CL:4023058 to CL:4023097
+  (record with accept-proposal); a CAP edit only, no new term, so a full
+  literature-check is needed only if the switch goes in feedback to the authors
+term: CL:4023097 arachnoid barrier cell
+class: under-specific
+data: >-
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/degs_vs_rest_lfc.json,
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/degs_Fibro_arachnoid_vs_Fibro_dura.json,
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/degs_Fibro_dura_vs_Fibro_arachnoid.json,
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/degs_Fibro_arachnoid_vs_Fibro_pia.json,
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/degs_Fibro_pia_vs_Fibro_arachnoid.json,
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/expr_panel.json,
+  reports/optic-nerve/raw/009_optic-nerve_fibro-arachnoid/expr_panel2.json
+versions: cap-client 0.4.0 (cap-tools 0.4.1); CAP DE seed 42
+```
