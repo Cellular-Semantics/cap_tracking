@@ -3,7 +3,9 @@
 - work item: none yet (found through the CL scan, issue #110)
 - atlas: HEOCA organoid atlases (marked as an organoid atlas in the tracker)
 - project_id: 604, labelset `level_2`
-- existing feedback on these labels: none (checked 2026-12-22)
+- existing feedback: one anonymous `idk` on 1373's label (2025-12-28)
+  questioning the markers (asks about BEST4, OTOP2, CA7, GUCA2A/B, SPIB,
+  APOA1, APOA4). Not about the term. None on 1374's.
 
 | Dataset | Title | Label id | Cells | Link |
 |---|---|---|---|---|

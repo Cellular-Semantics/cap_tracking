@@ -1,0 +1,18 @@
+work_item_id: 506_heoca-lung-organoid_colonocytes
+population_id: pop-506
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-22_heoca-cl-scan-110.candidates.tsv T001: Found by the CL scan (#110,
+  review of CL:1000347 recorded follow_up). CL narrowed CL:1000347 to crypt top colonocyte; the label
+  is general colonocytes, and CL:0019036 is the new general term. 1373 and 1374 have different cell counts
+  (17,041 and 14,094), so not the same cells. Tracker name hints (gut 067/068) are other cells. CAP note:
+  reports/heoca-lung-organoid/cap_edit_notes/colonocytes_cap_note.md.'
+problem:
+- mis-mapping
+proposed_cl_id: CL:0019036
+proposed_cl_term: colonocyte
+evidence: 'triage signals: term-relabelled-in-cl name-matches-other-term:above-current'
+source_tags:
+- triage
+created: '2026-12-22'
+last_synced: '2026-12-22'

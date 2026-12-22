@@ -1,0 +1,17 @@
+work_item_id: 508_heoca-lung-organoid_tuft-cells
+population_id: pop-508
+kind: mapping_fix
+found_by: triage
+found_note: 'reports/triage/2026-12-22_heoca-cl-scan-110.candidates.tsv T003: Found by the CL scan (#110,
+  review of CL:0019032 recorded follow_up). CL narrowed CL:0019032 to mature intestinal tuft cell; nothing
+  recorded says these organoid cells are mature, and CL:0019046 is the new general term. Tracker name
+  hint (gut 118) is other cells. CAP note: reports/heoca-lung-organoid/cap_edit_notes/tuft-cells_cap_note.md.'
+problem:
+- mis-mapping
+proposed_cl_id: CL:0019046
+proposed_cl_term: intestinal tuft cell
+evidence: 'triage signals: term-relabelled-in-cl name-matches-other-term:above-current'
+source_tags:
+- triage
+created: '2026-12-22'
+last_synced: '2026-12-22'

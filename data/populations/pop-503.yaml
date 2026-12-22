@@ -1,0 +1,19 @@
+population_id: pop-503
+atlas_id: kidney
+labels:
+- project_id: '1073'
+  dataset_id: '3565'
+  labelset_name: coarse_annotation
+  label_id: '982120'
+  label_name: aATL
+  current_cl_id: CL:1001108
+  current_cl_term: thin ascending limb epithelial cell
+  evidence_markers:
+  - CCL2
+  - IFITM3
+  canonical_markers:
+  - CLDN10
+  - TACSTD2
+  cells: 5582
+  author_rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell categories.
+last_synced: '2026-12-22'

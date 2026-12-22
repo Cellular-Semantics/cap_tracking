@@ -1,0 +1,62 @@
+population_id: pop-507
+atlas_id: heoca-lung-organoid
+labels:
+- project_id: '604'
+  dataset_id: '1373'
+  labelset_name: level_2
+  label_id: '296526'
+  label_name: enterocytes
+  current_cl_id: CL:0000584
+  current_cl_term: enterocyte
+  evidence_markers:
+  - SI
+  - RBP2
+  - FABP2
+  canonical_markers:
+  - SI
+  cells: 42374
+  author_rationale: N/A
+  author_synonyms: differentiated enterocyte, mature enterocyte
+  feedback:
+  - fb_type: idk
+    fb_date: '2025-12-28'
+    fb_author: Francesca Perrone
+    fb_to_term_ids: []
+    fb_comment: I selected this option to provide general feedback. Separating small and large intestine
+      would make the resource more informative and user-friendly for researchers focused on a specific
+      intestinal segment, as cells from these regions can exhibit distinct marker profiles. Distinct clustering
+      of small versus large intestine cells would also help clarify which cell populations are characteristic
+      of each intestinal tract.
+- project_id: '604'
+  dataset_id: '1374'
+  labelset_name: level_2
+  label_id: '297345'
+  label_name: enterocytes
+  current_cl_id: CL:0000584
+  current_cl_term: enterocyte
+  evidence_markers:
+  - SI
+  - RBP2
+  - FABP2
+  canonical_markers:
+  - SI
+  cells: 31239
+  author_rationale: N/A
+  author_synonyms: differentiated enterocyte, mature enterocyte
+- project_id: '604'
+  dataset_id: '1375'
+  labelset_name: level_2
+  label_id: '297927'
+  label_name: enterocytes
+  current_cl_id: CL:0000584
+  current_cl_term: enterocyte
+  evidence_markers:
+  - SI
+  - RBP2
+  - FABP2
+  canonical_markers:
+  - SI
+  cells: 116
+  author_rationale: DCN
+  author_synonyms: differentiated enterocyte, mature enterocyte
+last_synced: '2026-12-22'

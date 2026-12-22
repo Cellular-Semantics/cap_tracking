@@ -1,0 +1,33 @@
+population_id: pop-502
+atlas_id: kidney
+labels:
+- project_id: '1073'
+  dataset_id: '3564'
+  labelset_name: fine_annotation
+  label_id: '976789'
+  label_name: ATL
+  current_cl_id: CL:1001108
+  current_cl_term: thin ascending limb epithelial cell
+  canonical_markers:
+  - CLDN10
+  - CASR
+  - KCNIP4
+  cells: 4708
+  author_rationale: Annotation with CLDN10, CASR, KCNIP4
+- project_id: '1073'
+  dataset_id: '3565'
+  labelset_name: fine_annotation
+  label_id: '982266'
+  label_name: ATL
+  current_cl_id: CL:1001108
+  current_cl_term: thin ascending limb epithelial cell
+  evidence_markers:
+  - S100A6
+  - WFDC2
+  - S100A11
+  canonical_markers:
+  - CLDN10
+  - TACSTD2
+  cells: 15170
+  author_rationale: Annotation with cannonical markes CLDN10, and lack of UMOD.
+last_synced: '2026-12-22'

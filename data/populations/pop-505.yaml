@@ -1,0 +1,20 @@
+population_id: pop-505
+atlas_id: kidney
+labels:
+- project_id: '1073'
+  dataset_id: '3565'
+  labelset_name: coarse_annotation
+  label_id: '982114'
+  label_name: CNT_ICA
+  current_cl_id: CL:1000849
+  current_cl_term: connecting tubule Intercalated cell
+  evidence_markers:
+  - ATP6V0D2
+  - MAGI1
+  - TMEM213
+  canonical_markers:
+  - SLC26A7
+  - SLC4A1
+  cells: 5803
+  author_rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell categories.
+last_synced: '2026-12-22'

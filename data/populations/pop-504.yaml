@@ -1,0 +1,19 @@
+population_id: pop-504
+atlas_id: kidney
+labels:
+- project_id: '1073'
+  dataset_id: '3565'
+  labelset_name: fine_annotation
+  label_id: '982276'
+  label_name: aATL_CCL2+
+  current_cl_id: CL:1001108
+  current_cl_term: thin ascending limb epithelial cell
+  evidence_markers:
+  - CCL2
+  - IFITM3
+  canonical_markers:
+  - CLDN10
+  - TACSTD2
+  cells: 5582
+  author_rationale: Annotation with CLDN10, TACSTD2. We noticed CCL2 on running differential expression.
+last_synced: '2026-12-22'
