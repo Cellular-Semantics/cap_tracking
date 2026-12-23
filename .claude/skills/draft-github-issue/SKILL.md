@@ -36,6 +36,15 @@ ROW_ID   # required — e.g. 007_optic-nerve_fibro-dura
 The row must have `action_route` of `github_issue` or `both` — `gen-ntr`
 refuses otherwise.
 
+## Step 0 — An atlas not on CAP: gather its Atlas-reporter evidence first
+
+For a Human Reproductive System Cell Atlas work item (atlas
+`reproductive-system`), run the `atlas-reporter` skill before drafting, unless
+the dossier already has an Atlas-reporter section at the branch's current
+commit. It gives the atlas labels behind the term, the authors' positive and
+negative markers, which published cell types the same cells were, and where
+they came from. Use them in Steps 4b-6; cite the commit.
+
 ## Step 1 — Generate the stub
 
 ```
@@ -152,6 +161,9 @@ each one actually rests on.
    marker as a *label* for a compartment is rank 4 for this purpose, not 1.
 4. Note the **species** of each piece of evidence. Mouse zonation or lineage
    tracing is acceptable support for a human term only if stated as such.
+   For the reproductive atlas, the Atlas-reporter digest's Organ_part shares
+   and source-atlas matches are rank 4 by themselves; a source atlas's own
+   spatial work (read in that paper) can raise a claim to rank 1.
 5. Record the outcome per claim — claim, best evidence rank, method, species,
    reference — for the "Additional notes" block (Step 6). If the best you can
    find is rank 3–4, say so; that is a legitimate result, not a failure.

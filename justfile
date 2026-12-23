@@ -118,6 +118,12 @@ review-proposals *ARGS:
 gen-evidence ROW_ID:
     uv run python -m cap_tracking gen-evidence {{ROW_ID}}
 
+# Evidence from the Atlas-reporter project, for an atlas not on CAP (the reproductive atlas):
+#   just atlas-reporter 078_human-reproductive-system-cell-atlas_glandular-epithelial-cell-of-endometrial
+#   just atlas-reporter ROW_ID --commit 52cb43d   # repeat a pull at an earlier commit
+atlas-reporter *ARGS:
+    uv run python -m cap_tracking atlas-reporter {{ARGS}}
+
 evidence *ARGS:
     uv run python -m cap_tracking evidence {{ARGS}}
 
