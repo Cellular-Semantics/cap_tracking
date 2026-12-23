@@ -182,3 +182,63 @@ def test_only_the_new_lines_are_fact_checked_when_they_sit_between_old_ones(tmp_
     res = checks.check_file(log, ols, decisions_from={2})
     flagged = [p for p in res.problems if "kidney granular cell" in p]
     assert flagged and all("line 2" in p for p in flagged)
+
+
+def _repro_draft(tmp_path, atlas="reproductive-system", dossier=None, decisions=""):
+    from cap_tracking import records
+
+    data = tmp_path / "data"
+    records.write("atlas", {"atlas_id": atlas, "atlas_name": "Human Reproductive System Cell Atlas"}, data)
+    records.write("population", {"population_id": "pop-200", "atlas_id": atlas,
+                                 "labels": [{"label_name": "gland cell"}]}, data)
+    records.write("work_item", {"work_item_id": "200_repro_gland", "population_id": "pop-200",
+                                "kind": "new_term", "created": "2026-12-23"}, data)
+    (data / "decisions.jsonl").write_text(decisions)
+    folder = tmp_path / "reports" / "human-reproductive-system-cell-atlas"
+    (folder / "cl_term_requests").mkdir(parents=True)
+    draft = folder / "cl_term_requests" / "200_repro_gland_ntr.md"
+    draft.write_text("# draft\n")
+    if dossier:
+        (folder / "evidence").mkdir()
+        (folder / "evidence" / "200_repro_gland.md").write_text(dossier)
+    return draft
+
+
+AR_SECTION = """# 200_repro_gland
+
+## annotation-check — 2026-12-23
+
+Partial check.
+
+```verdict
+step: annotation-check
+date: 2026-12-23
+verdict: supported in part
+confidence: med
+confidence_reason: shares only
+assumptions: Atlas-reporter's label-match tables taken as correct
+next: literature-check
+next_reason: papers
+versions: Atlas-reporter commit 52cb43d; OLS4 MCP
+```
+"""
+
+
+def test_an_unfiled_reproductive_draft_without_atlas_reporter_evidence_warns(tmp_path):
+    [w] = checks.atlas_reporter_evidence(_repro_draft(tmp_path))
+    assert "no Atlas-reporter evidence" in w and "just atlas-reporter 200_repro_gland" in w
+    res = checks.check_file(_repro_draft(tmp_path / "again"), facts=False)
+    assert res.problems == [] and len(res.warnings) == 1     # a warning, never a block
+
+
+def test_a_dossier_citing_an_atlas_reporter_commit_satisfies_it(tmp_path):
+    assert checks.atlas_reporter_evidence(_repro_draft(tmp_path, dossier=AR_SECTION)) == []
+    without = AR_SECTION.replace("Atlas-reporter commit 52cb43d; ", "")
+    assert checks.atlas_reporter_evidence(_repro_draft(tmp_path / "b", dossier=without))
+
+
+def test_filed_requests_and_other_atlases_are_left_alone(tmp_path):
+    filed = json.dumps({"row_id": "200_repro_gland", "date": "2026-12-23", "who": "Courtney", "action": "file_ntr",
+                        "reason": "filed", "issue_url": "https://github.com/obophenotype/cell-ontology/issues/1"}) + "\n"
+    assert checks.atlas_reporter_evidence(_repro_draft(tmp_path, decisions=filed)) == []
+    assert checks.atlas_reporter_evidence(_repro_draft(tmp_path / "gut", atlas="gut")) == []

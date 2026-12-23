@@ -60,7 +60,9 @@ lives, then runs:
   drafts against their schemas; everything generated is current; every
   decision points at a work item, a row a work item `continues`, a row
   with a `retire` decision (`just retire`, `accept --replaces`), or one
-  listed in `RETIRED_FINDINGS`;
+  listed in `RETIRED_FINDINGS`; a new-term request draft for an atlas
+  not on CAP, not yet filed, whose dossier has no annotation-check citing
+  an Atlas-reporter commit, gets a warning (`atlas_reporter_evidence`);
 - **facts** (`verify.py`): every `CL:nnnnnnn` exists in OLS4 (or, if not
   yet released, in CL's development file on GitHub: a warning); a term we
   propose isn't obsolete and carries its current name; a verdict's `data:`

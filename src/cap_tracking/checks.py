@@ -170,6 +170,9 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
 
         res.problems += [f"{rel}: {p}" for p in records.check_file(full, k)]
 
+    if k == "draft":
+        res.warnings += atlas_reporter_evidence(full)
+
     if facts and k in ("dossier", "draft", "data_yaml", *RECORD_KINDS):
         res.extend(verify.check_file(full, ols))
     elif facts and k == "decisions":
@@ -191,6 +194,41 @@ def check_file(path: Path, ols: verify.Ols | None = None, facts: bool = True,
                     found.problems = []
                 res.extend(found)
     return res
+
+
+_AR_COMMIT = re.compile(r"Atlas-reporter commit [0-9a-f]{7}")
+
+
+def atlas_reporter_evidence(draft: Path) -> list[str]:
+    """A warning when a new-term request for an atlas not on CAP is being
+    drafted without its Atlas-reporter evidence (issue #119): no
+    annotation-check verdict in the dossier whose versions cite an
+    Atlas-reporter commit. Requests already filed or done are left alone:
+    nothing can be done about them now. Never blocks: a CL-change ticket,
+    or a draft started before the evidence, can be legitimate."""
+    from cap_tracking import atlas_reporter, evidence, findings_store, records
+
+    if not draft.name.endswith("_ntr.md"):
+        return []
+    row_id = draft.name[: -len("_ntr.md")]
+    root = draft.parents[3]          # reports/{atlas}/cl_term_requests/{file}
+    data = root / "data"
+    item = records.load_all("work_item", data).get(row_id)
+    if not item:
+        return []
+    pop = records.load_all("population", data).get(item["population_id"], {})
+    if pop.get("atlas_id") not in atlas_reporter.SOURCES:
+        return []
+    row = findings_store.get_row(row_id, data, data / "decisions.jsonl", root / "reports")
+    if row["github_issue_status"] in ("filed", "done"):
+        return []
+    dossier = evidence.evidence_path(row, root / "reports")
+    if dossier.exists() and any(v.step == "annotation-check" and _AR_COMMIT.search(v.get("versions"))
+                                for v in evidence.parse_dossier(dossier.read_text()).verdicts):
+        return []
+    return [f"{_rel(draft)}: no Atlas-reporter evidence for {row_id} yet (no annotation-check in "
+            f"{_rel(dossier)} citing an Atlas-reporter commit). Run the atlas-reporter skill "
+            f"(`just atlas-reporter {row_id}`) before this request is filed."]
 
 
 _generated_result: verify.Result | None = None

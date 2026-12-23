@@ -70,6 +70,15 @@ step; check it with `just evidence --check` after.
   `cs-plugin sync` and restart. Don't fall back to raw GraphQL or scraping.
 - Raw outputs go under `reports/{atlas}/raw/{work_item_id}/` (gitignored).
 
+## The reproductive atlas (not on CAP)
+
+- The Human Reproductive System Cell Atlas has no CAP project. Its stand-in
+  for CAP data is the Atlas-reporter project. Before any new-term request,
+  CL-change ticket or CL PR review for one of its work items, run the
+  `atlas-reporter` skill, unless the dossier already cites the branch's
+  current commit. A check warns when an unfiled request draft has no
+  Atlas-reporter evidence in its dossier.
+
 ## The tracker
 
 - The tracker is the records under `data/`: work items (`data/work_items/`,

@@ -37,7 +37,10 @@ ROW_IDS   # one or more HRCA work items, e.g. 078_human-reproductive-system-cell
   (`paper-access`, or ASTA snippets for the passage), as the
   literature-check requires.
 - **Cite the commit.** Every section names the Atlas-reporter commit it
-  read. The branch moves; a dossier must say what it saw.
+  read. The branch moves; a dossier must say what it saw. Put it in the
+  verdict's `versions` as `Atlas-reporter commit {sha7}`: the tracker's
+  checks look for exactly that, and warn on an unfiled request draft for
+  this atlas whose dossier has no such annotation-check.
 
 ## Step 0: Read the dossier
 
