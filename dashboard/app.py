@@ -4,6 +4,7 @@ cap_tracking store directly (no snapshot file, no writes). One network call:
 
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import streamlit as st
@@ -32,9 +33,14 @@ QUAD_META = {
 ROUTE_LABEL = {"cap_comment": "CAP comment", "github_issue": "GitHub issue", "both": "Both",
                "blocked": "Blocked", "skip": "Skip", "(none)": "Unset"}
 
+# Colour-blind safe: blue = addressed (dark = furthest along), orange = not
+# yet (dark = furthest from done). The same six colours, in the same order, as
+# COVERAGE_PARTS below; checked with the dataviz skill's validator.
+BLUE = ("#0e3d7e", "#2370cd", "#6aabf1")     # dark -> light
+ORANGE = ("#f6a36a", "#d45a14", "#8a3209")   # light -> dark
 STAGE_COLOR = {
-    "fix_landed": "#0aac23", "fix_filed": "#17998f", "no_change_needed": "#8a93a6",
-    "investigated": "#257de0", "found": "#e3ad4e", "blocked": "#dc3c3d",
+    "fix_landed": BLUE[0], "fix_filed": BLUE[1], "no_change_needed": BLUE[2],
+    "investigated": ORANGE[0], "found": ORANGE[1], "blocked": ORANGE[2],
 }
 STAGE_LABEL = {
     "fix_landed": "Fix landed", "fix_filed": "Fix filed", "no_change_needed": "No change needed",
@@ -42,15 +48,67 @@ STAGE_LABEL = {
 }
 
 
-COVERAGE_PARTS = [  # (count key, label, colour): darkest = best
-    ("exact", "Exact CL term", "#1b7a4b"),
-    ("proposed", "Proposed by us, not yet on CAP", "#6cc08b"),
-    ("better_term_exists", "Fix: better term in CL", "#e8a33d"),
-    ("need_new_term", "Needs a new CL term", "#4a7fc1"),
-    ("need_new_term_state", "Subcluster or state, no term", "#a9c4e6"),
-    ("not_a_single_type", "Mixed or unknown cell type", "#9a9a9a"),
+# (count key, label, colour). The first three are progress: one blue ramp,
+# darkest = best, and the % on the right of each bar is their sum. The next
+# three are cell sets no existing CL term fits: one orange ramp, darker =
+# further from a term. Blue against orange stays apart for every common kind
+# of colour blindness (deutan, protan, tritan); each ramp and the bar's
+# neighbouring pairs pass the dataviz skill's validator. The counts are also
+# in the table below, for the light steps' low contrast.
+COVERAGE_PARTS = [
+    ("exact", "Exact CL term on CAP", BLUE[0]),
+    ("proposed", "Proposed by us, not yet on CAP", BLUE[1]),
+    ("better_term_exists", "Better term already in CL", BLUE[2]),
+    ("need_new_term", "Needs a new CL term", ORANGE[0]),
+    ("need_new_term_state", "Subcluster or state, no term", ORANGE[1]),
+    ("not_a_single_type", "Mixed or unknown cell type", ORANGE[2]),
     ("unjudged", "Not checked yet", "#e4e4e4"),
 ]
+PROGRESS_KEYS = ("exact", "proposed", "better_term_exists")
+
+
+def _progress(c: dict) -> int:
+    """Cell sets with an exact CL term: on CAP, proposed by us, or already in CL."""
+    return sum(c.get(k, 0) for k in PROGRESS_KEYS)
+
+
+# An atlas not on CAP (queue_data.not_on_cap): its flagged labels by
+# new-term-request stage. Blue = the term is in CL; orange, darker = further
+# from it. The same validated colours as COVERAGE_PARTS.
+NOT_ON_CAP_PARTS = [
+    ("ntr_in_cl", "New CL term added", BLUE[0]),
+    ("ntr_filed", "Request filed, waiting on CL", ORANGE[0]),
+    ("ntr_drafted", "Request drafted", ORANGE[1]),
+    ("ntr_not_started", "Not started", ORANGE[2]),
+]
+
+
+def _bar_row(name: str, total: int, counts: dict, parts, pct: int, note: str) -> str:
+    """One atlas's stacked bar: name and count, segments, % and a note."""
+    segs = "".join(
+        f'<div style="width:{100 * counts[k] / total:.2f}%;background:{col};" title="{label}: {counts[k]}"></div>'
+        for k, label, col in parts if total and counts.get(k))
+    return ('<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
+            f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" '
+            f'title="{name}">{name} <span style="color:gray;">({total})</span></div>'
+            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
+            f'background:rgba(128,128,128,0.2);gap:2px;min-width:0;">{segs}</div>'
+            f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
+            f'{pct}%</div>'
+            f'<div style="width:150px;font-size:0.78rem;color:gray;white-space:nowrap;">{note}</div></div>')
+
+
+def _change(a: dict, base: dict) -> str:
+    """'▲ +6 pts since 8 Dec' for one atlas's bar, against the last sweep's
+    snapshot; empty when there's no change or nothing to compare with."""
+    was = (base.get("counts") or {}).get(a["atlas_id"])
+    if not was or not was.get("cell_sets_counted"):
+        return ""
+    pts = _pct(_progress(a), a["cell_sets_counted"]) - _pct(_progress(was), was["cell_sets_counted"])
+    if not pts:
+        return ""
+    d = date.fromisoformat(base["date"])
+    return f'{"▲" if pts > 0 else "▼"} {pts:+d} pts since {d.day} {d:%b}'
 
 
 def _pct(part, whole):
@@ -73,14 +131,14 @@ def render_coverage(cov: dict):
     n = sum(a["cell_sets_counted"] for a in rows)
     c1, c2, c3, c4 = st.columns(4)
     with c1:
-        st.metric("Exact CL term", f"{_pct(tot['exact'], n)}%")
-        st.caption(f"{tot['exact']} of {n} cell sets")
+        st.metric("Exact CL term found", f"{_pct(_progress(tot), n)}%")
+        st.caption(f"{_progress(tot)} of {n} cell sets: on CAP, proposed by us, or already in CL")
     with c2:
-        st.metric("Exact + proposed", f"{_pct(tot['exact'] + tot['proposed'], n)}%")
-        st.caption("counting terms we've proposed")
+        st.metric("Exact CL term on CAP", f"{_pct(tot['exact'], n)}%")
+        st.caption(f"{tot['exact']} of {n} cell sets")
     with c3:
-        st.metric("+ better terms applied", f"{_pct(tot['exact'] + tot['proposed'] + tot['better_term_exists'], n)}%")
-        st.caption(f"{tot['better_term_exists']} quick mapping fixes")
+        st.metric("Proposed by us", tot["proposed"])
+        st.caption(f"plus {tot['better_term_exists']} with a better term already in CL")
     with c4:
         st.metric("Need a new CL term", tot["need_new_term"])
         st.caption(f"plus {tot['need_new_term_state']} subclusters or states")
@@ -89,24 +147,30 @@ def render_coverage(cov: dict):
         f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{col};'
         f'margin-right:4px;vertical-align:-1px;"></span>{label}' for _, label, col in COVERAGE_PARTS)
     st.markdown(f'<div style="font-size:0.78rem;color:gray;margin-bottom:10px;">{legend}</div>', unsafe_allow_html=True)
-    bars = []
-    for a in sorted(rows, key=lambda a: -_pct(a["exact"] + a["proposed"], a["cell_sets_counted"])):
-        total = a["cell_sets_counted"]
-        segs = "".join(
-            f'<div style="width:{100 * a[k] / total:.2f}%;background:{col};" title="{label}: {a[k]}"></div>'
-            for k, label, col in COVERAGE_PARTS if total and a[k])
-        bars.append(
-            '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
-            f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" '
-            f'title="{a["name"]}">{a["name"]} <span style="color:gray;">({total})</span></div>'
-            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
-            f'background:rgba(128,128,128,0.2);gap:1px;min-width:0;">{segs}</div>'
-            f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
-            f'{_pct(a["exact"] + a["proposed"], total)}%</div></div>')
+    bars = [_bar_row(a["name"], a["cell_sets_counted"], a, COVERAGE_PARTS, _pct(_progress(a), a["cell_sets_counted"]),
+                     _change(a, cov.get("baseline") or {}))
+            for a in sorted(rows, key=lambda a: (-_pct(_progress(a), a["cell_sets_counted"]), a["name"]))]
     st.markdown("".join(bars), unsafe_allow_html=True)
     who = ", ".join(f"{k} {v}" for k, v in sorted(cov["judged_by"].items(), key=lambda kv: -kv[1]))
-    st.caption(f"% on the right = exact + proposed. Last sweep {cov['swept_on']}. Judged by: {who}. "
+    st.caption(f"% on the right = the blue part: exact CL term on CAP + proposed by us + better term already in "
+               f"CL. ▲/▼ = change in that % since the last sweep (blank: no change). Last sweep {cov['swept_on']}. "
+               f"Judged by: {who}. "
                "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
+
+    for a in cov.get("not_on_cap") or []:
+        n = a["cell_sets_counted"]
+        legend = " &nbsp; ".join(
+            f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{col};'
+            f'margin-right:4px;vertical-align:-1px;"></span>{label}' for _, label, col in NOT_ON_CAP_PARTS)
+        st.markdown(f'<div style="font-size:0.82rem;margin-top:6px;"><b>{a["name"]}</b> '
+                    f'<span style="color:gray;">is not on CAP, so it has no sweep. These are the {n} labels its '
+                    f'curators flagged for a new CL term, at the stage of their request.</span></div>'
+                    f'<div style="font-size:0.78rem;color:gray;margin:4px 0 10px;">{legend}</div>'
+                    + _bar_row(a["name"], n, a, NOT_ON_CAP_PARTS, _pct(a["ntr_in_cl"], n), ""),
+                    unsafe_allow_html=True)
+    if cov.get("not_on_cap"):
+        st.caption("% on the right = flagged labels whose new CL term is now in CL. Not in the totals or the trend "
+                   "above, which count every label on CAP.")
 
     st.markdown("**Coverage by atlas**")
     st.caption("Each row is an atlas; each number is a count of its cell sets. The columns from 'Exact term on "
@@ -145,6 +209,7 @@ def render_coverage(cov: dict):
         st.line_chart({
             "Exact": {t["date"]: _pct(t["exact"], t["cell_sets_counted"]) for t in trend},
             "Exact + proposed": {t["date"]: _pct(t["exact"] + t["proposed"], t["cell_sets_counted"]) for t in trend},
+            "Exact CL term found": {t["date"]: _pct(_progress(t), t["cell_sets_counted"]) for t in trend},
         })
 
 
@@ -669,7 +734,7 @@ with tab_progress:
         bar_html.append(
             '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
             f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{atlas}">{atlas} <span style="color:gray;">({total})</span></div>'
-            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,0.2);gap:1px;min-width:0;">{segs}</div>'
+            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,0.2);gap:2px;min-width:0;">{segs}</div>'
             f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">{pct}%</div>'
             '</div>'
         )
