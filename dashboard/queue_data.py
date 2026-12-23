@@ -543,8 +543,21 @@ def coverage_view(data_dir: Path = records.DATA) -> dict:
                 if keep(c):
                     tot.update({k: c.get(k, 0) for k in ("cell_sets_counted", *coverage.COUNT_KEYS)})
             trend.append({"date": sid, "scope": scope, **tot})
-    return {"per_atlas": per_atlas, "trend": trend, "judged_by": dict(judged_by),
-            "swept_on": max(str(c.get("swept_on", "")) for c in covs.values())}
+    swept_on = max(str(c.get("swept_on", "")) for c in covs.values())
+    return {"per_atlas": per_atlas, "trend": trend, "judged_by": dict(judged_by), "swept_on": swept_on,
+            "baseline": baseline(snaps, swept_on)}
+
+
+def baseline(snaps: dict, swept_on: str) -> dict:
+    """What each atlas's change is measured from: the snapshot taken on the
+    last sweep's day (or the latest one before it). Later snapshots on the
+    same sweep don't move the baseline, so a row shows everything done since
+    the sweep. {"date": ..., "counts": {atlas_id: AtlasCount}}, or {} if no
+    snapshot is that old."""
+    dates = [d for d in sorted(snaps) if str(d) <= swept_on]
+    if not dates:
+        return {}
+    return {"date": str(dates[-1]), "counts": {c["atlas_id"]: c for c in snaps[dates[-1]].get("atlas_counts", [])}}
 
 
 # Plain-English titles. A cell set is one CAP label, counted once per atlas

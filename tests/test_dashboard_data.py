@@ -163,3 +163,12 @@ def test_a_request_cl_closed_without_adding_the_term_is_its_own_bar_and_not_wait
     r = {**_row("filed", "closed"), "github_issue_close_reason": "not_planned"}
     assert queue_data.ntr_stage(r) == "filed_rejected"
     assert not queue_data.waiting_on_cl(r)
+
+
+def test_change_is_measured_from_the_snapshot_on_the_last_sweep_day():
+    snaps = {"2026-12-01": {"atlas_counts": [{"atlas_id": "eye", "exact": 1}]},
+             "2026-12-08": {"atlas_counts": [{"atlas_id": "eye", "exact": 2}]},
+             "2026-12-09": {"atlas_counts": [{"atlas_id": "eye", "exact": 3}]}}
+    base = queue_data.baseline(snaps, "2026-12-08")
+    assert base["date"] == "2026-12-08" and base["counts"]["eye"]["exact"] == 2
+    assert queue_data.baseline(snaps, "2026-11-30") == {}

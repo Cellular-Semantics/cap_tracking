@@ -4,6 +4,7 @@ cap_tracking store directly (no snapshot file, no writes). One network call:
 
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import streamlit as st
@@ -71,6 +72,19 @@ def _progress(c: dict) -> int:
     return sum(c.get(k, 0) for k in PROGRESS_KEYS)
 
 
+def _change(a: dict, base: dict) -> str:
+    """'▲ +6 pts since 8 Dec' for one atlas's bar, against the last sweep's
+    snapshot; empty when there's no change or nothing to compare with."""
+    was = (base.get("counts") or {}).get(a["atlas_id"])
+    if not was or not was.get("cell_sets_counted"):
+        return ""
+    pts = _pct(_progress(a), a["cell_sets_counted"]) - _pct(_progress(was), was["cell_sets_counted"])
+    if not pts:
+        return ""
+    d = date.fromisoformat(base["date"])
+    return f'{"▲" if pts > 0 else "▼"} {pts:+d} pts since {d.day} {d:%b}'
+
+
 def _pct(part, whole):
     return round(100 * part / whole) if whole else 0
 
@@ -120,11 +134,14 @@ def render_coverage(cov: dict):
             f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
             f'background:rgba(128,128,128,0.2);gap:2px;min-width:0;">{segs}</div>'
             f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
-            f'{_pct(_progress(a), total)}%</div></div>')
+            f'{_pct(_progress(a), total)}%</div>'
+            f'<div style="width:150px;font-size:0.78rem;color:gray;white-space:nowrap;">'
+            f'{_change(a, cov.get("baseline") or {})}</div></div>')
     st.markdown("".join(bars), unsafe_allow_html=True)
     who = ", ".join(f"{k} {v}" for k, v in sorted(cov["judged_by"].items(), key=lambda kv: -kv[1]))
     st.caption(f"% on the right = the blue part: exact CL term on CAP + proposed by us + better term already in "
-               f"CL. Last sweep {cov['swept_on']}. Judged by: {who}. "
+               f"CL. ▲/▼ = change in that % since the last sweep (blank: no change). Last sweep {cov['swept_on']}. "
+               f"Judged by: {who}. "
                "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
 
     st.markdown("**Coverage by atlas**")
