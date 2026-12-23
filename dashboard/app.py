@@ -72,6 +72,32 @@ def _progress(c: dict) -> int:
     return sum(c.get(k, 0) for k in PROGRESS_KEYS)
 
 
+# An atlas not on CAP (queue_data.not_on_cap): its flagged labels by
+# new-term-request stage. Blue = the term is in CL; orange, darker = further
+# from it. The same validated colours as COVERAGE_PARTS.
+NOT_ON_CAP_PARTS = [
+    ("ntr_in_cl", "New CL term added", BLUE[0]),
+    ("ntr_filed", "Request filed, waiting on CL", ORANGE[0]),
+    ("ntr_drafted", "Request drafted", ORANGE[1]),
+    ("ntr_not_started", "Not started", ORANGE[2]),
+]
+
+
+def _bar_row(name: str, total: int, counts: dict, parts, pct: int, note: str) -> str:
+    """One atlas's stacked bar: name and count, segments, % and a note."""
+    segs = "".join(
+        f'<div style="width:{100 * counts[k] / total:.2f}%;background:{col};" title="{label}: {counts[k]}"></div>'
+        for k, label, col in parts if total and counts.get(k))
+    return ('<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
+            f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" '
+            f'title="{name}">{name} <span style="color:gray;">({total})</span></div>'
+            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
+            f'background:rgba(128,128,128,0.2);gap:2px;min-width:0;">{segs}</div>'
+            f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
+            f'{pct}%</div>'
+            f'<div style="width:150px;font-size:0.78rem;color:gray;white-space:nowrap;">{note}</div></div>')
+
+
 def _change(a: dict, base: dict) -> str:
     """'▲ +6 pts since 8 Dec' for one atlas's bar, against the last sweep's
     snapshot; empty when there's no change or nothing to compare with."""
@@ -121,28 +147,30 @@ def render_coverage(cov: dict):
         f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{col};'
         f'margin-right:4px;vertical-align:-1px;"></span>{label}' for _, label, col in COVERAGE_PARTS)
     st.markdown(f'<div style="font-size:0.78rem;color:gray;margin-bottom:10px;">{legend}</div>', unsafe_allow_html=True)
-    bars = []
-    for a in sorted(rows, key=lambda a: (-_pct(_progress(a), a["cell_sets_counted"]), a["name"])):
-        total = a["cell_sets_counted"]
-        segs = "".join(
-            f'<div style="width:{100 * a[k] / total:.2f}%;background:{col};" title="{label}: {a[k]}"></div>'
-            for k, label, col in COVERAGE_PARTS if total and a[k])
-        bars.append(
-            '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
-            f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" '
-            f'title="{a["name"]}">{a["name"]} <span style="color:gray;">({total})</span></div>'
-            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
-            f'background:rgba(128,128,128,0.2);gap:2px;min-width:0;">{segs}</div>'
-            f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
-            f'{_pct(_progress(a), total)}%</div>'
-            f'<div style="width:150px;font-size:0.78rem;color:gray;white-space:nowrap;">'
-            f'{_change(a, cov.get("baseline") or {})}</div></div>')
+    bars = [_bar_row(a["name"], a["cell_sets_counted"], a, COVERAGE_PARTS, _pct(_progress(a), a["cell_sets_counted"]),
+                     _change(a, cov.get("baseline") or {}))
+            for a in sorted(rows, key=lambda a: (-_pct(_progress(a), a["cell_sets_counted"]), a["name"]))]
     st.markdown("".join(bars), unsafe_allow_html=True)
     who = ", ".join(f"{k} {v}" for k, v in sorted(cov["judged_by"].items(), key=lambda kv: -kv[1]))
     st.caption(f"% on the right = the blue part: exact CL term on CAP + proposed by us + better term already in "
                f"CL. ▲/▼ = change in that % since the last sweep (blank: no change). Last sweep {cov['swept_on']}. "
                f"Judged by: {who}. "
                "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
+
+    for a in cov.get("not_on_cap") or []:
+        n = a["cell_sets_counted"]
+        legend = " &nbsp; ".join(
+            f'<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:{col};'
+            f'margin-right:4px;vertical-align:-1px;"></span>{label}' for _, label, col in NOT_ON_CAP_PARTS)
+        st.markdown(f'<div style="font-size:0.82rem;margin-top:6px;"><b>{a["name"]}</b> '
+                    f'<span style="color:gray;">is not on CAP, so it has no sweep. These are the {n} labels its '
+                    f'curators flagged for a new CL term, at the stage of their request.</span></div>'
+                    f'<div style="font-size:0.78rem;color:gray;margin:4px 0 10px;">{legend}</div>'
+                    + _bar_row(a["name"], n, a, NOT_ON_CAP_PARTS, _pct(a["ntr_in_cl"], n), ""),
+                    unsafe_allow_html=True)
+    if cov.get("not_on_cap"):
+        st.caption("% on the right = flagged labels whose new CL term is now in CL. Not in the totals or the trend "
+                   "above, which count every label on CAP.")
 
     st.markdown("**Coverage by atlas**")
     st.caption("Each row is an atlas; each number is a count of its cell sets. The columns from 'Exact term on "

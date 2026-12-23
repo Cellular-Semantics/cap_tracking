@@ -545,7 +545,40 @@ def coverage_view(data_dir: Path = records.DATA) -> dict:
             trend.append({"date": sid, "scope": scope, **tot})
     swept_on = max(str(c.get("swept_on", "")) for c in covs.values())
     return {"per_atlas": per_atlas, "trend": trend, "judged_by": dict(judged_by), "swept_on": swept_on,
-            "baseline": baseline(snaps, swept_on)}
+            "baseline": baseline(snaps, swept_on), "not_on_cap": not_on_cap(data_dir)}
+
+
+# An atlas not on CAP has no coverage sweep: all we know is the labels its
+# curators flagged for a new CL term. Each is counted once, at the stage of
+# its least advanced request. A request CL closed without adding the term
+# needs work again, so it counts as not started.
+NTR_PARTS = ("ntr_in_cl", "ntr_filed", "ntr_drafted", "ntr_not_started")
+_NTR_PART = {"filed_closed": "ntr_in_cl", "filed_open": "ntr_filed", "drafted": "ntr_drafted",
+             "not_started": "ntr_not_started", "filed_rejected": "ntr_not_started"}
+
+
+def not_on_cap(data_dir: Path = records.DATA) -> list[dict]:
+    """Per atlas with no CAP project: its flagged labels by new-term-request stage."""
+    atlases = records.load_all("atlas", data_dir)
+    off_cap = {aid for aid, a in atlases.items() if not a.get("cap_versions")}
+    pops = records.load_all("population", data_dir)
+    stage: dict[str, dict[str, int]] = {}   # atlas -> population -> least advanced part
+    for wid, item in records.load_all("work_item", data_dir).items():
+        aid = pops.get(item["population_id"], {}).get("atlas_id")
+        if aid not in off_cap:
+            continue
+        row = findings_store.get_row(wid, data_dir, data_dir / "decisions.jsonl", REPO / "reports")
+        if row["action_route"] not in GITHUB_ROUTES:
+            continue
+        part = NTR_PARTS.index(_NTR_PART[ntr_stage(row)])
+        per = stage.setdefault(aid, {})
+        per[item["population_id"]] = max(per.get(item["population_id"], 0), part)
+    out = []
+    for aid, per in sorted(stage.items()):
+        n = Counter(NTR_PARTS[p] for p in per.values())
+        out.append({"atlas_id": aid, "name": records.ATLAS_SHORT_NAMES.get(aid, atlases[aid].get("atlas_name", aid)),
+                    "cell_sets_counted": len(per), **{k: n.get(k, 0) for k in NTR_PARTS}})
+    return out
 
 
 def baseline(snaps: dict, swept_on: str) -> dict:

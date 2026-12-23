@@ -172,3 +172,24 @@ def test_change_is_measured_from_the_snapshot_on_the_last_sweep_day():
     base = queue_data.baseline(snaps, "2026-12-08")
     assert base["date"] == "2026-12-08" and base["counts"]["eye"]["exact"] == 2
     assert queue_data.baseline(snaps, "2026-11-30") == {}
+
+
+def test_an_atlas_not_on_cap_counts_its_labels_at_their_least_advanced_request(tmp_path, monkeypatch):
+    from cap_tracking import records
+
+    data = tmp_path / "data"
+    records.write("atlas", {"atlas_id": "repro", "atlas_name": "Repro"}, data)               # no CAP project
+    records.write("atlas", {"atlas_id": "eye", "atlas_name": "Eye",
+                            "cap_versions": [{"project_id": "1", "dataset_ids": ["1"]}]}, data)
+    for pid, aid in (("pop-001", "repro"), ("pop-002", "repro"), ("pop-003", "eye")):
+        records.write("population", {"population_id": pid, "atlas_id": aid, "labels": [{"label_name": pid}]}, data)
+    for wid, pid in (("001_repro_a", "pop-001"), ("002_repro_b", "pop-001"), ("003_repro_c", "pop-002"), ("004_eye_d", "pop-003")):
+        records.write("work_item", {"work_item_id": wid, "population_id": pid, "kind": "new_term",
+                                    "created": "2026-12-01"}, data)
+    (data / "decisions.jsonl").write_text("")
+    stages = {"001_repro_a": "filed_closed", "002_repro_b": "filed_open", "003_repro_c": "not_started", "004_eye_d": "filed_closed"}
+    monkeypatch.setattr(queue_data, "ntr_stage", lambda r: stages[r["row_id"]])
+
+    [a] = queue_data.not_on_cap(data)
+    assert (a["atlas_id"], a["cell_sets_counted"]) == ("repro", 2)
+    assert (a["ntr_in_cl"], a["ntr_filed"], a["ntr_not_started"]) == (0, 1, 1)
