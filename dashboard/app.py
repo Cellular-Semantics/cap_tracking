@@ -32,9 +32,14 @@ QUAD_META = {
 ROUTE_LABEL = {"cap_comment": "CAP comment", "github_issue": "GitHub issue", "both": "Both",
                "blocked": "Blocked", "skip": "Skip", "(none)": "Unset"}
 
+# Colour-blind safe: blue = addressed (dark = furthest along), orange = not
+# yet (dark = furthest from done). The same six colours, in the same order, as
+# COVERAGE_PARTS below; checked with the dataviz skill's validator.
+BLUE = ("#0e3d7e", "#2370cd", "#6aabf1")     # dark -> light
+ORANGE = ("#f6a36a", "#d45a14", "#8a3209")   # light -> dark
 STAGE_COLOR = {
-    "fix_landed": "#0aac23", "fix_filed": "#17998f", "no_change_needed": "#8a93a6",
-    "investigated": "#257de0", "found": "#e3ad4e", "blocked": "#dc3c3d",
+    "fix_landed": BLUE[0], "fix_filed": BLUE[1], "no_change_needed": BLUE[2],
+    "investigated": ORANGE[0], "found": ORANGE[1], "blocked": ORANGE[2],
 }
 STAGE_LABEL = {
     "fix_landed": "Fix landed", "fix_filed": "Fix filed", "no_change_needed": "No change needed",
@@ -42,17 +47,20 @@ STAGE_LABEL = {
 }
 
 
-# (count key, label, colour). The first three are progress: one green ramp,
-# darkest = best, and the % on the right of each bar is their sum. The two
-# reds are cell sets CL can't give an exact term: one red ramp, darker = worse.
-# Greens and reds checked with the dataviz skill's ordinal validator.
+# (count key, label, colour). The first three are progress: one blue ramp,
+# darkest = best, and the % on the right of each bar is their sum. The next
+# three are cell sets no existing CL term fits: one orange ramp, darker =
+# further from a term. Blue against orange stays apart for every common kind
+# of colour blindness (deutan, protan, tritan); each ramp and the bar's
+# neighbouring pairs pass the dataviz skill's validator. The counts are also
+# in the table below, for the light steps' low contrast.
 COVERAGE_PARTS = [
-    ("exact", "Exact CL term on CAP", "#14633c"),
-    ("proposed", "Proposed by us, not yet on CAP", "#2e8b57"),
-    ("better_term_exists", "Better term already in CL", "#6fbf86"),
-    ("need_new_term", "Needs a new CL term", "#4a7fc1"),
-    ("need_new_term_state", "Subcluster or state, no term", "#e8807b"),
-    ("not_a_single_type", "Mixed or unknown cell type", "#b71c1c"),
+    ("exact", "Exact CL term on CAP", BLUE[0]),
+    ("proposed", "Proposed by us, not yet on CAP", BLUE[1]),
+    ("better_term_exists", "Better term already in CL", BLUE[2]),
+    ("need_new_term", "Needs a new CL term", ORANGE[0]),
+    ("need_new_term_state", "Subcluster or state, no term", ORANGE[1]),
+    ("not_a_single_type", "Mixed or unknown cell type", ORANGE[2]),
     ("unjudged", "Not checked yet", "#e4e4e4"),
 ]
 PROGRESS_KEYS = ("exact", "proposed", "better_term_exists")
@@ -110,12 +118,12 @@ def render_coverage(cov: dict):
             f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" '
             f'title="{a["name"]}">{a["name"]} <span style="color:gray;">({total})</span></div>'
             f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;'
-            f'background:rgba(128,128,128,0.2);gap:1px;min-width:0;">{segs}</div>'
+            f'background:rgba(128,128,128,0.2);gap:2px;min-width:0;">{segs}</div>'
             f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">'
             f'{_pct(_progress(a), total)}%</div></div>')
     st.markdown("".join(bars), unsafe_allow_html=True)
     who = ", ".join(f"{k} {v}" for k, v in sorted(cov["judged_by"].items(), key=lambda kv: -kv[1]))
-    st.caption(f"% on the right = the green part: exact CL term on CAP + proposed by us + better term already in "
+    st.caption(f"% on the right = the blue part: exact CL term on CAP + proposed by us + better term already in "
                f"CL. Last sweep {cov['swept_on']}. Judged by: {who}. "
                "Judgements are step 2 (labels taken at face value); Claude's are not yet reviewed by a curator.")
 
@@ -681,7 +689,7 @@ with tab_progress:
         bar_html.append(
             '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">'
             f'<div style="width:230px;font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{atlas}">{atlas} <span style="color:gray;">({total})</span></div>'
-            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,0.2);gap:1px;min-width:0;">{segs}</div>'
+            f'<div style="flex:1;display:flex;height:18px;border-radius:4px;overflow:hidden;background:rgba(128,128,128,0.2);gap:2px;min-width:0;">{segs}</div>'
             f'<div style="width:46px;text-align:right;font-family:monospace;font-weight:700;font-size:0.82rem;">{pct}%</div>'
             '</div>'
         )
