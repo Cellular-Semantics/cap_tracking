@@ -41,6 +41,7 @@ schemas/*.yaml ──just generate──▶ generated/vocab.py         (allowed 
 | `src/cap_tracking/records.py` | Reads, validates and writes work items, populations and atlases. |
 | `src/cap_tracking/findings_store.py` | A work item joined with its population, atlas and decisions, as one row (what the dashboard and CLI read). |
 | `src/cap_tracking/accept.py`, `cap_sync.py` | New work items from triage; refreshing records from CAP and GitHub. |
+| `src/cap_tracking/atlas_reporter.py` | Evidence for an atlas not on CAP from its Atlas-reporter project (`SOURCES`), read at one commit and cached in `.cache/atlas-reporter/`. Used by the `atlas-reporter` skill. |
 | `src/cap_tracking/coverage.py` | The coverage sweep: cell sets from every HCA dataset on CAP, judgements kept or cleared, counts and snapshots. Schema: `coverage.yaml`. |
 | `.claude/hooks/check_written_file.py` | Runs `checks` on each file Claude edits. |
 | `.claude/hooks/check_bash_changes.py` | Runs `checks` on tracker files a Bash command of Claude's changed (including the `just` CLI). |

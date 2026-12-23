@@ -56,6 +56,13 @@ recorded as a decision.
 6. **Check the mapping.** *"Run a mapping check on 118."* Claude finds the
    best CL term with ontology tools and writes an evidence dossier. Most
    CAP edits stop here; a new-term request needs every evidence step.
+
+   **Reproductive atlas (not on CAP).** *"Check Atlas-reporter for 078."*
+   The `atlas-reporter` skill reads the Atlas-reporter project's files for
+   the item (its atlas labels, markers, what the source atlases called the
+   same cells, the preprint) and adds a partial annotation-check to the
+   dossier, citing the commit it read. Drafting a new-term request for this
+   atlas runs it first. By hand: `just atlas-reporter 078_...`.
 7. **Draft.** *"Draft the CAP comment for 118"* gives a checklist for the
    edit. *"Draft the NTR for 125"* gives a request ready to post.
 8. **Do it by hand.** Edit the mapping on CAP, or post the request at

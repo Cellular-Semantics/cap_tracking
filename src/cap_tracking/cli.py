@@ -14,6 +14,7 @@ import yaml
 
 from cap_tracking import (
     accept,
+    atlas_reporter,
     cap_note,
     cap_sync,
     checks,
@@ -671,6 +672,14 @@ def cmd_review_proposals(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+def cmd_atlas_reporter(args: argparse.Namespace) -> int:
+    """Pull Atlas-reporter evidence for work items of an atlas not on CAP. Never writes the tracker."""
+    for wid in args.row_ids:
+        digest = atlas_reporter.run(wid, commit=args.commit)
+        print(f"{wid}: {digest}")
+    return 0
+
+
 def cmd_gen_evidence(args: argparse.Namespace) -> int:
     row = _row(args.row_id)
     if row is None:
@@ -998,6 +1007,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("row_id", nargs="?", default=None)
     p.set_defaults(func=cmd_findings)
+
+    p = sub.add_parser(
+        "atlas-reporter",
+        help="Pull Atlas-reporter evidence (labels, markers, co-annotation, preprint) for work items of an "
+             "atlas not on CAP, into reports/{atlas}/raw/{row_id}/. Reads the tracker, never writes it.",
+    )
+    p.add_argument("row_ids", nargs="+")
+    p.add_argument("--commit", default=None,
+                   help="Read this Atlas-reporter commit instead of the branch's latest (to repeat an earlier pull).")
+    p.set_defaults(func=cmd_atlas_reporter)
 
     p = sub.add_parser(
         "gen-evidence",
