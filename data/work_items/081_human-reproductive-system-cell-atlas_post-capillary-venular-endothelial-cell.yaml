@@ -12,8 +12,9 @@ evidence: 'Atlas labels (4): L4:Endo_ven_pcv; L4:Endo_ven_apcv; L4:Endo_ven_tpcv
 source_tags:
 - cl_new_term_candidates.tsv
 created: '2026-11-27'
-last_synced: '2026-12-22'
+last_synced: '2026-12-23'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3937
-  github_issue_state: open
+  github_issue_state: closed
   closing_pr: https://github.com/obophenotype/cell-ontology/pull/3962
+  github_issue_close_reason: completed

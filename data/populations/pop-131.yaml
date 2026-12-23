@@ -35,4 +35,4 @@ labels:
     - CL:0000575
     fb_comment: 'Suggest changing ontology mapping to ''corneal epithelial cell'' until closer matching
       term is available (''transit amplifying cell of corneal epithelium'': https://github.com/obophenotype/cell-ontology/issues/3917).'
-last_synced: '2026-12-22'
+last_synced: '2026-12-23'
