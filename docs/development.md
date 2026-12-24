@@ -44,6 +44,7 @@ schemas/*.yaml ──just generate──▶ generated/vocab.py         (allowed 
 | `src/cap_tracking/coverage.py` | The coverage sweep: cell sets from every HCA dataset on CAP, judgements kept or cleared, counts and snapshots. Schema: `coverage.yaml`. |
 | `.claude/hooks/check_written_file.py` | Runs `checks` on each file Claude edits. |
 | `.claude/hooks/check_bash_changes.py` | Runs `checks` on tracker files a Bash command of Claude's changed (including the `just` CLI). |
+| `.claude/hooks/guard_outbound.py`, `outbound.py` | Before a Bash command: a push, a PR, a GitHub comment or issue, or a write to a web service needs a person's yes (below). |
 | `.githooks/pre-commit` | Runs `generate --check` and `checks` on staged files. |
 | `.githooks/py` | The Python both hooks run: `uv run` on the Mac, `.venv-sandbox` in the sandbox. |
 | `.github/workflows/` | `test.yml` (every PR), `cl-scan.yml` (weekly CL scan), `sync-cap.yml` (daily CAP sync). |
@@ -78,6 +79,7 @@ lives, then runs:
 |---|---|---|
 | Claude Code edit hook | the file just edited (decisions: last line) | problems; warnings shown |
 | Claude Code Bash hook | tracker files the command changed (decisions: append-only, new lines) | problems; warnings shown, and a change to `data/` outside the CLI |
+| Claude Code outbound guard | the command itself, before it runs | anything leaving the repo the user hasn't asked for (below) |
 | pre-commit | staged files (a file with unstaged edits too is stopped: stage or stash them) | problems |
 | CI, every PR | format: everything; facts: files the PR changed | problems |
 | `sync-cap.yml`, daily | files the sync changed, before it commits | problems (nothing is pushed) |
@@ -94,6 +96,28 @@ can't be reached, checks warn and never block. Lookups are cached in
 missing from a copy over an hour old is looked up again in a fresh
 download, so a term CL added today (often from one of our own requests)
 isn't reported as "not a CL term".
+
+## The outbound guard
+
+`guard_outbound.py` runs before every Bash command Claude runs. A push, a
+PR, a GitHub comment, issue, edit or merge, a `gh api` write, a GraphQL
+mutation, or a `curl`/`wget` that sends data (not to localhost) can't be
+undone, so it needs a person's yes. Reads (`gh pr view`, `gh api` GETs,
+GraphQL queries, downloads) always go through. `outbound.py` decides which
+commands count, and is where to add one.
+
+- **Permission prompts on**: the hook answers `ask`, and Claude Code shows
+  the user the command.
+- **Prompts off** (`bypassPermissions`, `dontAsk`, `auto`), where an `ask`
+  may never reach anyone: it runs only if the user's latest message asks
+  for that kind of action, by phrase (`outbound.ASKED`: "push", "open a
+  PR", "post"...; "check PR 3947" or "draft a comment" don't count).
+  Otherwise it's denied and Claude must ask. A yes in the user's next
+  message then allows what was denied, once. A merge always needs that
+  yes. If the transcript can't be read, it denies.
+
+It only sees shell commands: code that sends from inside a script, or an
+MCP tool, isn't checked. Tests: `tests/test_outbound_hook.py`.
 
 ## Common changes
 

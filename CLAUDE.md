@@ -20,7 +20,9 @@ for the day-to-day steps.
 - Plain English. Short sentences. No jargon where a common word will do.
 - **Never push** (including a new branch), and never open a PR, unless the
   user's current message asks for it. Commit locally and say what's
-  unpushed. A plan that mentions pushing is not permission.
+  unpushed. A plan that mentions pushing is not permission. A hook
+  (`guard_outbound.py`) blocks a push or post the user's latest message
+  didn't ask for: when it does, ask; don't work around it.
 - **Never post to GitHub or edit CAP.** Draft; a curator posts or edits by
   hand and records it (`mark-ntr-filed`, `mark-cap-done`).
 - **Never state a CL term id from memory.** Check it with OLS4

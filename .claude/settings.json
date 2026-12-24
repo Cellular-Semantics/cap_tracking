@@ -41,6 +41,10 @@
         "hooks": [
           {
             "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.githooks/py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_outbound.py\""
+          },
+          {
+            "type": "command",
             "command": "\"$CLAUDE_PROJECT_DIR/.githooks/py\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_bash_changes.py\""
           }
         ]
