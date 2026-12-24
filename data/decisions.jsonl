@@ -446,3 +446,5 @@
 {"row_id": "507_heoca-lung-organoid_enterocytes", "date": "2026-12-22", "who": "Maria", "reason": "Taking this on.", "action": "assign", "assigned_to": "Maria"}
 {"row_id": "508_heoca-lung-organoid_tuft-cells", "date": "2026-12-22", "who": "Maria", "reason": "Taking this on.", "action": "assign", "assigned_to": "Maria"}
 {"row_id": "073_gut_muscularis-propria-fibroblasts", "date": "2026-12-22", "who": "Maria", "reason": "Taking this on.", "action": "assign", "assigned_to": "Maria"}
+{"row_id": "098_human-reproductive-system-cell-atlas_corpus-cavernosum-fibroblast", "date": "2026-12-24", "who": "Courtney", "action": "file_ntr", "issue_url": "https://github.com/obophenotype/cell-ontology/issues/3976", "reason": "Filed to GitHub: https://github.com/obophenotype/cell-ontology/issues/3976; PR https://github.com/obophenotype/cell-ontology/pull/3977"}
+{"row_id": "099_human-reproductive-system-cell-atlas_corpus-spongiosum-fibroblast", "date": "2026-12-24", "who": "Courtney", "action": "file_ntr", "issue_url": "https://github.com/obophenotype/cell-ontology/issues/3978", "reason": "Filed to GitHub: https://github.com/obophenotype/cell-ontology/issues/3978"}
