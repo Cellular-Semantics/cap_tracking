@@ -9,8 +9,9 @@ that matter into a short list, and keeps it in one GitHub issue
   obsolete, isn't a CL term, is stored under an old name, or names more
   than one id. Cleared only by fixing it (`accept-proposal`,
   `reject-proposal`), never by a review.
-- **released**: a term we were waiting for is now in a CL release: a
-  blocked work item's proposal, or a new-term request's `new_cl_id`.
+- **released**: a term we were waiting for is now in a CL release: what
+  an awaiting_release work item waits for (`set-route --waiting-for`), a
+  blocked one's proposal, or a new-term request's `new_cl_id`.
 - **obsolete**: CAP maps a label to an obsolete CL term, or to an id that
   isn't one.
 - **renamed**: the name CAP shows for a term isn't CL's name for it.
@@ -53,7 +54,7 @@ HEADINGS = {
 HOW = {
     "proposal": "Fix with `just accept-proposal <item> <CL id> --who <name> --reason \"...\"` "
                 "(or `reject-proposal`); a review doesn't clear these.",
-    "released": "Unblock the work item, or remap CAP to the new term; then review it.",
+    "released": "Set the work item's route back (`just set-route`) and remap CAP to the new term; then review it.",
     "obsolete": "Fix the CAP mapping (a work item if it needs one); then review it.",
     "renamed": "Either CL renamed the term (sometimes narrowing its meaning) or CAP holds a name that isn't "
                "this id's. If the label still fits, review it as `keep`; if not, open a work item and review "
@@ -109,8 +110,17 @@ def _proposal(found: dict, ols: verify.Ols, row: dict) -> None:
             _add(found, "proposal", cl_id, t.label, rid, written, f"one of {len(ids)} ids in one proposal: pick one")
         elif written and not _names(written, t.label):
             _add(found, "proposal", cl_id, t.label, rid, written, "stored under an old name")
-        elif row.get("action_route") == "blocked":
+        elif row.get("action_route") in ("blocked", "awaiting_release"):
             _add(found, "released", cl_id, t.label, rid, written)
+
+
+def _awaited(found: dict, ols: verify.Ols, row: dict) -> None:
+    """The CL ids an awaiting_release work item waits for: listed as waiting
+    until they are in a CL release, then as released."""
+    for cl_id in CL_ID.findall(row.get("waiting_for") or ""):
+        t = ols.term(cl_id)
+        if t.exists:
+            _add(found, "waiting" if t.unreleased else "released", cl_id, t.label, row["row_id"])
 
 
 def _cap_copy(found: dict, ols: verify.Ols, cl_id: str, written: str, use: str) -> None:
@@ -138,6 +148,8 @@ def collect(ols: verify.Ols, data_dir: Path = DATA, decisions_path: Path | None 
 
     for row in rows:
         _proposal(found, ols, row)
+        if row.get("action_route") == "awaiting_release":
+            _awaited(found, ols, row)
     for wid, item in items.items():
         new_id = ((item or {}).get("new_term_request") or {}).get("new_cl_id")
         if new_id:

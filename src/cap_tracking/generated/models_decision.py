@@ -158,12 +158,19 @@ class DecisionAction(str, Enum):
 
 class ActionRoute(str, Enum):
     """
-    Same five values as today's action_route column.
+    How a work item is acted on, as a set_route decision records it.
     """
     cap_comment = "cap_comment"
     skip = "skip"
     github_issue = "github_issue"
     blocked = "blocked"
+    """
+    Can't go on until something is decided or found out: a question for a person, not a wait on someone else. Say what in the reason.
+    """
+    awaiting_release = "awaiting_release"
+    """
+    Our part is done or ready, but the next step (usually a CAP edit) needs a CL term that is not yet in a CL release and OLS4. Name the term in waiting_for. Not blocked: nothing to decide, only to wait.
+    """
     both = "both"
 
 
@@ -240,7 +247,11 @@ class Decision(ConfiguredBaseModel):
                                                            'reviewed_cl_term': {'name': 'reviewed_cl_term',
                                                                                 'required': True}}},
                     'preconditions': {'slot_conditions': {'action': {'equals_string': 'review_cl_change',
-                                                                     'name': 'action'}}}}],
+                                                                     'name': 'action'}}}},
+                   {'postconditions': {'slot_conditions': {'waiting_for': {'name': 'waiting_for',
+                                                                           'required': True}}},
+                    'preconditions': {'slot_conditions': {'route': {'equals_string': 'awaiting_release',
+                                                                    'name': 'route'}}}}],
          'tree_root': True})
 
     row_id: str = Field(default=..., description="""Which finding this decision is about.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
@@ -260,6 +271,8 @@ class Decision(ConfiguredBaseModel):
     dossier_ref: Optional[str] = Field(default=None, description="""A path and section into the finding's dossier, when the decision follows from one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     reviewed_cl_term: Optional[str] = Field(default=None, description="""Required when action is review_cl_change (a rule on Decision): the term's name in OLS4 when it was reviewed. If CL renames the term again, the review no longer matches and the change comes back for review.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
     review_outcome: Optional[ClReviewOutcome] = Field(default=None, description="""Required when action is review_cl_change (a rule on Decision).""", json_schema_extra = { "linkml_meta": {'domain_of': ['Decision']} })
+    waiting_for: Optional[str] = Field(default=None, description="""Required when route is awaiting_release (a rule on Decision): what the work item waits for. A CL id (CL:nnnnnnn) when the new term has one, otherwise the CL issue or PR URL. The weekly CL scan reports the work item as ready once a CL id here is in a CL release and OLS4.""", json_schema_extra = { "linkml_meta": {'annotations': {'cl_check': {'tag': 'cl_check', 'value': 'pending'}},
+         'domain_of': ['Decision']} })
 
     @field_validator('date')
     def pattern_date(cls, v):

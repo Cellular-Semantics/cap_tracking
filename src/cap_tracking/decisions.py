@@ -23,17 +23,20 @@ SCHEMA = Path(__file__).parent / "schemas" / "decision.yaml"
 
 
 @cache
-def requires() -> dict[str, tuple[str, ...]]:
-    """Which slots each action requires, read from the rules on Decision in
-    decision.yaml. The validator already enforces them; this is only so the
-    error can say which action made the slot required."""
+def requires() -> dict[tuple[str, str], tuple[str, ...]]:
+    """Which slots a value requires, read from the rules on Decision in
+    decision.yaml, keyed by (slot, value): ("action", "set_route") needs
+    route, ("route", "awaiting_release") needs waiting_for. The validator
+    already enforces them; this is only so the error can say which value
+    made the slot required."""
     from linkml_runtime.utils.schemaview import SchemaView
 
-    out: dict[str, tuple[str, ...]] = {}
+    out: dict[tuple[str, str], tuple[str, ...]] = {}
     for rule in SchemaView(str(SCHEMA)).get_class("Decision").rules:
-        action = rule.preconditions.slot_conditions["action"].equals_string
+        (slot, cond), = rule.preconditions.slot_conditions.items()
         needed = tuple(n for n, c in rule.postconditions.slot_conditions.items() if c.required)
-        out[action] = out.get(action, ()) + needed
+        key = (slot, cond.equals_string)
+        out[key] = out.get(key, ()) + needed
     return out
 
 
@@ -67,16 +70,18 @@ def _validator():
 def validate(fields: dict) -> list[str]:
     """Every schema problem with this decision.
 
-    A slot required by one of the schema's per-action rules gets a message
-    naming the action, in place of the validator's bare "is a required
-    property"; an empty value counts as missing.
+    A slot required by one of the schema's rules gets a message naming the
+    value that requires it (an action, or a route), in place of the
+    validator's bare "is a required property"; an empty value counts as
+    missing.
     """
-    needed = requires().get(fields.get("action", ""), ())
-    generic = {f"{slot!r} is a required property in /" for slot in needed}
+    needed = [(slot, on, fields.get(on)) for (on, value), slots in requires().items()
+              if fields.get(on) == value for slot in slots]
+    generic = {f"{slot!r} is a required property in /" for slot, _, _ in needed}
     problems = [r.message for r in _validator().validate(fields, "Decision").results if r.message not in generic]
-    for slot in needed:
+    for slot, on, value in needed:
         if not fields.get(slot):
-            problems.append(f"{slot!r} is required when action is {fields.get('action')!r}")
+            problems.append(f"{slot!r} is required when {on} is {value!r}")
     problems += number_range_problems(fields)
     return problems
 

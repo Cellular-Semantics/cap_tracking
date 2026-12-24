@@ -131,8 +131,8 @@ uv run python -m cap_tracking status      # or: just status
 ```
 
 Prints every work item in exactly one bucket — DONE, OUTSTANDING, NO ACTION
-(skip), or NEEDS DECISION (blocked) — so nothing silently falls through the
-cracks.
+(skip), NEEDS DECISION (blocked), or WAITING FOR A CL RELEASE
+(awaiting_release) — so nothing silently falls through the cracks.
 
 [`just`](https://github.com/casey/just) is optional — it's only a thin
 wrapper. Every `just X` recipe below is one line of
@@ -153,7 +153,8 @@ the `uv run` form directly.
   200 were handed out before, in one shared sequence. A decision accepting
   a number outside its accepter's range fails the checks.
 - **Route**: `cap_comment` for a mapping fix, `github_issue` for a new term
-  or a CL change, unless a decision sets `blocked` or `skip`.
+  or a CL change, unless a decision sets `blocked`, `awaiting_release`
+  (waiting for a CL term to be released) or `skip`.
 - **Status** (CAP edit or NTR) is worked out, never typed: drafted once a
   draft exists, done or filed once a decision records it, merged once
   GitHub says the issue is closed.

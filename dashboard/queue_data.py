@@ -103,6 +103,7 @@ def _issue_tags(route):
         "github_issue": [("CL", "cl")],
         "both": [("CAP", "cap"), ("CL", "cl")],
         "blocked": [("Blocked", "blocked")],
+        "awaiting_release": [("CL release", "release")],
         "skip": [("Skip", "skip")],
     }.get(route, [])
 
@@ -206,6 +207,18 @@ def build():
             add(needs_you, rid, "Decide: route is blocked",
                 "This row is marked blocked. Decide what unblocks it, or confirm it should stay that way.",
                 f"{r['class'] or 'unresolved'} -- {why}", "from tracker")
+
+    # Not blocked: our part is done or ready, and the next step needs a CL
+    # term that isn't in a CL release yet. The weekly CL scan says when it is.
+    for rid in row_ids:
+        if rid in seen or rows[rid]["action_route"] != "awaiting_release":
+            continue
+        routes = [d for d in by_row.get(rid, []) if d.get("action") == "set_route"]
+        why = routes[-1].get("reason", "") if routes else ""
+        add(waiting, rid, "Waiting: CL term not yet released",
+            "Nothing to do until the term is in a CL release and OLS4. The weekly CL scan lists it "
+            "when it is; then set the route back and file the CAP edit.",
+            f"Waiting for {rows[rid]['waiting_for'] or '?'}" + (f" -- {why}" if why else ""), "from tracker")
 
     for rid in row_ids:
         r = rows[rid]
@@ -380,6 +393,8 @@ def build():
     # not the queue categorisation above. Each finding is one CAP label that
     # needs a better CL mapping or a new CL term:
     #   blocked           -- route == blocked
+    #   (route awaiting_release counts as fix_filed: our part is done, and
+    #   the wait is on a CL release, not on us)
     #   no_change_needed  -- route == skip (decided no change was needed)
     #   fix_landed        -- the fix is actually live: CAP's current mapping
     #                        matches what we decided (cap_comment/both), or
@@ -419,6 +434,8 @@ def build():
         route = r["action_route"]
         if route == "blocked":
             return "blocked"
+        if route == "awaiting_release":
+            return "fix_filed"
         if route == "skip":
             return "no_change_needed"
         subs = [s for s in (cap_sub_stage(r), ntr_sub_stage(r)) if s]

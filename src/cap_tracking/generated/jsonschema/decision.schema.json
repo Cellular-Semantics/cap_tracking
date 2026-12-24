@@ -1,12 +1,13 @@
 {
     "$defs": {
         "ActionRoute": {
-            "description": "Same five values as today's action_route column.",
+            "description": "How a work item is acted on, as a set_route decision records it.",
             "enum": [
                 "cap_comment",
                 "skip",
                 "github_issue",
                 "blocked",
+                "awaiting_release",
                 "both"
             ],
             "title": "ActionRoute",
@@ -166,6 +167,26 @@
                             "review_outcome"
                         ]
                     }
+                },
+                {
+                    "if": {
+                        "properties": {
+                            "route": {
+                                "const": "awaiting_release"
+                            }
+                        },
+                        "required": [
+                            "route"
+                        ]
+                    },
+                    "then": {
+                        "properties": {
+                            "waiting_for": {}
+                        },
+                        "required": [
+                            "waiting_for"
+                        ]
+                    }
                 }
             ],
             "description": "One decision about one finding.",
@@ -265,6 +286,13 @@
                 "row_id": {
                     "description": "Which finding this decision is about.",
                     "type": "string"
+                },
+                "waiting_for": {
+                    "description": "Required when route is awaiting_release (a rule on Decision): what the work item waits for. A CL id (CL:nnnnnnn) when the new term has one, otherwise the CL issue or PR URL. The weekly CL scan reports the work item as ready once a CL id here is in a CL release and OLS4.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
                 },
                 "who": {
                     "description": "A person's name, or agent:<skill> for an agent-proposed decision a person accepted.",
@@ -468,6 +496,26 @@
                     "review_outcome"
                 ]
             }
+        },
+        {
+            "if": {
+                "properties": {
+                    "route": {
+                        "const": "awaiting_release"
+                    }
+                },
+                "required": [
+                    "route"
+                ]
+            },
+            "then": {
+                "properties": {
+                    "waiting_for": {}
+                },
+                "required": [
+                    "waiting_for"
+                ]
+            }
         }
     ],
     "description": "One decision about one finding.",
@@ -568,6 +616,13 @@
         "row_id": {
             "description": "Which finding this decision is about.",
             "type": "string"
+        },
+        "waiting_for": {
+            "description": "Required when route is awaiting_release (a rule on Decision): what the work item waits for. A CL id (CL:nnnnnnn) when the new term has one, otherwise the CL issue or PR URL. The weekly CL scan reports the work item as ready once a CL id here is in a CL release and OLS4.",
+            "type": [
+                "string",
+                "null"
+            ]
         },
         "who": {
             "description": "A person's name, or agent:<skill> for an agent-proposed decision a person accepted.",

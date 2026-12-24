@@ -176,3 +176,12 @@ def test_a_reason_left_from_before_a_reopen_is_ignored_while_open(tmp_path):
     r = row(data, tmp_path)
     assert (r["github_issue_status"], r["github_issue_close_reason"]) == ("filed", "")
     assert not schema.ntr_rejected(r)
+
+
+def test_an_awaiting_release_row_says_what_it_waits_for(tmp_path):
+    data = make(tmp_path)
+    decide(data, action="set_route", route="awaiting_release", waiting_for="CL:0019057")
+    r = row(data, tmp_path)
+    assert (r["action_route"], r["waiting_for"]) == ("awaiting_release", "CL:0019057")
+    decide(data, action="set_route", route="cap_comment")
+    assert row(data, tmp_path)["waiting_for"] == ""

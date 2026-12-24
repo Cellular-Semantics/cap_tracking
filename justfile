@@ -33,7 +33,8 @@ add-new-term *ARGS:
 
 # How a work item is acted on, when its kind's default is wrong:
 #   just set-route 023_ocular-surface_limbus-epi github_issue --who Maria --reason "..."
-#   (routes: cap_comment, github_issue, both, skip, blocked)
+#   just set-route 206_ocular-surface_conj-melanocytes awaiting_release --waiting-for CL:0019057 --who Courtney --reason "..."
+#   (routes: cap_comment, github_issue, both, skip, blocked, awaiting_release)
 set-route *ARGS:
     uv run python -m cap_tracking set-route {{ARGS}}
 

@@ -4,8 +4,8 @@ within each tier. Agreed with the curators on 2026-12-07.
 1. Tier, by how easy the fix is:
    A. CAP edits (route cap_comment);
    B. requests to CL (route github_issue: new terms, CL changes).
-   Blocked and skipped work items, and work items in organoid atlases, are
-   not ranked.
+   Blocked, skipped and awaiting-release work items, and work items in
+   organoid atlases, are not ranked.
 2. Within a tier, in order:
    - a curator's own priority (a set_priority decision): high, then
      none or med, then low;

@@ -229,3 +229,15 @@ def test_drafting_again_never_replaces_an_existing_draft(tmp_path, monkeypatch):
         assert draft.read_text() == "curated text"                # and left alone
         assert cli.main([cmd, row_id, "--force"]) == 0            # unless asked
         assert draft.read_text() != "curated text"
+
+
+def test_awaiting_release_records_what_it_waits_for(tmp_path, monkeypatch):
+    data = make(tmp_path, monkeypatch)
+    wait = ["set-route", ROW, "awaiting_release", "--who", "Courtney", "--reason", "CL term merged, not released"]
+    assert cli.main(wait) == 1  # no --waiting-for
+    assert cli.main(["set-route", ROW, "blocked", "--who", "Courtney", "--reason", "r",
+                     "--waiting-for", "CL:0019057"]) == 1  # --waiting-for only with awaiting_release
+    assert logged(data) == []
+    assert cli.main([*wait, "--waiting-for", "CL:0019057"]) == 0
+    [d] = logged(data)
+    assert (d["route"], d["waiting_for"]) == ("awaiting_release", "CL:0019057")

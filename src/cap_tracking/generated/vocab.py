@@ -62,6 +62,7 @@ ACTION_ROUTE = (
     'skip',
     'github_issue',
     'blocked',
+    'awaiting_release',
     'both',
 )
 
@@ -223,6 +224,7 @@ CL_ID_SLOTS = {
     'new_cl_id': ('pending', None),
     'other_cap_cl_ids': ('cap_copy', None),
     'proposed_cl_id': ('claim', 'proposed_cl_term'),
+    'waiting_for': ('pending', None),
 }
 
 

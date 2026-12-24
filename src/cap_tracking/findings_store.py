@@ -228,6 +228,8 @@ def get_row(row_id: str, data_dir: Path = DATA, decisions_path: Path | None = No
         "created": item.get("created", ""),
         "n_labels": str(len(links)),
         "priority": _latest(decs, "set_priority", "priority"),
+        # What an awaiting_release work item waits for: a CL id or a CL issue/PR URL.
+        "waiting_for": _latest(decs, "set_route", "waiting_for") if route == "awaiting_release" else "",
         "assigned_to": assignee(decs)[0],
         "assigned_since": assignee(decs)[1],
         "last_synced": item.get("last_synced", "") or pop.get("last_synced", ""),
