@@ -12,7 +12,7 @@ evidence: 'Atlas labels (3): L4:Mesen_FallopianFibs; L4:Mesen_FallopianFib_Fetal
 source_tags:
 - cl_new_term_candidates.tsv
 created: '2026-11-27'
-last_synced: '2026-12-23'
+last_synced: '2026-12-24'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3955
   closing_pr: https://github.com/obophenotype/cell-ontology/pull/3956

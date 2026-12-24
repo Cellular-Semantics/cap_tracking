@@ -17,4 +17,4 @@ labels:
   - SLC4A1
   cells: 5803
   author_rationale: Cell annotations based on collapsing sc-fine-annotation to broader cell categories.
-last_synced: '2026-12-23'
+last_synced: '2026-12-24'

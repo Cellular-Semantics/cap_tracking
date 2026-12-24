@@ -16,4 +16,4 @@ labels:
   - TACSTD2
   cells: 5582
   author_rationale: Annotation with CLDN10, TACSTD2. We noticed CCL2 on running differential expression.
-last_synced: '2026-12-23'
+last_synced: '2026-12-24'
