@@ -82,7 +82,8 @@ recorded as a decision.
   - **our own proposals** with an old name, an obsolete id or two ids at
     once: fix them with `accept-proposal` or `reject-proposal`;
   - **released**: a term we were waiting for is now in a CL release, so a
-    blocked item can move;
+    work item waiting for it (route `awaiting_release`) can move: set its
+    route back and file the CAP edit;
   - **CAP uses an obsolete id**;
   - **CAP shows a different name from CL's**: CL renamed the term (sometimes
     narrowing it, as "colonocyte" became "crypt top colonocyte") or CAP
@@ -128,7 +129,8 @@ accept`.
     decide (blocked work, feedback from outside the team, a check that
     disagrees with the tracker). *Ready to draft*: Claude can prepare the
     CAP note or NTR; you review it before anything goes out.
-  - **Waiting**: filed; nothing to do until the CL maintainers act.
+  - **Waiting**: filed; nothing to do until the CL maintainers act. Also
+    work items waiting for a CL release (below).
   - **Done**: posted, merged, or decided not needed. A new-term request
     counts as done only when CL closes it as completed. If CL closes it
     as *not planned* or as a *duplicate*, it moves to *Needs a decision*:
@@ -144,6 +146,15 @@ accept`.
     Now: gut, kidney, ocular surface and fibroblasts. See them with
     `just focus list`; change them with `just focus add` / `remove`.
   - Not ranked, shown last: blocked or skipped items, and organoid atlases.
+- **Blocked or waiting?** Use `blocked` only when something must be
+  decided or found out first. When our part is done and the next step (a
+  CAP edit, usually) needs a CL term that is merged but not yet in a CL
+  release, use `awaiting_release` and name the term:
+  `just set-route <id> awaiting_release --waiting-for CL:nnnnnnn --who
+  "Name" --reason "..."` (the CL issue or PR URL if the term has no id
+  yet). It shows under **Waiting**, not *Needs a decision*, and counts as
+  *fix filed* on the progress bars. The Monday CL scan lists it as
+  **released** once the term is in a release.
   - Each card says why it's where it is, e.g. *A · CAP edit · focus: Gut ·
     term ready · 1 label*. Cell counts and community feedback don't count.
 - **Details** on any row shows its CAP labels, community feedback (with a

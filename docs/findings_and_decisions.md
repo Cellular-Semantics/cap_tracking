@@ -159,7 +159,8 @@ written. Example lines for the row above:
 | `date` | yes | `YYYY-MM-DD` |
 | `who` | yes | A person's name, or `agent:<skill>` for an agent-proposed decision a person accepted |
 | `action` | yes | One of the `DecisionAction` values in `src/cap_tracking/schemas/decision.yaml`, which says what each means |
-| `route` | only on `set_route` | `cap_comment`, `skip`, `github_issue`, `blocked` or `both` |
+| `route` | only on `set_route` | `cap_comment`, `skip`, `github_issue`, `blocked`, `awaiting_release` or `both` |
+| `waiting_for` | only with route `awaiting_release` | The CL id the work item waits for, or the CL issue or PR URL if the term has no id yet |
 | `proposed_cl_id` / `proposed_cl_term` | only on `accept_proposal` / `override` | The mapping being accepted |
 | `priority` | only on `set_priority` | `low`, `med` or `high` |
 | `issue_url` | only on `file_ntr` | The GitHub issue URL, once a curator has posted the draft request — replaces today's `mark-ntr-filed` command |

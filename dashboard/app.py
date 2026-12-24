@@ -31,7 +31,8 @@ QUAD_META = {
              "desc": "Applied, closed, or marked skip.", "color": "#0aac23"},
 }
 ROUTE_LABEL = {"cap_comment": "CAP comment", "github_issue": "GitHub issue", "both": "Both",
-               "blocked": "Blocked", "skip": "Skip", "(none)": "Unset"}
+               "blocked": "Blocked", "awaiting_release": "Waiting for CL release", "skip": "Skip",
+               "(none)": "Unset"}
 
 # Colour-blind safe: blue = addressed (dark = furthest along), orange = not
 # yet (dark = furthest from done). The same six colours, in the same order, as
@@ -370,6 +371,11 @@ def render_action_plan(row_id, r, cap_links):
         st.warning("Route is **blocked** -- see \"Decide: route is blocked\" on the "
                     "To do tab for why, and what would unblock it.")
         return
+    if route == "awaiting_release":
+        st.info(f"Waiting for a CL release: **{r['waiting_for'] or '?'}**. Nothing to do until the term "
+                "is in a CL release and OLS4; the weekly CL scan lists it when it is. Then set the route "
+                "back (`just set-route`) and file the CAP edit.")
+        return
 
     cap_done = r["comment_status"] == "done"
     ntr_done = r["github_issue_status"] not in ("not_started", "drafted")
@@ -621,7 +627,7 @@ with tab_todo:
             with c1:
                 st.markdown(f"**{item['label']}**  \n:gray[{item['atlas']}]")
             with c2:
-                tag_color = {"cap": "blue", "cl": "violet", "blocked": "red", "skip": "gray"}
+                tag_color = {"cap": "blue", "cl": "violet", "blocked": "red", "release": "orange", "skip": "gray"}
                 tags_md = " ".join(f":{tag_color[kind]}-badge[{label}]" for label, kind in item["issue_tags"])
                 if step:
                     tags_md += f" :gray-badge[{step}]"
@@ -739,6 +745,7 @@ with tab_progress:
             '</div>'
         )
     st.markdown("".join(bar_html), unsafe_allow_html=True)
-    st.caption("% on the right = addressed (fix filed, landed, or decided no change was needed).")
+    st.caption("% on the right = addressed (fix filed, landed, or decided no change was needed). A work item "
+               "waiting for its CL term to be released counts as fix filed: our part is done.")
 
 st.caption("Read-only, live read of `data/work_items/`, `data/populations/`, `data/atlases/` + `data/decisions.jsonl`. Nothing here writes back to the repo.")

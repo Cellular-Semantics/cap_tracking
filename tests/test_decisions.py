@@ -171,3 +171,9 @@ def test_hook_checks_only_the_last_line_and_ignores_other_files(tmp_path):
     result = run(path)
     assert result.returncode == 2 and "'bogus' is not one of" in result.stderr
     assert run(tmp_path / "data" / "notes.md").returncode == 0
+
+
+def test_waiting_for_required_when_route_is_awaiting_release():
+    waiting = {**GOOD, "route": "awaiting_release"}
+    assert "'waiting_for' is required when route is 'awaiting_release'" in problems(waiting)
+    assert problems({**waiting, "waiting_for": "CL:0019057"}) == ""

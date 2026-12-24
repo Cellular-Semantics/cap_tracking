@@ -1,4 +1,4 @@
-"""The audit report: every row lands in exactly one of four buckets, every run."""
+"""The audit report: every row lands in exactly one of five buckets, every run."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ class StatusReport:
     outstanding: list[dict] = field(default_factory=list)
     no_action: list[dict] = field(default_factory=list)
     needs_decision: list[dict] = field(default_factory=list)
+    awaiting_release: list[dict] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
 
@@ -42,6 +43,9 @@ def classify(row: dict, warnings: list[str]) -> str:
         return "no_action"
     if route == "blocked":
         return "needs_decision"
+    # Not blocked: nothing to decide until the CL term it needs is released.
+    if route == "awaiting_release":
+        return "awaiting_release"
     # CL closed our request without adding the term (not planned, duplicate): decide what next.
     if route in ("github_issue", "both") and ntr_rejected(row):
         return "needs_decision"
@@ -98,6 +102,7 @@ def format_report(report: StatusReport, total: int) -> str:
     lines.append(f"OUTSTANDING (action pending) : {len(report.outstanding)} / {total}")
     lines.append(f"NO ACTION (skip)             : {len(report.no_action)} / {total}")
     lines.append(f"NEEDS DECISION (blocked)     : {len(report.needs_decision)} / {total}")
+    lines.append(f"WAITING FOR A CL RELEASE     : {len(report.awaiting_release)} / {total}")
 
     if report.done:
         lines.append("\n--- DONE ---")
@@ -126,6 +131,11 @@ def format_report(report: StatusReport, total: int) -> str:
             lines.append(
                 f"[{row.get('row_id')}] class={row.get('class')}  notes=\"{row.get('notes', '')}\""
             )
+
+    if report.awaiting_release:
+        lines.append("\n--- WAITING FOR A CL RELEASE ---")
+        for row in report.awaiting_release:
+            lines.append(f"[{row.get('row_id')}] waiting for {row.get('waiting_for') or '?'}")
 
     if report.warnings:
         lines.append("\n--- DATA INTEGRITY WARNINGS ---")

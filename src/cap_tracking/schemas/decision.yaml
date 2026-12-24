@@ -41,6 +41,7 @@ classes:
       - dossier_ref
       - reviewed_cl_term
       - review_outcome
+      - waiting_for
     rules:
       # Read back by decisions.py to word its error messages, so a new rule
       # here is enforced and explained without touching the code.
@@ -58,6 +59,8 @@ classes:
         postconditions: {slot_conditions: {assigned_to: {required: true}}}
       - preconditions: {slot_conditions: {action: {equals_string: review_cl_change}}}
         postconditions: {slot_conditions: {reviewed_cl_term: {required: true}, review_outcome: {required: true}}}
+      - preconditions: {slot_conditions: {route: {equals_string: awaiting_release}}}
+        postconditions: {slot_conditions: {waiting_for: {required: true}}}
 
 slots:
   row_id:
@@ -109,6 +112,14 @@ slots:
   review_outcome:
     description: Required when action is review_cl_change (a rule on Decision).
     range: ClReviewOutcome
+  waiting_for:
+    description: >-
+      Required when route is awaiting_release (a rule on Decision): what the
+      work item waits for. A CL id (CL:nnnnnnn) when the new term has one,
+      otherwise the CL issue or PR URL. The weekly CL scan reports the work
+      item as ready once a CL id here is in a CL release and OLS4.
+    annotations:
+      cl_check: pending
 
 enums:
   DecisionAction:
@@ -155,7 +166,7 @@ enums:
           (e.g. CL:1000347), not a work item; reviewed_cl_term is its name
           in OLS4 at the time.
   ActionRoute:
-    description: Same five values as today's action_route column.
+    description: How a work item is acted on, as a set_route decision records it.
     permissible_values:
       cap_comment:
         in_subset: [needs_cap_edit]
@@ -163,6 +174,14 @@ enums:
       github_issue:
         in_subset: [needs_github_issue]
       blocked:
+        description: >-
+          Can't go on until something is decided or found out: a question
+          for a person, not a wait on someone else. Say what in the reason.
+      awaiting_release:
+        description: >-
+          Our part is done or ready, but the next step (usually a CAP edit)
+          needs a CL term that is not yet in a CL release and OLS4. Name the
+          term in waiting_for. Not blocked: nothing to decide, only to wait.
       both:
         in_subset: [needs_cap_edit, needs_github_issue]
   TeamMember:

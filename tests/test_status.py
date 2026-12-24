@@ -53,3 +53,8 @@ def test_a_request_cl_closed_without_adding_the_term_needs_a_decision():
     assert classify(**rejected) == ("needs_decision", [])
     assert classify(**{**rejected, "github_issue_close_reason": "completed",
                        "github_issue_status": "done"}) == ("done", [])
+
+
+def test_waiting_for_a_cl_release_is_not_a_decision_to_make():
+    assert classify(action_route="awaiting_release") == ("awaiting_release", [])
+    assert classify(action_route="blocked") == ("needs_decision", [])

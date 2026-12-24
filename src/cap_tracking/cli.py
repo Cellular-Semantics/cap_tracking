@@ -304,8 +304,9 @@ def cmd_set_priority(args: argparse.Namespace) -> int:
 
 def cmd_set_route(args: argparse.Namespace) -> int:
     """Change how a work item is acted on (a CAP edit, a CL new-term request,
-    both, skip or blocked), recorded as a set_route decision. The latest one
-    overrides the route the work item's kind implies."""
+    both, skip, blocked, or awaiting_release with --waiting-for), recorded as
+    a set_route decision. The latest one overrides the route the work item's
+    kind implies."""
     if args.row_id not in findings_store.work_item_ids():
         print(f"ERROR: no work item {args.row_id!r} under data/work_items/.", file=sys.stderr)
         return 1
@@ -315,10 +316,17 @@ def cmd_set_route(args: argparse.Namespace) -> int:
     if not (args.reason or "").strip():
         print("ERROR: --reason is required: say why the route changes.", file=sys.stderr)
         return 1
-    problems = findings_store.append_decision({
+    waiting_for = (args.waiting_for or "").strip()
+    if waiting_for and args.route != "awaiting_release":
+        print("ERROR: --waiting-for goes only with route awaiting_release.", file=sys.stderr)
+        return 1
+    decision = {
         "row_id": args.row_id, "date": date.today().isoformat(), "who": who,
         "action": "set_route", "route": args.route, "reason": args.reason.strip(),
-    })
+    }
+    if waiting_for:
+        decision["waiting_for"] = waiting_for
+    problems = findings_store.append_decision(decision)
     if problems:
         print(f"ERROR: decision not recorded: {'; '.join(problems)}", file=sys.stderr)
         return 1
@@ -905,11 +913,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_set_priority)
 
     p = sub.add_parser("set-route", help="Change how a work item is acted on: a CAP edit (cap_comment), "
-                                         "a CL new-term request (github_issue), both, skip or blocked.")
+                                         "a CL new-term request (github_issue), both, skip, blocked (a question "
+                                         "to settle), or awaiting_release (waiting for a CL term to be released).")
     p.add_argument("row_id")
     p.add_argument("route", choices=vocab.ACTION_ROUTE)
     p.add_argument("--who", default=None, help="your name (required)")
     p.add_argument("--reason", default=None, help="why (required)")
+    p.add_argument("--waiting-for", default=None,
+                   help="with awaiting_release (required there): the CL id it waits for, or the CL issue or PR URL "
+                        "if the term has no id yet")
     p.set_defaults(func=cmd_set_route)
 
     p = sub.add_parser("reject-proposal", help="Withdraw a work item's proposed CL mapping (e.g. a stale one "

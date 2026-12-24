@@ -125,3 +125,19 @@ def test_the_issue_lists_what_to_review_and_says_what_is_new(tmp_path):
     last_week = cl_review.issue(changes[:1], {}, today="2026-12-14")[1]
     assert [c.cl_id for c in cl_review.new_since(last_week, changes, {})] == [changes[1].cl_id]
     assert cl_review.issue([], {})[:3:2] == ("CL scan: nothing to review", 0)
+
+
+def test_an_awaiting_release_item_is_listed_released_when_its_term_is(tmp_path):
+    # The term is named only in waiting_for: a new-term item has no proposal of its own.
+    data = make(tmp_path)
+    decide(data, row_id=ROW, action="set_route", route="awaiting_release", waiting_for="CL:0019057")
+    assert kinds(data, tmp_path) == {("waiting", "CL:0019057")}
+    released = {**TERMS, "CL:0019057": verify.Term("CL:0019057", True, "conjunctival melanocyte")}
+    assert kinds(data, tmp_path / "later", released) == {("released", "CL:0019057")}
+
+
+def test_an_awaiting_release_item_waiting_on_an_issue_url_lists_nothing(tmp_path):
+    data = make(tmp_path)
+    decide(data, row_id=ROW, action="set_route", route="awaiting_release",
+           waiting_for="https://github.com/obophenotype/cell-ontology/issues/3937")
+    assert kinds(data, tmp_path) == set()
