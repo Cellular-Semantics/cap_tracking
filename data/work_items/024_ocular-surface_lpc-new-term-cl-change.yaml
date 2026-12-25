@@ -8,7 +8,7 @@ found_note: 'Corneal limbus epithelial cell (CL:0020149) is inferred to be flatt
   in #3934 / PR #3936, which dosumis declined.'
 source_tags: []
 created: '2026-12-15'
-last_synced: '2026-12-24'
+last_synced: '2026-12-25'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3960
   github_issue_state: open

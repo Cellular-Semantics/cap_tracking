@@ -11,7 +11,7 @@ evidence: 'Atlas labels (2): L4:Epi_PrepuceSquamous_Fetal; L3:Preputial squamous
 source_tags:
 - cl_new_term_candidates.tsv
 created: '2026-11-27'
-last_synced: '2026-12-24'
+last_synced: '2026-12-25'
 new_term_request:
   issue_url: https://github.com/obophenotype/cell-ontology/issues/3964
   github_issue_state: closed
